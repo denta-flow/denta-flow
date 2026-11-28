@@ -95,7 +95,7 @@ Nombres según convenciones de Spring Boot (binding relajado) y Vite:
 | `AUTH_SECRET` | Clave de firma de los tokens JWT (DD-11). Obligatoria, de al menos 32 bytes: el backend no arranca sin ella. Generar con `openssl rand -base64 48` | (generada) | Sí |
 | `APP_ADMIN_EMAIL` | Email del administrador inicial, que se crea al arrancar si no hay ningún administrador activo (C-04) | `admin@consultorio.example` | Sí |
 | `APP_ADMIN_PASSWORD` | Contraseña del administrador inicial (8 a 72 caracteres) | (elegida por el consultorio) | Sí |
-| `APP_TAREAS_TOKEN` | Credencial del cron externo que dispara `POST /api/tareas/recordatorios` en el header `X-Tarea-Token` (C-18). De al menos 32 caracteres; sin ella el endpoint rechaza todo y la API arranca igual. Generar con `openssl rand -base64 48` | (generada) | Sí |
+| `APP_TAREAS_TOKEN` | Credencial del cron externo que dispara `POST /api/tareas/recordatorios` (recordatorios de C-18 y segundos avisos de C-22) en el header `X-Tarea-Token`. De al menos 32 caracteres; sin ella el endpoint rechaza todo y la API arranca igual. Generar con `openssl rand -base64 48` | (generada) | Sí |
 | `TZ` | Zona horaria del consultorio | `America/Argentina/Buenos_Aires` | No |
 | `VITE_API_BASE_URL` | URL base de la API que consume el frontend (pública, se incluye en el bundle) | `https://api.turnos.example` | No |
 

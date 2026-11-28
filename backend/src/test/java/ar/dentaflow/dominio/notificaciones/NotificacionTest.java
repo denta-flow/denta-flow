@@ -112,11 +112,13 @@ class NotificacionTest {
     void losCodigosCoincidenConLaBase() {
         assertThat(TipoNotificacion.CONFIRMACION.codigo()).isEqualTo("confirmacion");
         assertThat(TipoNotificacion.RECORDATORIO.codigo()).isEqualTo("recordatorio");
+        assertThat(TipoNotificacion.REINTENTO.codigo()).isEqualTo("reintento");
+        assertThat(TipoNotificacion.desdeCodigo("reintento")).isEqualTo(TipoNotificacion.REINTENTO);
         assertThat(CanalNotificacion.EMAIL.codigo()).isEqualTo("email");
         assertThat(EstadoNotificacion.EN_CURSO.codigo()).isEqualTo("en_curso");
         assertThat(EstadoNotificacion.desdeCodigo("omitida")).isEqualTo(EstadoNotificacion.OMITIDA);
         assertThat(MotivoFallo.desdeCodigo("destinatario")).isEqualTo(MotivoFallo.DESTINATARIO);
-        assertThatThrownBy(() -> TipoNotificacion.desdeCodigo("reintento"))
+        assertThatThrownBy(() -> TipoNotificacion.desdeCodigo("segundo-recordatorio"))
                 .isInstanceOf(ValidacionDeDominioException.class);
     }
 

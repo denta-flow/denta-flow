@@ -1,0 +1,11 @@
+C-22 reintento-confirmacion — línea base (2026-11-28, rama feat/C-22-reintento-confirmacion = origin/main c4dda1a)
+
+Backend (JAVA_HOME = Temurin 21):
+- ./mvnw verify            → BUILD SUCCESS (exit 0)
+- ./mvnw verify -Pit-mysql → BUILD SUCCESS (exit 0); surefire: 1412 tests, 0 fallas, 0 errores, 0 omitidos
+
+Frontend (npx vitest run):
+- 349 tests: 343 pasan, 6 fallan ANTES de tocar código.
+- Las 6 fallas están en src/features/reserva/reservaApi.test.tsx (3) y src/features/turno-paciente/accionesTurnoApi.test.tsx (3):
+  esperan URLs relativas (/api/...) y reciben http://localhost:8080/api/... porque el frontend/.env local define la URL
+  base de la API. Son ajenas a C-22 (dependen del entorno local) y no se tocan en este change.

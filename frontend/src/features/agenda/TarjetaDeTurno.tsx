@@ -3,7 +3,7 @@ import { CLASES_ACCION } from '../../components/formulario/estilos'
 import { ContextoSesion } from '../auth/contextoSesion'
 import { AccionesDeAsistencia } from './AccionesDeAsistencia'
 import type { TurnoDeAgenda } from './api'
-import { EtiquetaDeEstado, EtiquetaDeSobreturno } from './EtiquetaDeEstado'
+import { AlertaSinConfirmar, EtiquetaDeEstado, EtiquetaDeSobreturno } from './EtiquetaDeEstado'
 import { horaEnConsultorio } from './fechas'
 import { HistorialDeTurnoDialogo } from './HistorialDeTurnoDialogo'
 import { WhatsappDialogo } from './WhatsappDialogo'
@@ -39,6 +39,11 @@ export function TarjetaDeTurno({ turno, compacta = false }: TarjetaDeTurnoProps)
           {turno.esSobreturno && <EtiquetaDeSobreturno />}
         </span>
       </div>
+      {turno.sinConfirmar && (
+        <span>
+          <AlertaSinConfirmar />
+        </span>
+      )}
       <span className="font-medium break-words text-slate-900">
         {turno.paciente.nombre} {turno.paciente.apellido}
       </span>

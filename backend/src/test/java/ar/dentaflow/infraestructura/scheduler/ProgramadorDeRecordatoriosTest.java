@@ -5,7 +5,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-import ar.dentaflow.aplicacion.notificaciones.EnviarRecordatorios;
+import ar.dentaflow.aplicacion.notificaciones.EjecutarAvisosProgramados;
 import java.lang.reflect.Method;
 import java.util.List;
 import org.junit.jupiter.api.Nested;
@@ -20,12 +20,12 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.test.context.ActiveProfiles;
 
-/** Spec recordatorios-turnos — "Disparo local programado" (design D8). */
+/** Spec recordatorios-turnos — "Disparo local programado" (C-18 design D8, C-22 design D6). */
 class ProgramadorDeRecordatoriosTest {
 
     private final ApplicationContextRunner contexto = new ApplicationContextRunner()
             .withUserConfiguration(ConfiguracionProgramadorDeRecordatorios.class)
-            .withBean(EnviarRecordatorios.class, () -> mock(EnviarRecordatorios.class));
+            .withBean(EjecutarAvisosProgramados.class, () -> mock(EjecutarAvisosProgramados.class));
 
     @Test
     void sinLaPropiedadNoHayProgramador() {
@@ -35,13 +35,13 @@ class ProgramadorDeRecordatoriosTest {
     }
 
     @Test
-    void conLaPropiedadElProgramadorEjecutaElEnvio() {
+    void conLaPropiedadElProgramadorEjecutaLosRecordatoriosYLosSegundosAvisos() {
         contexto.withPropertyValues("app.recordatorios.programador-habilitado=true").run(ctx -> {
             assertThat(ctx).hasSingleBean(ProgramadorDeRecordatorios.class);
 
             ctx.getBean(ProgramadorDeRecordatorios.class).ejecutar();
 
-            verify(ctx.getBean(EnviarRecordatorios.class), times(1)).ejecutar();
+            verify(ctx.getBean(EjecutarAvisosProgramados.class), times(1)).ejecutar();
         });
     }
 

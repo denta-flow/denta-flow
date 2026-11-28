@@ -20,6 +20,28 @@ describe('tarjeta de turno', () => {
     expect(within(tarjeta).getByText('Laura Ejemplo')).toBeInTheDocument()
   })
 
+  it('alerta en texto que el turno sigue sin confirmar después del segundo aviso (C-22)', () => {
+    const pendiente = TURNOS_DEL_1_12[1]
+    mostrar(<ol><TarjetaDeTurno turno={pendiente} /></ol>)
+    const tarjeta = screen.getByRole('listitem')
+    expect(within(tarjeta).getByText('Pendiente')).toBeInTheDocument()
+    expect(within(tarjeta).getByText('Sin confirmar: se reenvió el aviso')).toBeVisible()
+  })
+
+  it('sin la marca no muestra la alerta', () => {
+    mostrar(<ol><TarjetaDeTurno turno={TURNO} /></ol>)
+    expect(screen.queryByText('Sin confirmar: se reenvió el aviso')).not.toBeInTheDocument()
+  })
+
+  it('la alerta también se ve en la versión compacta y su ícono no se lee', () => {
+    const pendiente = TURNOS_DEL_1_12[1]
+    mostrar(<ol><TarjetaDeTurno turno={pendiente} compacta /></ol>)
+    const alerta = screen.getByText('Sin confirmar: se reenvió el aviso')
+    expect(alerta).toBeVisible()
+    const icono = alerta.closest('[data-alerta="sin-confirmar"]')?.querySelector('svg')
+    expect(icono).toHaveAttribute('aria-hidden', 'true')
+  })
+
   it('la versión compacta (columnas angostas de la semana) apila los datos y deja los rótulos para lectores de pantalla', () => {
     mostrar(<ol><TarjetaDeTurno turno={TURNO} compacta /></ol>)
     const tarjeta = screen.getByRole('listitem')

@@ -85,10 +85,12 @@ class ParametrosControllerTest {
     }
 
     @Test
-    void elAdministradorListaLosSieteParametrosEnElOrdenDelCatalogo() throws Exception {
+    void elAdministradorListaLosOchoParametrosEnElOrdenDelCatalogo() throws Exception {
         mockMvc.perform(get("/api/parametros").header("Authorization", admin))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(7))
+                .andExpect(jsonPath("$.length()").value(8))
+                .andExpect(jsonPath("$[7].clave").value("reintento-confirmacion-horas"))
+                .andExpect(jsonPath("$[7].maximo").value(72))
                 .andExpect(jsonPath("$[6].clave").value("recordatorio-horas-antes"))
                 .andExpect(jsonPath("$[6].tipo").value("entero"))
                 .andExpect(jsonPath("$[6].unidad").value("horas"))
@@ -207,6 +209,23 @@ class ParametrosControllerTest {
         mockMvc.perform(cambiar(recordatorio, "{\"valor\":\"48\"}", admin))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.valor").value("48"));
+    }
+
+    @Test
+    void elPlazoDelSegundoAvisoAceptaEnterosDeUnoASetentaYDos() throws Exception {
+        String reintento = "/api/parametros/reintento-confirmacion-horas";
+        for (String invalido : new String[] {"0", "73", "2.5"}) {
+            mockMvc.perform(cambiar(reintento, "{\"valor\":\"" + invalido + "\"}", admin))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().contentTypeCompatibleWith("application/problem+json"));
+        }
+        mockMvc.perform(get(reintento).header("Authorization", admin))
+                .andExpect(jsonPath("$.valor").value("6"))
+                .andExpect(jsonPath("$.provisorio").value(true));
+        mockMvc.perform(cambiar(reintento, "{\"valor\":\"12\"}", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.valor").value("12"))
+                .andExpect(jsonPath("$.provisorio").value(false));
     }
 
     @Test

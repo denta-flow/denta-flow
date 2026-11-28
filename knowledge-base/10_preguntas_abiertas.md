@@ -21,10 +21,9 @@
 
 | ID | Prioridad | Pregunta | Bloquea | Decisor |
 |----|-----------|----------|---------|---------|
-| PA-08 | Baja | ¿Cuántas horas (X) se espera antes del reintento de confirmación? | US-033 | Equipo |
 | PA-09 | Baja | ¿Un usuario puede tener más de un rol? | RBAC | Equipo |
 
-Nota: PA-01 a PA-05 corresponden a las cinco preguntas abiertas de `docs/discovery/discovery.md`, sección 11; PA-06 a PA-13 las identificó esta KB al estructurar el modelo; PA-14 surge de DD-09. PA-01 a PA-07 y PA-10 a PA-14 están resueltas (ver abajo).
+Nota: PA-01 a PA-05 corresponden a las cinco preguntas abiertas de `docs/discovery/discovery.md`, sección 11; PA-06 a PA-13 las identificó esta KB al estructurar el modelo; PA-14 surge de DD-09. PA-01 a PA-08 y PA-10 a PA-14 están resueltas (ver abajo).
 
 ## Preguntas resueltas
 
@@ -39,6 +38,7 @@ Nota: PA-01 a PA-05 corresponden a las cinco preguntas abiertas de `docs/discove
 | PA-13 | ¿El email del paciente es obligatorio en la reserva? | Sí; además el DNI es obligatorio y único (valida SU-03). | 2026-11-25 | DD-12, C-09 |
 | PA-11 | Al crear un bloqueo sobre turnos ya existentes, ¿qué ocurre con esos turnos? | No se cancelan; el sistema avisa que hay turnos en la franja e impide reservas nuevas en ella. | 2026-11-25 | DD-12, C-06 |
 | PA-07 | ¿Cuánto antes del turno se envía el recordatorio? ¿Uno o varios? | Uno por turno, 24 h antes por defecto, configurable de 1 a 168 h con el parámetro `recordatorio-horas-antes`. Lo dispara un cron externo cada 15 minutos. | 2026-11-28 | C-18, RN-NO-01 |
+| PA-08 | ¿Cuántas horas (X) se espera antes del reintento de confirmación? | X se cuenta desde el envío del recordatorio: 6 h por defecto (provisorio), configurable de 1 a 72 h con el parámetro `reintento-confirmacion-horas`. Si X es igual o mayor que la antelación del recordatorio, el turno empieza antes y no hay segundo aviso. | 2026-11-28 | C-22, RN-NO-03, US-033 |
 | PA-12 | ¿Cuál es la política de retención y baja de datos personales (Ley 25.326)? | Aceptación obligatoria del aviso al reservar, con instante registrado; endpoint de anonimización/baja; retención de 5 años. | 2026-11-25 | DD-12, C-15 |
 | PA-04 | ¿Cuál es la anticipación mínima de cancelación por defecto? | 24 h, configurable en parámetros y ajustable a 0 h para la demo. | 2026-11-25 | DD-12, C-07, C-17 |
 | PA-14 | ¿Qué proveedor gratuito de MySQL 8 se usa en producción? | Aiven (plan gratuito); plan B: demo local completa si a las 11:00 del 26/11 no alcanza el tiempo. | 2026-11-25 | DD-12, C-19 |

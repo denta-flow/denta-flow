@@ -51,6 +51,17 @@ class ServicioDeParametrosIntegracionTest {
     }
 
     @Test
+    void elPlazoDelSegundoAvisoCambiaSinReiniciar() {
+        Long admin = usuarios.crear("param-" + UUID.randomUUID().toString().substring(0, 8) + "@example.com",
+                "contrasena-valida", Rol.ADMINISTRADOR, null).usuario().getId();
+        assertThat(lectura.plazoReintentoConfirmacion()).isEqualTo(Duration.ofHours(6));
+
+        servicio.actualizar("reintento-confirmacion-horas", "12", admin);
+
+        assertThat(lectura.plazoReintentoConfirmacion()).isEqualTo(Duration.ofHours(12));
+    }
+
+    @Test
     void elAvisoSeLeeConSusValoresIniciales() {
         AvisoPrivacidad aviso = lectura.avisoPrivacidad();
 

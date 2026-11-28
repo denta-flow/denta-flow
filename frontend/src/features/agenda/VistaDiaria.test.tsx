@@ -39,6 +39,16 @@ describe('vista diaria (spec "Vista diaria")', () => {
     expect(ultimo).toHaveTextContent('23:30–00:00')
   })
 
+  it('alerta el turno pendiente que sigue sin confirmar después del segundo aviso (C-22)', async () => {
+    simularApi(apiDeAgenda(sesionRecepcion.usuario))
+    renderizarEn('/panel/agenda?fecha=2026-12-01', sesionRecepcion)
+
+    const lista = await screen.findByRole('list', { name: /Turnos del/ })
+    const turnos = within(lista).getAllByRole('listitem')
+    expect(within(turnos[1]).getByText('Sin confirmar: se reenvió el aviso')).toBeInTheDocument()
+    expect(within(turnos[0]).queryByText('Sin confirmar: se reenvió el aviso')).not.toBeInTheDocument()
+  })
+
   it('marca el sobreturno en texto', async () => {
     simularApi(apiDeAgenda(sesionRecepcion.usuario))
     renderizarEn('/panel/agenda?fecha=2026-12-01', sesionRecepcion)

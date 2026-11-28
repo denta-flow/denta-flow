@@ -20,6 +20,7 @@ function turno(datos: Partial<TurnoDeAgenda> & Pick<TurnoDeAgenda, 'id' | 'inici
     estado: 'confirmado',
     origen: 'online',
     esSobreturno: false,
+    sinConfirmar: false,
     paciente: { nombre: 'Paciente', apellido: `Ficticio ${datos.id}` },
     prestacion: CONSULTA,
     profesional: LAURA,
@@ -42,6 +43,8 @@ export const TURNOS_DEL_1_12: TurnoDeAgenda[] = [
     inicio: '2026-12-01T13:00:00Z', // 10:00
     fin: '2026-12-01T13:40:00Z',
     estado: 'pendiente',
+    // C-22: sigue pendiente después del segundo aviso.
+    sinConfirmar: true,
     prestacion: LIMPIEZA,
     profesional: MARTIN,
     sillon: SILLON_2,
