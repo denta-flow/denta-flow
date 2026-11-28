@@ -17,7 +17,7 @@ Todo endpoint de la API SHALL exigir un usuario autenticado, salvo la lista expl
 - **THEN** el sistema responde 401, sin revelar qué rutas existen
 
 ### Requirement: Rutas públicas
-Las únicas rutas SHALL accesibles sin autenticación son: `GET /actuator/health`, `POST /api/auth/login`, la documentación OpenAPI (`/v3/api-docs/**`, `/swagger-ui/**`) y el prefijo `/api/publico/**`, reservado para la reserva online del paciente (C-10, C-16).
+Las únicas rutas SHALL accesibles sin autenticación de usuario son: `GET /actuator/health`, `POST /api/auth/login`, la documentación OpenAPI (`/v3/api-docs/**`, `/swagger-ui/**`) y el prefijo `/api/publico/**`, reservado para la reserva online del paciente (C-10, C-16). El prefijo `/api/tareas/**` tampoco usa el token del personal: MUST autenticarse con la credencial de tarea (`X-Tarea-Token`, C-18) y rechazar con 401 cualquier llamada sin ella.
 
 #### Scenario: Estado de salud sin token
 - **WHEN** se consulta `GET /actuator/health` sin token
@@ -26,6 +26,10 @@ Las únicas rutas SHALL accesibles sin autenticación son: `GET /actuator/health
 #### Scenario: Login sin token
 - **WHEN** se llama a `POST /api/auth/login` sin token
 - **THEN** el sistema procesa el ingreso
+
+#### Scenario: Tarea sin credencial de tarea
+- **WHEN** se llama a `POST /api/tareas/recordatorios` sin `X-Tarea-Token`, aunque se envíe un JWT válido del personal
+- **THEN** el sistema responde 401 y no ejecuta la tarea
 
 ### Requirement: Rol verificado en el backend
 Cada endpoint protegido SHALL declarar qué roles lo pueden usar según la matriz de permisos de `03_actores_y_roles.md`, y el backend MUST rechazar con 403 a un usuario autenticado cuyo rol no esté permitido, aunque la UI no le muestre la opción.

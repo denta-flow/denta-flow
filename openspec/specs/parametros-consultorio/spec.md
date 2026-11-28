@@ -7,19 +7,23 @@ Define los parámetros de funcionamiento del consultorio que el administrador pu
 ## Requirements
 
 ### Requirement: Catálogo cerrado de parámetros
-El sistema SHALL reconocer exactamente estos parámetros, identificados por su clave: `anticipacion-minima-horas` (entero, en horas), `aviso-privacidad-texto` (texto), `aviso-privacidad-leyenda` (texto), `contacto-consultorio` (texto), `whatsapp-plantilla` (texto) y `lista-espera-plazo-oferta-horas` (entero, en horas, entre 1 y 72). Una clave fuera del catálogo MUST responderse con 404, sin crear ningún parámetro nuevo.
+El sistema SHALL reconocer exactamente estos parámetros, identificados por su clave: `anticipacion-minima-horas` (entero, en horas), `aviso-privacidad-texto` (texto), `aviso-privacidad-leyenda` (texto), `contacto-consultorio` (texto, C-16), `whatsapp-plantilla` (texto, C-21), `lista-espera-plazo-oferta-horas` (entero, en horas, entre 1 y 72, C-20) y `recordatorio-horas-antes` (entero, en horas, de 1 a 168). Una clave fuera del catálogo MUST responderse con 404, sin crear ningún parámetro nuevo.
 
 #### Scenario: Listado con las tres claves
 - **WHEN** un administrador consulta `GET /api/parametros`
-- **THEN** recibe 200 con exactamente los seis parámetros del catálogo, cada uno con su clave, una descripción en español, su tipo, su valor actual, la marca `provisorio`, sus límites y la fecha y el usuario de la última modificación (vacíos si nunca se modificó)
+- **THEN** recibe 200 con exactamente los parámetros del catálogo (las seis claves anteriores más `recordatorio-horas-antes`), cada uno con su clave, una descripción en español, su tipo, su valor actual, la marca `provisorio`, sus límites y la fecha y el usuario de la última modificación (vacíos si nunca se modificó)
 
 #### Scenario: Consulta de un parámetro
 - **WHEN** un administrador consulta `GET /api/parametros/anticipacion-minima-horas`
 - **THEN** recibe 200 con ese parámetro solo
 
 #### Scenario: Clave desconocida
-- **WHEN** un administrador consulta o edita `/api/parametros/recordatorio-horas`, que no está en el catálogo
+- **WHEN** un administrador consulta o edita `/api/parametros/recordatorios-por-turno`, que no está en el catálogo
 - **THEN** recibe 404 en formato de problema (RFC 9457) y la tabla de parámetros no cambia
+
+#### Scenario: Antelación del recordatorio fuera de rango
+- **WHEN** un administrador envía `PUT /api/parametros/recordatorio-horas-antes` con valor `0` o `169`
+- **THEN** recibe 400 y el valor anterior no cambia
 
 ### Requirement: Anticipación mínima en horas enteras dentro de rango
 La anticipación mínima de cancelación/reprogramación (RN-CA-01, RN-CA-02, PA-04, DD-12) SHALL ser un número entero de horas entre 0 y 168 (una semana), ambos incluidos. Un valor de 0 horas SHALL permitir cancelar o reprogramar hasta el inicio exacto del turno. El sistema MUST rechazar con 400 cualquier otro valor y MUST dejar el valor anterior sin cambios.
@@ -60,11 +64,11 @@ Los textos del aviso de privacidad (RN-PR-01) SHALL ser obligatorios: el sistema
 - **THEN** la lectura siguiente devuelve exactamente el mismo texto, tanto en MySQL 8 como en H2 `MODE=MySQL`
 
 ### Requirement: Valores por defecto provisorios
-Al aplicar las migraciones, todo entorno (desarrollo, pruebas y despliegue) SHALL tener los cinco parámetros con un valor por defecto marcado como provisorio: la anticipación mínima en 24 horas, hasta que se resuelva PA-04, textos de aviso de privacidad de borrador, pendientes de revisión legal, un texto de contacto genérico que el consultorio reemplaza y una plantilla de WhatsApp de recordatorio con todos los marcadores. Los parámetros MUST existir sin depender de ningún dato de demostración.
+Al aplicar las migraciones, todo entorno (desarrollo, pruebas y despliegue) SHALL tener los siete parámetros del catálogo con un valor por defecto marcado como provisorio; la anticipación mínima y la antelación del recordatorio valen 24 horas y los textos son borradores que el consultorio reemplaza. Los parámetros MUST existir sin depender de ningún dato de demostración.
 
 #### Scenario: Base recién migrada
 - **WHEN** se arranca el backend contra una base vacía, en cualquier perfil
-- **THEN** existen los cinco parámetros, todos con `provisorio` verdadero, la anticipación mínima vale 24 horas y ninguno registra usuario ni fecha de modificación
+- **THEN** existen los siete parámetros, todos con `provisorio` verdadero, la anticipación mínima y la antelación del recordatorio valen 24 horas y ninguno registra usuario ni fecha de modificación
 
 #### Scenario: Catálogo y base coinciden
 - **WHEN** se comparan las claves del catálogo con las filas de la tabla de parámetros
@@ -105,7 +109,7 @@ Consultar y editar parámetros por la API SHALL estar permitido solo al rol `adm
 - **THEN** recibe 401 y el valor no cambia
 
 ### Requirement: Lectura tipada para otros procesos
-El sistema SHALL ofrecer a los demás procesos internos (cancelación/reprogramación de C-17 y aviso de privacidad de C-15) la anticipación mínima como una duración exacta de N horas y el aviso de privacidad como texto y leyenda, siempre con el último valor guardado, sin reiniciar el sistema.
+El sistema SHALL ofrecer a los demás procesos internos (cancelación/reprogramación de C-17, aviso de privacidad de C-15 y recordatorios de C-18) la anticipación mínima y la antelación del recordatorio como duraciones exactas de N horas y el aviso de privacidad como texto y leyenda, siempre con el último valor guardado, sin reiniciar el sistema.
 
 #### Scenario: Anticipación como duración
 - **WHEN** la anticipación mínima guardada es 36
@@ -118,6 +122,10 @@ El sistema SHALL ofrecer a los demás procesos internos (cancelación/reprograma
 #### Scenario: Aviso de privacidad
 - **WHEN** un proceso interno pide el aviso de privacidad
 - **THEN** recibe el texto y la leyenda de aceptación vigentes, aunque sigan siendo provisorios
+
+#### Scenario: Antelación del recordatorio como duración
+- **WHEN** la antelación del recordatorio guardada es 48
+- **THEN** la lectura interna devuelve una duración de exactamente 48 horas
 
 ### Requirement: Ediciones simultáneas sin valores mezclados
 Cada edición SHALL guardar el valor, la marca provisoria, el autor y el instante de forma atómica. Ante dos ediciones simultáneas del mismo parámetro, el valor final MUST ser completo y uno de los dos enviados (gana la última), nunca una mezcla ni un valor inválido.
