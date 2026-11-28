@@ -2,6 +2,7 @@ package ar.dentaflow.presentacion.tareas;
 
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.containsString;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -14,6 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import ar.dentaflow.aplicacion.notificaciones.EnviarRecordatorios;
+import ar.dentaflow.aplicacion.notificaciones.EnviarReintentosDeConfirmacion;
 import ar.dentaflow.aplicacion.usuarios.ServicioDeUsuarios;
 import ar.dentaflow.dominio.notificaciones.ResumenDeEjecucion;
 import ar.dentaflow.dominio.usuarios.Rol;
@@ -54,6 +56,9 @@ class TareasSeguridadTest {
     @MockitoBean
     private EnviarRecordatorios enviarRecordatorios;
 
+    @MockitoBean
+    private EnviarReintentosDeConfirmacion enviarReintentos;
+
     private String admin;
 
     @BeforeEach
@@ -62,6 +67,7 @@ class TareasSeguridadTest {
                 "contrasena-valida", Rol.ADMINISTRADOR, null).usuario().getId();
         admin = "Bearer " + emisor.emitir(id).token();
         when(enviarRecordatorios.ejecutar()).thenReturn(new ResumenDeEjecucion(3, 1, 1, 1));
+        when(enviarReintentos.ejecutar()).thenReturn(new ResumenDeEjecucion(2, 2, 0, 0));
     }
 
     @Test
@@ -71,9 +77,28 @@ class TareasSeguridadTest {
                 .andExpect(jsonPath("$.seleccionados").value(3))
                 .andExpect(jsonPath("$.enviados").value(1))
                 .andExpect(jsonPath("$.fallidos").value(1))
-                .andExpect(jsonPath("$.omitidos").value(1));
+                .andExpect(jsonPath("$.omitidos").value(1))
+                .andExpect(jsonPath("$.reintentos.seleccionados").value(2))
+                .andExpect(jsonPath("$.reintentos.enviados").value(2))
+                .andExpect(jsonPath("$.reintentos.fallidos").value(0))
+                .andExpect(jsonPath("$.reintentos.omitidos").value(0));
 
         verify(enviarRecordatorios, times(1)).ejecutar();
+        var orden = inOrder(enviarRecordatorios, enviarReintentos);
+        orden.verify(enviarRecordatorios).ejecutar();
+        orden.verify(enviarReintentos).ejecutar();
+    }
+
+    /** C-22 design D6: un error en los segundos avisos no deshace ni oculta los recordatorios ya enviados. */
+    @Test
+    void siFallanLosSegundosAvisosResponde200ConLosRecordatoriosYReintentosVacio() throws Exception {
+        when(enviarReintentos.ejecutar()).thenThrow(new IllegalStateException("falla de prueba"));
+
+        mockMvc.perform(post(RECORDATORIOS).header("X-Tarea-Token", TOKEN))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enviados").value(1))
+                .andExpect(jsonPath("$.reintentos.seleccionados").value(0))
+                .andExpect(jsonPath("$.reintentos.enviados").value(0));
     }
 
     @Test
@@ -91,6 +116,7 @@ class TareasSeguridadTest {
                 .andExpect(status().isUnauthorized());
 
         verify(enviarRecordatorios, never()).ejecutar();
+        verify(enviarReintentos, never()).ejecutar();
     }
 
     @Test

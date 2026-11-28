@@ -3,6 +3,7 @@ package ar.dentaflow.infraestructura.persistencia.agenda;
 import ar.dentaflow.aplicacion.agenda.CriterioDeAgenda;
 import ar.dentaflow.aplicacion.agenda.FilaDeAgenda;
 import ar.dentaflow.aplicacion.agenda.LecturaDeAgenda;
+import ar.dentaflow.dominio.notificaciones.TipoNotificacion;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import java.util.List;
@@ -20,12 +21,14 @@ class LecturaDeAgendaJpa implements LecturaDeAgenda {
 
     private static final String PROYECCION = "select new ar.dentaflow.aplicacion.agenda.FilaDeAgenda("
             + "t.id, t.inicio, t.fin, t.estado, t.origen, t.esSobreturno, "
-            + "pa.nombre, pa.apellido, pe.id, pe.nombre, pr.id, pr.nombre, pr.apellido, s.id, s.nombre) "
+            + "pa.nombre, pa.apellido, pe.id, pe.nombre, pr.id, pr.nombre, pr.apellido, s.id, s.nombre, nr.estado) "
             + "from Turno t "
             + "join Paciente pa on pa.id = t.pacienteId "
             + "join Profesional pr on pr.id = t.profesionalId "
             + "join Sillon s on s.id = t.sillonId "
             + "join Prestacion pe on pe.id = t.prestacionId "
+            // C-22 design D7: a lo sumo una fila por turno (uk_notificacion_turno_tipo).
+            + "left join Notificacion nr on nr.turnoId = t.id and nr.tipo = :reintento "
             + "where t.inicio < :hasta and t.fin > :desde and t.estado in :estados";
 
     private static final String ORDEN = " order by t.inicio, pr.apellido, pr.nombre, s.nombre, t.id";
@@ -50,7 +53,8 @@ class LecturaDeAgendaJpa implements LecturaDeAgenda {
         TypedQuery<FilaDeAgenda> consulta = em.createQuery(jpql.toString(), FilaDeAgenda.class)
                 .setParameter("desde", criterio.desde())
                 .setParameter("hasta", criterio.hasta())
-                .setParameter("estados", criterio.estados());
+                .setParameter("estados", criterio.estados())
+                .setParameter("reintento", TipoNotificacion.REINTENTO);
         if (criterio.profesionalId() != null) {
             consulta.setParameter("profesionalId", criterio.profesionalId());
         }

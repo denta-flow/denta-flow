@@ -1,7 +1,7 @@
 package ar.dentaflow.presentacion.tareas;
 
-import ar.dentaflow.aplicacion.notificaciones.EnviarRecordatorios;
-import ar.dentaflow.dominio.notificaciones.ResumenDeEjecucion;
+import ar.dentaflow.aplicacion.notificaciones.EjecutarAvisosProgramados;
+import ar.dentaflow.aplicacion.notificaciones.ResumenDeTareaDeAvisos;
 import ar.dentaflow.infraestructura.seguridad.guardas.SoloTareaProgramada;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -21,20 +21,23 @@ import org.springframework.web.bind.annotation.RestController;
 @SecurityRequirement(name = "tareaToken")
 public class TareasController {
 
-    private final EnviarRecordatorios enviarRecordatorios;
+    private final EjecutarAvisosProgramados avisos;
 
-    public TareasController(EnviarRecordatorios enviarRecordatorios) {
-        this.enviarRecordatorios = enviarRecordatorios;
+    public TareasController(EjecutarAvisosProgramados avisos) {
+        this.avisos = avisos;
     }
 
     @SoloTareaProgramada
     @PostMapping("/recordatorios")
-    @Operation(summary = "Enviar los recordatorios pendientes",
-            description = "Envía el recordatorio de los turnos pendientes dentro de la antelación configurada. "
-                    + "Idempotente: un turno recibe un solo recordatorio aunque se llame varias veces o a la vez")
-    @ApiResponse(responseCode = "200", description = "Resumen de la ejecución, sin datos personales")
+    @Operation(summary = "Enviar los recordatorios y los segundos avisos pendientes",
+            description = "Envía el recordatorio de los turnos pendientes dentro de la antelación configurada y "
+                    + "después el segundo aviso a los que siguen pendientes X horas después del recordatorio "
+                    + "(reintento-confirmacion-horas). Idempotente: un turno recibe un solo recordatorio y un solo "
+                    + "segundo aviso aunque se llame varias veces o a la vez")
+    @ApiResponse(responseCode = "200", description = "Resumen de los recordatorios y, en reintentos, de los segundos "
+            + "avisos, sin datos personales")
     @ApiResponse(responseCode = "401", description = "Falta el header X-Tarea-Token, no coincide o no está configurado")
-    public ResumenDeEjecucion enviarRecordatorios() {
-        return enviarRecordatorios.ejecutar();
+    public ResumenDeTareaDeAvisos enviarRecordatorios() {
+        return avisos.ejecutar();
     }
 }

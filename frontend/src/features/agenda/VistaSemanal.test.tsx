@@ -44,6 +44,8 @@ describe('vista semanal (spec "Vista semanal")', () => {
 
     // El turno de las 23:30 del 1/12 (02:30Z del 2/12) queda en el martes.
     expect(within(dias[1]).getAllByRole('listitem')).toHaveLength(TURNOS_DEL_1_12.length)
+    // C-22: la alerta del turno sin confirmar también se ve en la columna angosta.
+    expect(within(dias[1]).getByText('Sin confirmar: se reenvió el aviso')).toBeInTheDocument()
     expect(within(dias[2]).getByText('Sin turnos')).toBeInTheDocument()
     expect(within(dias[3]).getByText('08:00–08:30')).toBeInTheDocument()
     expect(within(dias[0]).getByText('Sin turnos')).toBeInTheDocument()

@@ -6,6 +6,7 @@ import java.time.Instant;
 /**
  * Un turno de {@code GET /api/agenda/turnos} (C-11, design D1). Proyección mínima: el paciente solo con nombre y
  * apellido (Ley 25.326), sin DNI, teléfono, email ni token. Instantes en UTC (ISO-8601); estado y origen como código.
+ * {@code sinConfirmar} (C-22): sigue pendiente después del segundo aviso de confirmación.
  */
 public record TurnoDeAgendaRespuesta(
         Long id,
@@ -14,6 +15,7 @@ public record TurnoDeAgendaRespuesta(
         String estado,
         String origen,
         boolean esSobreturno,
+        boolean sinConfirmar,
         PacienteDeAgenda paciente,
         Referencia prestacion,
         ProfesionalDeAgenda profesional,
@@ -36,6 +38,7 @@ public record TurnoDeAgendaRespuesta(
                 fila.estado().codigo(),
                 fila.origen().codigo(),
                 fila.esSobreturno(),
+                fila.sinConfirmar(),
                 new PacienteDeAgenda(fila.pacienteNombre(), fila.pacienteApellido()),
                 new Referencia(fila.prestacionId(), fila.prestacionNombre()),
                 new ProfesionalDeAgenda(fila.profesionalId(), fila.profesionalNombre(), fila.profesionalApellido()),

@@ -51,6 +51,31 @@ public interface NotificacionRepositorioJpa extends Repository<Notificacion, Lon
             @Param("reintentables") Collection<EstadoNotificacion> reintentables,
             @Param("maxIntentos") int maxIntentos);
 
+    /**
+     * C-22 design D4: turnos pendientes sin empezar con el recordatorio enviado hasta {@code limite} y su segundo
+     * aviso, si tiene. Entity joins sin relaciones mapeadas; la clave única {@code (turno_id, tipo)} deja una fila
+     * por turno.
+     */
+    @Query("""
+            SELECT new ar.dentaflow.dominio.notificaciones.CandidatoARecordatorio(
+                t.id, t.inicio, n.id, n.estado, n.intentos, n.motivoFallo, n.actualizadaEn)
+            FROM Turno t
+            JOIN Paciente p ON p.id = t.pacienteId
+            JOIN Notificacion r ON r.turnoId = t.id AND r.tipo = :recordatorio AND r.estado = :enviada
+            LEFT JOIN Notificacion n ON n.turnoId = t.id AND n.tipo = :reintento
+            WHERE t.estado = :pendiente
+              AND t.inicio > :ahora
+              AND r.enviadaEn <= :limite
+              AND p.anonimizadoEn IS NULL
+              AND (n.id IS NULL OR (n.estado IN :reintentables AND n.intentos < :maxIntentos))
+            ORDER BY t.inicio, t.id
+            """)
+    List<CandidatoARecordatorio> buscarCandidatosAReintento(@Param("recordatorio") TipoNotificacion recordatorio,
+            @Param("enviada") EstadoNotificacion enviada, @Param("reintento") TipoNotificacion reintento,
+            @Param("pendiente") EstadoTurno pendiente, @Param("ahora") Instant ahora, @Param("limite") Instant limite,
+            @Param("reintentables") Collection<EstadoNotificacion> reintentables,
+            @Param("maxIntentos") int maxIntentos);
+
     @Override
     default Notificacion guardar(Notificacion notificacion) {
         return save(notificacion);
@@ -64,6 +89,13 @@ public interface NotificacionRepositorioJpa extends Repository<Notificacion, Lon
     @Override
     default List<CandidatoARecordatorio> candidatosARecordatorio(Instant desde, Instant hasta) {
         return buscarCandidatos(TipoNotificacion.RECORDATORIO, EstadoTurno.PENDIENTE, desde, hasta,
+                List.of(EstadoNotificacion.FALLIDA, EstadoNotificacion.EN_CURSO), PoliticaDeRecordatorio.MAX_INTENTOS);
+    }
+
+    @Override
+    default List<CandidatoARecordatorio> candidatosAReintento(Instant ahora, Instant limite) {
+        return buscarCandidatosAReintento(TipoNotificacion.RECORDATORIO, EstadoNotificacion.ENVIADA,
+                TipoNotificacion.REINTENTO, EstadoTurno.PENDIENTE, ahora, limite,
                 List.of(EstadoNotificacion.FALLIDA, EstadoNotificacion.EN_CURSO), PoliticaDeRecordatorio.MAX_INTENTOS);
     }
 

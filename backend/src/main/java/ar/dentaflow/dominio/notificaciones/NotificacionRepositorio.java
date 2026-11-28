@@ -28,4 +28,12 @@ public interface NotificacionRepositorio {
      * ordenados por inicio (C-18, design D3). Si corresponde reintentar lo decide {@link PoliticaDeRecordatorio}.
      */
     List<CandidatoARecordatorio> candidatosARecordatorio(Instant desde, Instant hasta);
+
+    /**
+     * Turnos {@code pendiente} que empiezan después de {@code ahora}, de pacientes no anonimizados, con el
+     * recordatorio {@code enviada} en {@code limite} o antes, sin segundo aviso o con uno {@code fallida} o
+     * {@code en_curso} con intentos disponibles, ordenados por inicio (C-22, design D4). Los datos de notificación del
+     * candidato son los del segundo aviso.
+     */
+    List<CandidatoARecordatorio> candidatosAReintento(Instant ahora, Instant limite);
 }

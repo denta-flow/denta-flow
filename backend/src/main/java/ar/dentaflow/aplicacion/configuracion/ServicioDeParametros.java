@@ -69,6 +69,12 @@ public class ServicioDeParametros implements ParametrosDelConsultorio {
 
     @Override
     @Transactional(readOnly = true)
+    public Duration plazoReintentoConfirmacion() {
+        return Duration.ofHours(fila(ClaveParametro.REINTENTO_CONFIRMACION_HORAS).valorEntero());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public AvisoPrivacidad avisoPrivacidad() {
         return new AvisoPrivacidad(fila(ClaveParametro.AVISO_PRIVACIDAD_TEXTO).valor(),
                 fila(ClaveParametro.AVISO_PRIVACIDAD_LEYENDA).valor());

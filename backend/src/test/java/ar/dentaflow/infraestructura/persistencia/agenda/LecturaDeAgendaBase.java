@@ -5,12 +5,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import ar.dentaflow.aplicacion.agenda.CriterioDeAgenda;
 import ar.dentaflow.aplicacion.agenda.FilaDeAgenda;
 import ar.dentaflow.aplicacion.agenda.LecturaDeAgenda;
+import ar.dentaflow.dominio.notificaciones.EstadoNotificacion;
 import ar.dentaflow.dominio.pacientes.Paciente;
 import ar.dentaflow.dominio.turnos.EstadoTurno;
 import ar.dentaflow.dominio.turnos.OrigenTurno;
 import ar.dentaflow.dominio.turnos.Turno;
 import ar.dentaflow.escenarios.EscenarioDeAgendaJdbc;
 import jakarta.persistence.EntityManager;
+import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Arrays;
@@ -134,10 +136,40 @@ abstract class LecturaDeAgendaBase {
         assertThat(fila.sillonNombre()).startsWith("Sillon-");
         assertThat(fila.prestacionId()).isEqualTo(prestacion);
         assertThat(fila.prestacionNombre()).startsWith("Prestacion-");
+        assertThat(fila.estadoReintento()).isNull();
+        assertThat(fila.sinConfirmar()).isFalse();
         assertThat(FilaDeAgenda.class.getRecordComponents())
                 .extracting(componente -> componente.getName().toLowerCase())
                 .noneMatch(nombre -> nombre.contains("dni") || nombre.contains("telefono")
                         || nombre.contains("email") || nombre.contains("token"));
+    }
+
+    /** C-22 design D7: el segundo aviso se une por la clave única (turno, tipo), sin duplicar el turno. */
+    @Test
+    void trae_el_estado_del_segundo_aviso_sin_duplicar_el_turno() {
+        long conAviso = turno(laura, sillon, Instant.parse("2031-03-04T12:00:00Z"),
+                Instant.parse("2031-03-04T12:30:00Z"), "pendiente");
+        long sinAviso = turno(laura, sillon, Instant.parse("2031-03-04T13:00:00Z"),
+                Instant.parse("2031-03-04T13:30:00Z"), "pendiente");
+        notificacion(conAviso, "recordatorio", "enviada");
+        notificacion(conAviso, "reintento", "fallida");
+        notificacion(sinAviso, "recordatorio", "enviada");
+
+        List<FilaDeAgenda> filas = delProfesional(laura);
+
+        assertThat(ids(filas)).containsExactly(conAviso, sinAviso);
+        assertThat(filas.get(0).estadoReintento()).isEqualTo(EstadoNotificacion.FALLIDA);
+        assertThat(filas.get(0).sinConfirmar()).isTrue();
+        assertThat(filas.get(1).estadoReintento()).isNull();
+        assertThat(filas.get(1).sinConfirmar()).isFalse();
+    }
+
+    private void notificacion(long turno, String tipo, String estado) {
+        Timestamp cuando = Timestamp.from(Instant.parse("2031-03-03T12:00:00Z"));
+        jdbc.update("INSERT INTO notificacion (turno_id, tipo, canal, estado, intentos, motivo_fallo, creada_en, "
+                        + "actualizada_en, enviada_en) VALUES (?, ?, 'email', ?, 1, ?, ?, ?, ?)",
+                turno, tipo, estado, estado.equals("fallida") ? "conexion" : null, cuando, cuando,
+                estado.equals("enviada") ? cuando : null);
     }
 
     @Test

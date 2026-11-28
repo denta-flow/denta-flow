@@ -1,0 +1,22 @@
+C-22 reintento-confirmacion — verificación final (2026-11-28, rama feat/C-22-reintento-confirmacion, sin commitear)
+
+Backend (JAVA_HOME = Temurin 21):
+- ./mvnw verify            → BUILD SUCCESS — Tests run: 1295, Failures: 0, Errors: 0, Skipped: 0 (línea base: 1283)
+- ./mvnw verify -Pit-mysql → BUILD SUCCESS — Tests run: 239, Failures: 0, Errors: 0, Skipped: 0 (punto de control previo: 238)
+  Incluye EnviarReintentosConcurrenciaMySqlTest (5 repeticiones), EnviarRecordatoriosConcurrenciaMySqlTest,
+  RestriccionesNotificacionMySqlTest, RestriccionesParametrosMySqlTest y LecturaDeAgendaMySqlTest contra MySQL 8.4
+  local con V022_1 aplicada (DROP CONSTRAINT / ADD CONSTRAINT de ck_notificacion_tipo funciona en MySQL y en H2).
+
+Frontend:
+- npx vitest run → 353 tests: 347 pasan, 6 fallan. Son las MISMAS 6 fallas de la línea base (reservaApi.test.tsx x3 y
+  accionesTurnoApi.test.tsx x3), causadas por el frontend/.env local con URL absoluta de la API; ajenas a C-22.
+  Todos los tests de src/features/agenda pasan (157), incluidos los nuevos de la alerta.
+- npx tsc -b --noEmit → sin errores.
+- npm run build      → OK (solo el aviso habitual de tamaño de chunk).
+
+Recorrido de punta a punta (automatizado, H2, reloj real): presentacion/agenda/SegundoAvisoEnLaAgendaTest — turno pendiente
+con recordatorio enviado hace 7 h → segundo aviso enviado ("sigue sin confirmar") → agenda con sinConfirmar=true →
+POST /api/publico/turnos/{token}/confirmar → agenda con sinConfirmar=false → una segunda pasada no reenvía.
+
+No verificado: la alerta en el navegador contra el backend en dev (ver tarea 9.4), porque cargar los datos de prueba en
+el MySQL local necesita la contraseña de .env, que el agente no puede leer.

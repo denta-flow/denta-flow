@@ -113,6 +113,7 @@ class AgendaControllerTest {
                 .andExpect(jsonPath("$[0].estado").value("confirmado"))
                 .andExpect(jsonPath("$[0].origen").value("recepcion"))
                 .andExpect(jsonPath("$[0].esSobreturno").value(true))
+                .andExpect(jsonPath("$[0].sinConfirmar").value(false))
                 .andExpect(jsonPath("$[0].paciente.nombre").value("Ana"))
                 .andExpect(jsonPath("$[0].paciente.apellido").value("Ejemplo"))
                 .andExpect(jsonPath("$[0].prestacion.id").value(prestacion))
@@ -203,6 +204,42 @@ class AgendaControllerTest {
         mockMvc.perform(agenda(token(Rol.PROFESIONAL, laura)).param("sillonId", Long.toString(sillon)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].id", contains((int) deLaura)));
+    }
+
+    /** C-22 spec "Datos de cada turno en la agenda": la alerta de turno sin confirmar, con el RBAC de siempre. */
+    @Test
+    void marca_sin_confirmar_el_turno_pendiente_con_segundo_aviso_y_el_profesional_solo_ve_los_suyos()
+            throws Exception {
+        long pendienteConAviso = turno(laura, Instant.parse("2031-03-04T12:00:00Z"), EstadoTurno.PENDIENTE, false);
+        long confirmadoConAviso = turno(laura, Instant.parse("2031-03-04T13:00:00Z"), EstadoTurno.CONFIRMADO, false);
+        long pendienteOmitido = turno(laura, Instant.parse("2031-03-04T14:00:00Z"), EstadoTurno.PENDIENTE, false);
+        long deMartin = turno(martin, Instant.parse("2031-03-04T15:00:00Z"), EstadoTurno.PENDIENTE, false);
+        reintento(pendienteConAviso, "enviada");
+        reintento(confirmadoConAviso, "enviada");
+        reintento(pendienteOmitido, "omitida");
+        reintento(deMartin, "enviada");
+
+        mockMvc.perform(agenda(recepcion).param("profesionalId", Long.toString(laura)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", contains((int) pendienteConAviso, (int) confirmadoConAviso,
+                        (int) pendienteOmitido)))
+                .andExpect(jsonPath("$[0].sinConfirmar").value(true))
+                .andExpect(jsonPath("$[1].sinConfirmar").value(false))
+                .andExpect(jsonPath("$[2].sinConfirmar").value(false));
+        String cuerpo = mockMvc.perform(agenda(token(Rol.PROFESIONAL, laura)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", contains((int) pendienteConAviso, (int) confirmadoConAviso,
+                        (int) pendienteOmitido)))
+                .andExpect(jsonPath("$[0].sinConfirmar").value(true))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(cuerpo.toLowerCase()).doesNotContain("dni", "telefono", "email", "token");
+    }
+
+    private void reintento(long turno, String estado) {
+        java.sql.Timestamp cuando = java.sql.Timestamp.from(Instant.parse("2031-03-03T12:00:00Z"));
+        jdbc.update("INSERT INTO notificacion (turno_id, tipo, canal, estado, intentos, creada_en, actualizada_en, "
+                + "enviada_en) VALUES (?, 'reintento', 'email', ?, 1, ?, ?, ?)", turno, estado, cuando, cuando,
+                estado.equals("enviada") ? cuando : null);
     }
 
     @Test

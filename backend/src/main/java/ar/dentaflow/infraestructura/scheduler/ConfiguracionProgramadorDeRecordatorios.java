@@ -1,6 +1,6 @@
 package ar.dentaflow.infraestructura.scheduler;
 
-import ar.dentaflow.aplicacion.notificaciones.EnviarRecordatorios;
+import ar.dentaflow.aplicacion.notificaciones.EjecutarAvisosProgramados;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +16,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class ConfiguracionProgramadorDeRecordatorios {
 
     @Bean
-    ProgramadorDeRecordatorios programadorDeRecordatorios(EnviarRecordatorios enviarRecordatorios) {
-        return new ProgramadorDeRecordatorios(enviarRecordatorios);
+    ProgramadorDeRecordatorios programadorDeRecordatorios(EjecutarAvisosProgramados avisos) {
+        return new ProgramadorDeRecordatorios(avisos);
     }
 }

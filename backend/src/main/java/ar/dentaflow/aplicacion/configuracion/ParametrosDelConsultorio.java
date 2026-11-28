@@ -17,6 +17,9 @@ public interface ParametrosDelConsultorio {
     /** Antelación con que se envía el recordatorio de un turno pendiente (C-18, PA-07). */
     Duration antelacionRecordatorio();
 
+    /** Horas desde el envío del recordatorio tras las cuales sale el segundo aviso (C-22, PA-08). */
+    Duration plazoReintentoConfirmacion();
+
     /** Contacto del consultorio para la reserva pública (C-16), aunque siga siendo provisorio. */
     String contactoConsultorio();
 

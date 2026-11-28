@@ -105,6 +105,7 @@ class ServicioDeParametrosTest {
     @Test
     void listarDevuelveLasFilasEnElOrdenDelCatalogoAunqueElRepositorioLasDevuelvaEnOtro() {
         when(repositorio.listarTodos()).thenReturn(List.of(
+                fila(ClaveParametro.REINTENTO_CONFIRMACION_HORAS, "6"),
                 fila(ClaveParametro.RECORDATORIO_HORAS_ANTES, "24"),
                 fila(ClaveParametro.LISTA_ESPERA_PLAZO_OFERTA_HORAS, "4"),
                 fila(ClaveParametro.WHATSAPP_PLANTILLA, "w"),
@@ -117,7 +118,7 @@ class ServicioDeParametrosTest {
                 ClaveParametro.ANTICIPACION_MINIMA_HORAS, ClaveParametro.AVISO_PRIVACIDAD_TEXTO,
                 ClaveParametro.AVISO_PRIVACIDAD_LEYENDA, ClaveParametro.CONTACTO_CONSULTORIO,
                 ClaveParametro.WHATSAPP_PLANTILLA, ClaveParametro.LISTA_ESPERA_PLAZO_OFERTA_HORAS,
-                ClaveParametro.RECORDATORIO_HORAS_ANTES);
+                ClaveParametro.RECORDATORIO_HORAS_ANTES, ClaveParametro.REINTENTO_CONFIRMACION_HORAS);
     }
 
     @Test
@@ -166,6 +167,14 @@ class ServicioDeParametrosTest {
                 .thenReturn(Optional.of(fila(ClaveParametro.RECORDATORIO_HORAS_ANTES, "48")));
 
         assertThat(servicio.antelacionRecordatorio()).isEqualTo(Duration.ofHours(48));
+    }
+
+    @Test
+    void elPlazoDelSegundoAvisoEsUnaDuracionEnHoras() {
+        when(repositorio.buscar(ClaveParametro.REINTENTO_CONFIRMACION_HORAS))
+                .thenReturn(Optional.of(fila(ClaveParametro.REINTENTO_CONFIRMACION_HORAS, "12")));
+
+        assertThat(servicio.plazoReintentoConfirmacion()).isEqualTo(Duration.ofHours(12));
     }
 
     @Test
