@@ -32,7 +32,11 @@ public enum ClaveParametro {
     /** C-20: plazo de vigencia en horas para aceptar una oferta de lista de espera. */
     LISTA_ESPERA_PLAZO_OFERTA_HORAS("lista-espera-plazo-oferta-horas",
             "Plazo en horas durante el cual una oferta de lista de espera permanece vigente para ser aceptada",
-            TipoParametro.ENTERO, "horas", 1, 72, null, "plazo de oferta de lista de espera");
+            TipoParametro.ENTERO, "horas", 1, 72, null, "plazo de oferta de lista de espera"),
+    /** C-18 (PA-07): un recordatorio por turno, enviado esta cantidad de horas antes del inicio. */
+    RECORDATORIO_HORAS_ANTES("recordatorio-horas-antes",
+            "Antelación, en horas, con que se envía el email recordatorio de un turno pendiente",
+            TipoParametro.ENTERO, "horas", 1, 168, null, "antelación del recordatorio");
 
     private final String codigo;
     private final String descripcion;

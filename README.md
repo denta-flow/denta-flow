@@ -62,6 +62,14 @@ En Windows (PowerShell o cmd) usá `.\mvnw.cmd` en lugar de `./mvnw`.
 - Estado de salud: <http://localhost:8080/actuator/health> → `{"status":"UP"}`
 - Documentación de la API: <http://localhost:8080/swagger-ui.html>
 
+**Recordatorios (C-18).** En el perfil `dev` se envían solos cada 15 minutos (con el email simulado salvo `APP_MAIL_MODO=smtp`): reciben el recordatorio los turnos `pendiente` que empiezan dentro de `recordatorio-horas-antes` (24 h por defecto, se cambia en Parámetros). Para dispararlos a mano, definí `APP_TAREAS_TOKEN` (32 caracteres o más) en el `.env` y:
+
+```powershell
+curl.exe -X POST -H "X-Tarea-Token: <APP_TAREAS_TOKEN>" http://localhost:8080/api/tareas/recordatorios
+```
+
+Responde `{"seleccionados":N,"enviados":N,"fallidos":N,"omitidos":N}`. Sin el header, con otro valor o sin la variable, `401`. Se puede llamar las veces que quieras: un turno recibe un solo recordatorio. En despliegue lo llama un cron externo ([docs/despliegue.md](docs/despliegue.md), paso 2 bis).
+
 ## 4. Levantar el frontend
 
 ```bash

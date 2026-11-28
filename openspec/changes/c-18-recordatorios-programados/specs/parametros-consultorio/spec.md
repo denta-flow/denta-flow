@@ -1,11 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: Catálogo cerrado de parámetros
-El sistema SHALL reconocer exactamente estos parámetros, identificados por su clave: `anticipacion-minima-horas` (entero, en horas), `aviso-privacidad-texto` (texto), `aviso-privacidad-leyenda` (texto) y `recordatorio-horas-antes` (entero, en horas, de 1 a 168). Una clave fuera del catálogo MUST responderse con 404, sin crear ningún parámetro nuevo.
+El sistema SHALL reconocer exactamente estos parámetros, identificados por su clave: `anticipacion-minima-horas` (entero, en horas), `aviso-privacidad-texto` (texto), `aviso-privacidad-leyenda` (texto), `contacto-consultorio` (texto, C-16), `whatsapp-plantilla` (texto, C-21), `lista-espera-plazo-oferta-horas` (entero, en horas, entre 1 y 72, C-20) y `recordatorio-horas-antes` (entero, en horas, de 1 a 168). Una clave fuera del catálogo MUST responderse con 404, sin crear ningún parámetro nuevo.
 
 #### Scenario: Listado con las tres claves
 - **WHEN** un administrador consulta `GET /api/parametros`
-- **THEN** recibe 200 con exactamente los parámetros del catálogo (las tres claves originales más `recordatorio-horas-antes`), cada uno con su clave, una descripción en español, su tipo, su valor actual, la marca `provisorio`, sus límites y la fecha y el usuario de la última modificación (vacíos si nunca se modificó)
+- **THEN** recibe 200 con exactamente los parámetros del catálogo (las seis claves anteriores más `recordatorio-horas-antes`), cada uno con su clave, una descripción en español, su tipo, su valor actual, la marca `provisorio`, sus límites y la fecha y el usuario de la última modificación (vacíos si nunca se modificó)
 
 #### Scenario: Consulta de un parámetro
 - **WHEN** un administrador consulta `GET /api/parametros/anticipacion-minima-horas`
@@ -20,11 +20,11 @@ El sistema SHALL reconocer exactamente estos parámetros, identificados por su c
 - **THEN** recibe 400 y el valor anterior no cambia
 
 ### Requirement: Valores por defecto provisorios
-Al aplicar las migraciones, todo entorno (desarrollo, pruebas y despliegue) SHALL tener los cuatro parámetros con un valor por defecto marcado como provisorio: la anticipación mínima en 24 horas, textos de aviso de privacidad de borrador, pendientes de revisión legal, y la antelación del recordatorio en 24 horas. Los parámetros MUST existir sin depender de ningún dato de demostración.
+Al aplicar las migraciones, todo entorno (desarrollo, pruebas y despliegue) SHALL tener los siete parámetros con un valor por defecto marcado como provisorio: la anticipación mínima en 24 horas, textos de aviso de privacidad de borrador, pendientes de revisión legal, un texto de contacto genérico que el consultorio reemplaza (C-16), una plantilla de WhatsApp de recordatorio con todos los marcadores (C-21), el plazo de oferta de la lista de espera (C-20) y la antelación del recordatorio en 24 horas. Los parámetros MUST existir sin depender de ningún dato de demostración.
 
 #### Scenario: Base recién migrada
 - **WHEN** se arranca el backend contra una base vacía, en cualquier perfil
-- **THEN** existen los cuatro parámetros, todos con `provisorio` verdadero, la anticipación mínima y la antelación del recordatorio valen 24 horas y ninguno registra usuario ni fecha de modificación
+- **THEN** existen los siete parámetros, todos con `provisorio` verdadero, la anticipación mínima y la antelación del recordatorio valen 24 horas y ninguno registra usuario ni fecha de modificación
 
 #### Scenario: Catálogo y base coinciden
 - **WHEN** se comparan las claves del catálogo con las filas de la tabla de parámetros

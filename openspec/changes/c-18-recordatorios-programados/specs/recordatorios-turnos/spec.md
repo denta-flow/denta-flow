@@ -54,7 +54,7 @@ El email recordatorio SHALL indicar la fecha y la hora del turno en la zona `Ame
 - **THEN** el email muestra el 2 de diciembre de 2026 a las 10:00
 
 ### Requirement: Fallos de envío registrados y reintentados
-Si el envío falla, el sistema SHALL registrar la notificación en estado `fallida` con el número de intentos, sin interrumpir los demás envíos de la ejecución, y SHALL reintentarla en las ejecuciones siguientes mientras el turno siga en la ventana y `pendiente`, hasta 3 intentos en total. Una notificación que quedó `en_curso` por más de 15 minutos (por ejemplo, por una caída del proceso) MUST tratarse como fallida.
+Si el envío falla, el sistema SHALL registrar la notificación en estado `fallida` con el número de intentos sin cortar los demás envíos y SHALL reintentarla en las ejecuciones siguientes mientras el turno siga `pendiente` y en la ventana: un intento por ejecución, hasta 3 en total. Una falla permanente (C-14) MUST NOT reintentarse. Una notificación `en_curso` por más de 15 minutos MUST tratarse como fallida.
 
 #### Scenario: Falla de un envío
 - **WHEN** en una ejecución con dos turnos el proveedor de email falla para el primero
@@ -66,6 +66,10 @@ Si el envío falla, el sistema SHALL registrar la notificación en estado `falli
 
 #### Scenario: Tope de intentos
 - **WHEN** una notificación ya tiene 3 intentos fallidos
+- **THEN** las ejecuciones siguientes no la vuelven a intentar
+
+#### Scenario: Falla permanente
+- **WHEN** el envío de un recordatorio falló porque el servidor rechazó las credenciales o la dirección del destinatario
 - **THEN** las ejecuciones siguientes no la vuelven a intentar
 
 #### Scenario: Envío interrumpido

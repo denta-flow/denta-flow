@@ -9,6 +9,10 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -17,13 +21,19 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * Única cadena de seguridad de la API (C-04, design D8): sin estado, sin cookies ni CSRF, token JWT
+ * Cadenas de seguridad de la API. La principal (C-04, design D8): sin estado, sin cookies ni CSRF, token JWT
  * Bearer y denegación por defecto. Solo son públicas las rutas listadas acá; todo endpoint nuevo nace
- * protegido y declara su guarda de rol ({@code infraestructura.seguridad.guardas}).
+ * protegido y declara su guarda de rol ({@code infraestructura.seguridad.guardas}). Antes va la de
+ * {@code /api/tareas/**} (C-18, design D7), que no acepta el JWT: solo el header {@code X-Tarea-Token}.
  */
 @Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
 public class ConfiguracionSeguridad {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ConfiguracionSeguridad.class);
+
+    /** Prefijo de las tareas programadas que dispara el cron externo (C-18). */
+    static final String TAREAS = "/api/tareas/**";
 
     /** Rutas accesibles sin autenticación (spec autorizacion-por-rol, "Rutas públicas"). */
     static final String[] DOCUMENTACION = {"/v3/api-docs", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html"};
@@ -47,7 +57,37 @@ public class ConfiguracionSeguridad {
         return fuente;
     }
 
+    /**
+     * Tareas programadas (C-18, design D7): sin resource server JWT, así un Bearer válido no autentica. Sin
+     * {@code APP_TAREAS_TOKEN} de al menos 32 caracteres rechaza todo, pero la API arranca igual.
+     */
     @Bean
+    @Order(1)
+    SecurityFilterChain cadenaDeTareas(HttpSecurity http, @Value("${app.tareas.token:}") String token)
+            throws Exception {
+        CredencialDeTareaFilter credencial = new CredencialDeTareaFilter(token);
+        if (!credencial.habilitado()) {
+            LOG.warn("APP_TAREAS_TOKEN no está configurado o tiene menos de {} caracteres: "
+                    + "el disparo externo de tareas ({}) queda deshabilitado", CredencialDeTareaFilter.LONGITUD_MINIMA,
+                    TAREAS);
+        }
+        http
+                .securityMatcher(TAREAS)
+                .csrf(AbstractHttpConfigurer::disable)
+                .cors(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+                .formLogin(AbstractHttpConfigurer::disable)
+                .logout(AbstractHttpConfigurer::disable)
+                .anonymous(AbstractHttpConfigurer::disable)
+                .requestCache(AbstractHttpConfigurer::disable)
+                .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .addFilterBefore(credencial, AuthorizationFilter.class)
+                .authorizeHttpRequests(rutas -> rutas.anyRequest().hasAuthority(CredencialDeTareaFilter.AUTORIDAD));
+        return http.build();
+    }
+
+    @Bean
+    @Order(2)
     SecurityFilterChain cadenaDeSeguridad(HttpSecurity http, ConversorDeJwtAUsuario conversor,
             RespuestasDeSeguridad respuestas, CorsConfigurationSource origenesPermitidos) throws Exception {
         http

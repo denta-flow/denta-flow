@@ -47,7 +47,7 @@ class ParametroRepositorioTest {
     }
 
     @Test
-    void listaLasTresFilas() {
+    void listaUnaFilaPorClaveDelCatalogo() {
         assertThat(parametros.listarTodos()).extracting(Parametro::clave)
                 .containsExactlyInAnyOrder(ClaveParametro.values());
     }

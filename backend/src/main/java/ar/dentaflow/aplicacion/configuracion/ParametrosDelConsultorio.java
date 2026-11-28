@@ -14,6 +14,9 @@ public interface ParametrosDelConsultorio {
     /** Texto y leyenda del aviso de privacidad vigentes, aunque sigan siendo provisorios. */
     AvisoPrivacidad avisoPrivacidad();
 
+    /** Antelación con que se envía el recordatorio de un turno pendiente (C-18, PA-07). */
+    Duration antelacionRecordatorio();
+
     /** Contacto del consultorio para la reserva pública (C-16), aunque siga siendo provisorio. */
     String contactoConsultorio();
 

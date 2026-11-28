@@ -37,9 +37,23 @@ Límites vistos: _(completar)_
    | `APP_BASE_URL` | URL de Vercel del paso 3 (se completa después) |
    | `APP_SEED_DEMO` | `true` para la demo (datos ficticios, no se duplican al reiniciar) |
    | `SPRING_MAIL_*`, `APP_MAIL_FROM` | los que defina C-14 |
+   | `APP_TAREAS_TOKEN` | credencial del cron de recordatorios (C-18): 32 caracteres o más, `openssl rand -base64 48` |
 
    `SPRING_PROFILES_ACTIVE=prod` ya lo fija la imagen.
 5. **Verificar**: `https://<api>.onrender.com/actuator/health` responde `{"status":"UP"}` y en el log de Render aparece que Flyway aplicó las migraciones. La primera respuesta después de un rato sin uso puede tardar cerca de un minuto.
+
+## 2 bis. Cron de recordatorios (C-18)
+
+En Render el plan gratuito suspende la API sin tráfico, así que un `@Scheduled` interno no alcanza. Un cron externo llama al endpoint idempotente de recordatorios y, de paso, despierta la API.
+
+1. En [cron-job.org](https://cron-job.org) (gratis): **Create cronjob**.
+   - **URL**: `https://<api>.onrender.com/api/tareas/recordatorios` · **Method**: `POST`.
+   - **Schedule**: cada 15 minutos.
+   - **Headers**: `X-Tarea-Token: <el mismo valor de APP_TAREAS_TOKEN en Render>`.
+   - **Timeout**: el máximo disponible. Si la API estaba dormida, la primera llamada puede cortar por tiempo: no pasa nada, la siguiente procesa y no se duplican emails.
+2. Alternativa: un workflow de GitHub Actions con `on: schedule` (`*/15 * * * *`, horarios imprecisos) y el token como secreto del repo, que haga el mismo `curl`.
+3. **Verificar**: en el historial del cron la respuesta es `200` con `{"seleccionados":N,"enviados":N,"fallidos":N,"omitidos":N}`; sin el header o con otro valor, `401`.
+4. **Rotar el token**: cambiar `APP_TAREAS_TOKEN` en Render y el header del cron. Si se filtra, solo permite disparar esta operación idempotente.
 
 ## 3. Frontend en Vercel
 
@@ -58,7 +72,7 @@ Límites vistos: _(completar)_
   ```powershell
   cd frontend; $env:E2E_BASE_URL = 'https://<proyecto>.vercel.app'; $env:E2E_ADMIN_EMAIL = '<admin>'; $env:E2E_ADMIN_PASSWORD = '<contraseña>'; npm run e2e
   ```
-- Si C-18 entra: cargar `APP_TAREAS_TOKEN` en Render y crear el cron en cron-job.org (cada 15 min, `POST /api/tareas/recordatorios` con el header `X-Tarea-Token`).
+- Recordatorios (C-18): comprobar que el cron del paso 2 bis responde `200`.
 - **11:00**: decidir nube o plan B y anotarlo en `openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/evidencia/decision-1100.md`.
 
 ## Rollback

@@ -34,7 +34,8 @@ public class RespuestasDeSeguridad implements AuthenticationEntryPoint, AccessDe
                 "No tenés permiso para realizar esta operación");
     }
 
-    private static void escribir(HttpServletResponse response, int estado, String titulo, String detalle)
+    /** Escribe un problema RFC 9457 fijo (sin datos del pedido). También lo usa {@link CredencialDeTareaFilter}. */
+    static void escribir(HttpServletResponse response, int estado, String titulo, String detalle)
             throws IOException {
         response.setStatus(estado);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());

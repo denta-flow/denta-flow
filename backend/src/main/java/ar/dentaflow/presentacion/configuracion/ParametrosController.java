@@ -35,7 +35,7 @@ public class ParametrosController {
 
     @SoloAdministrador
     @GetMapping
-    @Operation(summary = "Listar los parámetros", description = "Los tres parámetros, en el orden del catálogo")
+    @Operation(summary = "Listar los parámetros", description = "Todos los parámetros del catálogo, en su orden")
     @ApiResponse(responseCode = "200", description = "Parámetros con su valor y marca provisoria")
     @ApiResponse(responseCode = "403", description = "El rol no es administrador")
     public List<ParametroRespuesta> listar() {
