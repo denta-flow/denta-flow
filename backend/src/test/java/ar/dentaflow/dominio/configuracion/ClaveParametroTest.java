@@ -18,7 +18,8 @@ class ClaveParametroTest {
             "anticipacion-minima-horas, ANTICIPACION_MINIMA_HORAS",
             "aviso-privacidad-texto, AVISO_PRIVACIDAD_TEXTO",
             "aviso-privacidad-leyenda, AVISO_PRIVACIDAD_LEYENDA",
-            "contacto-consultorio, CONTACTO_CONSULTORIO"})
+            "contacto-consultorio, CONTACTO_CONSULTORIO",
+            "recordatorio-horas-antes, RECORDATORIO_HORAS_ANTES"})
     void desdeCodigoDevuelveLaClaveDelCatalogo(String codigo, ClaveParametro esperada) {
         assertThat(ClaveParametro.desdeCodigo(codigo)).isEqualTo(esperada);
         assertThat(esperada.codigo()).isEqualTo(codigo);
@@ -26,7 +27,7 @@ class ClaveParametroTest {
 
     @ParameterizedTest
     @NullAndEmptySource
-    @ValueSource(strings = {"recordatorio-horas", "ANTICIPACION-MINIMA-HORAS"})
+    @ValueSource(strings = {"recordatorios-por-turno", "ANTICIPACION-MINIMA-HORAS"})
     void unCodigoFueraDelCatalogoEsUnRecursoNoEncontrado(String codigo) {
         assertThatThrownBy(() -> ClaveParametro.desdeCodigo(codigo))
                 .isInstanceOf(RecursoNoEncontradoException.class)
@@ -36,6 +37,18 @@ class ClaveParametroTest {
     @Test
     void laAnticipacionEsUnEnteroDeHorasEntreUnoYCientoSesentaYOcho() {
         ClaveParametro clave = ClaveParametro.ANTICIPACION_MINIMA_HORAS;
+
+        assertThat(clave.tipo()).isEqualTo(TipoParametro.ENTERO);
+        assertThat(clave.unidad()).isEqualTo("horas");
+        assertThat(clave.minimo()).isEqualTo(1);
+        assertThat(clave.maximo()).isEqualTo(168);
+        assertThat(clave.longitudMaxima()).isNull();
+        assertThat(clave.descripcion()).isNotBlank();
+    }
+
+    @Test
+    void laAntelacionDelRecordatorioEsUnEnteroDeHorasEntreUnoYCientoSesentaYOcho() {
+        ClaveParametro clave = ClaveParametro.RECORDATORIO_HORAS_ANTES;
 
         assertThat(clave.tipo()).isEqualTo(TipoParametro.ENTERO);
         assertThat(clave.unidad()).isEqualTo("horas");

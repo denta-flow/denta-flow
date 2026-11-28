@@ -1,0 +1,8 @@
+Línea base de C-18 (tarea 1.1), 2026-11-28, rama feat/C-18-recordatorios-programados = main c1a66fe.
+Java 21 Temurin (JAVA_HOME explícito), MySQL 8.4 local (servicio MySQL84). Sin cambios de código.
+
+cd backend
+./mvnw -q -B verify             -> exit 0 (perfil test, H2 MODE=MySQL)
+./mvnw -q -B verify -Pit-mysql  -> exit 0 (solo los @Tag("mysql"), contra MySQL 8 real)
+
+Reportes de surefire en target/ (H2 más los @Tag("mysql"), que pisan los suyos): 1293 tests, 0 fallas, 0 errores, 0 omitidos.

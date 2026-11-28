@@ -76,6 +76,14 @@ abstract class RestriccionesNotificacionBase {
         assertRechazadoPor("uk_notificacion_turno_tipo", () -> insertarValida("confirmacion", "en_curso"));
     }
 
+    /** C-18 (design D4): la clave única es lo que impide que dos ejecuciones reclamen el mismo recordatorio. */
+    @Test
+    void rechazaUnSegundoRecordatorioDelMismoTurno() {
+        insertarValida("recordatorio", "fallida");
+
+        assertRechazadoPor("uk_notificacion_turno_tipo", () -> insertarValida("recordatorio", "en_curso"));
+    }
+
     @Test
     void rechazaUnTipoFueraDelCatalogo() {
         assertRechazadoPor("ck_notificacion_tipo", () -> insertarValida("reintento", "en_curso"));

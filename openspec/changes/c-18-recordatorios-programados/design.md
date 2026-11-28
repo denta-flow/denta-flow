@@ -23,7 +23,7 @@
 
 ### D2. Parámetro `recordatorio-horas-antes`
 - Nueva constante en `ClaveParametro` (C-07) con tipo entero 1..168; lectura tipada `Duration antelacionRecordatorio()`.
-- `V018_1__recordatorio_parametro_y_notificacion.sql`: `INSERT INTO parametro (clave, valor, provisorio) VALUES ('recordatorio-horas-antes', '24', TRUE);` más los ALTER de D1 si hicieran falta.
+- `V018_1__parametro_recordatorio_horas_antes.sql`: `INSERT INTO parametro (clave, valor, provisorio) VALUES ('recordatorio-horas-antes', '24', TRUE);` más los ALTER de D1 si hicieran falta.
 - El test "Catálogo y base coinciden" de C-07 pasa a esperar 4 filas.
 
 ### D3. Selección (consulta de lectura, sin bloqueos)
@@ -48,8 +48,10 @@ Después, **fuera de esa transacción**, se envía el email (no se mantiene una 
 
 Garantía: como mucho un email por turno salvo una caída entre el envío SMTP y la marca `enviada` (ver Riesgos).
 
+**Ajuste al modelo de C-14 (decidido por Bruno el 2026-11-28).** En `main`, `Notificacion` trata `fallida` como final y la confirmación de C-14 hace sus 3 intentos dentro de una misma ejecución. El recordatorio, en cambio, hace **un intento por ejecución** y reintenta en el cron siguiente. Para eso `Notificacion` suma `reabrirParaReintento(Instant ahora)`: solo desde `fallida`, con falla transitoria (`PoliticaDeReintento.debeReintentar`: `conexion` o `desconocido`) y menos de 3 intentos; vuelve a `en_curso` y borra el motivo. Una falla permanente (`autenticacion`, `destinatario`) no se reintenta, igual que en C-14. El reclamo de una `en_curso` vencida no cambia de estado: solo suma el intento. El `UPDATE` condicional de D4 se hace sobre `estado`, `intentos` y `actualizada_en` leídos.
+
 ### D5. Dominio puro `dominio.notificaciones`
-- `PoliticaDeRecordatorio`: `ventana(Instant ahora, Duration antelacion)`, `puedeReintentar(estado, intentos, actualizadaEn, ahora)`, constantes `MAX_INTENTOS = 3`, `VENCIMIENTO_EN_CURSO = 15 min`.
+- `PoliticaDeRecordatorio`: `ventana(Instant ahora, Duration antelacion)`, `puedeReintentar(estado, intentos, motivo, actualizadaEn, ahora)` (para `fallida` delega en `PoliticaDeReintento` de C-14), constantes `MAX_INTENTOS = 3`, `VENCIMIENTO_EN_CURSO = 15 min`.
 - `ResumenDeEjecucion(seleccionados, enviados, fallidos, omitidos)`.
 
 ### D6. Aplicación `aplicacion.notificaciones.EnviarRecordatorios`

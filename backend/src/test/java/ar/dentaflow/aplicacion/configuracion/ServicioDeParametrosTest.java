@@ -83,9 +83,9 @@ class ServicioDeParametrosTest {
 
     @Test
     void unaClaveDesconocidaEsNoEncontradaSinTocarElRepositorio() {
-        assertThatThrownBy(() -> servicio.actualizar("recordatorio-horas", "48", 7L))
+        assertThatThrownBy(() -> servicio.actualizar("recordatorios-por-turno", "48", 7L))
                 .isInstanceOf(RecursoNoEncontradoException.class);
-        assertThatThrownBy(() -> servicio.obtener("recordatorio-horas"))
+        assertThatThrownBy(() -> servicio.obtener("recordatorios-por-turno"))
                 .isInstanceOf(RecursoNoEncontradoException.class);
 
         verifyNoInteractions(repositorio);
@@ -105,6 +105,7 @@ class ServicioDeParametrosTest {
     @Test
     void listarDevuelveLasFilasEnElOrdenDelCatalogoAunqueElRepositorioLasDevuelvaEnOtro() {
         when(repositorio.listarTodos()).thenReturn(List.of(
+                fila(ClaveParametro.RECORDATORIO_HORAS_ANTES, "24"),
                 fila(ClaveParametro.CONTACTO_CONSULTORIO, "c"),
                 fila(ClaveParametro.AVISO_PRIVACIDAD_LEYENDA, "l"),
                 fila(ClaveParametro.ANTICIPACION_MINIMA_HORAS, "24"),
@@ -112,7 +113,8 @@ class ServicioDeParametrosTest {
 
         assertThat(servicio.listar()).extracting(Parametro::clave).containsExactly(
                 ClaveParametro.ANTICIPACION_MINIMA_HORAS, ClaveParametro.AVISO_PRIVACIDAD_TEXTO,
-                ClaveParametro.AVISO_PRIVACIDAD_LEYENDA, ClaveParametro.CONTACTO_CONSULTORIO);
+                ClaveParametro.AVISO_PRIVACIDAD_LEYENDA, ClaveParametro.CONTACTO_CONSULTORIO,
+                ClaveParametro.RECORDATORIO_HORAS_ANTES);
     }
 
     @Test
@@ -137,6 +139,14 @@ class ServicioDeParametrosTest {
                 .thenReturn(Optional.of(fila(ClaveParametro.ANTICIPACION_MINIMA_HORAS, "36")));
 
         assertThat(servicio.anticipacionMinima()).isEqualTo(Duration.ofHours(36));
+    }
+
+    @Test
+    void laAntelacionDelRecordatorioEsUnaDuracionEnHoras() {
+        when(repositorio.buscar(ClaveParametro.RECORDATORIO_HORAS_ANTES))
+                .thenReturn(Optional.of(fila(ClaveParametro.RECORDATORIO_HORAS_ANTES, "48")));
+
+        assertThat(servicio.antelacionRecordatorio()).isEqualTo(Duration.ofHours(48));
     }
 
     @Test

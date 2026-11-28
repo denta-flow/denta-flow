@@ -98,6 +98,13 @@ app:
   notificaciones:
     asincronico: true
     espera-entre-intentos: PT1S
+  # Tareas programadas (C-18, design D7): POST /api/tareas/** exige el header X-Tarea-Token igual a este valor
+  # (al menos 32 caracteres). Sin él, el endpoint rechaza todo y la API arranca igual, con un WARN.
+  tareas:
+    token: ${APP_TAREAS_TOKEN:}
+  # Programador local de recordatorios cada 15 min (C-18, design D8): solo en dev. En despliegue lo dispara el cron.
+  recordatorios:
+    programador-habilitado: false
   # Motor de disponibilidad (C-10, design D8).
   disponibilidad:
     paso-minutos: 15

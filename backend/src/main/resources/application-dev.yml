@@ -16,3 +16,6 @@ spring:
 app:
   seed:
     demo: true
+  # Recordatorios cada 15 minutos dentro del proceso (C-18, design D8). En despliegue lo dispara el cron externo.
+  recordatorios:
+    programador-habilitado: true

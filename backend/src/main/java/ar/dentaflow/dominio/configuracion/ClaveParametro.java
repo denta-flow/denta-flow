@@ -23,7 +23,11 @@ public enum ClaveParametro {
     /** C-16: se muestra en la reserva pública cuando no hay huecos o el horario ya no está disponible. */
     CONTACTO_CONSULTORIO("contacto-consultorio",
             "Contacto del consultorio que ve el paciente cuando no puede reservar online",
-            TipoParametro.TEXTO, null, null, null, 300, "contacto del consultorio");
+            TipoParametro.TEXTO, null, null, null, 300, "contacto del consultorio"),
+    /** C-18 (PA-07): un recordatorio por turno, enviado esta cantidad de horas antes del inicio. */
+    RECORDATORIO_HORAS_ANTES("recordatorio-horas-antes",
+            "Antelación, en horas, con que se envía el email recordatorio de un turno pendiente",
+            TipoParametro.ENTERO, "horas", 1, 168, null, "antelación del recordatorio");
 
     private final String codigo;
     private final String descripcion;
