@@ -35,11 +35,11 @@ Rutas relativas a `backend/src/test/java/ar/dentaflow/`. `[mysql]` = `@Tag("mysq
 
 | Requirement / Scenario | Test |
 |---|---|
-| Catálogo — Listado (cinco claves) | `presentacion/configuracion/ParametrosControllerTest.elAdministradorListaLosCincoParametrosEnElOrdenDelCatalogo`, `aplicacion/configuracion/ServicioDeParametrosTest.listarDevuelveLasFilasEnElOrdenDelCatalogo...` |
+| Catálogo — Listado (siete claves, tras integrar C-20 y C-21) | `presentacion/configuracion/ParametrosControllerTest.elAdministradorListaLosSieteParametrosEnElOrdenDelCatalogo`, `aplicacion/configuracion/ServicioDeParametrosTest.listarDevuelveLasFilasEnElOrdenDelCatalogo...` |
 | Catálogo — Consulta de un parámetro | `ParametrosControllerTest.obtenerUnParametroYUnaClaveDesconocida` |
 | Catálogo — Clave desconocida (`recordatorios-por-turno`) | `ParametrosControllerTest.obtenerUnParametroYUnaClaveDesconocida`, `.editarUnaClaveDesconocidaDa404`, `dominio/configuracion/ClaveParametroTest.unCodigoFueraDelCatalogoEsUnRecursoNoEncontrado`, `ServicioDeParametrosTest.unaClaveDesconocidaEsNoEncontradaSinTocarElRepositorio` |
 | Catálogo — Antelación del recordatorio fuera de rango | `ParametrosControllerTest.laAntelacionDelRecordatorioFueraDeRangoDa400YNoCambia`, `ClaveParametroTest.laAntelacionDelRecordatorioEsUnEnteroDeHorasEntreUnoYCientoSesentaYOcho` |
-| Valores por defecto — Base recién migrada | `infraestructura/persistencia/configuracion/RestriccionesParametrosBase.laBaseRecienMigradaTieneExactamenteLosCincoParametrosProvisorios` y `.losValoresInicialesSonLosDelDiseno` (H2 y [mysql]) |
+| Valores por defecto — Base recién migrada | `infraestructura/persistencia/configuracion/RestriccionesParametrosBase.laBaseRecienMigradaTieneExactamenteLosSieteParametrosProvisorios` y `.losValoresInicialesSonLosDelDiseno` (H2 y [mysql]) |
 | Valores por defecto — Catálogo y base coinciden | `infraestructura/persistencia/configuracion/CatalogoDeParametrosConsistenciaTest`, `ParametroRepositorioTest.listaUnaFilaPorClaveDelCatalogo` |
 | Lectura tipada — Antelación del recordatorio como duración | `ServicioDeParametrosTest.laAntelacionDelRecordatorioEsUnaDuracionEnHoras`, `aplicacion/configuracion/ServicioDeParametrosIntegracionTest.laAntelacionDelRecordatorioCambiaSinReiniciar` |
 | Lectura tipada — demás escenarios (sin cambios de C-07) | tests existentes de C-07, siguen en verde |

@@ -19,4 +19,10 @@ public interface ParametrosDelConsultorio {
 
     /** Contacto del consultorio para la reserva pública (C-16), aunque siga siendo provisorio. */
     String contactoConsultorio();
+
+    /** Plantilla del mensaje de WhatsApp prellenado (C-21), aunque siga siendo provisoria. */
+    String plantillaWhatsapp();
+
+    /** Plazo en horas durante el cual una oferta de lista de espera permanece vigente (C-20). */
+    Duration plazoOfertaListaEspera();
 }

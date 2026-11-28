@@ -79,14 +79,14 @@ C-24 manual-publico         ← C-19
 | C-15 | privacidad-ley-25326 | C-07, C-09 | 5 | Bruno | Florencia | ALTO | M | sí | `[x]` |
 | C-12 | carga-manual-sobreturno | C-10, C-11 | 6 | Renzo | Florencia | CRITICO | M | no | `[ ]` |
 | C-13 | asistencia-y-registro-cambios | C-08, C-11 | 6 | Florencia | Bruno | MEDIO | M | no | `[x]` |
-| C-16 | reserva-online-publica | C-10, C-14, C-15 | 6 | Jessica | Florencia | ALTO | L | sí | `[ ]` |
+| C-16 | reserva-online-publica | C-10, C-14, C-15 | 6 | Jessica | Florencia | ALTO | L | sí | `[x]` |
 | C-18 | recordatorios-programados | C-09, C-14 | 6 | Bruno | Florencia | ALTO | M | no | `[ ]` |
-| C-17 | confirmar-cancelar-reprogramar | C-07, C-14, C-16 | 7 | Jessica | Florencia | ALTO | M | sí | `[ ]` |
+| C-17 | confirmar-cancelar-reprogramar | C-07, C-14, C-16 | 7 | Jessica | Florencia | ALTO | M | sí | `[x]` |
 | C-22 | reintento-confirmacion [DIF] | C-18 | 7 | Bruno | Florencia | MEDIO | S | no | `[ ]` |
-| C-23 | panel-ausentismo [DIF] | C-13 | 7 | Florencia | Bruno | BAJO | M | no | `[ ]` |
+| C-23 | panel-ausentismo [DIF] | C-13 | 7 | Florencia | Bruno | BAJO | M | no | `[x]` |
 | C-19 | cierre-mvp-e2e-y-despliegue | C-12, C-13, C-17, C-18 (en el corte 26/11: solo C-17 y los demás changes del corte) | 8 | Bruno (E2E de cada flujo: su autor) | Florencia | MEDIO | M | sí | `[ ]` |
-| C-20 | lista-de-espera [DIF] | C-10, C-17 | 8 | Renzo | Florencia | MEDIO | M | no | `[ ]` |
-| C-21 | whatsapp-prellenado [DIF] | C-11 | 8 | Jessica | Florencia | BAJO | S | no | `[ ]` |
+| C-20 | lista-de-espera [DIF] | C-10, C-17 | 8 | Renzo | Florencia | MEDIO | M | no | `[x]` |
+| C-21 | whatsapp-prellenado [DIF] | C-11 | 8 | Jessica | Florencia | BAJO | S | no | `[x]` |
 | C-24 | manual-publico [DIF] | C-19 | 9 | Jessica | Florencia | BAJO | S | no | `[ ]` |
 
 ### Paralelismo por oleada (1 change activo por persona)
@@ -470,7 +470,7 @@ Criterios del reparto:
   - `knowledge-base/09_decisiones_y_supuestos.md` §DD-07, §SU-07
 
 ### [C-16] `reserva-online-publica`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-26, PR #29; archivado en `openspec/changes/archive/2026-11-26-c-16-reserva-online-publica/`). Specs sincronizadas: `reserva-online` (nueva) y `parametros-consultorio` (catálogo con `contacto-consultorio`)
 - **Scope**:
   - Flujo público mobile-first sin registro: elegir prestación (y profesional según PA-05) → ver solo huecos donde entra la duración completa → ingresar DNI, teléfono, email → aceptar aviso (US-010).
   - Creación de turno en una única transacción que revalida disponibilidad, asigna profesional y sillón, crea el turno con estado inicial parametrizable, registra historial y dispara el email de confirmación con enlaces.
@@ -493,7 +493,7 @@ Criterios del reparto:
   - `knowledge-base/03_actores_y_roles.md` §Rutas públicas
 
 ### [C-17] `confirmar-cancelar-reprogramar`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-26, PR #34; archivado en `openspec/changes/archive/2026-11-26-c-17-confirmar-cancelar-reprogramar/`)
 - **Scope**:
   - Enlace de confirmación de un toque: `pendiente` → `confirmado`, reflejado en la agenda (US-011).
   - Cancelación por el paciente hasta la anticipación mínima configurada; libera profesional y sillón; auditada (US-012, RN-CA-01/02).
@@ -574,7 +574,7 @@ Criterios del reparto:
 > Marcados [DIF] en la KB. Se evalúan contra PA-01; si el plazo es corto, quedan fuera sin afectar el MVP. Pueden ir en paralelo entre sí.
 
 ### [C-20] `lista-de-espera`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completado el 2026-11-26 (rama `feat/C-20-lista-de-espera`; H2 1167/1167, `it-mysql` `AceptacionListaEsperaConcurrenciaMySqlTest` 1/1, frontend 43/43 archivos / 331 tests + `npm run build`)
 - **Scope**:
   - Modelo ListaEspera (paciente, prestación, profesional opcional, rango deseado, estado activa|ofrecida|atendida|vencida); Migración 006; alta del paciente en la lista y gestión por recepción/administrador.
   - Al cancelarse un turno, buscar pacientes compatibles y notificar la oferta por email; el primero que acepta obtiene el turno vía verificación transaccional (C-10/C-09).
@@ -595,7 +595,7 @@ Criterios del reparto:
   - `knowledge-base/04_modelo_de_datos.md` §ListaEspera
 
 ### [C-21] `whatsapp-prellenado`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-26, PR #36; archivado en `openspec/changes/archive/2026-11-26-c-21-whatsapp-prellenado/`)
 - **Scope**:
   - Botón en el panel de recepción que abre un enlace `wa.me` con mensaje prellenado (recordatorio/confirmación) para el turno (US-032).
   - Plantilla de mensaje configurable; sin envío automático ni API (RN-NO-04).
@@ -633,7 +633,7 @@ Criterios del reparto:
   - `knowledge-base/07_flujos_principales.md` §Flujo 2 (paso 4)
 
 ### [C-23] `panel-ausentismo`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-26; archivado en `openspec/changes/archive/2026-11-26-c-23-panel-ausentismo/`)
 - **Scope**:
   - Consultas agregadas de tasa de ausentismo por profesional, franja horaria y paciente a partir de los estados de asistencia (US-031).
   - Vista para administrador (todo), recepción (supuesto) y profesional (propio) según la matriz de permisos.

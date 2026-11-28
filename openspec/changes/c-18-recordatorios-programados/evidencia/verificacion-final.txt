@@ -7,3 +7,8 @@ cd backend
 
 Incluye EnviarRecordatoriosConcurrenciaMySqlTest (@RepeatedTest(5)): dos ejecuciones simultáneas, 5 turnos,
 exactamente un envío por turno en cada repetición.
+
+Después de integrar origin/main (a023c92: C-16, C-17, C-20, C-21 y C-23) y resolver los conflictos del catálogo de
+parámetros (7 claves), 2026-11-28:
+./mvnw -B verify             -> exit 0 | Tests run: 1253, Failures: 0, Errors: 0, Skipped: 0
+./mvnw -B verify -Pit-mysql  -> exit 0 | Tests run: 232, Failures: 0, Errors: 0, Skipped: 0

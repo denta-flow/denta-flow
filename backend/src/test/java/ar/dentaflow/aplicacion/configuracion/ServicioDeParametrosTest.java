@@ -106,6 +106,8 @@ class ServicioDeParametrosTest {
     void listarDevuelveLasFilasEnElOrdenDelCatalogoAunqueElRepositorioLasDevuelvaEnOtro() {
         when(repositorio.listarTodos()).thenReturn(List.of(
                 fila(ClaveParametro.RECORDATORIO_HORAS_ANTES, "24"),
+                fila(ClaveParametro.LISTA_ESPERA_PLAZO_OFERTA_HORAS, "4"),
+                fila(ClaveParametro.WHATSAPP_PLANTILLA, "w"),
                 fila(ClaveParametro.CONTACTO_CONSULTORIO, "c"),
                 fila(ClaveParametro.AVISO_PRIVACIDAD_LEYENDA, "l"),
                 fila(ClaveParametro.ANTICIPACION_MINIMA_HORAS, "24"),
@@ -114,6 +116,7 @@ class ServicioDeParametrosTest {
         assertThat(servicio.listar()).extracting(Parametro::clave).containsExactly(
                 ClaveParametro.ANTICIPACION_MINIMA_HORAS, ClaveParametro.AVISO_PRIVACIDAD_TEXTO,
                 ClaveParametro.AVISO_PRIVACIDAD_LEYENDA, ClaveParametro.CONTACTO_CONSULTORIO,
+                ClaveParametro.WHATSAPP_PLANTILLA, ClaveParametro.LISTA_ESPERA_PLAZO_OFERTA_HORAS,
                 ClaveParametro.RECORDATORIO_HORAS_ANTES);
     }
 
@@ -123,6 +126,14 @@ class ServicioDeParametrosTest {
                 .thenReturn(Optional.of(fila(ClaveParametro.CONTACTO_CONSULTORIO, "Llamanos al 0261 555-0000")));
 
         assertThat(servicio.contactoConsultorio()).isEqualTo("Llamanos al 0261 555-0000");
+    }
+
+    @Test
+    void laPlantillaDeWhatsappSeLeeAunqueSeaProvisoria() {
+        when(repositorio.buscar(ClaveParametro.WHATSAPP_PLANTILLA))
+                .thenReturn(Optional.of(fila(ClaveParametro.WHATSAPP_PLANTILLA, "Hola {nombre}")));
+
+        assertThat(servicio.plantillaWhatsapp()).isEqualTo("Hola {nombre}");
     }
 
     @Test
@@ -139,6 +150,14 @@ class ServicioDeParametrosTest {
                 .thenReturn(Optional.of(fila(ClaveParametro.ANTICIPACION_MINIMA_HORAS, "36")));
 
         assertThat(servicio.anticipacionMinima()).isEqualTo(Duration.ofHours(36));
+    }
+
+    @Test
+    void laAnticipacionMinimaCeroEsUnaDuracionCero() {
+        when(repositorio.buscar(ClaveParametro.ANTICIPACION_MINIMA_HORAS))
+                .thenReturn(Optional.of(fila(ClaveParametro.ANTICIPACION_MINIMA_HORAS, "0")));
+
+        assertThat(servicio.anticipacionMinima()).isEqualTo(Duration.ZERO);
     }
 
     @Test

@@ -25,6 +25,8 @@ abstract class RestriccionesParametrosBase {
     private static final String TEXTO = "aviso-privacidad-texto";
     private static final String LEYENDA = "aviso-privacidad-leyenda";
     private static final String CONTACTO = "contacto-consultorio";
+    private static final String PLANTILLA_WHATSAPP = "whatsapp-plantilla";
+    private static final String PLAZO_LISTA_ESPERA = "lista-espera-plazo-oferta-horas";
     private static final String RECORDATORIO = "recordatorio-horas-antes";
 
     @Autowired
@@ -41,21 +43,24 @@ abstract class RestriccionesParametrosBase {
     }
 
     @Test
-    void laBaseRecienMigradaTieneExactamenteLosCincoParametrosProvisorios() {
+    void laBaseRecienMigradaTieneExactamenteLosSieteParametrosProvisorios() {
         List<String> claves = jdbc.queryForList("SELECT clave FROM parametro", String.class);
 
-        assertThat(claves).containsExactlyInAnyOrder(ANTICIPACION, TEXTO, LEYENDA, CONTACTO, RECORDATORIO);
+        assertThat(claves).containsExactlyInAnyOrder(
+                ANTICIPACION, TEXTO, LEYENDA, CONTACTO, PLANTILLA_WHATSAPP, PLAZO_LISTA_ESPERA, RECORDATORIO);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM parametro WHERE provisorio = TRUE", Long.class))
-                .isEqualTo(5L);
+                .isEqualTo(7L);
         assertThat(jdbc.queryForObject(
                 "SELECT COUNT(*) FROM parametro WHERE actualizado_en IS NULL AND actualizado_por IS NULL",
-                Long.class)).isEqualTo(5L);
+                Long.class)).isEqualTo(7L);
     }
 
     @Test
     void losValoresInicialesSonLosDelDiseno() {
         assertThat(valor(CONTACTO)).isEqualTo("Comunicate con el consultorio por teléfono para coordinar tu turno.");
         assertThat(valor(ANTICIPACION)).isEqualTo("24");
+        assertThat(valor(PLANTILLA_WHATSAPP)).contains("{nombre}", "{fecha}", "{hora}", "{prestacion}",
+                "{profesional}", "{enlace}");
         assertThat(valor(RECORDATORIO)).isEqualTo("24");
         assertThat(valor(LEYENDA)).isEqualTo("Leí y acepto el aviso de privacidad");
         assertThat(valor(TEXTO)).contains("borrador").contains("25.326");

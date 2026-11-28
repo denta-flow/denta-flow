@@ -85,16 +85,26 @@ class ParametrosControllerTest {
     }
 
     @Test
-    void elAdministradorListaLosCincoParametrosEnElOrdenDelCatalogo() throws Exception {
+    void elAdministradorListaLosSieteParametrosEnElOrdenDelCatalogo() throws Exception {
         mockMvc.perform(get("/api/parametros").header("Authorization", admin))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(5))
-                .andExpect(jsonPath("$[4].clave").value("recordatorio-horas-antes"))
-                .andExpect(jsonPath("$[4].tipo").value("entero"))
-                .andExpect(jsonPath("$[4].unidad").value("horas"))
-                .andExpect(jsonPath("$[4].minimo").value(1))
-                .andExpect(jsonPath("$[4].maximo").value(168))
-                .andExpect(jsonPath("$[4].valor").value("24"))
+                .andExpect(jsonPath("$.length()").value(7))
+                .andExpect(jsonPath("$[6].clave").value("recordatorio-horas-antes"))
+                .andExpect(jsonPath("$[6].tipo").value("entero"))
+                .andExpect(jsonPath("$[6].unidad").value("horas"))
+                .andExpect(jsonPath("$[6].minimo").value(1))
+                .andExpect(jsonPath("$[6].maximo").value(168))
+                .andExpect(jsonPath("$[6].valor").value("24"))
+                .andExpect(jsonPath("$[6].provisorio").value(true))
+                .andExpect(jsonPath("$[5].clave").value("lista-espera-plazo-oferta-horas"))
+                .andExpect(jsonPath("$[5].tipo").value("entero"))
+                .andExpect(jsonPath("$[5].unidad").value("horas"))
+                .andExpect(jsonPath("$[5].minimo").value(1))
+                .andExpect(jsonPath("$[5].maximo").value(72))
+                .andExpect(jsonPath("$[5].valor").value("4"))
+                .andExpect(jsonPath("$[5].provisorio").value(true))
+                .andExpect(jsonPath("$[4].clave").value("whatsapp-plantilla"))
+                .andExpect(jsonPath("$[4].longitudMaxima").value(1000))
                 .andExpect(jsonPath("$[4].provisorio").value(true))
                 .andExpect(jsonPath("$[3].clave").value("contacto-consultorio"))
                 .andExpect(jsonPath("$[3].tipo").value("texto"))
@@ -103,7 +113,7 @@ class ParametrosControllerTest {
                 .andExpect(jsonPath("$[0].clave").value("anticipacion-minima-horas"))
                 .andExpect(jsonPath("$[0].tipo").value("entero"))
                 .andExpect(jsonPath("$[0].unidad").value("horas"))
-                .andExpect(jsonPath("$[0].minimo").value(1))
+                .andExpect(jsonPath("$[0].minimo").value(0))
                 .andExpect(jsonPath("$[0].maximo").value(168))
                 .andExpect(jsonPath("$[0].valor").value("24"))
                 .andExpect(jsonPath("$[0].provisorio").value(true))
@@ -151,12 +161,23 @@ class ParametrosControllerTest {
     }
 
     @Test
+    void guardarCeroComoAnticipacionMinimaEsValido() throws Exception {
+        mockMvc.perform(cambiar(ANTICIPACION, "{\"valor\":\"0\"}", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.valor").value("0"))
+                .andExpect(jsonPath("$.provisorio").value(false));
+
+        mockMvc.perform(get(ANTICIPACION).header("Authorization", admin))
+                .andExpect(jsonPath("$.valor").value("0"));
+    }
+
+    @Test
     void unValorInvalidoDa400YNoCambiaNada() throws Exception {
-        for (String invalido : new String[] {"0", "169", "veinte"}) {
+        for (String invalido : new String[] {"-1", "169", "veinte"}) {
             mockMvc.perform(cambiar(ANTICIPACION, "{\"valor\":\"" + invalido + "\"}", admin))
                     .andExpect(status().isBadRequest())
                     .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
-                    .andExpect(jsonPath("$.detail", containsString("entre 1 y 168")));
+                    .andExpect(jsonPath("$.detail", containsString("entre 0 y 168")));
         }
         mockMvc.perform(cambiar(ANTICIPACION, "{}", admin))
                 .andExpect(status().isBadRequest())
@@ -203,6 +224,23 @@ class ParametrosControllerTest {
                         admin))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.valor").value("Llamanos al 0261 555-0000 de lunes a viernes de 9 a 18"))
+                .andExpect(jsonPath("$.provisorio").value(false));
+    }
+
+    @Test
+    void laPlantillaDeWhatsappEsObligatoriaYAcotada() throws Exception {
+        String plantilla = "/api/parametros/whatsapp-plantilla";
+        for (String invalido : new String[] {"", "   ", "x".repeat(1001)}) {
+            mockMvc.perform(cambiar(plantilla, "{\"valor\":\"" + invalido + "\"}", admin))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().contentTypeCompatibleWith("application/problem+json"));
+        }
+        mockMvc.perform(get(plantilla).header("Authorization", admin))
+                .andExpect(jsonPath("$.provisorio").value(true));
+
+        mockMvc.perform(cambiar(plantilla, "{\"valor\":\"Hola {nombre}, tu turno es el {fecha} a las {hora}\"}", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.valor").value("Hola {nombre}, tu turno es el {fecha} a las {hora}"))
                 .andExpect(jsonPath("$.provisorio").value(false));
     }
 

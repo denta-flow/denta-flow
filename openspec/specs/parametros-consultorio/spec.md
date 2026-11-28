@@ -7,11 +7,11 @@ Define los parámetros de funcionamiento del consultorio que el administrador pu
 ## Requirements
 
 ### Requirement: Catálogo cerrado de parámetros
-El sistema SHALL reconocer exactamente estos parámetros, identificados por su clave: `anticipacion-minima-horas` (entero, en horas), `aviso-privacidad-texto` (texto) y `aviso-privacidad-leyenda` (texto). Una clave fuera del catálogo MUST responderse con 404, sin crear ningún parámetro nuevo.
+El sistema SHALL reconocer exactamente estos parámetros, identificados por su clave: `anticipacion-minima-horas` (entero, en horas), `aviso-privacidad-texto` (texto), `aviso-privacidad-leyenda` (texto), `contacto-consultorio` (texto), `whatsapp-plantilla` (texto) y `lista-espera-plazo-oferta-horas` (entero, en horas, entre 1 y 72). Una clave fuera del catálogo MUST responderse con 404, sin crear ningún parámetro nuevo.
 
 #### Scenario: Listado con las tres claves
 - **WHEN** un administrador consulta `GET /api/parametros`
-- **THEN** recibe 200 con exactamente los tres parámetros del catálogo, cada uno con su clave, una descripción en español, su tipo, su valor actual, la marca `provisorio`, sus límites y la fecha y el usuario de la última modificación (vacíos si nunca se modificó)
+- **THEN** recibe 200 con exactamente los seis parámetros del catálogo, cada uno con su clave, una descripción en español, su tipo, su valor actual, la marca `provisorio`, sus límites y la fecha y el usuario de la última modificación (vacíos si nunca se modificó)
 
 #### Scenario: Consulta de un parámetro
 - **WHEN** un administrador consulta `GET /api/parametros/anticipacion-minima-horas`
@@ -22,19 +22,19 @@ El sistema SHALL reconocer exactamente estos parámetros, identificados por su c
 - **THEN** recibe 404 en formato de problema (RFC 9457) y la tabla de parámetros no cambia
 
 ### Requirement: Anticipación mínima en horas enteras dentro de rango
-La anticipación mínima de cancelación/reprogramación (RN-CA-01, RN-CA-02) SHALL ser un número entero de horas entre 1 y 168 (una semana), ambos incluidos. El sistema MUST rechazar con 400 cualquier otro valor y MUST dejar el valor anterior sin cambios.
+La anticipación mínima de cancelación/reprogramación (RN-CA-01, RN-CA-02, PA-04, DD-12) SHALL ser un número entero de horas entre 0 y 168 (una semana), ambos incluidos. Un valor de 0 horas SHALL permitir cancelar o reprogramar hasta el inicio exacto del turno. El sistema MUST rechazar con 400 cualquier otro valor y MUST dejar el valor anterior sin cambios.
 
 #### Scenario: Valor válido
 - **WHEN** un administrador envía `PUT /api/parametros/anticipacion-minima-horas` con valor `48`
 - **THEN** recibe 200 con el valor `48` y las lecturas siguientes devuelven 48 horas
 
 #### Scenario: Límites del rango
-- **WHEN** un administrador guarda el valor `1` y después el valor `168`
+- **WHEN** un administrador guarda el valor `0` y después el valor `168`
 - **THEN** ambos se aceptan
 
 #### Scenario: Fuera de rango
-- **WHEN** un administrador envía el valor `0`, `-5` o `169`
-- **THEN** recibe 400 con un detalle en español que indica el rango permitido (de 1 a 168 horas) y el valor guardado sigue siendo el anterior
+- **WHEN** un administrador envía el valor `-1`, `-5` o `169`
+- **THEN** recibe 400 con un detalle en español que indica el rango permitido (de 0 a 168 horas) y el valor guardado sigue siendo el anterior
 
 #### Scenario: Valor no entero
 - **WHEN** un administrador envía el valor `veinte`, `24.5`, un texto vacío o no envía el valor
@@ -60,11 +60,11 @@ Los textos del aviso de privacidad (RN-PR-01) SHALL ser obligatorios: el sistema
 - **THEN** la lectura siguiente devuelve exactamente el mismo texto, tanto en MySQL 8 como en H2 `MODE=MySQL`
 
 ### Requirement: Valores por defecto provisorios
-Al aplicar las migraciones, todo entorno (desarrollo, pruebas y despliegue) SHALL tener los tres parámetros con un valor por defecto marcado como provisorio: la anticipación mínima en 24 horas, hasta que se resuelva PA-04, y textos de aviso de privacidad de borrador, pendientes de revisión legal. Los parámetros MUST existir sin depender de ningún dato de demostración.
+Al aplicar las migraciones, todo entorno (desarrollo, pruebas y despliegue) SHALL tener los cinco parámetros con un valor por defecto marcado como provisorio: la anticipación mínima en 24 horas, hasta que se resuelva PA-04, textos de aviso de privacidad de borrador, pendientes de revisión legal, un texto de contacto genérico que el consultorio reemplaza y una plantilla de WhatsApp de recordatorio con todos los marcadores. Los parámetros MUST existir sin depender de ningún dato de demostración.
 
 #### Scenario: Base recién migrada
 - **WHEN** se arranca el backend contra una base vacía, en cualquier perfil
-- **THEN** existen los tres parámetros, todos con `provisorio` verdadero, la anticipación mínima vale 24 horas y ninguno registra usuario ni fecha de modificación
+- **THEN** existen los cinco parámetros, todos con `provisorio` verdadero, la anticipación mínima vale 24 horas y ninguno registra usuario ni fecha de modificación
 
 #### Scenario: Catálogo y base coinciden
 - **WHEN** se comparan las claves del catálogo con las filas de la tabla de parámetros
@@ -140,3 +140,40 @@ La base SHALL impedir, también ante escrituras que no pasen por la API, dos fil
 #### Scenario: Valor nulo
 - **WHEN** se intenta guardar directamente en la base un parámetro sin valor
 - **THEN** la base rechaza la escritura
+
+### Requirement: Contacto del consultorio obligatorio y acotado
+El parámetro `contacto-consultorio` SHALL ser un texto de 1 a 300 caracteres sin espacios sobrantes al principio ni al final. Un valor vacío o más largo MUST rechazarse con 400 sin cambiar el valor guardado.
+
+#### Scenario: Contacto vacío
+- **WHEN** un administrador guarda `contacto-consultorio` con un texto vacío o solo espacios
+- **THEN** recibe 400 con un detalle en español y el valor anterior se conserva
+
+#### Scenario: Contacto válido
+- **WHEN** un administrador guarda `contacto-consultorio` con "Llamanos al 0261 555-0000 de lunes a viernes de 9 a 18"
+- **THEN** recibe 200, el parámetro deja de ser provisorio y el contacto público muestra el texto nuevo
+
+### Requirement: Plantilla de WhatsApp obligatoria y acotada
+El parámetro `whatsapp-plantilla` SHALL ser un texto de 1 a 1000 caracteres sin espacios sobrantes al principio ni al final. Un valor vacío o más largo MUST rechazarse con 400 sin cambiar el valor guardado.
+
+#### Scenario: Plantilla vacía
+- **WHEN** un administrador guarda `whatsapp-plantilla` con un texto vacío o solo espacios
+- **THEN** recibe 400 con un detalle en español y el valor anterior se conserva
+
+#### Scenario: Plantilla demasiado larga
+- **WHEN** un administrador guarda `whatsapp-plantilla` con 1001 caracteres
+- **THEN** recibe 400 y el valor anterior se conserva
+
+#### Scenario: Plantilla válida
+- **WHEN** un administrador guarda `whatsapp-plantilla` con "Hola {nombre}, tu turno es el {fecha} a las {hora}"
+- **THEN** recibe 200, el parámetro deja de ser provisorio y el siguiente mensaje de WhatsApp usa el texto nuevo
+
+### Requirement: Plazo de oferta de lista de espera en horas enteras
+El parámetro `lista-espera-plazo-oferta-horas` SHALL aceptar únicamente números enteros entre `1` y `72` horas, ambos incluidos, con valor provisorio inicial `4` horas cargado en la migración `V020_1`. Cualquier valor fuera de rango o no entero MUST rechazarse con `400`.
+
+#### Scenario: Valor válido para plazo de oferta
+- **WHEN** un administrador guarda `PUT /api/parametros/lista-espera-plazo-oferta-horas` con valor `6`
+- **THEN** recibe `200` con valor `6`, `provisorio` pasa a `false` y las nuevas ofertas de lista de espera vencen a las 6 horas
+
+#### Scenario: Valor fuera de rango
+- **WHEN** un administrador envía `0` o `73` para `lista-espera-plazo-oferta-horas`
+- **THEN** recibe `400` y el valor guardado no cambia
