@@ -80,7 +80,7 @@ C-24 manual-publico         ← C-19
 | C-12 | carga-manual-sobreturno | C-10, C-11 | 6 | Renzo | Florencia | CRITICO | M | no | `[ ]` |
 | C-13 | asistencia-y-registro-cambios | C-08, C-11 | 6 | Florencia | Bruno | MEDIO | M | no | `[x]` |
 | C-16 | reserva-online-publica | C-10, C-14, C-15 | 6 | Jessica | Florencia | ALTO | L | sí | `[x]` |
-| C-18 | recordatorios-programados | C-09, C-14 | 6 | Bruno | Florencia | ALTO | M | no | `[ ]` |
+| C-18 | recordatorios-programados | C-09, C-14 | 6 | Bruno | Florencia | ALTO | M | no | `[x]` |
 | C-17 | confirmar-cancelar-reprogramar | C-07, C-14, C-16 | 7 | Jessica | Florencia | ALTO | M | sí | `[x]` |
 | C-22 | reintento-confirmacion [DIF] | C-18 | 7 | Bruno | Florencia | MEDIO | S | no | `[ ]` |
 | C-23 | panel-ausentismo [DIF] | C-13 | 7 | Florencia | Bruno | BAJO | M | no | `[x]` |
@@ -515,7 +515,7 @@ Criterios del reparto:
   - `knowledge-base/05_reglas_de_negocio.md` §RN-CA-01..03, §RN-NO-02
 
 ### [C-18] `recordatorios-programados`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-28, PR #41; archivado en `openspec/changes/archive/2026-11-28-c-18-recordatorios-programados/`). H2 1253/1253 e `it-mysql` 232/232 después de integrar `main`; concurrencia verificada con `EnviarRecordatoriosConcurrenciaMySqlTest`. PA-07 resuelta: un recordatorio por turno, 24 h antes, configurable con `recordatorio-horas-antes`. Disparo: `POST /api/tareas/recordatorios` con `X-Tarea-Token` (`APP_TAREAS_TOKEN`) desde un cron externo; `@Scheduled` cada 15 min solo en `dev`. El cron en Render se configura en C-19 (`docs/despliegue.md`, paso 2 bis).
 - **Scope**:
   - Tarea programada que selecciona turnos próximos en estado `pendiente` y envía el email recordatorio con enlace de confirmación (RN-NO-01).
   - Idempotencia: no enviar dos veces el mismo recordatorio; registro en Notificacion.
@@ -529,7 +529,7 @@ Criterios del reparto:
 - **Revisor (aprueba el PR)**: Florencia
 - **Tamaño estimado**: M
 - **Zona**: `backend/src/main/java/ar/dentaflow/infraestructura/scheduler/`, `backend/src/main/java/ar/dentaflow/dominio/notificaciones/`
-- **Bloqueado por**: PA-07 (cuánto antes y cuántos recordatorios; dejar parametrizable)
+- **Bloqueado por**: — (PA-07 resuelta el 2026-11-28)
 - **Leer antes**:
   - `knowledge-base/07_flujos_principales.md` §Flujo 2
   - `knowledge-base/05_reglas_de_negocio.md` §RN-NO-01
