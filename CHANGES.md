@@ -82,7 +82,7 @@ C-24 manual-publico         ← C-19
 | C-16 | reserva-online-publica | C-10, C-14, C-15 | 6 | Jessica | Florencia | ALTO | L | sí | `[x]` |
 | C-18 | recordatorios-programados | C-09, C-14 | 6 | Bruno | Florencia | ALTO | M | no | `[x]` |
 | C-17 | confirmar-cancelar-reprogramar | C-07, C-14, C-16 | 7 | Jessica | Florencia | ALTO | M | sí | `[x]` |
-| C-22 | reintento-confirmacion [DIF] | C-18 | 7 | Bruno | Florencia | MEDIO | S | no | `[ ]` |
+| C-22 | reintento-confirmacion [DIF] | C-18 | 7 | Bruno | Florencia | MEDIO | S | no | `[x]` |
 | C-23 | panel-ausentismo [DIF] | C-13 | 7 | Florencia | Bruno | BAJO | M | no | `[x]` |
 | C-19 | cierre-mvp-e2e-y-despliegue | C-12, C-13, C-17, C-18 (en el corte 26/11: solo C-17 y los demás changes del corte) | 8 | Bruno (E2E de cada flujo: su autor) | Florencia | MEDIO | M | sí | `[ ]` |
 | C-20 | lista-de-espera [DIF] | C-10, C-17 | 8 | Renzo | Florencia | MEDIO | M | no | `[x]` |
@@ -614,7 +614,7 @@ Criterios del reparto:
   - `knowledge-base/09_decisiones_y_supuestos.md` §DD-05
 
 ### [C-22] `reintento-confirmacion`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-28, PR #43; archivado en `openspec/changes/archive/2026-11-28-c-22-reintento-confirmacion/`). H2 1295/1295 e `it-mysql` 239/239; concurrencia verificada con `EnviarReintentosConcurrenciaMySqlTest`. PA-08 resuelta: X = `reintento-confirmacion-horas` (6 h por defecto, 1 a 72), contado desde el envío del recordatorio; un solo segundo aviso por turno (`notificacion.tipo = reintento`, `V022_1`) y alerta `sinConfirmar` en la agenda. Corre en el mismo `POST /api/tareas/recordatorios` de C-18: el cron de C-19 no cambia. Pendiente: revisión visual manual en `dev` (tarea 9.4 del archivo)
 - **Scope**:
   - Si el paciente no confirma en X horas: reenviar el aviso y alertar a recepción en la agenda (US-033, RN-NO-03).
   - X configurable; idempotencia del reintento.
@@ -626,7 +626,7 @@ Criterios del reparto:
 - **Revisor (aprueba el PR)**: Florencia
 - **Tamaño estimado**: S
 - **Zona**: `backend/src/main/java/ar/dentaflow/infraestructura/scheduler/`, `frontend/src/features/agenda/`
-- **Bloqueado por**: PA-08 (valor de X; dejar parametrizable)
+- **Bloqueado por**: — (PA-08 resuelta: 6 h, parametrizable)
 - **Leer antes**:
   - `knowledge-base/06_funcionalidades.md` §US-033
   - `knowledge-base/05_reglas_de_negocio.md` §RN-NO-03
