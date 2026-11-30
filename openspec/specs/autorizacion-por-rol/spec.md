@@ -17,7 +17,7 @@ Todo endpoint de la API SHALL exigir un usuario autenticado, salvo la lista expl
 - **THEN** el sistema responde 401, sin revelar qué rutas existen
 
 ### Requirement: Rutas públicas
-Las únicas rutas SHALL accesibles sin autenticación son: `GET /actuator/health`, `POST /api/auth/login`, la documentación OpenAPI (`/v3/api-docs/**`, `/swagger-ui/**`) y el prefijo `/api/publico/**`, reservado para la reserva online del paciente (C-10, C-16).
+Las únicas rutas SHALL accesibles sin autenticación de usuario son: `GET /actuator/health`, `POST /api/auth/login`, la documentación OpenAPI (`/v3/api-docs/**`, `/swagger-ui/**`) y el prefijo `/api/publico/**`, reservado para la reserva online del paciente (C-10, C-16). El prefijo `/api/tareas/**` tampoco usa el token del personal: MUST autenticarse con la credencial de tarea (`X-Tarea-Token`, C-18) y rechazar con 401 cualquier llamada sin ella.
 
 #### Scenario: Estado de salud sin token
 - **WHEN** se consulta `GET /actuator/health` sin token
@@ -26,6 +26,10 @@ Las únicas rutas SHALL accesibles sin autenticación son: `GET /actuator/health
 #### Scenario: Login sin token
 - **WHEN** se llama a `POST /api/auth/login` sin token
 - **THEN** el sistema procesa el ingreso
+
+#### Scenario: Tarea sin credencial de tarea
+- **WHEN** se llama a `POST /api/tareas/recordatorios` sin `X-Tarea-Token`, aunque se envíe un JWT válido del personal
+- **THEN** el sistema responde 401 y no ejecuta la tarea
 
 ### Requirement: Rol verificado en el backend
 Cada endpoint protegido SHALL declarar qué roles lo pueden usar según la matriz de permisos de `03_actores_y_roles.md`, y el backend MUST rechazar con 403 a un usuario autenticado cuyo rol no esté permitido, aunque la UI no le muestre la opción.
@@ -76,20 +80,24 @@ El frontend SHALL redirigir a la pantalla de ingreso a quien entre sin sesión a
 - **THEN** ve un aviso de que no tiene permiso para esa sección, sin el contenido de la ruta ni ningún dato de usuarios
 
 ### Requirement: Menú del panel según el rol
-La barra superior del panel interno SHALL mostrar un menú con las secciones a las que el rol del usuario puede entrar, marcando la sección actual también para lectores de pantalla. El enlace a "Usuarios" MUST mostrarse solo al rol `administrador`. Los enlaces a "Agenda" y a "Recursos" MUST mostrarse a los tres roles internos (`administrador`, `recepcion` y `profesional`), y "Recursos" MUST quedar marcado como actual en cualquiera de sus pestañas.
+La barra superior del panel interno SHALL mostrar un menú con las secciones a las que el rol del usuario puede entrar, marcando la sección actual también para lectores de pantalla. El enlace a "Usuarios" MUST mostrarse solo al rol `administrador`. Los enlaces a "Agenda", "Ausentismo" y "Recursos" MUST mostrarse a los tres roles internos (`administrador`, `recepcion` y `profesional`), y "Recursos" MUST quedar marcado como actual en cualquiera de sus pestañas.
 
 #### Scenario: Administrador en la pantalla de usuarios
 - **WHEN** un administrador está en la pantalla de usuarios
-- **THEN** el menú muestra "Panel", "Agenda", "Recursos" y "Usuarios", con "Usuarios" marcado como página actual
+- **THEN** el menú muestra "Panel", "Agenda", "Ausentismo", "Recursos" y "Usuarios", con "Usuarios" marcado como página actual
 
 #### Scenario: Recepción en el panel
 - **WHEN** un usuario con rol `recepcion` está en el panel
-- **THEN** el menú muestra solo "Panel", "Agenda" y "Recursos", con "Panel" marcado como página actual
+- **THEN** el menú muestra solo "Panel", "Agenda", "Ausentismo" y "Recursos", con "Panel" marcado como página actual
 
 #### Scenario: Profesional en una pestaña de recursos
 - **WHEN** un usuario con rol `profesional` está en la pestaña Sillones de la sección Recursos
-- **THEN** el menú muestra "Panel", "Agenda" y "Recursos", con "Recursos" marcado como página actual
+- **THEN** el menú muestra "Panel", "Agenda", "Ausentismo" y "Recursos", con "Recursos" marcado como página actual
 
 #### Scenario: Profesional en la agenda
 - **WHEN** un usuario con rol `profesional` está en la agenda con filtros en la URL
-- **THEN** el menú muestra "Panel", "Agenda" y "Recursos", con "Agenda" marcado como página actual
+- **THEN** el menú muestra "Panel", "Agenda", "Ausentismo" y "Recursos", con "Agenda" marcado como página actual
+
+#### Scenario: Profesional en el panel de ausentismo
+- **WHEN** un usuario con rol `profesional` está en `/panel/ausentismo`
+- **THEN** el menú muestra "Panel", "Agenda", "Ausentismo" y "Recursos", con "Ausentismo" marcado como página actual

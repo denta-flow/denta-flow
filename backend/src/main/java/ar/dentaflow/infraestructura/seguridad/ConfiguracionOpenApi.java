@@ -1,6 +1,7 @@
 package ar.dentaflow.infraestructura.seguridad;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
@@ -15,5 +16,7 @@ import org.springframework.context.annotation.Configuration;
         description = "Turnos online para consultorios odontológicos"))
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT",
         description = "Token de POST /api/auth/login")
+@SecurityScheme(name = "tareaToken", type = SecuritySchemeType.APIKEY, in = SecuritySchemeIn.HEADER,
+        paramName = "X-Tarea-Token", description = "Credencial de las tareas programadas (APP_TAREAS_TOKEN, C-18)")
 public class ConfiguracionOpenApi {
 }

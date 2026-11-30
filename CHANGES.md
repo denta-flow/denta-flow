@@ -80,12 +80,12 @@ C-24 manual-publico         ← C-19
 | C-12 | carga-manual-sobreturno | C-10, C-11 | 6 | Renzo | Florencia | CRITICO | M | no | `[ ]` |
 | C-13 | asistencia-y-registro-cambios | C-08, C-11 | 6 | Florencia | Bruno | MEDIO | M | no | `[x]` |
 | C-16 | reserva-online-publica | C-10, C-14, C-15 | 6 | Jessica | Florencia | ALTO | L | sí | `[x]` |
-| C-18 | recordatorios-programados | C-09, C-14 | 6 | Bruno | Florencia | ALTO | M | no | `[ ]` |
+| C-18 | recordatorios-programados | C-09, C-14 | 6 | Bruno | Florencia | ALTO | M | no | `[x]` |
 | C-17 | confirmar-cancelar-reprogramar | C-07, C-14, C-16 | 7 | Jessica | Florencia | ALTO | M | sí | `[x]` |
-| C-22 | reintento-confirmacion [DIF] | C-18 | 7 | Bruno | Florencia | MEDIO | S | no | `[ ]` |
-| C-23 | panel-ausentismo [DIF] | C-13 | 7 | Florencia | Bruno | BAJO | M | no | `[ ]` |
+| C-22 | reintento-confirmacion [DIF] | C-18 | 7 | Bruno | Florencia | MEDIO | S | no | `[x]` |
+| C-23 | panel-ausentismo [DIF] | C-13 | 7 | Florencia | Bruno | BAJO | M | no | `[x]` |
 | C-19 | cierre-mvp-e2e-y-despliegue | C-12, C-13, C-17, C-18 (en el corte 26/11: solo C-17 y los demás changes del corte) | 8 | Bruno (E2E de cada flujo: su autor) | Florencia | MEDIO | M | sí | `[ ]` |
-| C-20 | lista-de-espera [DIF] | C-10, C-17 | 8 | Renzo | Florencia | MEDIO | M | no | `[ ]` |
+| C-20 | lista-de-espera [DIF] | C-10, C-17 | 8 | Renzo | Florencia | MEDIO | M | no | `[x]` |
 | C-21 | whatsapp-prellenado [DIF] | C-11 | 8 | Jessica | Florencia | BAJO | S | no | `[x]` |
 | C-24 | manual-publico [DIF] | C-19 | 9 | Jessica | Florencia | BAJO | S | no | `[ ]` |
 
@@ -515,7 +515,7 @@ Criterios del reparto:
   - `knowledge-base/05_reglas_de_negocio.md` §RN-CA-01..03, §RN-NO-02
 
 ### [C-18] `recordatorios-programados`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-28, PR #41; archivado en `openspec/changes/archive/2026-11-28-c-18-recordatorios-programados/`). H2 1253/1253 e `it-mysql` 232/232 después de integrar `main`; concurrencia verificada con `EnviarRecordatoriosConcurrenciaMySqlTest`. PA-07 resuelta: un recordatorio por turno, 24 h antes, configurable con `recordatorio-horas-antes`. Disparo: `POST /api/tareas/recordatorios` con `X-Tarea-Token` (`APP_TAREAS_TOKEN`) desde un cron externo; `@Scheduled` cada 15 min solo en `dev`. El cron en Render se configura en C-19 (`docs/despliegue.md`, paso 2 bis).
 - **Scope**:
   - Tarea programada que selecciona turnos próximos en estado `pendiente` y envía el email recordatorio con enlace de confirmación (RN-NO-01).
   - Idempotencia: no enviar dos veces el mismo recordatorio; registro en Notificacion.
@@ -529,7 +529,7 @@ Criterios del reparto:
 - **Revisor (aprueba el PR)**: Florencia
 - **Tamaño estimado**: M
 - **Zona**: `backend/src/main/java/ar/dentaflow/infraestructura/scheduler/`, `backend/src/main/java/ar/dentaflow/dominio/notificaciones/`
-- **Bloqueado por**: PA-07 (cuánto antes y cuántos recordatorios; dejar parametrizable)
+- **Bloqueado por**: — (PA-07 resuelta el 2026-11-28)
 - **Leer antes**:
   - `knowledge-base/07_flujos_principales.md` §Flujo 2
   - `knowledge-base/05_reglas_de_negocio.md` §RN-NO-01
@@ -574,7 +574,7 @@ Criterios del reparto:
 > Marcados [DIF] en la KB. Se evalúan contra PA-01; si el plazo es corto, quedan fuera sin afectar el MVP. Pueden ir en paralelo entre sí.
 
 ### [C-20] `lista-de-espera`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completado el 2026-11-26 (rama `feat/C-20-lista-de-espera`; H2 1167/1167, `it-mysql` `AceptacionListaEsperaConcurrenciaMySqlTest` 1/1, frontend 43/43 archivos / 331 tests + `npm run build`)
 - **Scope**:
   - Modelo ListaEspera (paciente, prestación, profesional opcional, rango deseado, estado activa|ofrecida|atendida|vencida); Migración 006; alta del paciente en la lista y gestión por recepción/administrador.
   - Al cancelarse un turno, buscar pacientes compatibles y notificar la oferta por email; el primero que acepta obtiene el turno vía verificación transaccional (C-10/C-09).
@@ -614,7 +614,7 @@ Criterios del reparto:
   - `knowledge-base/09_decisiones_y_supuestos.md` §DD-05
 
 ### [C-22] `reintento-confirmacion`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-28, PR #43; archivado en `openspec/changes/archive/2026-11-28-c-22-reintento-confirmacion/`). H2 1295/1295 e `it-mysql` 239/239; concurrencia verificada con `EnviarReintentosConcurrenciaMySqlTest`. PA-08 resuelta: X = `reintento-confirmacion-horas` (6 h por defecto, 1 a 72), contado desde el envío del recordatorio; un solo segundo aviso por turno (`notificacion.tipo = reintento`, `V022_1`) y alerta `sinConfirmar` en la agenda. Corre en el mismo `POST /api/tareas/recordatorios` de C-18: el cron de C-19 no cambia. Pendiente: revisión visual manual en `dev` (tarea 9.4 del archivo)
 - **Scope**:
   - Si el paciente no confirma en X horas: reenviar el aviso y alertar a recepción en la agenda (US-033, RN-NO-03).
   - X configurable; idempotencia del reintento.
@@ -626,14 +626,14 @@ Criterios del reparto:
 - **Revisor (aprueba el PR)**: Florencia
 - **Tamaño estimado**: S
 - **Zona**: `backend/src/main/java/ar/dentaflow/infraestructura/scheduler/`, `frontend/src/features/agenda/`
-- **Bloqueado por**: PA-08 (valor de X; dejar parametrizable)
+- **Bloqueado por**: — (PA-08 resuelta: 6 h, parametrizable)
 - **Leer antes**:
   - `knowledge-base/06_funcionalidades.md` §US-033
   - `knowledge-base/05_reglas_de_negocio.md` §RN-NO-03
   - `knowledge-base/07_flujos_principales.md` §Flujo 2 (paso 4)
 
 ### [C-23] `panel-ausentismo`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-26; archivado en `openspec/changes/archive/2026-11-26-c-23-panel-ausentismo/`)
 - **Scope**:
   - Consultas agregadas de tasa de ausentismo por profesional, franja horaria y paciente a partir de los estados de asistencia (US-031).
   - Vista para administrador (todo), recepción (supuesto) y profesional (propio) según la matriz de permisos.

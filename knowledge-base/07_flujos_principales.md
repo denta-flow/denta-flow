@@ -26,17 +26,17 @@ Paciente -> Reserva pública -> Backend (disponibilidad) -> BD (turno + auditor�
 
 ## Flujo 2: Recordatorio y confirmación
 
-**Disparador**: tarea programada previa al turno (antelación no definida, PA-08).
+**Disparador**: tarea programada cada 15 minutos, que llama un cron externo (`POST /api/tareas/recordatorios`, C-18); en desarrollo, un programador interno. Antelación configurable con `recordatorio-horas-antes` (24 h por defecto, PA-07 resuelta).
 **Actor**: Sistema, Paciente.
 
 **Pasos**:
-1. El sistema selecciona turnos próximos en estado `pendiente` y envía un email recordatorio.
+1. El sistema selecciona los turnos en estado `pendiente` que empiezan dentro de la antelación, de pacientes no anonimizados, y envía **un** email recordatorio por turno con los enlaces de confirmar y cancelar.
 2. El paciente confirma con un toque -> el turno pasa a `confirmado`.
 3. O bien cancela -> el turno pasa a `cancelado` y se libera el recurso (ver Flujo 3).
-4. (Diferenciador) Si no responde en X horas, se reenvía el aviso y se alerta a la recepción.
+4. (Diferenciador, C-22) Si sigue `pendiente` X horas después del recordatorio (`reintento-confirmacion-horas`, 6 h por defecto), la misma tarea le envía **un** segundo aviso con los mismos enlaces y la agenda marca el turno "Sin confirmar: se reenvió el aviso" hasta que se confirme o cancele; recepción puede contactarlo por el enlace `wa.me` de C-21.
 
 **Casos de error**:
-- Falla de envío de email -> reintento y registro del estado en Notificacion; la recepción puede recurrir a un enlace wa.me.
+- Falla de envío de email -> se registra en Notificacion y se reintenta en las ejecuciones siguientes, hasta 3 intentos (no se reintenta una falla permanente: credenciales SMTP o destinatario rechazados); la recepción puede recurrir a un enlace wa.me.
 - Enlace vencido o turno ya cancelado -> mensaje explicativo.
 
 ## Flujo 3: Cancelación o reprogramación por el paciente

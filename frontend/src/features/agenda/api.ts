@@ -37,6 +37,8 @@ export interface TurnoDeAgenda {
   estado: EstadoTurno
   origen: OrigenTurno
   esSobreturno: boolean
+  /** C-22: sigue `pendiente` y ya se le disparó el segundo aviso; recepción debería contactar al paciente. */
+  sinConfirmar: boolean
   paciente: { nombre: string; apellido: string }
   prestacion: { id: number; nombre: string }
   profesional: { id: number; nombre: string; apellido: string }

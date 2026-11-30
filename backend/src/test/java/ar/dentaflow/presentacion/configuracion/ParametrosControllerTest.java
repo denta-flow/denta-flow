@@ -85,10 +85,26 @@ class ParametrosControllerTest {
     }
 
     @Test
-    void elAdministradorListaLosCincoParametrosEnElOrdenDelCatalogo() throws Exception {
+    void elAdministradorListaLosOchoParametrosEnElOrdenDelCatalogo() throws Exception {
         mockMvc.perform(get("/api/parametros").header("Authorization", admin))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(5))
+                .andExpect(jsonPath("$.length()").value(8))
+                .andExpect(jsonPath("$[7].clave").value("reintento-confirmacion-horas"))
+                .andExpect(jsonPath("$[7].maximo").value(72))
+                .andExpect(jsonPath("$[6].clave").value("recordatorio-horas-antes"))
+                .andExpect(jsonPath("$[6].tipo").value("entero"))
+                .andExpect(jsonPath("$[6].unidad").value("horas"))
+                .andExpect(jsonPath("$[6].minimo").value(1))
+                .andExpect(jsonPath("$[6].maximo").value(168))
+                .andExpect(jsonPath("$[6].valor").value("24"))
+                .andExpect(jsonPath("$[6].provisorio").value(true))
+                .andExpect(jsonPath("$[5].clave").value("lista-espera-plazo-oferta-horas"))
+                .andExpect(jsonPath("$[5].tipo").value("entero"))
+                .andExpect(jsonPath("$[5].unidad").value("horas"))
+                .andExpect(jsonPath("$[5].minimo").value(1))
+                .andExpect(jsonPath("$[5].maximo").value(72))
+                .andExpect(jsonPath("$[5].valor").value("4"))
+                .andExpect(jsonPath("$[5].provisorio").value(true))
                 .andExpect(jsonPath("$[4].clave").value("whatsapp-plantilla"))
                 .andExpect(jsonPath("$[4].longitudMaxima").value(1000))
                 .andExpect(jsonPath("$[4].provisorio").value(true))
@@ -118,10 +134,10 @@ class ParametrosControllerTest {
                 .andExpect(jsonPath("$.actualizadoEn").doesNotExist())
                 .andExpect(jsonPath("$.actualizadoPor").doesNotExist());
 
-        mockMvc.perform(get("/api/parametros/recordatorio-horas").header("Authorization", admin))
+        mockMvc.perform(get("/api/parametros/recordatorios-por-turno").header("Authorization", admin))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
-                .andExpect(jsonPath("$.detail", containsString("recordatorio-horas")));
+                .andExpect(jsonPath("$.detail", containsString("recordatorios-por-turno")));
     }
 
     @Test
@@ -179,6 +195,40 @@ class ParametrosControllerTest {
     }
 
     @Test
+    void laAntelacionDelRecordatorioFueraDeRangoDa400YNoCambia() throws Exception {
+        String recordatorio = "/api/parametros/recordatorio-horas-antes";
+        for (String invalido : new String[] {"0", "169"}) {
+            mockMvc.perform(cambiar(recordatorio, "{\"valor\":\"" + invalido + "\"}", admin))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                    .andExpect(jsonPath("$.detail", containsString("entre 1 y 168")));
+        }
+        mockMvc.perform(get(recordatorio).header("Authorization", admin))
+                .andExpect(jsonPath("$.valor").value("24"))
+                .andExpect(jsonPath("$.provisorio").value(true));
+        mockMvc.perform(cambiar(recordatorio, "{\"valor\":\"48\"}", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.valor").value("48"));
+    }
+
+    @Test
+    void elPlazoDelSegundoAvisoAceptaEnterosDeUnoASetentaYDos() throws Exception {
+        String reintento = "/api/parametros/reintento-confirmacion-horas";
+        for (String invalido : new String[] {"0", "73", "2.5"}) {
+            mockMvc.perform(cambiar(reintento, "{\"valor\":\"" + invalido + "\"}", admin))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(content().contentTypeCompatibleWith("application/problem+json"));
+        }
+        mockMvc.perform(get(reintento).header("Authorization", admin))
+                .andExpect(jsonPath("$.valor").value("6"))
+                .andExpect(jsonPath("$.provisorio").value(true));
+        mockMvc.perform(cambiar(reintento, "{\"valor\":\"12\"}", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.valor").value("12"))
+                .andExpect(jsonPath("$.provisorio").value(false));
+    }
+
+    @Test
     void elContactoDelConsultorioEsObligatorioYAcotado() throws Exception {
         String contacto = "/api/parametros/contacto-consultorio";
         for (String invalido : new String[] {"", "   ", "x".repeat(301)}) {
@@ -215,7 +265,7 @@ class ParametrosControllerTest {
 
     @Test
     void editarUnaClaveDesconocidaDa404() throws Exception {
-        mockMvc.perform(cambiar("/api/parametros/recordatorio-horas", "{\"valor\":\"3\"}", admin))
+        mockMvc.perform(cambiar("/api/parametros/recordatorios-por-turno", "{\"valor\":\"3\"}", admin))
                 .andExpect(status().isNotFound());
     }
 

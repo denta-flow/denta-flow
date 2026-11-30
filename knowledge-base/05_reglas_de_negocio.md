@@ -35,7 +35,7 @@ Cada regla tiene un código único `RN-{DOMINIO}-{NN}`. Las reglas RN-TU, RN-DI,
 
 - **RN-NO-01**: El sistema envía un recordatorio automático por email con confirmación de un toque.
 - **RN-NO-02**: La agenda refleja el estado resultante (pendiente, confirmado, cancelado).
-- **RN-NO-03** (diferenciador): Si el paciente no confirma en X horas, se envía un segundo aviso y se alerta a la recepción. X no definido (PA-08).
+- **RN-NO-03** (diferenciador): Si el paciente no confirma en X horas, se envía un segundo aviso y se alerta a la recepción. X se cuenta desde el envío del recordatorio: 6 h por defecto, configurable de 1 a 72 h (`reintento-confirmacion-horas`, PA-08 resuelta, C-22). Un solo segundo aviso por turno; la alerta se ve en la agenda mientras el turno siga `pendiente`.
 - **RN-NO-04** (diferenciador): Los mensajes de WhatsApp en el MVP son enlaces prellenados (wa.me), sin costo por mensaje. Que se automatice con la API oficial es **pregunta abierta** (PA-03).
 
 ## Dominio: Auditoría y acceso (RN-AU)

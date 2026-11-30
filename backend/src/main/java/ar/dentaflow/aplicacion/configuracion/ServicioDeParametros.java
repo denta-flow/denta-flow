@@ -63,6 +63,18 @@ public class ServicioDeParametros implements ParametrosDelConsultorio {
 
     @Override
     @Transactional(readOnly = true)
+    public Duration antelacionRecordatorio() {
+        return Duration.ofHours(fila(ClaveParametro.RECORDATORIO_HORAS_ANTES).valorEntero());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Duration plazoReintentoConfirmacion() {
+        return Duration.ofHours(fila(ClaveParametro.REINTENTO_CONFIRMACION_HORAS).valorEntero());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public AvisoPrivacidad avisoPrivacidad() {
         return new AvisoPrivacidad(fila(ClaveParametro.AVISO_PRIVACIDAD_TEXTO).valor(),
                 fila(ClaveParametro.AVISO_PRIVACIDAD_LEYENDA).valor());
@@ -78,6 +90,12 @@ public class ServicioDeParametros implements ParametrosDelConsultorio {
     @Transactional(readOnly = true)
     public String plantillaWhatsapp() {
         return fila(ClaveParametro.WHATSAPP_PLANTILLA).valor();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Duration plazoOfertaListaEspera() {
+        return Duration.ofHours(fila(ClaveParametro.LISTA_ESPERA_PLAZO_OFERTA_HORAS).valorEntero());
     }
 
     private Parametro fila(ClaveParametro clave) {

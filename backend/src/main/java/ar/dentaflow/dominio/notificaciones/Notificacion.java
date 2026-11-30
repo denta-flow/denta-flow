@@ -7,7 +7,8 @@ import java.time.Instant;
 /**
  * Registro de un email transaccional de un turno (design D2 y D3): uno por turno y tipo. Nace {@code en_curso};
  * cada intento de envío suma en {@code intentos} y termina {@code enviada} o {@code fallida}, o {@code omitida} sin
- * intentos si no corresponde enviarla. Una notificación cerrada no vuelve a cambiar. No guarda datos del paciente
+ * intentos si no corresponde enviarla. Una notificación cerrada no vuelve a cambiar, salvo el recordatorio
+ * {@code fallida} por una falla transitoria, que C-18 reabre con {@link #reabrirParaReintento}. No guarda datos del paciente
  * ni el texto de error del proveedor.
  */
 public class Notificacion {
@@ -59,6 +60,21 @@ public class Notificacion {
         exigirEnCurso("marcarla fallida");
         estado = EstadoNotificacion.FALLIDA;
         motivoFallo = motivo;
+        actualizadaEn = obligatorio(ahora, "instante");
+    }
+
+    /**
+     * Vuelve a {@code en_curso} una notificación {@code fallida} para intentarla en otra ejecución (recordatorio de
+     * C-18, design D4). Solo con una falla transitoria y menos de {@value PoliticaDeReintento#INTENTOS_MAXIMOS}
+     * intentos; conserva los intentos y borra el motivo.
+     */
+    public void reabrirParaReintento(Instant ahora) {
+        if (estado != EstadoNotificacion.FALLIDA || !new PoliticaDeReintento().debeReintentar(intentos, motivoFallo)) {
+            throw new OperacionNoPermitidaException("La notificación está " + estado.codigo() + " con " + intentos
+                    + " intentos: no se puede reintentar");
+        }
+        estado = EstadoNotificacion.EN_CURSO;
+        motivoFallo = null;
         actualizadaEn = obligatorio(ahora, "instante");
     }
 

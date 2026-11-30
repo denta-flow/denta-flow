@@ -112,16 +112,64 @@ class NotificacionTest {
     void losCodigosCoincidenConLaBase() {
         assertThat(TipoNotificacion.CONFIRMACION.codigo()).isEqualTo("confirmacion");
         assertThat(TipoNotificacion.RECORDATORIO.codigo()).isEqualTo("recordatorio");
+        assertThat(TipoNotificacion.REINTENTO.codigo()).isEqualTo("reintento");
+        assertThat(TipoNotificacion.desdeCodigo("reintento")).isEqualTo(TipoNotificacion.REINTENTO);
         assertThat(CanalNotificacion.EMAIL.codigo()).isEqualTo("email");
         assertThat(EstadoNotificacion.EN_CURSO.codigo()).isEqualTo("en_curso");
         assertThat(EstadoNotificacion.desdeCodigo("omitida")).isEqualTo(EstadoNotificacion.OMITIDA);
         assertThat(MotivoFallo.desdeCodigo("destinatario")).isEqualTo(MotivoFallo.DESTINATARIO);
-        assertThatThrownBy(() -> TipoNotificacion.desdeCodigo("reintento"))
+        assertThatThrownBy(() -> TipoNotificacion.desdeCodigo("segundo-recordatorio"))
                 .isInstanceOf(ValidacionDeDominioException.class);
     }
 
     @Test
     void toStringNoTieneDatosDelPaciente() {
         assertThat(nueva().toString()).contains("turno=42").doesNotContain("@");
+    }
+
+    // C-18 (design D4, ajuste): el recordatorio reintenta en la ejecución siguiente.
+
+    private Notificacion recordatorioFallido(int intentos, MotivoFallo motivo) {
+        Notificacion n = Notificacion.nueva(42L, TipoNotificacion.RECORDATORIO, T0);
+        for (int i = 0; i < intentos; i++) {
+            if (i > 0) {
+                n.reabrirParaReintento(T0);
+            }
+            n.registrarIntento(T0);
+            n.marcarFallida(motivo, T0);
+        }
+        return n;
+    }
+
+    @Test
+    void unaFallidaTransitoriaSeReabreEnCursoSinMotivoYConservaLosIntentos() {
+        Notificacion n = recordatorioFallido(1, MotivoFallo.CONEXION);
+
+        n.reabrirParaReintento(T1);
+
+        assertThat(n.getEstado()).isEqualTo(EstadoNotificacion.EN_CURSO);
+        assertThat(n.getMotivoFallo()).isNull();
+        assertThat(n.getIntentos()).isEqualTo(1);
+        assertThat(n.getActualizadaEn()).isEqualTo(T1);
+        n.registrarIntento(T1);
+        n.marcarEnviada(T1);
+        assertThat(n.getIntentos()).isEqualTo(2);
+    }
+
+    @Test
+    void noSeReabreConTresIntentosConFallaPermanenteNiDesdeOtroEstado() {
+        assertThatThrownBy(() -> recordatorioFallido(3, MotivoFallo.CONEXION).reabrirParaReintento(T1))
+                .isInstanceOf(OperacionNoPermitidaException.class);
+        assertThatThrownBy(() -> recordatorioFallido(1, MotivoFallo.AUTENTICACION).reabrirParaReintento(T1))
+                .isInstanceOf(OperacionNoPermitidaException.class);
+        assertThatThrownBy(() -> recordatorioFallido(1, MotivoFallo.DESTINATARIO).reabrirParaReintento(T1))
+                .isInstanceOf(OperacionNoPermitidaException.class);
+        assertThatThrownBy(() -> nueva().reabrirParaReintento(T1))
+                .isInstanceOf(OperacionNoPermitidaException.class);
+        Notificacion enviada = nueva();
+        enviada.registrarIntento(T0);
+        enviada.marcarEnviada(T0);
+        assertThatThrownBy(() -> enviada.reabrirParaReintento(T1))
+                .isInstanceOf(OperacionNoPermitidaException.class);
     }
 }

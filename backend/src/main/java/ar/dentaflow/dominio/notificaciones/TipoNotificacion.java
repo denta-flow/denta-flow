@@ -5,13 +5,15 @@ import java.util.Arrays;
 
 /**
  * Qué email transaccional es. Los reintentos no son un tipo: se cuentan en {@code intentos}. El código es el que se
- * guarda en la base ({@code V014_1}, design D2).
+ * guarda en la base ({@code V014_1}, design D2; {@code reintento} desde {@code V022_1}).
  */
 public enum TipoNotificacion {
     /** Confirmación de reserva con los enlaces del turno (C-14). */
     CONFIRMACION("confirmacion"),
     /** Recordatorio previo al turno (C-18). */
-    RECORDATORIO("recordatorio");
+    RECORDATORIO("recordatorio"),
+    /** Segundo aviso cuando el paciente no confirmó X horas después del recordatorio (C-22, RN-NO-03). */
+    REINTENTO("reintento");
 
     private final String codigo;
 

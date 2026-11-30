@@ -36,7 +36,29 @@ class ServicioDeParametrosIntegracionTest {
         servicio.actualizar("anticipacion-minima-horas", "48", admin);
 
         assertThat(lectura.anticipacionMinima()).isEqualTo(Duration.ofHours(48));
+        assertThat(lectura.antelacionRecordatorio()).isEqualTo(Duration.ofHours(24));
         assertThat(servicio.obtener("anticipacion-minima-horas").isProvisorio()).isFalse();
+    }
+
+    @Test
+    void laAntelacionDelRecordatorioCambiaSinReiniciar() {
+        Long admin = usuarios.crear("param-" + UUID.randomUUID().toString().substring(0, 8) + "@example.com",
+                "contrasena-valida", Rol.ADMINISTRADOR, null).usuario().getId();
+
+        servicio.actualizar("recordatorio-horas-antes", "48", admin);
+
+        assertThat(lectura.antelacionRecordatorio()).isEqualTo(Duration.ofHours(48));
+    }
+
+    @Test
+    void elPlazoDelSegundoAvisoCambiaSinReiniciar() {
+        Long admin = usuarios.crear("param-" + UUID.randomUUID().toString().substring(0, 8) + "@example.com",
+                "contrasena-valida", Rol.ADMINISTRADOR, null).usuario().getId();
+        assertThat(lectura.plazoReintentoConfirmacion()).isEqualTo(Duration.ofHours(6));
+
+        servicio.actualizar("reintento-confirmacion-horas", "12", admin);
+
+        assertThat(lectura.plazoReintentoConfirmacion()).isEqualTo(Duration.ofHours(12));
     }
 
     @Test

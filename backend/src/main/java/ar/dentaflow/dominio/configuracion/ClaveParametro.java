@@ -28,7 +28,24 @@ public enum ClaveParametro {
     WHATSAPP_PLANTILLA("whatsapp-plantilla",
             "Plantilla del mensaje de WhatsApp para recordar o confirmar un turno; admite {nombre}, {fecha}, {hora}, "
                     + "{prestacion}, {profesional} y {enlace}",
-            TipoParametro.TEXTO, null, null, null, 1000, "plantilla del mensaje de WhatsApp");
+            TipoParametro.TEXTO, null, null, null, 1000, "plantilla del mensaje de WhatsApp"),
+    /** C-20: plazo de vigencia en horas para aceptar una oferta de lista de espera. */
+    LISTA_ESPERA_PLAZO_OFERTA_HORAS("lista-espera-plazo-oferta-horas",
+            "Plazo en horas durante el cual una oferta de lista de espera permanece vigente para ser aceptada",
+            TipoParametro.ENTERO, "horas", 1, 72, null, "plazo de oferta de lista de espera"),
+    /** C-18 (PA-07): un recordatorio por turno, enviado esta cantidad de horas antes del inicio. */
+    RECORDATORIO_HORAS_ANTES("recordatorio-horas-antes",
+            "Antelación, en horas, con que se envía el email recordatorio de un turno pendiente",
+            TipoParametro.ENTERO, "horas", 1, 168, null, "antelación del recordatorio"),
+    /**
+     * C-22 (PA-08, RN-NO-03): horas desde el envío del recordatorio tras las cuales, si el turno sigue pendiente, se
+     * manda el segundo aviso y se alerta a recepción.
+     */
+    REINTENTO_CONFIRMACION_HORAS("reintento-confirmacion-horas",
+            "Horas desde el envío del recordatorio tras las cuales, si el paciente no confirmó, se le reenvía el aviso "
+                    + "y se alerta a recepción en la agenda (si es igual o mayor que la antelación del recordatorio, "
+                    + "el segundo aviso no llega a salir)",
+            TipoParametro.ENTERO, "horas", 1, 72, null, "plazo del segundo aviso");
 
     private final String codigo;
     private final String descripcion;

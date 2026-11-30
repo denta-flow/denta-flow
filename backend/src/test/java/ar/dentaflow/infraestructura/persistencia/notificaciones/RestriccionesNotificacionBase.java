@@ -76,9 +76,28 @@ abstract class RestriccionesNotificacionBase {
         assertRechazadoPor("uk_notificacion_turno_tipo", () -> insertarValida("confirmacion", "en_curso"));
     }
 
+    /** C-18 (design D4): la clave única es lo que impide que dos ejecuciones reclamen el mismo recordatorio. */
+    @Test
+    void rechazaUnSegundoRecordatorioDelMismoTurno() {
+        insertarValida("recordatorio", "fallida");
+
+        assertRechazadoPor("uk_notificacion_turno_tipo", () -> insertarValida("recordatorio", "en_curso"));
+    }
+
+    /** C-22 (design D2): el segundo aviso es un tipo propio, uno por turno, junto al recordatorio. */
+    @Test
+    void aceptaUnReintentoJuntoAlRecordatorioYRechazaUnSegundoReintento() {
+        insertarValida("recordatorio", "enviada");
+        insertarValida("reintento", "en_curso");
+
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM notificacion WHERE turno_id = ?", Long.class, turno))
+                .isEqualTo(2L);
+        assertRechazadoPor("uk_notificacion_turno_tipo", () -> insertarValida("reintento", "fallida"));
+    }
+
     @Test
     void rechazaUnTipoFueraDelCatalogo() {
-        assertRechazadoPor("ck_notificacion_tipo", () -> insertarValida("reintento", "en_curso"));
+        assertRechazadoPor("ck_notificacion_tipo", () -> insertarValida("segundo-recordatorio", "en_curso"));
     }
 
     @Test
