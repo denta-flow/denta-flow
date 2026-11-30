@@ -14,12 +14,16 @@ export interface Captura {
 
 const MOVIL = { ancho: 390, alto: 844, formato: 'movil' } as const
 const ESCRITORIO = { ancho: 1280, alto: 800, formato: 'escritorio' } as const
+const MOVIL_CORTA = { ...MOVIL, alto: 420 } as const
+const ESCRITORIO_ALTA = { ...ESCRITORIO, alto: 1000 } as const
+const ESCRITORIO_MEDIA = { ...ESCRITORIO, alto: 900 } as const
+const ESCRITORIO_BAJA = { ...ESCRITORIO, alto: 560 } as const
 
 export const CAPTURAS = {
   reservaPrestacion: {
     src: '/manual/reserva-prestacion.webp',
     alt: 'Pantalla "Reservá tu turno" en un celular: primer paso, con la lista de prestaciones del consultorio y su duración.',
-    ...MOVIL,
+    ...MOVIL_CORTA,
   },
   reservaDatos: {
     src: '/manual/reserva-datos.webp',
@@ -29,7 +33,7 @@ export const CAPTURAS = {
   turnoConfirmar: {
     src: '/manual/turno-confirmar.webp',
     alt: 'Pantalla "Confirmá tu turno" en un celular: resumen del turno con fecha, hora, prestación y profesional, y el botón "Confirmar mi turno".',
-    ...MOVIL,
+    ...MOVIL_CORTA,
   },
   turnoReprogramar: {
     src: '/manual/turno-reprogramar.webp',
@@ -39,7 +43,7 @@ export const CAPTURAS = {
   agendaDia: {
     src: '/manual/agenda-dia.webp',
     alt: 'Agenda del panel en vista Día: turnos ficticios con su estado, un sobreturno, la alerta "Sin confirmar: se reenvió el aviso" y los botones de asistencia y WhatsApp.',
-    ...ESCRITORIO,
+    ...ESCRITORIO_ALTA,
   },
   agendaSemana: {
     src: '/manual/agenda-semana.webp',
@@ -49,7 +53,7 @@ export const CAPTURAS = {
   cargaTurno: {
     src: '/manual/carga-turno.webp',
     alt: 'Formulario "Nuevo turno": búsqueda del paciente por DNI, elección de prestación, profesional, sillón, fecha y hora, y los botones "Cargar turno" y "Cargar sobreturno".',
-    ...ESCRITORIO,
+    ...ESCRITORIO_MEDIA,
   },
   whatsapp: {
     src: '/manual/whatsapp-dialogo.webp',
@@ -63,7 +67,7 @@ export const CAPTURAS = {
   },
   ausentismo: {
     src: '/manual/ausentismo.webp',
-    alt: 'Panel de ausentismo: tasas de ausencia por profesional, por día de la semana y por franja horaria, con barras y porcentajes.',
+    alt: 'Panel de ausentismo: filtros de período y profesional, la tasa general con los turnos evaluados y las tasas por franja horaria y por día de la semana, con barras y porcentajes.',
     ...ESCRITORIO,
   },
   miAgenda: {
@@ -74,16 +78,16 @@ export const CAPTURAS = {
   recursos: {
     src: '/manual/recursos-prestaciones.webp',
     alt: 'Sección Recursos, pestaña Prestaciones: tabla con el nombre, la duración en minutos y el estado de cada prestación, y el botón "Nueva prestación".',
-    ...ESCRITORIO,
+    ...ESCRITORIO_BAJA,
   },
   usuarios: {
     src: '/manual/usuarios.webp',
     alt: 'Pantalla "Usuarios": tabla de usuarios ficticios con su email, rol y estado, y las acciones Cambiar rol, Desactivar y Blanquear contraseña.',
-    ...ESCRITORIO,
+    ...ESCRITORIO_BAJA,
   },
   historial: {
     src: '/manual/historial-turno.webp',
-    alt: 'Ventana "Historial" de un turno: lista cronológica de cambios con la fecha, el usuario que lo hizo y el estado anterior y nuevo.',
+    alt: 'Ventana "Historial de cambios" de un turno: creación, reprogramación, confirmación y registro de asistencia, cada uno con la fecha y hora, quién lo hizo y el valor anterior y nuevo.',
     ...ESCRITORIO,
   },
 } as const satisfies Record<string, Captura>
