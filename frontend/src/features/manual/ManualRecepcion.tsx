@@ -35,7 +35,10 @@ export function ManualRecepcion() {
             Abrí <Boton>Agenda</Boton>. Elegí la vista <Boton>Día</Boton> para ver un día en detalle o{' '}
             <Boton>Semana</Boton> para ver la semana completa.
           </>,
-          <>Usá las flechas para pasar al día o a la semana anterior o siguiente.</>,
+          <>
+            Movete con <Boton>Día anterior</Boton>, <Boton>Hoy</Boton> y <Boton>Día siguiente</Boton> (en la vista
+            semanal, <Boton>Semana anterior</Boton> y <Boton>Semana siguiente</Boton>).
+          </>,
           <>
             Filtrá por profesional, por sillón o por estado. <Boton>Limpiar filtros</Boton> vuelve a mostrar todo.
           </>,
@@ -137,8 +140,9 @@ export function ManualRecepcion() {
             Abrí <Boton>Lista de espera</Boton>.
           </>,
           <>
-            En “Agregar paciente a la lista” cargá los datos, la prestación, el profesional (opcional) y el rango de
-            fechas que le sirve. Tocá <Boton>Agregar a lista de espera</Boton>.
+            En “Agregar paciente a la lista” buscá al paciente por DNI con <Boton>Buscar paciente</Boton>, elegí la
+            prestación, el profesional (opcional), las fechas y, si quiere, una franja horaria. Tocá{' '}
+            <Boton>Agregar a lista de espera</Boton>.
           </>,
           <>
             Cuando se cancela un turno compatible, el sistema le ofrece el hueco por email. Seguí el estado de cada
