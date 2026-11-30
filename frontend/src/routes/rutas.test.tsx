@@ -67,6 +67,23 @@ describe('ruta /', () => {
     expect(router.state.location.pathname).toBe(`/turno/tok-1/${accion}`)
   })
 
+  it('/manual es pública: sin sesión ni token muestra el manual y no manda al ingreso (C-24)', async () => {
+    const fetchSimulado = simularApi({})
+    const { router } = renderizarEn('/manual')
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'DentaFlow — Manual de Uso' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/manual')
+    expect(fetchSimulado).not.toHaveBeenCalled()
+  })
+
+  it('/manual también se ve con sesión iniciada, sin pasar por el panel (C-24)', async () => {
+    simularApi({ 'GET /api/auth/yo': { status: 200, cuerpo: sesionDe('profesional').usuario } })
+    const { router } = renderizarEn('/manual', sesionDe('profesional'))
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'DentaFlow — Manual de Uso' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/manual')
+  })
+
   it('con sesión ofrece ir al panel', async () => {
     simularApi({ 'GET /api/auth/yo': { status: 200, cuerpo: sesionDe('recepcion').usuario } })
     renderizarEn('/', sesionDe('recepcion'))

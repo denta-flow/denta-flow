@@ -15,6 +15,7 @@ import { ConfirmarTurnoPage } from '../features/turno-paciente/ConfirmarTurnoPag
 import { ReprogramarTurnoPage } from '../features/turno-paciente/ReprogramarTurnoPage'
 import { AceptarOfertaPage } from '../features/lista-espera/AceptarOfertaPage'
 import { ListaEsperaPage } from '../features/lista-espera/ListaEsperaPage'
+import { ManualPage } from '../features/manual/ManualPage'
 import { UsuariosPage } from '../features/usuarios/UsuariosPage'
 import { InicioPage } from './InicioPage'
 
@@ -34,6 +35,8 @@ export const rutas: RouteObject[] = [
   { path: '/turno/:token/cancelar', element: <CancelarTurnoPage /> },
   { path: '/turno/:token/reprogramar', element: <ReprogramarTurnoPage /> },
   { path: '/lista-espera/aceptar', element: <AceptarOfertaPage /> },
+  // C-24: manual de uso público, sin sesión ni token (US-034).
+  { path: '/manual', element: <ManualPage /> },
   {
     path: '/ingresar',
     element: <IngresarPage />,

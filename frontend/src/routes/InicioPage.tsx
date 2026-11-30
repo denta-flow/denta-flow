@@ -26,6 +26,15 @@ export function InicioPage() {
           {usuario === null ? 'Ingreso del personal' : 'Ir al panel'}
         </Link>
       </div>
+      <p className="mt-2 text-base">
+        ¿Primera vez?{' '}
+        <Link
+          to="/manual"
+          className="rounded-sm font-semibold text-sky-800 underline underline-offset-2 hover:text-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2"
+        >
+          Manual de uso
+        </Link>
+      </p>
     </main>
   )
 }
