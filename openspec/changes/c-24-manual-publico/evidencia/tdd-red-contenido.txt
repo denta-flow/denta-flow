@@ -1,0 +1,21 @@
+# RED de las tareas 3.1-3.5 (vitest src/features/manual, antes de crear los componentes)
+ FAIL  src/features/manual/ManualAdministrador.test.tsx [ src/features/manual/ManualAdministrador.test.tsx ]
+Error: Failed to resolve import "./ManualAdministrador" from "src/features/manual/ManualAdministrador.test.tsx". Does the file exist?
+ FAIL  src/features/manual/ManualPaciente.test.tsx [ src/features/manual/ManualPaciente.test.tsx ]
+Error: Failed to resolve import "./ManualPaciente" from "src/features/manual/ManualPaciente.test.tsx". Does the file exist?
+ FAIL  src/features/manual/ManualProfesional.test.tsx [ src/features/manual/ManualProfesional.test.tsx ]
+Error: Failed to resolve import "./ManualProfesional" from "src/features/manual/ManualProfesional.test.tsx". Does the file exist?
+ FAIL  src/features/manual/ManualRecepcion.test.tsx [ src/features/manual/ManualRecepcion.test.tsx ]
+Error: Failed to resolve import "./ManualRecepcion" from "src/features/manual/ManualRecepcion.test.tsx". Does the file exist?
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/features/manual/ManualPage.test.tsx > ManualPage (C-24, US-034) > presenta un único h1, la introducción y el índice accesible con las cuatro anclas por actor
+TestingLibraryElementError: Unable to find an element with the text: /sistema de turnos online del consultorio/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+ FAIL  src/features/manual/ManualPage.test.tsx > ManualPage (C-24, US-034) > cada ancla del índice apunta a una sección con su h2 y la sección ofrece volver al índice
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Paciente"
+ FAIL  src/features/manual/ManualPage.test.tsx > ManualPage (C-24, US-034) > todas las capturas tienen un texto alternativo descriptivo, carga diferida y dimensiones declaradas
+TestingLibraryElementError: Unable to find an accessible element with the role "img"
+ FAIL  src/features/manual/ManualPage.test.tsx > ManualPage (C-24, US-034) > los ejemplos usan solo datos ficticios: emails de example.com y teléfonos 5555 (Ley 25.326)
+AssertionError: expected 0 to be greater than 0
+ FAIL  src/features/manual/ManualPage.test.tsx > ManualPage (C-24, US-034) > sin sesión ofrece volver a la portada; con sesión, volver al panel
+TestingLibraryElementError: Unable to find an accessible element with the role "link" and name "Volver al inicio"
+ FAIL  src/features/manual/ManualPage.test.tsx > ManualPage (C-24, US-034) > con sesión iniciada ofrece volver al panel
