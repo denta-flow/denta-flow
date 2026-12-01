@@ -24,8 +24,8 @@ export function ManualPaciente() {
           </>,
           <>Elegí el día y el horario. Solo aparecen los horarios que están libres de verdad.</>,
           <>
-            Completá tus datos: nombre, apellido, DNI, teléfono y email (por ejemplo, Juan Pérez, DNI 20.000.001,
-            011 15 5555-0001, juan.perez@example.com).
+            Completá tus datos: nombre, apellido, DNI, teléfono y email (por ejemplo, Juan Pérez, DNI 20.000.001,{' '}
+            <span className="whitespace-nowrap">011 15 5555-0001</span>, juan.perez@example.com).
           </>,
           <>
             Leé el aviso de privacidad y marcá <Boton>Leí y acepto el aviso de privacidad</Boton>. Después tocá{' '}
