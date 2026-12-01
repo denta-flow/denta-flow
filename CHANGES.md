@@ -87,7 +87,7 @@ C-24 manual-publico         ← C-19
 | C-19 | cierre-mvp-e2e-y-despliegue | C-12, C-13, C-17, C-18 (en el corte 26/11: solo C-17 y los demás changes del corte) | 8 | Bruno (E2E de cada flujo: su autor) | Florencia | MEDIO | M | sí | `[ ]` |
 | C-20 | lista-de-espera [DIF] | C-10, C-17 | 8 | Renzo | Florencia | MEDIO | M | no | `[x]` |
 | C-21 | whatsapp-prellenado [DIF] | C-11 | 8 | Jessica | Florencia | BAJO | S | no | `[x]` |
-| C-24 | manual-publico [DIF] | C-19 | 9 | Jessica | Florencia | BAJO | S | no | `[ ]` |
+| C-24 | manual-publico [DIF] | C-19 | 9 | Jessica | Florencia | BAJO | S | no | `[x]` |
 
 ### Paralelismo por oleada (1 change activo por persona)
 
@@ -650,7 +650,7 @@ Criterios del reparto:
   - `knowledge-base/03_actores_y_roles.md` §RBAC (Panel de ausentismo)
 
 ### [C-24] `manual-publico`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-11-30, PR #45; archivado en `openspec/changes/archive/2026-11-30-c-24-manual-publico/`). Ruta pública `/manual` sin sesión (`frontend/src/features/manual/`) con secciones por actor y enlaces desde la portada y el menú del panel para los tres roles; frontend 408/408 tests, lint y build en verde; 14 capturas WebP con datos ficticios (`npm run capturas-manual`) y axe-core sin violaciones WCAG 2.1 AA a 390×844 y 1440×900. Las capturas se generan con la API simulada, no con el seed de demo, porque C-19 sigue abierto; horarios, bloqueos (C-06) y parámetros (C-07) figuran como configurables solo por API
 - **Scope**:
   - Página pública breve que muestra cada función del sistema con capturas o pasos (US-034).
   - Accesible sin autenticación; contenido en español.
