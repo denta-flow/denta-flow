@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BarraDelPanel } from '../auth/BarraDelPanel'
+import { PanelLayout } from '../auth/PanelLayout'
 import { useSesion } from '../auth/contextoSesion'
 import {
   useActivar,
@@ -11,15 +11,7 @@ import {
 } from './api'
 import { leerErrorDeApi } from '../../lib/erroresApi'
 import { Celda } from '../../components/tabla/Celda'
-import {
-  CLASES_ACCION,
-  CLASES_BOTON_PRIMARIO,
-  CLASES_BOTON_SECUNDARIO,
-  CLASES_CELDA_DE_ENCABEZADO,
-  CLASES_CONTENEDOR_DE_TABLA,
-  CLASES_ENCABEZADO_DE_TABLA,
-  CLASES_FILA_DE_TABLA,
-} from '../../components/formulario/estilos'
+import { CLASES_ACCION, CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CELDA_DE_ENCABEZADO, CLASES_CONTENEDOR_DE_TABLA, CLASES_ENCABEZADO_DE_TABLA, CLASES_ENCABEZADO_FIJO, CLASES_FILA_DE_TABLA } from '../../components/formulario/estilos'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { FormularioBlanqueo } from './FormularioBlanqueo'
 import { FormularioCambioRol } from './FormularioCambioRol'
@@ -75,10 +67,9 @@ export function UsuariosPage() {
   }
 
   return (
-    <>
-      <BarraDelPanel />
+    <PanelLayout>
       <main className="mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-wrap items-center justify-between gap-3`}>
           <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Usuarios</h1>
           <button type="button" onClick={() => setDialogo({ tipo: 'alta' })} className={CLASES_BOTON_PRIMARIO}>
             Nuevo usuario
@@ -227,6 +218,6 @@ export function UsuariosPage() {
           </div>
         </Dialogo>
       )}
-    </>
+    </PanelLayout>
   )
 }

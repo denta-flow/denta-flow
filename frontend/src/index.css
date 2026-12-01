@@ -126,12 +126,85 @@ body {
 }
 
 /*
- * Layout del panel (C-25, design D3): la barra lateral es fija desde 1024 px y el contenido de cada pantalla se corre a
- * la derecha sin que las pantallas tengan que saberlo.
+ * Layout del panel (C-25, design D3 y D11): la barra lateral es fija desde 1024 px y el contenido se corre a la derecha.
+ * `PanelLayout` arma el resto del "app shell": cabecera fija arriba y scroll solo en el contenido.
  */
 @media (min-width: 64rem) {
   body:has([data-layout-panel]) {
     padding-left: 16rem;
+  }
+}
+
+@layer components {
+  /*
+   * Tarjeta principal (C-25, D12): línea superior luminosa de 3 px con el degradé de marca y elevación sutil al pasar el
+   * cursor. La línea es un pseudo-elemento: no recorta el foco de los controles internos (sin overflow hidden).
+   */
+  .tarjeta-marca {
+    position: relative;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .tarjeta-marca::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    left: -1px;
+    height: 3px;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    background: linear-gradient(90deg, #0f766e, #14b8a6, #38bdf8);
+    pointer-events: none;
+  }
+
+  .dark .tarjeta-marca::before {
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
+  }
+
+  .tarjeta-marca-elevable:hover {
+    transform: translateY(-0.125rem);
+  }
+
+  /*
+   * Botón primario con degradé de marca (C-25, D12). Va de #0F766E (5.5:1) a #0E8278 (4.7:1) y no hasta #14B8A6: el texto blanco tiene
+   * que superar 4.5:1 en todo el ancho (WCAG 2.1 AA) y sobre #14B8A6 da 2.5:1. El turquesa vibrante queda en la sombra.
+   */
+  .boton-marca {
+    background-image: linear-gradient(90deg, #0f766e, #0e8278);
+    box-shadow: 0 4px 14px -4px rgba(20, 184, 166, 0.55);
+    transition:
+      background-image 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+
+  .boton-marca:hover:not(:disabled) {
+    background-image: linear-gradient(90deg, #115e59, #0f766e);
+    box-shadow: 0 6px 20px -4px rgba(20, 184, 166, 0.7);
+  }
+
+  .boton-marca:disabled {
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .dark .boton-marca {
+    box-shadow: 0 0 20px -4px rgba(45, 212, 191, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta-marca,
+    .boton-marca {
+      transition: none;
+    }
+
+    .tarjeta-marca-elevable:hover {
+      transform: none;
+    }
   }
 }
 

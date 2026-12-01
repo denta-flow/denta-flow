@@ -14,16 +14,17 @@ const INDICE: Record<PasoDeReserva, number> = {
 
 /**
  * Barra de progreso de la reserva (spec identidad-visual "Reserva en tres pasos visuales"). El paso actual lleva
- * `aria-current="step"` y los completados lo dicen en texto, no solo con el color.
+ * `aria-current="step"` y los completados lo dicen en texto, no solo con el color. En `/reservar` va dentro de la cabecera
+ * fija (`enCabecera`), así el progreso queda siempre a la vista al desplazarse.
  */
-export function ProgresoDeReserva({ paso }: { paso: PasoDeReserva }) {
+export function ProgresoDeReserva({ paso, enCabecera = false }: { paso: PasoDeReserva; enCabecera?: boolean }) {
   const actual = INDICE[paso]
 
   return (
     <ol
       aria-label="Progreso de la reserva"
       data-no-imprimir
-      className="grid grid-cols-3 gap-2 rounded-2xl border border-borde bg-tarjeta p-3 shadow-sm"
+      className={`grid grid-cols-3 gap-2 ${enCabecera ? '' : 'rounded-2xl border border-borde bg-tarjeta p-3 shadow-sm'}`}
     >
       {PASOS_VISUALES.map((nombre, i) => {
         const completado = i < actual

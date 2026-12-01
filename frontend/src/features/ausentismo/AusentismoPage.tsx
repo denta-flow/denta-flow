@@ -1,9 +1,9 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { CLASES_BOTON_SECUNDARIO, CLASES_CONTROL } from '../../components/formulario/estilos'
+import { CLASES_BOTON_SECUNDARIO, CLASES_CONTROL, CLASES_ENCABEZADO_FIJO } from '../../components/formulario/estilos'
 import { Celda } from '../../components/tabla/Celda'
 import { ErrorApi } from '../../lib/apiClient'
 import { hoyEnConsultorio } from '../agenda/fechas'
-import { BarraDelPanel } from '../auth/BarraDelPanel'
+import { PanelLayout } from '../auth/PanelLayout'
 import { useSesion } from '../auth/contextoSesion'
 import { useProfesionales } from '../recursos/api'
 import {
@@ -64,10 +64,9 @@ export function AusentismoPage() {
       : ''
 
   return (
-    <>
-      <BarraDelPanel />
+    <PanelLayout>
       <main className="mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6">
-        <div className="flex flex-col gap-1">
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-col gap-1`}>
           <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">
             {esProfesional ? 'Mi ausentismo' : 'Panel de ausentismo'}
           </h1>
@@ -177,7 +176,7 @@ export function AusentismoPage() {
           />
         )}
       </main>
-    </>
+    </PanelLayout>
   )
 }
 
@@ -332,7 +331,7 @@ function TarjetaResumen({
 
 function TablaProfesionales({ filas }: { filas: AusentismoPorProfesional[] }) {
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
+    <section className="tarjeta-marca flex flex-col gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
       <h2 className="text-lg font-semibold text-slate-900">Por profesional</h2>
       <div className="overflow-x-auto">
         <table aria-label="Ausentismo por profesional" className="w-full border-collapse text-left text-sm">
@@ -380,7 +379,7 @@ function TablaPacientesReiterados({
   minimoAusencias: number
 }) {
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
+    <section className="tarjeta-marca flex flex-col gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
       <div className="flex flex-col gap-0.5">
         <h2 className="text-lg font-semibold text-slate-900">Pacientes con ausencias reiteradas</h2>
         <p className="text-xs text-slate-700">

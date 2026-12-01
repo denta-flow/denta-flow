@@ -106,7 +106,7 @@ export function IngresarPage() {
       <form
         onSubmit={enviar}
         noValidate
-        className="flex flex-col gap-4 rounded-2xl border border-borde bg-tarjeta p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.25)] dark:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)]"
+        className="tarjeta-marca flex flex-col gap-4 rounded-2xl border border-borde bg-tarjeta p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.25)] dark:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)]"
       >
         {errorGeneral !== null && (
           <p role="alert" className="rounded-md border border-red-700 bg-red-50 p-3 text-sm text-red-800">
@@ -158,7 +158,7 @@ export function IngresarPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-marca-700 px-4 py-2.5 font-semibold text-white shadow-sm transition-colors hover:bg-marca-800 dark:shadow-[0_0_18px_-4px_rgba(45,212,191,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-500"
+          className="boton-marca rounded-lg bg-marca-700 px-4 py-2.5 font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-500"
         >
           {isSubmitting ? 'Ingresando…' : 'Ingresar'}
         </button>

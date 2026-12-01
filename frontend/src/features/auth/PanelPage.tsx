@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_ENCABEZADO_FIJO } from '../../components/formulario/estilos'
 import { useTurnosDeAgenda, type EstadoTurno, type TurnoDeAgenda } from '../agenda/api'
 import { fechaLarga, hoyEnConsultorio, rangoDeVista } from '../agenda/fechas'
-import { BarraDelPanel } from './BarraDelPanel'
+import { PanelLayout } from './PanelLayout'
 import { useSesion } from './contextoSesion'
 
 interface Indicador {
@@ -64,10 +64,9 @@ export function PanelPage() {
   const puedeCargar = usuario?.rol === 'administrador' || usuario?.rol === 'recepcion'
 
   return (
-    <>
-      <BarraDelPanel />
+    <PanelLayout>
       <main className="mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-wrap items-end justify-between gap-3`}>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Panel</h1>
             <p className="text-texto-suave">Resumen del {fechaLarga(hoy)}</p>
@@ -88,7 +87,7 @@ export function PanelPage() {
           {INDICADORES.map((indicador) => (
             <div
               key={indicador.rotulo}
-              className="relative flex flex-col gap-1 rounded-2xl border border-borde bg-tarjeta p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_8px_24px_-12px_rgba(15,23,42,0.18)] transition-shadow hover:shadow-[0_1px_2px_rgba(15,23,42,0.06),0_14px_32px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_0_0_1px_rgba(45,212,191,0.04),0_10px_30px_-12px_rgba(0,0,0,0.6)]"
+              className="tarjeta-marca tarjeta-marca-elevable flex flex-col gap-1 rounded-2xl border border-borde bg-tarjeta p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_8px_24px_-12px_rgba(15,23,42,0.18)] hover:shadow-[0_1px_2px_rgba(15,23,42,0.06),0_14px_32px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_0_0_1px_rgba(45,212,191,0.04),0_10px_30px_-12px_rgba(0,0,0,0.6)]"
             >
               <dt className="pr-14 text-sm font-medium text-texto-suave">{indicador.rotulo}</dt>
               <dd className="mt-1 text-4xl leading-none font-bold tracking-tight tabular-nums text-texto">
@@ -110,6 +109,6 @@ export function PanelPage() {
           </p>
         )}
       </main>
-    </>
+    </PanelLayout>
   )
 }

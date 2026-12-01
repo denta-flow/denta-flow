@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { IsotipoDentaFlow, LogoDentaFlow } from '../components/marca/LogoDentaFlow'
+import { BotonVolverArriba } from '../components/marca/BotonVolverArriba'
 import { ThemeToggle } from '../components/marca/ThemeToggle'
 import { useSesion } from '../features/auth/contextoSesion'
 import { useContacto, usePrestacionesPublicas } from '../features/reserva/reservaApi'
@@ -29,7 +30,7 @@ function Prestaciones() {
       {prestaciones.data.map((prestacion) => (
         <li
           key={prestacion.id}
-          className="group flex items-start gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-acento hover:shadow-md motion-reduce:transform-none dark:hover:shadow-[0_0_24px_-8px_rgba(45,212,191,0.5)]"
+          className="group tarjeta-marca tarjeta-marca-elevable flex items-start gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm hover:border-acento hover:shadow-md dark:hover:shadow-[0_0_24px_-8px_rgba(45,212,191,0.5)]"
         >
           <span aria-hidden="true" className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-700 transition-colors group-hover:bg-teal-500/25 dark:text-turquesa">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -68,7 +69,7 @@ export function InicioPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-superficie">
-      <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/85 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <LogoDentaFlow claseIsotipo="h-10 w-10" />
           <div className="flex items-center gap-3">
@@ -96,7 +97,7 @@ export function InicioPage() {
               <div className="mt-2 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/reservar"
-                  className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-marca-700 px-6 py-3 text-center font-semibold text-white shadow-lg shadow-marca-700/25 transition hover:-translate-y-0.5 hover:bg-marca-800 motion-reduce:transform-none dark:shadow-[0_0_24px_-6px_rgba(45,212,191,0.6)] ${FOCO}`}
+                  className={`boton-marca inline-flex min-h-12 items-center justify-center rounded-xl bg-marca-700 px-6 py-3 text-center font-semibold text-white hover:-translate-y-0.5 motion-reduce:transform-none ${FOCO}`}
                 >
                   Reservar un turno
                 </Link>
@@ -128,7 +129,7 @@ export function InicioPage() {
               </ul>
             </div>
 
-            <div className="relative rounded-3xl border border-borde bg-tarjeta/90 p-7 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.35)] backdrop-blur dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
+            <div className="tarjeta-marca rounded-3xl border border-borde bg-tarjeta/90 p-7 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.35)] backdrop-blur dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
               <IsotipoDentaFlow className="absolute -top-6 -right-6 h-16 w-16 drop-shadow-[0_8px_24px_rgba(45,212,191,0.45)]" />
               <h2 className="text-lg font-semibold text-texto">Reservar es así de simple</h2>
               <ol className="mt-4 flex flex-col gap-4">
@@ -192,6 +193,8 @@ export function InicioPage() {
           <span>Tus datos se tratan según la Ley 25.326.</span>
         </div>
       </footer>
+
+      <BotonVolverArriba sobreOtroFlotante={whatsapp !== null} />
 
       {whatsapp !== null && (
         <a

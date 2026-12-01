@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
+import { BotonVolverArriba } from '../../components/marca/BotonVolverArriba'
 import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { esquemaDatosReserva, type DatosReserva, type DatosReservaEnFormulario } from './esquemasReserva'
@@ -106,7 +107,7 @@ export function ReservaPage() {
 
   return (
     <div className="min-h-screen bg-superficie">
-      <header data-no-imprimir className="sticky top-0 z-30 border-b border-borde bg-tarjeta/85 backdrop-blur">
+      <header data-no-imprimir className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link
             to="/"
@@ -119,11 +120,13 @@ export function ReservaPage() {
             <ThemeToggle />
           </div>
         </div>
+        <div className="mx-auto max-w-xl px-4 pb-3 sm:px-6">
+          <ProgresoDeReserva paso={paso} enCabecera />
+        </div>
       </header>
     <main className="mx-auto flex w-full max-w-xl flex-col gap-5 p-4 sm:p-6">
       <h1 className="text-3xl font-bold tracking-tight text-texto">Reservá tu turno</h1>
-      <ProgresoDeReserva paso={paso} />
-      <div className="rounded-2xl border border-borde bg-tarjeta p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.25)] sm:p-7 dark:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)]">
+      <div className="tarjeta-marca rounded-2xl border border-borde bg-tarjeta p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.25)] sm:p-7 dark:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)]">
       {paso === 'prestacion' && (
         <PasoPrestacion
           elegida={prestacion}
@@ -183,6 +186,7 @@ export function ReservaPage() {
       {paso === 'confirmacion' && reserva !== null && <PasoConfirmacion reserva={reserva} />}
       </div>
     </main>
+    <BotonVolverArriba />
     </div>
   )
 }

@@ -1,10 +1,13 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { useState } from 'react'
+import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_ENCABEZADO_FIJO } from '../../components/formulario/estilos'
 import { ErrorApi } from '../../lib/apiClient'
-import { BarraDelPanel } from '../auth/BarraDelPanel'
+import { PanelLayout } from '../auth/PanelLayout'
 import { useSesion } from '../auth/contextoSesion'
 import { useTurnosDeAgenda, type FiltrosAgenda, type TurnoDeAgenda } from './api'
 import { fechaLarga, hoyEnConsultorio, rangoDeVista, tituloDeSemana, type Vista } from './fechas'
+import { FiltroRapidoDeTurnos } from './FiltroRapidoDeTurnos'
+import { filtrarTurnos, type EstadoDelFiltroRapido } from './filtroRapido'
 import { FiltrosDeAgenda } from './FiltrosDeAgenda'
 import { NavegacionDeFecha } from './NavegacionDeFecha'
 import { normalizarParametros, parametrosDeAgenda } from './parametros'
@@ -31,42 +34,77 @@ export function AgendaPage() {
   const esProfesional = usuario?.rol === 'profesional'
   const filtrosDeConsulta: FiltrosAgenda = esProfesional ? { ...filtros, profesionalId: undefined } : filtros
   const consulta = useTurnosDeAgenda(rangoDeVista(vista, fecha), filtrosDeConsulta)
+  // C-25 (D13): filtro rápido local sobre los turnos ya cargados; no cambia la URL ni la consulta.
+  const [textoRapido, setTextoRapido] = useState('')
+  const [estadoRapido, setEstadoRapido] = useState<EstadoDelFiltroRapido>('todos')
 
   function cambiar(cambio: { vista?: Vista; fecha?: string; filtros?: FiltrosAgenda }) {
     setParams(parametrosDeAgenda({ vista, fecha, filtros, ...cambio }))
   }
 
+  const cargados = consulta.data
+  const visibles = cargados === undefined ? undefined : filtrarTurnos(cargados, textoRapido, estadoRapido)
+  const filtrando = textoRapido.trim() !== '' || estadoRapido !== 'todos'
+
+  function limpiarFiltroRapido() {
+    setTextoRapido('')
+    setEstadoRapido('todos')
+  }
+
   return (
-    <>
-      <BarraDelPanel />
+    <PanelLayout>
       <main className="mx-auto flex max-w-7xl flex-col gap-4 p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">{esProfesional ? 'Mi agenda' : 'Agenda'}</h1>
-          {!esProfesional && (
-            <Link to="/panel/agenda/nuevo-turno" className={CLASES_BOTON_PRIMARIO}>
-              Nuevo turno
-            </Link>
+        {/* C-25: título, fechas y filtros quedan a la vista al desplazarse. */}
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-col gap-3 max-lg:static`}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">{esProfesional ? 'Mi agenda' : 'Agenda'}</h1>
+            {!esProfesional && (
+              <Link to="/panel/agenda/nuevo-turno" className={CLASES_BOTON_PRIMARIO}>
+                Nuevo turno
+              </Link>
+            )}
+          </div>
+          <NavegacionDeFecha vista={vista} fecha={fecha} hoy={hoy} alCambiar={cambiar} />
+          <FiltrosDeAgenda
+            filtros={esProfesional ? filtrosDeConsulta : filtros}
+            conProfesional={!esProfesional}
+            alCambiar={(nuevos) => cambiar({ filtros: nuevos })}
+          />
+          {cargados !== undefined && cargados.length > 0 && (
+            <FiltroRapidoDeTurnos
+              turnos={cargados}
+              texto={textoRapido}
+              estado={estadoRapido}
+              alCambiarTexto={setTextoRapido}
+              alCambiarEstado={setEstadoRapido}
+            />
           )}
         </div>
-        <NavegacionDeFecha vista={vista} fecha={fecha} hoy={hoy} alCambiar={cambiar} />
-        <FiltrosDeAgenda
-          filtros={esProfesional ? filtrosDeConsulta : filtros}
-          conProfesional={!esProfesional}
-          alCambiar={(nuevos) => cambiar({ filtros: nuevos })}
-        />
+        {filtrando && cargados !== undefined && visibles !== undefined && (
+          <p className="text-sm text-texto-suave">{`Mostrando ${visibles.length} de ${cargados.length} turnos`}</p>
+        )}
         <p role="status" aria-live="polite" className="sr-only">
           {consulta.data !== undefined && !consulta.isPlaceholderData ? anuncio(vista, fecha, consulta.data.length) : ''}
         </p>
+        {filtrando && visibles !== undefined && visibles.length === 0 ? (
+          <div className="flex flex-col items-start gap-3 rounded-2xl border border-dashed border-slate-400 bg-tarjeta p-6">
+            <p className="text-texto">Ningún turno coincide con la búsqueda</p>
+            <button type="button" onClick={limpiarFiltroRapido} className={CLASES_BOTON_SECUNDARIO}>
+              Limpiar la búsqueda
+            </button>
+          </div>
+        ) : (
         <Contenido
           vista={vista}
           fecha={fecha}
           hoy={hoy}
-          turnos={consulta.data}
+          turnos={visibles}
           error={consulta.isError ? consulta.error : null}
           alReintentar={() => void consulta.refetch()}
         />
+        )}
       </main>
-    </>
+    </PanelLayout>
   )
 }
 

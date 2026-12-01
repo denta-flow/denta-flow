@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
+import { CLASES_ENCABEZADO_FIJO } from '../../components/formulario/estilos'
 import { useQuery } from '@tanstack/react-query'
 import { apiClient } from '../../lib/apiClient'
-import { BarraDelPanel } from '../auth/BarraDelPanel'
+import { PanelLayout } from '../auth/PanelLayout'
 import {
   buscarPacientePorDni,
   mensajeErrorListaEspera,
@@ -100,10 +101,9 @@ export function ListaEsperaPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <BarraDelPanel />
-      <main className="mx-auto flex max-w-5xl flex-col gap-6 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <PanelLayout>
+      <main className="mx-auto flex max-w-5xl flex-col gap-6 p-4 sm:p-6">
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-wrap items-center justify-between gap-3`}>
           <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Lista de espera</h1>
           <label className="flex items-center gap-2 text-sm text-slate-800">
             <span>Estado</span>
@@ -295,6 +295,6 @@ export function ListaEsperaPage() {
           )}
         </section>
       </main>
-    </div>
+    </PanelLayout>
   )
 }

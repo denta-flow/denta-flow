@@ -4,7 +4,7 @@ export const CLASES_CONTROL =
   'rounded-lg border border-slate-500 bg-tarjeta px-3 py-2 text-base text-texto shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-foco aria-[invalid=true]:border-red-700'
 
 export const CLASES_BOTON_PRIMARIO =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-marca-700 px-4 py-2 font-semibold text-white shadow-sm shadow-marca-700/30 transition-colors hover:bg-marca-800 dark:shadow-[0_0_18px_-4px_rgba(45,212,191,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-500'
+  'boton-marca inline-flex items-center justify-center gap-2 rounded-lg bg-marca-700 px-4 py-2 font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-500'
 
 /** Botón chico de acción dentro de una fila de tabla. */
 export const CLASES_ACCION =
@@ -12,6 +12,18 @@ export const CLASES_ACCION =
 
 export const CLASES_BOTON_SECUNDARIO =
   'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-400 bg-tarjeta px-4 py-2 font-medium text-texto shadow-sm transition-colors hover:border-acento hover:bg-tarjeta-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
+
+/**
+ * Encabezado de acción de las pantallas del panel (C-25, D11): título y botones principales, o la barra de filtros de
+ * la agenda, quedan pegados arriba al desplazarse. En el celular se apoyan debajo de la barra fija
+ * (`--alto-barra-panel`); en escritorio, arriba del contenedor que scrollea. Los márgenes negativos compensan el padding
+ * de `<main>` para que el fondo translúcido ocupe todo el ancho.
+ */
+export const CLASES_ENCABEZADO_FIJO =
+  'sticky top-[var(--alto-barra-panel,0px)] z-20 -mx-4 -mt-4 border-b border-borde bg-superficie/80 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:-mt-6 sm:px-6 lg:top-0'
+
+/** Tarjeta principal con la línea luminosa superior (`.tarjeta-marca` en index.css). */
+export const CLASES_TARJETA_MARCA = 'tarjeta-marca rounded-2xl border border-borde bg-tarjeta shadow-sm'
 
 /**
  * Tablas del panel (C-25): en escritorio, tarjeta con encabezado suave y filas con hover; en el celular cada fila es una

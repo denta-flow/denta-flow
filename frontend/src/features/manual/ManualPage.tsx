@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BotonVolverArriba } from '../../components/marca/BotonVolverArriba'
 import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { useSesion } from '../auth/contextoSesion'
@@ -24,7 +25,7 @@ export function ManualPage() {
 
   return (
     <div className="min-h-screen bg-tarjeta text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/85 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <LogoDentaFlow claseIsotipo="h-9 w-9" />
           <div className="flex items-center gap-3">
@@ -70,6 +71,7 @@ export function ManualPage() {
           <ManualAdministrador />
         </div>
       </main>
+      <BotonVolverArriba />
     </div>
   )
 }

@@ -4,15 +4,10 @@ import { useForm, useWatch } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { Campo } from '../../components/formulario/Campo'
 import { Dialogo } from '../../components/formulario/Dialogo'
-import {
-  CLASES_BOTON_PRIMARIO,
-  CLASES_BOTON_SECUNDARIO,
-  CLASES_CONTROL,
-  ariaDeError,
-} from '../../components/formulario/estilos'
+import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CONTROL, CLASES_ENCABEZADO_FIJO, ariaDeError } from '../../components/formulario/estilos'
 import { ErrorApi } from '../../lib/apiClient'
 import { leerErrorDeApi } from '../../lib/erroresApi'
-import { BarraDelPanel } from '../auth/BarraDelPanel'
+import { PanelLayout } from '../auth/PanelLayout'
 import { usePrestaciones, useProfesionales, useSillones } from '../recursos/api'
 import {
   alternativasDeError,
@@ -20,8 +15,10 @@ import {
   useCargarSobreturno,
   useCargarTurno,
   type Alternativa,
+  type PacienteEncontrado,
   type PedidoDeCarga,
 } from './api'
+import { BuscadorDePacientesDialogo } from './BuscadorDePacientesDialogo'
 import {
   esquemaCargaDeTurno,
   esquemaDni,
@@ -86,6 +83,7 @@ export function CargaDeTurnoPage() {
   const [alternativas, setAlternativas] = useState<Alternativa[]>([])
   const [sinAlternativas, setSinAlternativas] = useState(false)
   const [sobreturnoPendiente, setSobreturnoPendiente] = useState<DatosCargaDeTurno | null>(null)
+  const [buscadorAbierto, setBuscadorAbierto] = useState(false)
 
   const {
     register,
@@ -95,6 +93,7 @@ export function CargaDeTurnoPage() {
     setError: marcarCampo,
     clearErrors,
     reset,
+    setFocus,
     control,
     formState: { errors },
   } = useForm<EntradaCargaDeTurno, unknown, DatosCargaDeTurno>({
@@ -135,6 +134,32 @@ export function CargaDeTurnoPage() {
         setError(mensajeDe(causa))
       }
     }
+  }
+
+  /** C-25 (D14): el paciente elegido en el buscador completa el formulario igual que "Buscar paciente". */
+  function usarPaciente(paciente: PacienteEncontrado) {
+    setValue('paciente.dni', paciente.dni)
+    setValue('paciente.nombre', paciente.nombre)
+    setValue('paciente.apellido', paciente.apellido)
+    setValue('paciente.telefono', paciente.telefono)
+    setValue('paciente.email', paciente.email)
+    clearErrors('paciente')
+    setError(null)
+    setAvisoDePaciente('Paciente encontrado: revisá sus datos y corregilos si hace falta')
+    setBuscadorAbierto(false)
+  }
+
+  function cargarPacienteNuevo(dni: string) {
+    setValue('paciente.dni', dni)
+    setValue('paciente.nombre', '')
+    setValue('paciente.apellido', '')
+    setValue('paciente.telefono', '')
+    setValue('paciente.email', '')
+    clearErrors('paciente')
+    setAvisoDePaciente('Paciente nuevo: completá sus datos')
+    setBuscadorAbierto(false)
+    // Después de cerrar: el diálogo devuelve el foco a quien lo abrió y acá se pasa al primer dato a completar.
+    window.setTimeout(() => setFocus(dni === '' ? 'paciente.dni' : 'paciente.nombre'), 0)
   }
 
   async function enviar(datos: DatosCargaDeTurno, tipo: TipoDeCarga) {
@@ -203,10 +228,9 @@ export function CargaDeTurnoPage() {
   }
 
   return (
-    <>
-      <BarraDelPanel />
+    <PanelLayout>
       <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-wrap items-center justify-between gap-3`}>
           <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Nuevo turno</h1>
           <Link to="/panel/agenda" className="font-semibold text-acento underline">
             Ir a la agenda
@@ -270,6 +294,14 @@ export function CargaDeTurnoPage() {
                 Buscar paciente
               </button>
             </div>
+            <button
+              type="button"
+              onClick={() => setBuscadorAbierto(true)}
+              className="inline-flex w-fit items-center gap-2 rounded-lg border border-dashed border-acento px-3 py-1.5 text-sm font-semibold text-acento transition-colors hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            >
+              <span aria-hidden="true">🔍</span>
+              Buscar paciente existente
+            </button>
             <p role="status" aria-live="polite" className="min-h-6 text-sm font-medium text-slate-800">
               {avisoDePaciente}
             </p>
@@ -401,6 +433,14 @@ export function CargaDeTurnoPage() {
         </form>
       </main>
 
+      {buscadorAbierto && (
+        <BuscadorDePacientesDialogo
+          alElegir={usarPaciente}
+          alCargarNuevo={cargarPacienteNuevo}
+          alCerrar={() => setBuscadorAbierto(false)}
+        />
+      )}
+
       {sobreturnoPendiente !== null && (
         <Dialogo titulo="¿Cargar un sobreturno?" alCerrar={() => setSobreturnoPendiente(null)}>
           <p className="text-slate-700">
@@ -416,7 +456,7 @@ export function CargaDeTurnoPage() {
           </div>
         </Dialogo>
       )}
-    </>
+    </PanelLayout>
   )
 }
 

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
@@ -84,6 +84,29 @@ function clasesDeEnlace({ isActive }: { isActive: boolean }): string {
 }
 
 /**
+ * En el celular la barra (logo, menú y cabecera) queda fija arriba; su alto va a `--alto-barra-panel` para que los
+ * encabezados sticky de cada pantalla se apoyen justo debajo. En escritorio el contenido scrollea en su propio
+ * contenedor y la variable no se usa (`lg:top-0`).
+ */
+function useAltoDeLaBarra(barra: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const elemento = barra.current
+    if (elemento === null || typeof ResizeObserver === 'undefined') {
+      return
+    }
+    const raiz = document.documentElement
+    const observador = new ResizeObserver(() => {
+      raiz.style.setProperty('--alto-barra-panel', `${elemento.offsetHeight}px`)
+    })
+    observador.observe(elemento)
+    return () => {
+      observador.disconnect()
+      raiz.style.removeProperty('--alto-barra-panel')
+    }
+  }, [barra])
+}
+
+/**
  * Layout del panel interno (C-25, design D3): barra lateral fija desde 1024 px con el menú de secciones y, arriba, la
  * cabecera con quién está ingresado, su rol y el cierre de sesión. En el celular el menú se despliega con "Menú". Cada
  * pantalla la renderiza antes de su `<main>`; el corrimiento del contenido lo hace `index.css` con `data-layout-panel`.
@@ -91,13 +114,15 @@ function clasesDeEnlace({ isActive }: { isActive: boolean }): string {
 export function BarraDelPanel() {
   const { usuario, cerrarSesion } = useSesion()
   const [menuAbierto, setMenuAbierto] = useState(false)
+  const barra = useRef<HTMLDivElement>(null)
+  useAltoDeLaBarra(barra)
   if (usuario === null) {
     return null
   }
   const secciones = SECCIONES.filter((seccion) => seccion.roles === undefined || seccion.roles.includes(usuario.rol))
 
   return (
-    <div data-layout-panel>
+    <div ref={barra} data-layout-panel className="sticky top-0 z-30 lg:static">
       <aside className="bg-medianoche text-hielo lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-medianoche-linea">
         <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-5 lg:py-6">
           <Link
@@ -143,7 +168,7 @@ export function BarraDelPanel() {
           <p className="text-xs text-niebla">Turnos online para tu consultorio</p>
         </div>
       </aside>
-      <header className="sticky top-0 z-20 border-b border-borde bg-tarjeta/90 backdrop-blur">
+      <header className="border-b border-borde bg-tarjeta/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3 px-4 py-3 text-sm sm:px-6">
           <span className="min-w-0 truncate font-medium text-texto">{usuario.email}</span>
           <span className="rounded-full bg-marca-50 px-2.5 py-0.5 text-xs font-semibold text-acento-fuerte ring-1 ring-marca-200">
