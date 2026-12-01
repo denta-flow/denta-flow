@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Logo } from '../../components/marca/Isotipo'
+import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
+import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { useSesion } from './contextoSesion'
 import { NOMBRES_DE_ROL, type Rol } from './sesion'
 
@@ -73,12 +74,13 @@ const SECCIONES: Seccion[] = [
 
 const ID_MENU = 'menu-del-panel'
 
+/** Sobre la barra lateral azul medianoche: el ítem actual lleva un indicador turquesa a la izquierda. */
 function clasesDeEnlace({ isActive }: { isActive: boolean }): string {
   const base =
-    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700'
+    'relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-turquesa'
   return isActive
-    ? `${base} bg-marca-50 font-semibold text-marca-800`
-    : `${base} font-medium text-slate-700 hover:bg-superficie hover:text-texto`
+    ? `${base} bg-turquesa/10 font-semibold text-turquesa before:absolute before:inset-y-1.5 before:-left-3 before:w-1 before:rounded-r-full before:bg-turquesa before:shadow-[0_0_12px_rgba(45,212,191,0.8)]`
+    : `${base} font-medium text-niebla hover:bg-white/5 hover:text-hielo`
 }
 
 /**
@@ -96,25 +98,28 @@ export function BarraDelPanel() {
 
   return (
     <div data-layout-panel>
-      <aside className="border-b border-borde bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-b-0">
-        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:py-5">
+      <aside className="bg-medianoche text-hielo lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-medianoche-linea">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-5 lg:py-6">
           <Link
             to="/panel"
-            className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"
+            className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-turquesa"
           >
-            <Logo />
+            <LogoDentaFlow claseTexto="text-lg font-bold text-hielo" claseIsotipo="h-10 w-10" />
           </Link>
           <button
             type="button"
             aria-expanded={menuAbierto}
             aria-controls={ID_MENU}
             onClick={() => setMenuAbierto((abierto) => !abierto)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-400 px-3 text-sm font-medium text-texto hover:bg-superficie focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 lg:hidden"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-medium text-hielo hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-turquesa lg:hidden"
           >
             <Icono d={menuAbierto ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
             Menú
           </button>
         </div>
+        <p className="hidden px-5 pb-2 text-[0.7rem] font-semibold tracking-widest text-niebla/80 uppercase lg:block">
+          Consultorio
+        </p>
         <nav
           id={ID_MENU}
           aria-label="Secciones del panel"
@@ -133,18 +138,22 @@ export function BarraDelPanel() {
             </NavLink>
           ))}
         </nav>
-        <p className="hidden px-4 py-4 text-xs text-slate-600 lg:block">Turnos online para tu consultorio</p>
+        <div className="hidden border-t border-medianoche-linea px-5 py-4 lg:block">
+          <p className="text-xs font-medium text-hielo">DentaFlow</p>
+          <p className="text-xs text-niebla">Turnos online para tu consultorio</p>
+        </div>
       </aside>
-      <header className="sticky top-0 z-20 border-b border-borde bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3 px-4 py-2.5 text-sm sm:px-6">
-          <span className="min-w-0 truncate text-texto">{usuario.email}</span>
-          <span className="rounded-full bg-marca-50 px-2.5 py-0.5 font-medium text-marca-800 ring-1 ring-marca-200">
+      <header className="sticky top-0 z-20 border-b border-borde bg-tarjeta/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3 px-4 py-3 text-sm sm:px-6">
+          <span className="min-w-0 truncate font-medium text-texto">{usuario.email}</span>
+          <span className="rounded-full bg-marca-50 px-2.5 py-0.5 text-xs font-semibold text-acento-fuerte ring-1 ring-marca-200">
             {NOMBRES_DE_ROL[usuario.rol]}
           </span>
+          <ThemeToggle />
           <button
             type="button"
             onClick={cerrarSesion}
-            className="rounded-md border border-slate-400 px-3 py-1 font-medium text-texto hover:bg-superficie focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"
+            className="inline-flex h-10 items-center rounded-lg border border-borde bg-tarjeta px-3 font-medium text-texto shadow-sm hover:bg-tarjeta-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
           >
             Cerrar sesión
           </button>

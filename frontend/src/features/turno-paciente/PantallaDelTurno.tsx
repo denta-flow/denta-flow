@@ -25,7 +25,7 @@ export function PantallaDelTurno({ titulo, children, resultado }: PantallaDelTur
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-4 p-4 sm:p-6">
-      <h1 className="text-2xl font-bold text-slate-900">{titulo}</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">{titulo}</h1>
       {resultado ?? <Contenido turno={turno} token={token} contenido={children} />}
     </main>
   )

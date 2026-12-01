@@ -46,10 +46,10 @@ export function Dialogo({ titulo, alCerrar, children }: DialogoProps) {
           alCerrar()
         }
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg p-0 shadow-xl backdrop:bg-slate-900/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-borde bg-tarjeta p-0 text-texto shadow-2xl backdrop:bg-medianoche/70 backdrop:backdrop-blur-sm"
     >
-      <div className="flex flex-col gap-4 p-5">
-        <h2 id={idTitulo} className="text-lg font-bold text-slate-900">
+      <div className="flex flex-col gap-4 p-6">
+        <h2 id={idTitulo} className="text-lg font-bold tracking-tight text-texto">
           {titulo}
         </h2>
         {children}

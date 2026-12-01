@@ -33,7 +33,7 @@ export function RutaProtegida({ roles, children }: RutaProtegidaProps) {
       <main className="mx-auto flex max-w-xl flex-col gap-4 p-6">
         <h1 className="text-xl font-bold text-slate-900">No tenés permiso para esta sección</h1>
         <p className="text-slate-700">Si necesitás acceder, pedíselo a quien administra el consultorio.</p>
-        <Link to="/panel" className="font-semibold text-marca-700 underline">
+        <Link to="/panel" className="font-semibold text-acento underline">
           Volver al panel
         </Link>
       </main>

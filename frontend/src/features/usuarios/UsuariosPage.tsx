@@ -11,7 +11,15 @@ import {
 } from './api'
 import { leerErrorDeApi } from '../../lib/erroresApi'
 import { Celda } from '../../components/tabla/Celda'
-import { CLASES_ACCION, CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import {
+  CLASES_ACCION,
+  CLASES_BOTON_PRIMARIO,
+  CLASES_BOTON_SECUNDARIO,
+  CLASES_CELDA_DE_ENCABEZADO,
+  CLASES_CONTENEDOR_DE_TABLA,
+  CLASES_ENCABEZADO_DE_TABLA,
+  CLASES_FILA_DE_TABLA,
+} from '../../components/formulario/estilos'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { FormularioBlanqueo } from './FormularioBlanqueo'
 import { FormularioCambioRol } from './FormularioCambioRol'
@@ -71,7 +79,7 @@ export function UsuariosPage() {
       <BarraDelPanel />
       <main className="mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-slate-900">Usuarios</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Usuarios</h1>
           <button type="button" onClick={() => setDialogo({ tipo: 'alta' })} className={CLASES_BOTON_PRIMARIO}>
             Nuevo usuario
           </button>
@@ -94,14 +102,15 @@ export function UsuariosPage() {
         )}
 
         {usuarios.data !== undefined && (
+          <div className={CLASES_CONTENEDOR_DE_TABLA}>
           <table role="table" aria-label="Usuarios del consultorio" className="w-full text-left text-sm md:table">
-            <thead className="hidden border-b border-slate-300 md:table-header-group">
+            <thead className={CLASES_ENCABEZADO_DE_TABLA}>
               <tr role="row">
-                <th role="columnheader" scope="col" className="px-3 py-2">Email</th>
-                <th role="columnheader" scope="col" className="px-3 py-2">Rol</th>
-                <th role="columnheader" scope="col" className="px-3 py-2">Profesional</th>
-                <th role="columnheader" scope="col" className="px-3 py-2">Estado</th>
-                <th role="columnheader" scope="col" className="px-3 py-2">Acciones</th>
+                <th role="columnheader" scope="col" className={CLASES_CELDA_DE_ENCABEZADO}>Email</th>
+                <th role="columnheader" scope="col" className={CLASES_CELDA_DE_ENCABEZADO}>Rol</th>
+                <th role="columnheader" scope="col" className={CLASES_CELDA_DE_ENCABEZADO}>Profesional</th>
+                <th role="columnheader" scope="col" className={CLASES_CELDA_DE_ENCABEZADO}>Estado</th>
+                <th role="columnheader" scope="col" className={CLASES_CELDA_DE_ENCABEZADO}>Acciones</th>
               </tr>
             </thead>
             <tbody className="flex flex-col gap-3 md:table-row-group">
@@ -111,7 +120,7 @@ export function UsuariosPage() {
                   <tr
                     role="row"
                     key={usuario.id}
-                    className="flex flex-col rounded-lg border border-slate-300 p-3 md:table-row md:rounded-none md:border-0 md:border-b md:p-0"
+                    className={CLASES_FILA_DE_TABLA}
                   >
                     <Celda etiqueta="Email">
                       <span className="break-all text-slate-900">{usuario.email}</span>
@@ -170,6 +179,7 @@ export function UsuariosPage() {
               })}
             </tbody>
           </table>
+          </div>
         )}
       </main>
 

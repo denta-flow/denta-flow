@@ -30,7 +30,7 @@ export function TarjetaDeTurno({ turno, compacta = false }: TarjetaDeTurnoProps)
   return (
     <li
       data-estado={turno.estado}
-      className={`flex flex-col gap-1.5 rounded-lg border border-borde border-l-4 bg-white p-3 shadow-sm ${BORDE_DE_ESTADO[turno.estado]} ${cancelado ? 'opacity-80' : ''}`}
+      className={`flex flex-col gap-1.5 rounded-lg border border-borde border-l-4 bg-tarjeta p-3 shadow-sm ${BORDE_DE_ESTADO[turno.estado]} ${cancelado ? 'opacity-80' : ''}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-base font-bold tabular-nums text-texto">

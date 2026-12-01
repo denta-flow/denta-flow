@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
+import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { useSesion } from '../auth/contextoSesion'
 import { ManualAdministrador } from './ManualAdministrador'
 import { ManualPaciente } from './ManualPaciente'
@@ -21,10 +23,11 @@ export function ManualPage() {
   const { usuario } = useSesion()
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <header className="border-b border-slate-300">
+    <div className="min-h-screen bg-tarjeta text-slate-900">
+      <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/85 backdrop-blur">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <span className="font-bold text-marca-700">DentaFlow</span>
+          <LogoDentaFlow claseIsotipo="h-9 w-9" />
+          <div className="flex items-center gap-3">
           {usuario === null ? (
             <Link to="/" className={CLASES_ENLACE}>
               Volver al inicio
@@ -34,6 +37,8 @@ export function ManualPage() {
               Volver al panel
             </Link>
           )}
+          <ThemeToggle />
+          </div>
         </div>
       </header>
       <main className="mx-auto w-full max-w-4xl px-4 py-8">
@@ -44,7 +49,7 @@ export function ManualPage() {
           son ficticios.
         </p>
 
-        <nav id="indice" aria-label="Índice del manual" className="mt-6 scroll-mt-4 rounded-lg bg-slate-50 p-4">
+        <nav id="indice" aria-label="Índice del manual" className="mt-6 scroll-mt-4 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
           <p className="font-semibold text-slate-900">¿Quién sos?</p>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {ACTORES.map((actor) => (

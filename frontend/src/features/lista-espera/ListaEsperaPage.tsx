@@ -104,14 +104,14 @@ export function ListaEsperaPage() {
       <BarraDelPanel />
       <main className="mx-auto flex max-w-5xl flex-col gap-6 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-slate-900">Lista de espera</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Lista de espera</h1>
           <label className="flex items-center gap-2 text-sm text-slate-800">
             <span>Estado</span>
             <select
               aria-label="Filtrar por estado"
               value={filtroEstado}
               onChange={(e) => setFiltroEstado(e.target.value as EstadoListaEspera | '')}
-              className="rounded-md border border-slate-300 bg-white px-3 py-1.5"
+              className="rounded-md border border-borde bg-tarjeta px-3 py-1.5"
             >
               <option value="">Todos</option>
               <option value="activa">Activas</option>
@@ -122,7 +122,7 @@ export function ListaEsperaPage() {
           </label>
         </div>
 
-        <section className="rounded-lg border border-slate-200 bg-white p-4">
+        <section className="rounded-lg border border-slate-200 bg-tarjeta p-4">
           <h2 className="text-lg font-semibold text-slate-900">Agregar paciente a la lista</h2>
           <div className="mt-3 flex flex-wrap items-end gap-3">
             <label className="flex flex-col gap-1 text-sm">
@@ -132,7 +132,7 @@ export function ListaEsperaPage() {
                 value={dni}
                 onChange={(e) => setDni(e.target.value)}
                 placeholder="Ej. 30123456"
-                className="rounded-md border border-slate-300 px-3 py-1.5"
+                className="rounded-md border border-borde px-3 py-1.5"
               />
             </label>
             <button
@@ -161,7 +161,7 @@ export function ListaEsperaPage() {
                 aria-label="Prestación"
                 value={prestacionId}
                 onChange={(e) => setPrestacionId(e.target.value)}
-                className="rounded-md border border-slate-300 bg-white px-3 py-1.5"
+                className="rounded-md border border-borde bg-tarjeta px-3 py-1.5"
               >
                 <option value="">Elegí una prestación</option>
                 {(prestaciones.data ?? [])
@@ -180,7 +180,7 @@ export function ListaEsperaPage() {
                 aria-label="Profesional"
                 value={profesionalId}
                 onChange={(e) => setProfesionalId(e.target.value)}
-                className="rounded-md border border-slate-300 bg-white px-3 py-1.5"
+                className="rounded-md border border-borde bg-tarjeta px-3 py-1.5"
               >
                 <option value="">Cualquier profesional</option>
                 {(profesionales.data ?? [])
@@ -200,7 +200,7 @@ export function ListaEsperaPage() {
                   type="date"
                   value={fechaDesde}
                   onChange={(e) => setFechaDesde(e.target.value)}
-                  className="rounded-md border border-slate-300 px-2 py-1.5"
+                  className="rounded-md border border-borde px-2 py-1.5"
                 />
               </label>
               <label className="flex flex-col gap-1 text-sm">
@@ -209,7 +209,7 @@ export function ListaEsperaPage() {
                   type="date"
                   value={fechaHasta}
                   onChange={(e) => setFechaHasta(e.target.value)}
-                  className="rounded-md border border-slate-300 px-2 py-1.5"
+                  className="rounded-md border border-borde px-2 py-1.5"
                 />
               </label>
             </div>
@@ -220,7 +220,7 @@ export function ListaEsperaPage() {
                 type="time"
                 value={horaDesde}
                 onChange={(e) => setHoraDesde(e.target.value)}
-                className="rounded-md border border-slate-300 px-2 py-1.5"
+                className="rounded-md border border-borde px-2 py-1.5"
               />
             </label>
 
@@ -230,7 +230,7 @@ export function ListaEsperaPage() {
                 type="time"
                 value={horaHasta}
                 onChange={(e) => setHoraHasta(e.target.value)}
-                className="rounded-md border border-slate-300 px-2 py-1.5"
+                className="rounded-md border border-borde px-2 py-1.5"
               />
             </label>
 
@@ -252,7 +252,7 @@ export function ListaEsperaPage() {
           )}
         </section>
 
-        <section className="rounded-lg border border-slate-200 bg-white p-4">
+        <section className="rounded-lg border border-slate-200 bg-tarjeta p-4">
           {consulta.isLoading && <p className="text-slate-700">Cargando lista de espera...</p>}
           {consulta.isError && (
             <p role="alert" className="text-rose-700">

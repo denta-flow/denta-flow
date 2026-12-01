@@ -47,7 +47,7 @@ export function PasoConfirmacion({ reserva }: { reserva: ReservaConfirmada }) {
           href={enlaceWhatsapp(null, textoDelComprobante(reserva))}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-whatsapp px-4 py-2 font-semibold text-white hover:bg-whatsapp-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
         >
           Guardar en WhatsApp
         </a>

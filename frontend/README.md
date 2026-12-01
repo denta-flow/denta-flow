@@ -17,8 +17,9 @@ npm run build
 
 ## Identidad visual (C-25)
 
-- Colores como tokens de Tailwind en `src/index.css` (`@theme`): escala `marca-*` (primario `marca-700` = `#0F766E`, hover `marca-800` = `#115E59`) y tokens `superficie`, `superficie-marca`, `borde` y `texto`. No usar la paleta `sky-*` (lo verifica `src/components/marca/paleta.test.ts`).
-- Isotipo en `src/components/marca/Isotipo.tsx` y `public/favicon.svg` (mismo dibujo: si cambia uno, cambiar el otro).
+- Colores como tokens de Tailwind en `src/index.css` (`@theme`). Usar los tokens semánticos (`superficie`, `tarjeta`, `tarjeta-suave`, `borde`, `texto`, `texto-suave`, `acento`, `acento-fuerte`, `foco`), que cambian solos con el tema. Botones primarios: `bg-marca-700` con `hover:bg-marca-800`. No usar `sky-*` ni `bg-white` fijo (lo verifica `src/components/marca/paleta.test.ts`).
+- **Modo claro y oscuro**: la clase `.dark` en `<html>` la pone el script de `index.html` antes de pintar y después `ThemeToggle` (`src/components/marca/ThemeToggle.tsx`, lógica en `src/lib/tema.ts`, clave `dentaflow-tema` en `localStorage`). En `.dark` se redefinen los tokens y las escalas `slate`, `marca-50…200` y los tonos 50/800/900 de los colores de estado, así cada pantalla cambia sin clases `dark:` propias. Los tonos 600/700 no cambian porque son fondos de botones con texto blanco.
+- Isotipo oficial (molar de cintas, vectorizado de `public/logo-dentaflow.png`) en `src/components/marca/LogoDentaFlow.tsx`, con las cintas y los colores en `isotipo.ts`, y en `public/favicon.svg`. Un test verifica que los dos tengan el mismo dibujo.
 - Colores por estado de turno en `src/features/agenda/coloresDeEstado.ts`.
 
 ### Variables opcionales de la portada

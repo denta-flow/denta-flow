@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 /*
- * Identidad visual de DentaFlow (C-25). Escala `marca-*` en el teal clínico: 700 (#0F766E) es el primario y 800
- * (#115E59) su hover; ambos superan 4.5:1 sobre blanco y con texto blanco encima. 600 (#0D9488, turquesa) solo se usa
- * en el isotipo y en adornos, nunca como color de texto.
+ * Tema de DentaFlow (C-25). Hay modo claro y modo oscuro: la clase `.dark` en <html> la pone el script de index.html
+ * antes de pintar (sin parpadeo) y después `ThemeToggle` (`src/lib/tema.ts`, clave `dentaflow-tema`).
  */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  /* Escala de marca (teal clínico). 700 (#0F766E) es el fondo de los botones primarios, con texto blanco (5.5:1). */
   --color-marca-50: #f0fdfa;
   --color-marca-100: #ccfbf1;
   --color-marca-200: #99f6e4;
@@ -18,20 +20,109 @@
   --color-marca-900: #134e4a;
   --color-marca-950: #042f2e;
 
-  /* Tokens semánticos: superficies claras, bordes sutiles y texto pizarra. */
-  --color-superficie: #f8fafc;
+  /* Colores fijos del isotipo y de la barra lateral (iguales en los dos modos). */
+  --color-medianoche: #0b132b;
+  --color-medianoche-800: #111c35;
+  --color-medianoche-700: #16223e;
+  --color-medianoche-linea: #1e2e52;
+  --color-turquesa: #2dd4bf;
+  --color-agua: #34d399;
+  --color-hielo: #f8fafc;
+  --color-niebla: #94a3b8;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-hover: #166534;
+
+  /* Tokens semánticos del modo claro (estilo dashboard): fondo gris hielo, tarjetas blancas, bordes definidos. */
+  --color-superficie: #f1f5f9;
   --color-superficie-marca: #f0fdfa;
+  --color-tarjeta: #ffffff;
+  --color-tarjeta-suave: #f8fafc;
   --color-borde: #e2e8f0;
   --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+  --color-acento: #0f766e;
+  --color-acento-fuerte: #115e59;
+  --color-foco: #0f766e;
 }
 
-/* DentaFlow tiene un solo tema (claro), con contraste AA sobre fondo blanco. */
+/*
+ * Modo oscuro, tomado del logo: fondo azul medianoche, superficies azul pizarra, bordes sutiles, acentos turquesa
+ * luminoso y texto blanco hielo. Además de los tokens semánticos, se reasignan las escalas que usan las pantallas
+ * (slate, marca 50 a 200 y los fondos 50 y textos 800/900 de los estados) para que todo el panel cambie sin tocar
+ * pantalla por pantalla. Los tonos 600 y 700 de los colores semánticos no cambian: son fondos de botones con texto
+ * blanco. Cada texto sobre su fondo supera 4.5:1.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-superficie: #0b132b;
+  --color-superficie-marca: #0f2a3a;
+  --color-tarjeta: #111c35;
+  --color-tarjeta-suave: #16223e;
+  --color-borde: #1e2e52;
+  --color-texto: #f8fafc;
+  --color-texto-suave: #94a3b8;
+  --color-acento: #2dd4bf;
+  --color-acento-fuerte: #5eead4;
+  --color-foco: #2dd4bf;
+
+  --color-slate-50: #16223e;
+  --color-slate-100: #1a2848;
+  --color-slate-200: #1e2e52;
+  --color-slate-300: #26385f;
+  --color-slate-400: #3a4d78;
+  --color-slate-500: #5b6f96;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #a9b6c9;
+  --color-slate-800: #cbd5e1;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+
+  --color-marca-50: #0f2a3a;
+  --color-marca-100: #134e4a;
+  --color-marca-200: #115e59;
+
+  --color-red-50: #3b1219;
+  --color-red-800: #fca5a5;
+  --color-red-900: #fecaca;
+  --color-amber-50: #36270a;
+  --color-amber-900: #fde68a;
+  --color-green-50: #0c2e1d;
+  --color-green-100: #14532d;
+  --color-green-800: #86efac;
+  --color-green-900: #bbf7d0;
+  --color-blue-50: #10224a;
+  --color-blue-900: #bfdbfe;
+  --color-orange-50: #3a1d08;
+  --color-orange-900: #fed7aa;
+  --color-violet-50: #2a1a4a;
+  --color-violet-900: #ddd6fe;
+  --color-emerald-50: #0b2e24;
+  --color-emerald-800: #6ee7b7;
+  --color-emerald-900: #a7f3d0;
+  --color-rose-50: #3a1220;
+  --color-rose-300: #7f1d3a;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+}
+
+/* El anillo de foco deja un hueco del color del fondo, no blanco. */
+.dark * {
+  --tw-ring-offset-color: var(--color-superficie);
+}
+
 :root {
-  color-scheme: only light;
+  color-scheme: light;
 }
 
 body {
-  @apply bg-superficie text-texto antialiased;
+  @apply bg-superficie text-texto antialiased transition-colors;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }
 
 /*
@@ -44,7 +135,7 @@ body {
   }
 }
 
-/* El comprobante de la reserva se imprime sin la barra de progreso ni los botones. */
+/* El comprobante de la reserva se imprime sin la barra de progreso ni los botones, y siempre en claro. */
 @media print {
   [data-no-imprimir] {
     display: none !important;

@@ -68,7 +68,7 @@ export function AusentismoPage() {
       <BarraDelPanel />
       <main className="mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">
             {esProfesional ? 'Mi ausentismo' : 'Panel de ausentismo'}
           </h1>
           <p className="text-sm text-slate-700">
@@ -77,7 +77,7 @@ export function AusentismoPage() {
           </p>
         </div>
 
-        <section aria-label="Filtros de ausentismo" className="flex flex-col gap-4 rounded-lg border border-slate-300 bg-white p-4">
+        <section aria-label="Filtros de ausentismo" className="flex flex-col gap-4 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
           <div className="flex flex-wrap gap-2">
             {ATAJOS_DE_PERIODO.map((atajo) => {
               const rango = rangoUltimosDias(hoy, atajo.dias)
@@ -90,8 +90,8 @@ export function AusentismoPage() {
                   onClick={() => actualizar(rango)}
                   className={
                     activo
-                      ? 'rounded-md bg-marca-700 px-3 py-1.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700'
-                      : 'rounded-md border border-slate-400 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700'
+                      ? 'rounded-md bg-marca-700 px-3 py-1.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
+                      : 'rounded-md border border-slate-400 bg-tarjeta px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
                   }
                 >
                   {atajo.etiqueta}
@@ -216,7 +216,7 @@ function ContenidoAusentismo({ reporte, error, esProfesional, alReintentar }: Co
 
   if (reporte.general.totalEvaluados === 0) {
     return (
-      <section className="flex flex-col items-start gap-3 rounded-lg border border-slate-300 bg-slate-50 p-6">
+      <section className="flex flex-col items-start gap-3 rounded-lg border border-borde bg-slate-50 p-6">
         <h2 className="text-lg font-semibold text-slate-900">Sin turnos evaluados en el período</h2>
         <p className="text-sm text-slate-700">
           No hay turnos con asistencia registrada en este período. Registrá asistencia desde la agenda para ver las
@@ -256,7 +256,7 @@ function ContenidoAusentismo({ reporte, error, esProfesional, alReintentar }: Co
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="flex flex-col gap-4 rounded-lg border border-slate-300 bg-white p-4">
+        <section className="flex flex-col gap-4 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-slate-900">Por franja horaria</h2>
           <div className="flex flex-col gap-4">
             {reporte.porFranja.map((franja) => (
@@ -273,7 +273,7 @@ function ContenidoAusentismo({ reporte, error, esProfesional, alReintentar }: Co
           </div>
         </section>
 
-        <section className="flex flex-col gap-4 rounded-lg border border-slate-300 bg-white p-4">
+        <section className="flex flex-col gap-4 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-slate-900">Por día de la semana</h2>
           {reporte.porDiaSemana.length === 0 ? (
             <p className="text-sm text-slate-700">Sin turnos evaluados por día en este período.</p>
@@ -319,8 +319,8 @@ function TarjetaResumen({
     <article
       className={
         destacada
-          ? 'flex flex-col gap-1 rounded-lg border border-marca-700 bg-marca-50 p-4'
-          : 'flex flex-col gap-1 rounded-lg border border-slate-300 bg-white p-4'
+          ? 'flex flex-col gap-1 rounded-lg border border-acento bg-marca-50 p-4'
+          : 'flex flex-col gap-1 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm'
       }
     >
       <p className="text-sm font-medium text-slate-700">{titulo}</p>
@@ -332,11 +332,11 @@ function TarjetaResumen({
 
 function TablaProfesionales({ filas }: { filas: AusentismoPorProfesional[] }) {
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-slate-300 bg-white p-4">
+    <section className="flex flex-col gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
       <h2 className="text-lg font-semibold text-slate-900">Por profesional</h2>
       <div className="overflow-x-auto">
         <table aria-label="Ausentismo por profesional" className="w-full border-collapse text-left text-sm">
-          <thead className="hidden border-b border-slate-300 text-slate-700 md:table-header-group">
+          <thead className="hidden border-b border-borde text-slate-700 md:table-header-group">
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">Profesional</th>
               <th scope="col" className="px-3 py-2 font-semibold">Evaluados</th>
@@ -380,7 +380,7 @@ function TablaPacientesReiterados({
   minimoAusencias: number
 }) {
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-slate-300 bg-white p-4">
+    <section className="flex flex-col gap-3 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
       <div className="flex flex-col gap-0.5">
         <h2 className="text-lg font-semibold text-slate-900">Pacientes con ausencias reiteradas</h2>
         <p className="text-xs text-slate-700">
@@ -395,7 +395,7 @@ function TablaPacientesReiterados({
       ) : (
         <div className="overflow-x-auto">
           <table aria-label="Pacientes con ausencias reiteradas" className="w-full border-collapse text-left text-sm">
-            <thead className="hidden border-b border-slate-300 text-slate-700 md:table-header-group">
+            <thead className="hidden border-b border-borde text-slate-700 md:table-header-group">
               <tr>
                 <th scope="col" className="px-3 py-2 font-semibold">Paciente</th>
                 <th scope="col" className="px-3 py-2 font-semibold">Sin aviso</th>

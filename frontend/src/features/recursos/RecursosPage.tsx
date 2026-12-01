@@ -9,9 +9,9 @@ const PESTANAS = [
 
 function clasesDePestana({ isActive }: { isActive: boolean }): string {
   const base =
-    '-mb-px border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700'
+    '-mb-px border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
   return isActive
-    ? `${base} border-marca-700 font-semibold text-marca-700`
+    ? `${base} border-acento font-semibold text-acento`
     : `${base} border-transparent text-slate-700 hover:border-slate-400 hover:text-slate-900`
 }
 
@@ -25,8 +25,8 @@ export function RecursosPage() {
     <>
       <BarraDelPanel />
       <main className="mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6">
-        <h1 className="text-2xl font-bold text-slate-900">Recursos</h1>
-        <nav aria-label="Tipos de recurso" className="flex flex-wrap gap-1 border-b border-slate-300">
+        <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Recursos</h1>
+        <nav aria-label="Tipos de recurso" className="flex flex-wrap gap-1 border-b border-borde">
           {PESTANAS.map((pestana) => (
             <NavLink key={pestana.ruta} to={pestana.ruta} className={clasesDePestana}>
               {pestana.nombre}

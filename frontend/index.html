@@ -4,8 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Solo hay tema claro: evita que el navegador oscurezca la página y deje texto oscuro sobre fondo oscuro. -->
-    <meta name="color-scheme" content="only light" />
+    <!-- C-25: modo claro y oscuro. Este script aplica el tema guardado (o el del sistema) antes de pintar, sin parpadeo. -->
+    <!-- Repite resolverTemaInicial de src/lib/tema.ts: si cambia la regla, cambiarla en los dos lugares. -->
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var guardado = localStorage.getItem('dentaflow-tema')
+          var sistemaOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (guardado === 'oscuro' || (guardado !== 'claro' && sistemaOscuro)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {}
+      })()
+    </script>
     <title>DentaFlow</title>
   </head>
   <body>

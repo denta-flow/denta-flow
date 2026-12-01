@@ -15,4 +15,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  // C-25: el tema vive en <html> y en localStorage, fuera del árbol que limpia `cleanup`.
+  document.documentElement.classList.remove('dark')
+  localStorage.clear()
 })

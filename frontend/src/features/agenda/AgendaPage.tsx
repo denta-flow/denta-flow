@@ -41,7 +41,7 @@ export function AgendaPage() {
       <BarraDelPanel />
       <main className="mx-auto flex max-w-7xl flex-col gap-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-slate-900">{esProfesional ? 'Mi agenda' : 'Agenda'}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">{esProfesional ? 'Mi agenda' : 'Agenda'}</h1>
           {!esProfesional && (
             <Link to="/panel/agenda/nuevo-turno" className={CLASES_BOTON_PRIMARIO}>
               Nuevo turno

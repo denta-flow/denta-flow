@@ -2,7 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import { Logo } from '../../components/marca/Isotipo'
+import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
+import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { esquemaDatosReserva, type DatosReserva, type DatosReservaEnFormulario } from './esquemasReserva'
 import { horaDe } from './fechasDelConsultorio'
 import { PasoConfirmacion } from './PasoConfirmacion'
@@ -105,21 +106,24 @@ export function ReservaPage() {
 
   return (
     <div className="min-h-screen bg-superficie">
-      <header data-no-imprimir className="border-b border-borde bg-white">
+      <header data-no-imprimir className="sticky top-0 z-30 border-b border-borde bg-tarjeta/85 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link
             to="/"
-            className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"
+            className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
           >
-            <Logo />
+            <LogoDentaFlow />
           </Link>
-          <span className="text-sm font-medium text-slate-700">Reserva online</span>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm font-medium text-texto-suave sm:inline">Reserva online</span>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
     <main className="mx-auto flex w-full max-w-xl flex-col gap-5 p-4 sm:p-6">
-      <h1 className="text-2xl font-bold text-texto">Reservá tu turno</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-texto">Reservá tu turno</h1>
       <ProgresoDeReserva paso={paso} />
-      <div className="rounded-xl border border-borde bg-white p-4 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-borde bg-tarjeta p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.25)] sm:p-7 dark:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)]">
       {paso === 'prestacion' && (
         <PasoPrestacion
           elegida={prestacion}

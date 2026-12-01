@@ -20,33 +20,42 @@ export function ProgresoDeReserva({ paso }: { paso: PasoDeReserva }) {
   const actual = INDICE[paso]
 
   return (
-    <ol aria-label="Progreso de la reserva" data-no-imprimir className="grid grid-cols-3 gap-2">
+    <ol
+      aria-label="Progreso de la reserva"
+      data-no-imprimir
+      className="grid grid-cols-3 gap-2 rounded-2xl border border-borde bg-tarjeta p-3 shadow-sm"
+    >
       {PASOS_VISUALES.map((nombre, i) => {
         const completado = i < actual
         const esActual = i === actual
         return (
-          <li key={nombre} aria-current={esActual ? 'step' : undefined} className="flex flex-col gap-1.5">
-            <span
-              aria-hidden="true"
-              className={`h-1.5 rounded-full ${completado || esActual ? 'bg-marca-700' : 'bg-slate-200'}`}
-            />
-            <span className="flex items-center gap-1.5 text-xs font-medium sm:text-sm">
+          <li key={nombre} aria-current={esActual ? 'step' : undefined} className="flex flex-col gap-2">
+            <span className="flex items-center gap-2 text-xs font-medium sm:text-sm">
               <span
                 aria-hidden="true"
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-bold ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                   completado
                     ? 'bg-marca-700 text-white'
                     : esActual
-                      ? 'border-2 border-marca-700 text-marca-700'
-                      : 'border border-slate-400 text-slate-600'
+                      ? 'bg-marca-700 text-white ring-4 ring-turquesa/25 dark:shadow-[0_0_14px_rgba(45,212,191,0.6)]'
+                      : 'border border-slate-400 text-texto-suave'
                 }`}
               >
                 {completado ? '✓' : i + 1}
               </span>
-              <span className={esActual ? 'text-texto' : completado ? 'text-marca-800' : 'text-slate-600'}>
+              <span
+                className={`leading-tight ${esActual ? 'font-semibold text-texto' : completado ? 'text-acento-fuerte' : 'text-texto-suave'}`}
+              >
                 {nombre}
                 {completado && <span className="sr-only"> (completado)</span>}
               </span>
+            </span>
+            <span aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-slate-200">
+              <span
+                className={`block h-full rounded-full bg-linear-to-r from-marca-600 to-turquesa transition-all duration-500 motion-reduce:transition-none ${
+                  completado ? 'w-full' : esActual ? 'w-1/2' : 'w-0'
+                }`}
+              />
             </span>
           </li>
         )

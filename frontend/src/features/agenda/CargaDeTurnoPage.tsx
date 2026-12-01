@@ -207,8 +207,8 @@ export function CargaDeTurnoPage() {
       <BarraDelPanel />
       <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-slate-900">Nuevo turno</h1>
-          <Link to="/panel/agenda" className="font-semibold text-marca-700 underline">
+          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Nuevo turno</h1>
+          <Link to="/panel/agenda" className="font-semibold text-acento underline">
             Ir a la agenda
           </Link>
         </div>
@@ -217,7 +217,7 @@ export function CargaDeTurnoPage() {
           {resultado?.mensaje ?? ''}
         </p>
         {resultado !== null && (
-          <Link to={`/panel/agenda?fecha=${resultado.fecha}`} className="font-semibold text-marca-700 underline">
+          <Link to={`/panel/agenda?fecha=${resultado.fecha}`} className="font-semibold text-acento underline">
             Volver a la agenda
           </Link>
         )}

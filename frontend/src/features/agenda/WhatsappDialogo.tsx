@@ -36,7 +36,7 @@ export function WhatsappDialogo({ turno, alCerrar }: WhatsappDialogoProps) {
         <div className="flex flex-col gap-3">
           <figure className="flex flex-col gap-1">
             <figcaption className="text-sm font-medium text-slate-900">Mensaje</figcaption>
-            <p className="rounded-md border border-slate-300 bg-slate-50 p-3 text-sm break-words whitespace-pre-line text-slate-900">
+            <p className="rounded-md border border-borde bg-slate-50 p-3 text-sm break-words whitespace-pre-line text-slate-900">
               {consulta.data.mensaje}
             </p>
           </figure>

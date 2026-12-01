@@ -45,7 +45,7 @@ export function AceptarOfertaPage() {
       )}
 
       {consulta.data && (
-        <section className="mt-4 flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-5">
+        <section className="mt-4 flex flex-col gap-4 rounded-lg border border-slate-200 bg-tarjeta p-5">
           <div>
             <p className="text-sm text-slate-600">Prestación</p>
             <p className="font-semibold text-slate-900">{consulta.data.prestacionNombre}</p>

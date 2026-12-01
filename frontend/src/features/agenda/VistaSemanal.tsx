@@ -29,7 +29,7 @@ export function VistaSemanal({ fecha, hoy, turnos }: VistaSemanalProps) {
           <section
             key={dia}
             aria-labelledby={idTitulo}
-            className={`flex min-w-0 flex-col gap-2 rounded-lg border p-2 ${esHoy ? 'border-marca-700 bg-marca-50' : 'border-borde bg-white'}`}
+            className={`flex min-w-0 flex-col gap-2 rounded-lg border p-2 ${esHoy ? 'border-acento bg-marca-50' : 'border-borde bg-tarjeta'}`}
           >
             <h3
               id={idTitulo}
