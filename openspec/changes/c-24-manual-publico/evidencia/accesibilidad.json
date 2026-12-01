@@ -1,0 +1,480 @@
+{
+  "fecha": "2026-12-01T00:01:36.811Z",
+  "base": "http://localhost:5199",
+  "vistas": {
+    "390x844": {
+      "sinScrollHorizontal": true,
+      "anchoVentana": 390,
+      "anchoDocumento": 390,
+      "imagenes": [
+        {
+          "src": "/manual/reserva-prestacion.webp",
+          "alt": "Pantalla \"Reservá tu turno\" en un celular: primer paso, con la lista de prestaciones del consultorio y su duración.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/reserva-datos.webp",
+          "alt": "Paso \"Tus datos\" de la reserva en un celular: campos de nombre, apellido, DNI, teléfono y email, y la casilla del aviso de privacidad.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/turno-confirmar.webp",
+          "alt": "Pantalla \"Confirmá tu turno\" en un celular: resumen del turno con fecha, hora, prestación y profesional, y el botón \"Confirmar mi turno\".",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/turno-reprogramar.webp",
+          "alt": "Pantalla \"Reprogramá tu turno\" en un celular: el turno actual arriba y la elección de un nuevo día y horario.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/agenda-dia.webp",
+          "alt": "Agenda del panel en vista Día: turnos ficticios con su estado, un sobreturno, la alerta \"Sin confirmar: se reenvió el aviso\" y los botones de asistencia y WhatsApp.",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/agenda-semana.webp",
+          "alt": "Agenda del panel en vista Semana: una columna por día con los turnos ficticios y los filtros por profesional, sillón y estado.",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/carga-turno.webp",
+          "alt": "Formulario \"Nuevo turno\": búsqueda del paciente por DNI, elección de prestación, profesional, sillón, fecha y hora, y los botones \"Cargar turno\" y \"Cargar sobreturno\".",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/whatsapp-dialogo.webp",
+          "alt": "Ventana de WhatsApp de un turno: vista previa del mensaje de recordatorio prellenado y el botón \"Abrir WhatsApp\".",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/lista-espera.webp",
+          "alt": "Pantalla \"Lista de espera\": formulario para agregar un paciente y la lista con los estados Activa, Ofrecida, Atendida y Vencida.",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/ausentismo.webp",
+          "alt": "Panel de ausentismo: filtros de período y profesional, la tasa general con los turnos evaluados y las tasas por franja horaria y por día de la semana, con barras y porcentajes.",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/mi-agenda.webp",
+          "alt": "Vista \"Mi agenda\" de un profesional en un celular: solo sus turnos del día con los botones de asistencia.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/recursos-prestaciones.webp",
+          "alt": "Sección Recursos, pestaña Prestaciones: tabla con el nombre, la duración en minutos y el estado de cada prestación, y el botón \"Nueva prestación\".",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/usuarios.webp",
+          "alt": "Pantalla \"Usuarios\": tabla de usuarios ficticios con su email, rol y estado, y las acciones Cambiar rol, Desactivar y Blanquear contraseña.",
+          "cargada": true,
+          "anchoMostrado": 358
+        },
+        {
+          "src": "/manual/historial-turno.webp",
+          "alt": "Ventana \"Historial de cambios\" de un turno: creación, reprogramación, confirmación y registro de asistencia, cada uno con la fecha y hora, quién lo hizo y el valor anterior y nuevo.",
+          "cargada": true,
+          "anchoMostrado": 358
+        }
+      ],
+      "encabezados": [
+        "H1 DentaFlow — Manual de Uso",
+        "H2 Paciente",
+        "H3 Reservar un turno online",
+        "H3 Confirmar tu turno desde el recordatorio",
+        "H3 Cancelar o reprogramar tu turno",
+        "H3 Lista de espera",
+        "H3 Tus datos personales (Ley 25.326)",
+        "H2 Recepción",
+        "H3 Ingresar al panel",
+        "H3 Consultar la agenda",
+        "H3 Cargar un turno",
+        "H3 Cargar un sobreturno",
+        "H3 Registrar la asistencia",
+        "H3 Recordar un turno por WhatsApp",
+        "H3 Gestionar la lista de espera",
+        "H3 Consultar el ausentismo",
+        "H2 Profesional",
+        "H3 Consultar Mi agenda del día",
+        "H3 Registrar la asistencia de tus pacientes",
+        "H3 Consultar Mi ausentismo",
+        "H2 Administrador",
+        "H3 Administrar profesionales, sillones y prestaciones",
+        "H3 Horarios de atención y bloqueos",
+        "H3 Usuarios y roles",
+        "H3 Auditoría e historial de cada turno",
+        "H3 Parámetros del consultorio"
+      ],
+      "teclado": {
+        "paradas": 9,
+        "todasConFocoVisible": true,
+        "detalle": [
+          {
+            "texto": "Volver al inicio",
+            "destino": "/",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Paciente",
+            "destino": "#paciente",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Recepción",
+            "destino": "#recepcion",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Profesional",
+            "destino": "#profesional",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Administrador",
+            "destino": "#administrador",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          }
+        ]
+      },
+      "saltosConEnter": {
+        "paciente": {
+          "hash": "#paciente",
+          "seccionArriba": 16,
+          "visible": true
+        },
+        "recepcion": {
+          "hash": "#recepcion",
+          "seccionArriba": 16,
+          "visible": true
+        },
+        "profesional": {
+          "hash": "#profesional",
+          "seccionArriba": 16,
+          "visible": true
+        },
+        "administrador": {
+          "hash": "#administrador",
+          "seccionArriba": 16,
+          "visible": true
+        }
+      },
+      "shiftTabDesdeAdministrador": "Volver al índice",
+      "axe": {
+        "version": "4.10.2",
+        "violaciones": [],
+        "aprobadas": [
+          "aria-allowed-attr",
+          "aria-conditional-attr",
+          "aria-hidden-body",
+          "aria-prohibited-attr",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "bypass",
+          "color-contrast",
+          "document-title",
+          "duplicate-id-aria",
+          "html-has-lang",
+          "html-lang-valid",
+          "image-alt",
+          "link-in-text-block",
+          "link-name",
+          "list",
+          "listitem",
+          "meta-viewport",
+          "nested-interactive"
+        ],
+        "incompletas": []
+      }
+    },
+    "1440x900": {
+      "sinScrollHorizontal": true,
+      "anchoVentana": 1440,
+      "anchoDocumento": 1440,
+      "imagenes": [
+        {
+          "src": "/manual/reserva-prestacion.webp",
+          "alt": "Pantalla \"Reservá tu turno\" en un celular: primer paso, con la lista de prestaciones del consultorio y su duración.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/reserva-datos.webp",
+          "alt": "Paso \"Tus datos\" de la reserva en un celular: campos de nombre, apellido, DNI, teléfono y email, y la casilla del aviso de privacidad.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/turno-confirmar.webp",
+          "alt": "Pantalla \"Confirmá tu turno\" en un celular: resumen del turno con fecha, hora, prestación y profesional, y el botón \"Confirmar mi turno\".",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/turno-reprogramar.webp",
+          "alt": "Pantalla \"Reprogramá tu turno\" en un celular: el turno actual arriba y la elección de un nuevo día y horario.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/agenda-dia.webp",
+          "alt": "Agenda del panel en vista Día: turnos ficticios con su estado, un sobreturno, la alerta \"Sin confirmar: se reenvió el aviso\" y los botones de asistencia y WhatsApp.",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/agenda-semana.webp",
+          "alt": "Agenda del panel en vista Semana: una columna por día con los turnos ficticios y los filtros por profesional, sillón y estado.",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/carga-turno.webp",
+          "alt": "Formulario \"Nuevo turno\": búsqueda del paciente por DNI, elección de prestación, profesional, sillón, fecha y hora, y los botones \"Cargar turno\" y \"Cargar sobreturno\".",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/whatsapp-dialogo.webp",
+          "alt": "Ventana de WhatsApp de un turno: vista previa del mensaje de recordatorio prellenado y el botón \"Abrir WhatsApp\".",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/lista-espera.webp",
+          "alt": "Pantalla \"Lista de espera\": formulario para agregar un paciente y la lista con los estados Activa, Ofrecida, Atendida y Vencida.",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/ausentismo.webp",
+          "alt": "Panel de ausentismo: filtros de período y profesional, la tasa general con los turnos evaluados y las tasas por franja horaria y por día de la semana, con barras y porcentajes.",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/mi-agenda.webp",
+          "alt": "Vista \"Mi agenda\" de un profesional en un celular: solo sus turnos del día con los botones de asistencia.",
+          "cargada": true,
+          "anchoMostrado": 320
+        },
+        {
+          "src": "/manual/recursos-prestaciones.webp",
+          "alt": "Sección Recursos, pestaña Prestaciones: tabla con el nombre, la duración en minutos y el estado de cada prestación, y el botón \"Nueva prestación\".",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/usuarios.webp",
+          "alt": "Pantalla \"Usuarios\": tabla de usuarios ficticios con su email, rol y estado, y las acciones Cambiar rol, Desactivar y Blanquear contraseña.",
+          "cargada": true,
+          "anchoMostrado": 864
+        },
+        {
+          "src": "/manual/historial-turno.webp",
+          "alt": "Ventana \"Historial de cambios\" de un turno: creación, reprogramación, confirmación y registro de asistencia, cada uno con la fecha y hora, quién lo hizo y el valor anterior y nuevo.",
+          "cargada": true,
+          "anchoMostrado": 864
+        }
+      ],
+      "encabezados": [
+        "H1 DentaFlow — Manual de Uso",
+        "H2 Paciente",
+        "H3 Reservar un turno online",
+        "H3 Confirmar tu turno desde el recordatorio",
+        "H3 Cancelar o reprogramar tu turno",
+        "H3 Lista de espera",
+        "H3 Tus datos personales (Ley 25.326)",
+        "H2 Recepción",
+        "H3 Ingresar al panel",
+        "H3 Consultar la agenda",
+        "H3 Cargar un turno",
+        "H3 Cargar un sobreturno",
+        "H3 Registrar la asistencia",
+        "H3 Recordar un turno por WhatsApp",
+        "H3 Gestionar la lista de espera",
+        "H3 Consultar el ausentismo",
+        "H2 Profesional",
+        "H3 Consultar Mi agenda del día",
+        "H3 Registrar la asistencia de tus pacientes",
+        "H3 Consultar Mi ausentismo",
+        "H2 Administrador",
+        "H3 Administrar profesionales, sillones y prestaciones",
+        "H3 Horarios de atención y bloqueos",
+        "H3 Usuarios y roles",
+        "H3 Auditoría e historial de cada turno",
+        "H3 Parámetros del consultorio"
+      ],
+      "teclado": {
+        "paradas": 9,
+        "todasConFocoVisible": true,
+        "detalle": [
+          {
+            "texto": "Volver al inicio",
+            "destino": "/",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Paciente",
+            "destino": "#paciente",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Recepción",
+            "destino": "#recepcion",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Profesional",
+            "destino": "#profesional",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Administrador",
+            "destino": "#administrador",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          },
+          {
+            "texto": "Volver al índice",
+            "destino": "#indice",
+            "focoVisible": true,
+            "focusVisible": true
+          }
+        ]
+      },
+      "saltosConEnter": {
+        "paciente": {
+          "hash": "#paciente",
+          "seccionArriba": 16,
+          "visible": true
+        },
+        "recepcion": {
+          "hash": "#recepcion",
+          "seccionArriba": 16,
+          "visible": true
+        },
+        "profesional": {
+          "hash": "#profesional",
+          "seccionArriba": 16,
+          "visible": true
+        },
+        "administrador": {
+          "hash": "#administrador",
+          "seccionArriba": 16,
+          "visible": true
+        }
+      },
+      "shiftTabDesdeAdministrador": "Volver al índice",
+      "axe": {
+        "version": "4.10.2",
+        "violaciones": [],
+        "aprobadas": [
+          "aria-allowed-attr",
+          "aria-conditional-attr",
+          "aria-hidden-body",
+          "aria-prohibited-attr",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "bypass",
+          "color-contrast",
+          "document-title",
+          "duplicate-id-aria",
+          "html-has-lang",
+          "html-lang-valid",
+          "image-alt",
+          "link-in-text-block",
+          "link-name",
+          "list",
+          "listitem",
+          "meta-viewport",
+          "nested-interactive"
+        ],
+        "incompletas": []
+      }
+    }
+  },
+  "portada": {
+    "sinScrollHorizontal": true,
+    "axe": {
+      "version": "4.10.2",
+      "violaciones": [],
+      "aprobadas": [
+        "aria-hidden-body",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-name",
+        "meta-viewport"
+      ],
+      "incompletas": []
+    }
+  }
+}

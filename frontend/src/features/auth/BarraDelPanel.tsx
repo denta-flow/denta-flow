@@ -22,6 +22,8 @@ const SECCIONES: Seccion[] = [
   { ruta: '/panel/ausentismo', nombre: 'Ausentismo' },
   { ruta: '/panel/recursos', nombre: 'Recursos', conSubrutas: true },
   { ruta: '/panel/usuarios', nombre: 'Usuarios', roles: ['administrador'] },
+  // C-24: el manual es público y vive fuera del panel, pero el personal lo tiene a mano desde el menú.
+  { ruta: '/manual', nombre: 'Manual' },
 ]
 
 function clasesDeEnlace({ isActive }: { isActive: boolean }): string {
