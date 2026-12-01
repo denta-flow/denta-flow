@@ -132,3 +132,80 @@ Cada turno de `/panel/agenda` SHALL mostrar un borde lateral con el color de su 
 
 - **WHEN** la agenda muestra un turno `confirmado`
 - **THEN** la tarjeta tiene el borde del color de "Confirmado" y el badge con el texto "Confirmado"
+
+### Requirement: Estructura fija del panel y encabezados a la vista
+
+En escritorio, el panel interno SHALL ocupar el alto de la pantalla con la barra lateral fija, la cabecera (usuario, rol, selector de tema y cierre de sesión) fija arriba con fondo translúcido desenfocado y el desplazamiento solo en el contenido. El encabezado de acción de cada pantalla (título y botones principales, o la barra de fechas y filtros de la agenda) MUST quedar pegado arriba al desplazarse.
+
+#### Scenario: Agenda larga en escritorio
+
+- **GIVEN** la agenda del día tiene más turnos de los que entran en pantalla
+- **WHEN** el usuario se desplaza hacia abajo
+- **THEN** siguen a la vista la barra lateral, la cabecera, el título "Agenda" con "Nuevo turno" y los filtros
+
+#### Scenario: Panel en el celular
+
+- **WHEN** el usuario se desplaza en una pantalla del panel en el celular
+- **THEN** la barra con el logo, el botón "Menú" y la cabecera queda fija arriba
+
+### Requirement: Cabecera pública fija y progreso de la reserva a la vista
+
+Las cabeceras de `/`, `/reservar` y `/manual` SHALL quedar fijas arriba con fondo translúcido desenfocado. En `/reservar`, la barra de progreso de los tres pasos MUST ir dentro de la cabecera fija, así queda siempre a la vista.
+
+#### Scenario: Paso actual siempre visible
+
+- **WHEN** el paciente se desplaza en `/reservar`
+- **THEN** sigue viendo en qué paso está
+
+### Requirement: Botón para volver arriba
+
+Las pantallas del panel, `/`, `/reservar` y `/manual` SHALL mostrar un botón flotante "Volver arriba" cuando el desplazamiento supera los 300 px, sea el de la página o el del contenido del panel. Al usarlo, MUST volver al principio (sin animación si el usuario pidió reducir el movimiento) y dejar el foco en el título de la pantalla.
+
+#### Scenario: Aparece y vuelve arriba
+
+- **GIVEN** el usuario se desplazó 800 px
+- **WHEN** activa "Volver arriba"
+- **THEN** la pantalla vuelve al principio y el foco queda en el encabezado de nivel 1
+
+### Requirement: Tarjetas y botones primarios de marca
+
+Las tarjetas principales SHALL tener una línea superior de 3 px con el degradé de marca (`#0F766E`, `#14B8A6`, `#38BDF8`) y, las de KPIs y prestaciones, elevación sutil al pasar el cursor. Los botones primarios SHALL usar un degradé de marca con sombra turquesa cuyo texto blanco MUST superar 4.5:1 en todo el ancho.
+
+#### Scenario: Tarjetas con línea de marca
+
+- **WHEN** se ven los KPIs del panel, las prestaciones y el paso a paso de la portada, el formulario de ingreso, la reserva o las secciones de ausentismo
+- **THEN** cada tarjeta muestra la línea de 3 px con el degradé, en modo claro y oscuro
+
+#### Scenario: Contraste del botón con degradé
+
+- **WHEN** se mide el contraste del texto blanco sobre cualquier punto del degradé del botón primario
+- **THEN** es de al menos 4.5:1, porque el degradé va de `#0F766E` a `#0E8278` y no llega a `#14B8A6` (2.5:1)
+
+### Requirement: Filtro rápido de la agenda
+
+La agenda SHALL ofrecer una barra de filtro rápido sobre los turnos ya cargados: búsqueda por texto en paciente, prestación, profesional y sillón (sin distinguir mayúsculas ni tildes) y botones de estado con su cantidad e `aria-pressed`. El filtro MUST NOT cambiar la URL ni volver a consultar la API, y MUST NOT buscar por DNI, porque la agenda no recibe el DNI (Ley 25.326).
+
+#### Scenario: Buscar un paciente en el día
+
+- **GIVEN** la agenda del día muestra 6 turnos
+- **WHEN** recepción escribe "carla"
+- **THEN** ve solo el turno de Carla y el texto "Mostrando 1 de 6 turnos", sin un pedido nuevo a la API
+
+#### Scenario: Sin coincidencias
+
+- **WHEN** la búsqueda no coincide con ningún turno
+- **THEN** la pantalla dice "Ningún turno coincide con la búsqueda" y ofrece "Limpiar la búsqueda"
+
+### Requirement: Buscador de pacientes en la carga manual
+
+La pantalla "Nuevo turno" SHALL ofrecer "Buscar paciente existente", que abre un diálogo con efecto cristal para buscar pacientes por DNI con el mismo endpoint de C-12 (`POST /api/pacientes/busqueda`, el DNI en el cuerpo). Los encontrados mientras el diálogo está abierto MUST poder filtrarse por nombre o DNI y elegirse para completar el formulario. Un DNI no registrado MUST ofrecer cargarlo como paciente nuevo. La API MUST NOT listar pacientes.
+
+#### Scenario: Elegir un paciente encontrado
+
+- **WHEN** recepción busca un DNI registrado y elige "Usar a Ana Ejemplo"
+- **THEN** el diálogo se cierra y el formulario queda con el DNI, nombre, apellido, teléfono y email de Ana
+
+#### Scenario: Paciente nuevo
+
+- **WHEN** el DNI buscado no está registrado y recepción elige "Cargar como paciente nuevo"
+- **THEN** el formulario queda con ese DNI, el resto vacío y el foco en "Nombre"

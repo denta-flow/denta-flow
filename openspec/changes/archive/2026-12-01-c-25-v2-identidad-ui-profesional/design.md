@@ -92,3 +92,37 @@ Los tonos 600 y 700 de rojo, verde, ámbar y esmeralda no se tocan porque son fo
 - Decision: no (project policy), sin cambios.
 - Preview: rendered (2026-12-01): `evidencia/<pantalla>-<claro|oscuro>-<ancho>x<alto>.png` para portada, reserva, ingresar, manual, panel, agenda, recursos, lista de espera, ausentismo y usuarios a 1440×900, y portada, reserva, panel y agenda a 390×844.
 - Visual verify: passed (2026-12-01): capturas revisadas en los dos modos, sin errores de página.
+
+## Revisión 3 (2026-12-01)
+
+### D11. App shell y encabezados sticky
+
+`PanelLayout` (nuevo) envuelve `BarraDelPanel` y el `<main>` de cada pantalla.
+
+- **Escritorio:** `lg:flex lg:h-screen lg:flex-col lg:overflow-hidden`, con la cabecera como ítem fijo y `data-contenedor-scroll` como único contenedor que se desplaza.
+- **Celular:** la barra (logo, "Menú" y cabecera) es `sticky top-0`. Su alto se publica en `--alto-barra-panel` con un `ResizeObserver` para que los encabezados sticky (`CLASES_ENCABEZADO_FIJO`) se apoyen debajo. En escritorio usan `top-0` del contenedor.
+- **Agenda:** el bloque sticky con fechas y filtros es solo desde `lg`, porque en el celular ocuparía media pantalla.
+- **Tests:** `PanelLayout` vive en su propio módulo, así el `vi.mock` de `BarraDelPanel` en los tests de lista de espera sigue funcionando.
+- **"Volver arriba":** escucha `scroll` en fase de captura en `document`, así detecta tanto la ventana como el contenedor del panel. Respeta `prefers-reduced-motion` y deja el foco en el `h1`.
+
+### D12. Tarjeta y botón de marca
+
+`.tarjeta-marca` (en `@layer components`) dibuja la línea de 3 px con un `::before` que hereda el radio, sin `overflow: hidden` para no recortar los anillos de foco. `.tarjeta-marca-elevable` agrega la elevación. No se usa en `<dialog>`, porque su `position: relative` pisaría el `position: fixed` del diálogo modal.
+
+`.boton-marca` aplica el degradé `#0F766E` → `#0E8278`. Ese segundo color es el más claro con el que el texto blanco todavía pasa AA (4.68:1). El turquesa `#14B8A6` queda en la sombra y en el hover.
+
+### D13. Filtro rápido local
+
+`filtrarTurnos` (función pura) normaliza tildes y mayúsculas y exige que cada palabra aparezca en paciente, prestación, profesional o sillón. El estado del filtro vive en la pantalla: no cambia la URL ni la consulta (la vista, la fecha y los filtros de servidor siguen en la URL, C-11 D5). Los botones de estado usan rótulos en plural ("Confirmados") para no chocar con el texto de los badges ("Confirmado").
+
+### D14. Buscador de pacientes con la búsqueda por DNI existente
+
+`BuscadorDePacientesDialogo` reutiliza `useBuscarPacientePorDni` (POST con el DNI en el cuerpo). Junta los encontrados mientras el diálogo está abierto, los filtra por nombre o DNI y, al elegir uno, completa el formulario como "Buscar paciente". Si el DNI no existe, ofrece "Cargar como paciente nuevo". Nada se persiste.
+
+Un listado o una búsqueda por nombre en el servidor necesitaría un endpoint nuevo con datos personales; queda como propuesta para otro change.
+
+### UI Mockups (revisión 3)
+
+- Decision: no (project policy), sin cambios.
+- Preview: rendered (2026-12-01). Se rehicieron las capturas de los dos modos y se sumaron `agenda-desplazada-*`, `agenda-filtro-rapido-*`, `buscador-pacientes-*` y `reserva-desplazada-*`.
+- Visual verify: passed (2026-12-01), sin errores de página.

@@ -51,3 +51,14 @@
 - [x] 6.8 Lint, 444/444 tests, build, `openspec validate --all --strict` y capturas en los dos modos
 
 - Evidencia de la revisión 2: `evidencia/verificacion-final.txt` (actualizado) y las capturas `*-claro-*` y `*-oscuro-*`. Las capturas de la versión 1 se reemplazaron. Todas usan API simulada con datos ficticios (Ley 25.326).
+
+## 7. Revisión 3 (2026-12-01): ergonomía y acabado inspirados en facturAR
+
+- [x] 7.1 `PanelLayout` con app shell en escritorio y barra fija en el celular; las 7 pantallas del panel lo usan
+- [x] 7.2 Encabezados de acción sticky (`CLASES_ENCABEZADO_FIJO`) en panel, agenda, nuevo turno, recursos, usuarios, lista de espera y ausentismo
+- [x] 7.3 Cabeceras públicas fijas con `backdrop-blur-md` y progreso de la reserva dentro de la cabecera
+- [x] 7.4 `BotonVolverArriba` (umbral de 300 px, ventana o contenedor del panel, foco en el título) con tests
+- [x] 7.5 `.tarjeta-marca`, `.tarjeta-marca-elevable` y `.boton-marca` (degradé con contraste AA) aplicados a KPIs, prestaciones, paso a paso, ingreso, reserva, ausentismo y botones primarios
+- [x] 7.6 Filtro rápido de la agenda (`filtroRapido.ts` y `FiltroRapidoDeTurnos`) con tests de lógica y de pantalla
+- [x] 7.7 `BuscadorDePacientesDialogo` con efecto cristal en "Nuevo turno" (búsqueda por DNI de C-12) con tests
+- [x] 7.8 Spec `identidad-visual` actualizada; lint, 458/458 tests, build, `openspec validate --all --strict` y capturas

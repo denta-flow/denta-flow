@@ -47,3 +47,16 @@ Tras revisar la primera versión, el equipo la encontró demasiado plana y pidi�
 - **Acabado tipo facturAR**: sidebar azul medianoche con indicador turquesa, KPIs con ícono en contenedor translúcido, tablas, filtros, diálogos y tarjetas refinados en todo el panel, login en pantalla dividida y hero con degradado en el portal.
 
 Sigue siendo solo frontend: sin cambios de API, base ni migraciones, y con los mismos `data-testid`, roles ARIA, textos accesibles y contratos.
+
+## Revisión 3 (2026-12-01): ergonomía y acabado inspirados en facturAR
+
+- **App shell del panel**: en escritorio, alto de pantalla con la barra lateral y la cabecera fijas y scroll solo en el contenido. Los encabezados de acción (título y botones; fechas y filtros en la agenda) quedan sticky con fondo translúcido. Las cabeceras públicas quedan fijas, la barra de progreso de `/reservar` pasa a la cabecera y se agrega un botón flotante "Volver arriba" a partir de 300 px.
+- **Acabado de marca**: tarjetas principales con línea superior de 3 px en degradé (`#0F766E` → `#14B8A6` → `#38BDF8`) y elevación al pasar el cursor; botones primarios con degradé turquesa y sombra.
+- **Filtro rápido en la agenda** (texto y estado) sobre los turnos ya cargados.
+- **Buscador de pacientes** con efecto cristal en "Nuevo turno".
+
+Límites respetados:
+
+- La búsqueda de la agenda no incluye el DNI porque la agenda no lo recibe (Ley 25.326).
+- El buscador de pacientes usa la búsqueda por DNI de C-12: no hay endpoint que liste pacientes, y crearlo cambiaría un contrato de API con datos personales (gobernanza CRÍTICA), fuera de este change.
+- El degradé de los botones no llega a `#14B8A6`, porque el texto blanco quedaría en 2.5:1 (por debajo de WCAG AA).
