@@ -17,6 +17,7 @@
 3. Acordar el alcance y los criterios de aceptación del item (si tiene "Bloqueado por", resolver primero esa pregunta abierta con el equipo; no asumirla).
 4. Implementar, verificar los criterios acordados y registrar la evidencia.
 5. Marcar el checkbox `[x]` en este archivo al completar la verificación técnica.
+6. Al archivar, una tarea que no se hizo queda `[ ]` con una etiqueta en negrita y fecha: **OMITIDA** (no se hace, con el motivo), **TRASLADADA a C-XX** (la hace otro change) o **PENDIENTE** (falta y sigue vigente).
 
 Conservá los IDs de las fichas al editar o reordenar. Los items "post-MVP" sin ID (ficha clínica, odontograma, cobros, etc.) están fuera de este roadmap a propósito (ver al final).
 
@@ -77,7 +78,7 @@ C-24 manual-publico         ← C-19
 | C-11 | agenda-interna-vistas | C-04, C-09 | 5 | Florencia | Bruno | MEDIO | L | no | `[x]` |
 | C-14 | email-transaccional-y-enlaces | C-02, C-09 | 5 | Jessica | Florencia | ALTO | M | sí | `[x]` |
 | C-15 | privacidad-ley-25326 | C-07, C-09 | 5 | Bruno | Florencia | ALTO | M | sí | `[x]` |
-| C-12 | carga-manual-sobreturno | C-10, C-11 | 6 | Renzo | Florencia | CRITICO | M | no | `[ ]` |
+| C-12 | carga-manual-sobreturno | C-10, C-11 | 6 | Renzo | Florencia | CRITICO | M | no | `[x]` |
 | C-13 | asistencia-y-registro-cambios | C-08, C-11 | 6 | Florencia | Bruno | MEDIO | M | no | `[x]` |
 | C-16 | reserva-online-publica | C-10, C-14, C-15 | 6 | Jessica | Florencia | ALTO | L | sí | `[x]` |
 | C-18 | recordatorios-programados | C-09, C-14 | 6 | Bruno | Florencia | ALTO | M | no | `[x]` |
@@ -250,7 +251,7 @@ Criterios del reparto:
   - `knowledge-base/07_flujos_principales.md` §Flujo 7
 
 ### [C-06] `horarios-y-bloqueos`
-- **Estado**: `[x]` completado el 2026-11-26 (migración `V006_1__crear_horarios_y_bloqueos.sql`, H2 460/460, MySQL 80/80, verificación dev; evidencia en `openspec/changes/c-06-horarios-y-bloqueos/evidencia/`)
+- **Estado**: `[x]` completado el 2026-11-26 (PR #11; responsable: Jessica, integración final: Florencia; migración `V006_1__crear_horarios_y_bloqueos.sql`, H2 460/460, MySQL 80/80, verificación dev). El 2026-11-30 el PR de cierre `chore/cierre-prolijidad-y-bloqueos` conectó el aviso real de turnos afectados (`TurnosAfectadosPorBloqueoJpa`, DD-12) en lugar de la lista vacía provisoria, y archivó el change en `openspec/changes/archive/2026-11-30-c-06-horarios-y-bloqueos/` (specs `horarios-atencion`, `bloqueos-agenda` y `disponibilidad-recursos`). Horarios y bloqueos se configuran por API (Swagger UI), sin pantalla en el panel
 - **Scope**:
   - Modelos: HorarioAtencion (profesional, día de semana, hora_inicio, hora_fin; sin rangos superpuestos por profesional y día), Bloqueo (ámbito profesional | sillón | consultorio, inicio, fin, motivo).
   - Migración 002; alta/edición de horarios y bloqueos por el administrador (US-002).
@@ -401,7 +402,7 @@ Criterios del reparto:
   - `knowledge-base/09_decisiones_y_supuestos.md` §DD-03
 
 ### [C-13] `asistencia-y-registro-cambios`
-- **Estado**: `[x]` completado el 2026-11-26 — **US-024** (`POST /api/turnos/{id}/asistencia` y acciones en `/panel/agenda`, archivado en `openspec/changes/archive/2026-11-26-c-13-registro-asistencia-turno/`) y **US-025** (`GET /api/turnos/{id}/historial` solo administrador y diálogo de historial en `/panel/agenda`; H2 993/993, it-mysql 207/207, frontend 185 tests; archivado en `openspec/changes/archive/2026-11-26-c-13-registro-cambios-turno/`).
+- **Estado**: `[x]` completado el 2026-11-26. En OpenSpec se archivó en **dos changes**: `c-13-registro-asistencia-turno` (US-024) y `c-13-registro-cambios-turno` (US-025). Detalle — **US-024** (`POST /api/turnos/{id}/asistencia` y acciones en `/panel/agenda`, archivado en `openspec/changes/archive/2026-11-26-c-13-registro-asistencia-turno/`) y **US-025** (`GET /api/turnos/{id}/historial` solo administrador y diálogo de historial en `/panel/agenda`; H2 993/993, it-mysql 207/207, frontend 185 tests; archivado en `openspec/changes/archive/2026-11-26-c-13-registro-cambios-turno/`).
 - **Scope**:
   - Marcar turno como `asistio`, `ausente` o `ausente_con_aviso` por profesional (propios) o recepción, con auditoría (US-024).
   - Pantalla de consulta del registro de cambios por turno (quién, cuándo, qué cambió), solo administrador (US-025).
@@ -508,7 +509,7 @@ Criterios del reparto:
 - **Revisor (aprueba el PR)**: Florencia
 - **Tamaño estimado**: M
 - **Zona**: `frontend/src/features/reserva/`, `backend/src/main/java/ar/dentaflow/aplicacion/turnos/`
-- **Bloqueado por**: nada. PA-04 resuelta (DD-12): 24 h por defecto, ajustable a 0 h para la demo (requiere ampliar el rango de C-07, hoy 1..168)
+- **Bloqueado por**: nada. PA-04 resuelta (DD-12): 24 h por defecto, ajustable a 0 h para la demo (C-17 amplió el rango de C-07 a 0..168 h)
 - **Leer antes**:
   - `knowledge-base/07_flujos_principales.md` §Flujo 2, §Flujo 3
   - `knowledge-base/06_funcionalidades.md` §US-011, §US-012
@@ -574,7 +575,7 @@ Criterios del reparto:
 > Marcados [DIF] en la KB. Se evalúan contra PA-01; si el plazo es corto, quedan fuera sin afectar el MVP. Pueden ir en paralelo entre sí.
 
 ### [C-20] `lista-de-espera`
-- **Estado**: `[x]` completado el 2026-11-26 (rama `feat/C-20-lista-de-espera`; H2 1167/1167, `it-mysql` `AceptacionListaEsperaConcurrenciaMySqlTest` 1/1, frontend 43/43 archivos / 331 tests + `npm run build`)
+- **Estado**: `[x]` completado el 2026-11-26 (PR #40; archivado en `openspec/changes/archive/2026-11-26-c-20-lista-de-espera/`; H2 1167/1167, `it-mysql` `AceptacionListaEsperaConcurrenciaMySqlTest` 1/1, frontend 43/43 archivos / 331 tests + `npm run build`)
 - **Scope**:
   - Modelo ListaEspera (paciente, prestación, profesional opcional, rango deseado, estado activa|ofrecida|atendida|vencida); Migración 006; alta del paciente en la lista y gestión por recepción/administrador.
   - Al cancelarse un turno, buscar pacientes compatibles y notificar la oferta por email; el primero que acepta obtiene el turno vía verificación transaccional (C-10/C-09).
@@ -684,4 +685,4 @@ Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes a
 | 4 — Cierre MVP | C-19 | MEDIO |
 | 5 — Diferenciadores | C-20 a C-24 | MEDIO |
 
-**Primer item elegible**: `C-02` (scaffolding-proyecto). C-01 completado el 2026-11-24.
+**Estado del roadmap (2026-11-30)**: C-01 a C-18 y C-20 a C-24 completos y archivados en `openspec/changes/archive/`. Sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.

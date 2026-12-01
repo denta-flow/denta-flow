@@ -15,7 +15,7 @@
 - [x] 2.1 Agregar `spring-boot-starter-mail` a `pom.xml` en un commit aparte (`chore: agregar spring-boot-starter-mail`), y `management.health.mail.enabled=false` (design D7)
 - [x] 2.2 RED: `PropiedadesEmailTest` (`ApplicationContextRunner`): sin `APP_MAIL_MODO` el modo es `simulado`; con `modo=smtp` y host vacío el contexto no arranca y el mensaje nombra `SPRING_MAIL_HOST` sin mostrar la contraseña; con `APP_MAIL_FROM` inválido no arranca. GREEN: `PropiedadesEmail` + `ValidadorConfiguracionEmail`
 - [x] 2.3 RED: `PropiedadesEnlacesTest`: `APP_BASE_URL=turnos.example` no arranca; `https://turnos.example/` queda sin barra final. GREEN: `PropiedadesEnlaces` (`app.base-url`) reutilizando `APP_BASE_URL`
-- [ ] 2.4 Completar `application.yml` (design D7) y `.env.example` con `SPRING_MAIL_*`, `APP_MAIL_FROM`, `APP_MAIL_MODO`, sin credenciales reales. Verificar que el perfil `test` queda en `simulado` — **Parcial (2026-11-26)**: `application.yml` y `application-test.yml` listos; falta `.env.example`, bloqueado por los permisos de la sesión de Claude Code (agregarlo a mano)
+- [ ] 2.4 Completar `application.yml` (design D7) y `.env.example` con `SPRING_MAIL_*`, `APP_MAIL_FROM`, `APP_MAIL_MODO`, sin credenciales reales. Verificar que el perfil `test` queda en `simulado` — **TRASLADADA a C-19 (2026-11-26)**: `application.yml` y `application-test.yml` quedaron listos en C-14; `.env.example` lo actualizaron C-19 (`f08941c`) y C-18 (`c98e9ec`)
 
 ## 3. Esquema `notificacion` (spec "Una notificación por turno y tipo")
 
@@ -57,6 +57,6 @@
 ## 9. Verificación y cierre
 
 - [x] 9.1 `./mvnw verify` y `./mvnw verify -Pit-mysql` en verde; salidas en `evidencia/verificacion-h2.txt` y `evidencia/it-mysql.txt`
-- [ ] 9.2 Prueba manual con Brevo (o Gmail): `APP_MAIL_MODO=smtp` en local, crear un turno de prueba con datos ficticios y un email propio del equipo, y enviar la confirmación. Anotar en `evidencia/envio-real.md` el resultado, sin credenciales ni direcciones reales
+- [ ] 9.2 Prueba manual con Brevo (o Gmail): `APP_MAIL_MODO=smtp` en local, crear un turno de prueba con datos ficticios y un email propio del equipo, y enviar la confirmación. Anotar en `evidencia/envio-real.md` el resultado, sin credenciales ni direcciones reales — **PENDIENTE (2026-11-30)**: no se probó con un proveedor real; los tests usan el modo `simulado`
 - [x] 9.3 `evidencia/trazabilidad.md`: cada requisito y escenario de las tres specs → test que lo cubre. Proponer la corrección de `knowledge-base/04_modelo_de_datos.md` §Notificacion (tipo `reintento` → `intentos`) para aplicarla al archivar
-- [ ] 9.4 Avisar a Bruno (C-18) y al equipo el contrato final: tabla `notificacion`, `EnviadorDeEmail`, `EnlacesDeTurno`, `ServicioDeEnlaces.resolver`, y que la plantilla de recordatorio la agrega C-18 (design Q5)
+- [ ] 9.4 Avisar a Bruno (C-18) y al equipo el contrato final: tabla `notificacion`, `EnviadorDeEmail`, `EnlacesDeTurno`, `ServicioDeEnlaces.resolver`, y que la plantilla de recordatorio la agrega C-18 (design Q5) — **OMITIDA (2026-11-30)**: no quedó registro del aviso; C-18 consumió ese contrato directamente desde `main`
