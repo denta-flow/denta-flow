@@ -52,7 +52,7 @@ export function AccionesDeAsistencia({ turno }: { turno: TurnoDeAgenda }) {
             aria-pressed={turno.estado === estado}
             disabled={registrar.isPending || (REQUIERE_INICIO.has(estado) && !empezo)}
             onClick={() => registrarAsistencia(estado)}
-            className={`${CLASES_ACCION} aria-pressed:border-sky-800 aria-pressed:bg-sky-800 aria-pressed:text-white disabled:cursor-not-allowed disabled:opacity-60`}
+            className={`${CLASES_ACCION} aria-pressed:border-marca-700 aria-pressed:bg-marca-700 aria-pressed:text-white disabled:cursor-not-allowed disabled:opacity-60`}
           >
             {NOMBRES_DE_ESTADO[estado]}
           </button>

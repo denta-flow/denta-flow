@@ -37,7 +37,7 @@ export function AvisoPrivacidad({ registro, error }: AvisoPrivacidadProps) {
     <fieldset className="flex flex-col gap-2 rounded-md border border-slate-300 p-3">
       <legend className="px-1 text-sm font-semibold text-slate-900">Aviso de privacidad</legend>
       <details className="text-sm text-slate-800">
-        <summary className="cursor-pointer font-medium text-sky-800 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700">
+        <summary className="cursor-pointer font-medium text-marca-700 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700">
           Leer el aviso completo
         </summary>
         <p className="mt-2 whitespace-pre-line">{aviso.data.texto}</p>
@@ -46,7 +46,7 @@ export function AvisoPrivacidad({ registro, error }: AvisoPrivacidadProps) {
         <input
           id={ID}
           type="checkbox"
-          className="mt-1 h-5 w-5 shrink-0 accent-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
+          className="mt-1 h-5 w-5 shrink-0 accent-marca-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"
           {...ariaDeError(ID, error)}
           {...registro}
         />

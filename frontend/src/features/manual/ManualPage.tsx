@@ -24,7 +24,7 @@ export function ManualPage() {
     <div className="min-h-screen bg-white text-slate-900">
       <header className="border-b border-slate-300">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <span className="font-bold text-sky-800">DentaFlow</span>
+          <span className="font-bold text-marca-700">DentaFlow</span>
           {usuario === null ? (
             <Link to="/" className={CLASES_ENLACE}>
               Volver al inicio

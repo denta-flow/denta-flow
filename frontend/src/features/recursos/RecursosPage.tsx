@@ -9,9 +9,9 @@ const PESTANAS = [
 
 function clasesDePestana({ isActive }: { isActive: boolean }): string {
   const base =
-    '-mb-px border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700'
+    '-mb-px border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700'
   return isActive
-    ? `${base} border-sky-800 font-semibold text-sky-800`
+    ? `${base} border-marca-700 font-semibold text-marca-700`
     : `${base} border-transparent text-slate-700 hover:border-slate-400 hover:text-slate-900`
 }
 

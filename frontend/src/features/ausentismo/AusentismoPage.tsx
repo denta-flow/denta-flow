@@ -90,8 +90,8 @@ export function AusentismoPage() {
                   onClick={() => actualizar(rango)}
                   className={
                     activo
-                      ? 'rounded-md bg-sky-800 px-3 py-1.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700'
-                      : 'rounded-md border border-slate-400 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700'
+                      ? 'rounded-md bg-marca-700 px-3 py-1.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700'
+                      : 'rounded-md border border-slate-400 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700'
                   }
                 >
                   {atajo.etiqueta}
@@ -319,7 +319,7 @@ function TarjetaResumen({
     <article
       className={
         destacada
-          ? 'flex flex-col gap-1 rounded-lg border border-sky-800 bg-sky-50 p-4'
+          ? 'flex flex-col gap-1 rounded-lg border border-marca-700 bg-marca-50 p-4'
           : 'flex flex-col gap-1 rounded-lg border border-slate-300 bg-white p-4'
       }
     >

@@ -3,7 +3,7 @@ import type { Captura } from './capturas'
 
 /** Foco visible compartido por todos los enlaces del manual (WCAG 2.4.7, design D5). */
 export const CLASES_ENLACE =
-  'rounded-sm font-semibold text-sky-800 underline underline-offset-2 hover:text-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2'
+  'rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2'
 
 interface SeccionDelManualProps {
   id: string
@@ -90,7 +90,7 @@ export function Boton({ children }: { children: ReactNode }) {
 /** Recuadro de aclaración (siempre con texto, nunca solo color). */
 export function Nota({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-md border-l-4 border-sky-800 bg-sky-50 p-3 text-sm text-slate-900">
+    <p className="rounded-md border-l-4 border-marca-700 bg-marca-50 p-3 text-sm text-slate-900">
       <span className="font-semibold">Importante: </span>
       {children}
     </p>

@@ -13,7 +13,7 @@ Approval: skipped
 
 - Las pantallas se implementan directamente con Tailwind CSS, mobile-first y WCAG 2.1 AA (reglas de `CLAUDE.md`).
 - Los agentes no piden mockups ni un design system en cada propuesta; si un change tiene `design.md`, registra `Decision: no (project policy)` en `## UI Mockups`.
-- No hay marca, logo ni tokens definidos: no se inventan como si fueran finales.
+- Desde C-25 (2026-12-01, pedido explícito del equipo) hay identidad propia: isotipo en `frontend/src/components/marca/Isotipo.tsx` y `frontend/public/favicon.svg`, tokens `marca-*` y semánticos en `frontend/src/index.css` y colores por estado en `frontend/src/features/agenda/coloresDeEstado.ts`. Se documentan en `frontend/README.md`. La política sigue en `off`: no hay foundation formal ni mockups aprobados por change.
 
 ## Cómo cambiar la política
 

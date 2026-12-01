@@ -238,7 +238,7 @@ export function ListaEsperaPage() {
               <button
                 type="submit"
                 disabled={crear.isPending}
-                className="rounded-md bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60"
+                className="rounded-md bg-marca-700 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-700 disabled:opacity-60"
               >
                 {crear.isPending ? 'Guardando...' : 'Agregar a lista de espera'}
               </button>

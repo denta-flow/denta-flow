@@ -9,7 +9,7 @@ interface NavegacionDeFechaProps {
 }
 
 const CLASES_SELECTOR =
-  'px-4 py-2 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 aria-pressed:bg-sky-800 aria-pressed:text-white'
+  'px-4 py-2 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 aria-pressed:bg-marca-700 aria-pressed:text-white'
 
 /** Fecha mostrada (como encabezado), anterior / Hoy / siguiente y el selector Día / Semana. */
 export function NavegacionDeFecha({ vista, fecha, hoy, alCambiar }: NavegacionDeFechaProps) {

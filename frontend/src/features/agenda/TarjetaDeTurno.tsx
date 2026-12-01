@@ -3,6 +3,7 @@ import { CLASES_ACCION } from '../../components/formulario/estilos'
 import { ContextoSesion } from '../auth/contextoSesion'
 import { AccionesDeAsistencia } from './AccionesDeAsistencia'
 import type { TurnoDeAgenda } from './api'
+import { BORDE_DE_ESTADO } from './coloresDeEstado'
 import { AlertaSinConfirmar, EtiquetaDeEstado, EtiquetaDeSobreturno } from './EtiquetaDeEstado'
 import { horaEnConsultorio } from './fechas'
 import { HistorialDeTurnoDialogo } from './HistorialDeTurnoDialogo'
@@ -28,10 +29,11 @@ export function TarjetaDeTurno({ turno, compacta = false }: TarjetaDeTurnoProps)
   const claseRotulo = compacta ? 'sr-only' : 'font-medium'
   return (
     <li
-      className={`flex flex-col gap-1 rounded-md border border-slate-300 bg-white p-3 ${cancelado ? 'opacity-80' : ''}`}
+      data-estado={turno.estado}
+      className={`flex flex-col gap-1.5 rounded-lg border border-borde border-l-4 bg-white p-3 shadow-sm ${BORDE_DE_ESTADO[turno.estado]} ${cancelado ? 'opacity-80' : ''}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-semibold tabular-nums text-slate-900">
+        <span className="text-base font-bold tabular-nums text-texto">
           {horaEnConsultorio(turno.inicio)}–{horaEnConsultorio(turno.fin)}
         </span>
         <span className="flex flex-wrap gap-1">
@@ -44,7 +46,7 @@ export function TarjetaDeTurno({ turno, compacta = false }: TarjetaDeTurnoProps)
           <AlertaSinConfirmar />
         </span>
       )}
-      <span className="font-medium break-words text-slate-900">
+      <span className="text-base font-semibold break-words text-texto">
         {turno.paciente.nombre} {turno.paciente.apellido}
       </span>
       <dl
@@ -61,7 +63,7 @@ export function TarjetaDeTurno({ turno, compacta = false }: TarjetaDeTurnoProps)
       </dl>
       <AccionesDeAsistencia turno={turno} />
       {(puedeEnviarWhatsapp || esAdministrador) && (
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-wrap gap-2 border-t border-borde pt-2">
           {puedeEnviarWhatsapp && (
             <button type="button" onClick={() => setViendoWhatsapp(true)} className={CLASES_ACCION}>
               WhatsApp

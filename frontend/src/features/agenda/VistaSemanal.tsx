@@ -20,7 +20,7 @@ export function VistaSemanal({ fecha, hoy, turnos }: VistaSemanalProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-7">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-7">
       {diasDeLaSemana(fecha).map((dia) => {
         const esHoy = dia === hoy
         const delDia = porDia.get(dia) ?? []
@@ -29,7 +29,7 @@ export function VistaSemanal({ fecha, hoy, turnos }: VistaSemanalProps) {
           <section
             key={dia}
             aria-labelledby={idTitulo}
-            className={`flex min-w-0 flex-col gap-2 rounded-md border p-2 ${esHoy ? 'border-sky-700 bg-sky-50' : 'border-slate-300 bg-slate-50'}`}
+            className={`flex min-w-0 flex-col gap-2 rounded-lg border p-2 ${esHoy ? 'border-marca-700 bg-marca-50' : 'border-borde bg-white'}`}
           >
             <h3
               id={idTitulo}
@@ -40,7 +40,7 @@ export function VistaSemanal({ fecha, hoy, turnos }: VistaSemanalProps) {
               {esHoy && (
                 <>
                   {' '}
-                  <span className="rounded-full bg-sky-800 px-2 py-0.5 text-xs text-white">Hoy</span>
+                  <span className="rounded-full bg-marca-700 px-2 py-0.5 text-xs text-white">Hoy</span>
                 </>
               )}
             </h3>

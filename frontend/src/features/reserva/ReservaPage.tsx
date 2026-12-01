@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { Link } from 'react-router-dom'
+import { Logo } from '../../components/marca/Isotipo'
 import { esquemaDatosReserva, type DatosReserva, type DatosReservaEnFormulario } from './esquemasReserva'
 import { horaDe } from './fechasDelConsultorio'
 import { PasoConfirmacion } from './PasoConfirmacion'
@@ -8,6 +10,7 @@ import { PasoDatos } from './PasoDatos'
 import { PasoHorario } from './PasoHorario'
 import { PasoPrestacion } from './PasoPrestacion'
 import { PasoProfesional } from './PasoProfesional'
+import { ProgresoDeReserva, type PasoDeReserva } from './ProgresoDeReserva'
 import {
   motivoDelRechazo,
   useReservar,
@@ -17,7 +20,7 @@ import {
   type ReservaConfirmada,
 } from './reservaApi'
 
-type Paso = 'prestacion' | 'profesional' | 'horario' | 'datos' | 'confirmacion'
+type Paso = PasoDeReserva
 
 const CAMPOS_DEL_FORMULARIO = ['dni', 'nombre', 'apellido', 'telefono', 'email', 'aceptaAvisoPrivacidad'] as const
 type CampoDelFormulario = (typeof CAMPOS_DEL_FORMULARIO)[number]
@@ -29,7 +32,8 @@ function esCampoDelFormulario(campo: string): campo is CampoDelFormulario {
 /**
  * Reserva online pública (US-010, Flujo 1, C-16 design D6): prestación → profesional o cualquiera → día y
  * horario → datos y aviso → confirmación. Mobile-first y accesible; lo elegido y los datos se conservan al volver
- * y cuando el horario fue tomado por otra reserva.
+ * y cuando el horario fue tomado por otra reserva. C-25: los sub-pasos se agrupan en tres pasos visuales con barra de
+ * progreso (design D5), sin cambiar el flujo.
  */
 export function ReservaPage() {
   const [paso, setPaso] = useState<Paso>('prestacion')
@@ -100,8 +104,22 @@ export function ReservaPage() {
       : ''
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-4 p-4 sm:p-6">
-      <h1 className="text-2xl font-bold text-slate-900">Reservá tu turno</h1>
+    <div className="min-h-screen bg-superficie">
+      <header data-no-imprimir className="border-b border-borde bg-white">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <Link
+            to="/"
+            className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"
+          >
+            <Logo />
+          </Link>
+          <span className="text-sm font-medium text-slate-700">Reserva online</span>
+        </div>
+      </header>
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-5 p-4 sm:p-6">
+      <h1 className="text-2xl font-bold text-texto">Reservá tu turno</h1>
+      <ProgresoDeReserva paso={paso} />
+      <div className="rounded-xl border border-borde bg-white p-4 shadow-sm sm:p-6">
       {paso === 'prestacion' && (
         <PasoPrestacion
           elegida={prestacion}
@@ -159,6 +177,8 @@ export function ReservaPage() {
         />
       )}
       {paso === 'confirmacion' && reserva !== null && <PasoConfirmacion reserva={reserva} />}
+      </div>
     </main>
+    </div>
   )
 }
