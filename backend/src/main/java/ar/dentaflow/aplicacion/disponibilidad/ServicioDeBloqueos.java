@@ -24,8 +24,8 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Alta, edición, baja y consulta de bloqueos (US-002, design D7). Para los ámbitos profesional y
  * sillón bloquea la fila del recurso antes de guardar, con el mismo orden que la creación de turnos
- * (C-09), así la lista de turnos afectados es coherente. El aviso no resuelve PA-11: el bloqueo se
- * guarda y los turnos existentes no se tocan.
+ * (C-09), así la lista de turnos afectados es coherente. Según DD-12 (PA-11) el bloqueo se guarda,
+ * avisa los turnos afectados y no los toca.
  */
 @Service
 @Transactional

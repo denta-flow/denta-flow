@@ -122,6 +122,8 @@ Se agregan `bloquearPorId(Long)` a `ProfesionalRepositorio` y `SillonRepositorio
 
 `TurnosAfectadosPorBloqueo` es un puerto de aplicación; en C-06 lo implementa `SinTurnosAfectados` (lista vacía, `@Component`). C-09 lo reemplaza por la consulta real sobre `turno` (borra o desactiva la implementación provisoria). Ningún camino modifica turnos.
 
+**Cierre (2026-11-30):** C-09 no lo reemplazó; lo hizo el PR de cierre con `TurnosAfectadosPorBloqueoJpa` (turnos `pendiente` o `confirmado` del ámbito que se superponen con la franja, sin datos del paciente). PA-11 quedó resuelta por DD-12: el bloqueo avisa e impide reservas nuevas, sin tocar los turnos existentes (tareas 11.x).
+
 Alternativa: rechazar con 409 si hay turnos afectados salvo confirmación explícita. Sería decidir PA-11; con la lista vacía el comportamiento observable de C-06 es igual en ambos casos, así que se difiere.
 
 ### D8. API REST

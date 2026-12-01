@@ -7,8 +7,8 @@ import java.util.List;
 /** Bloqueo guardado y aviso de los turnos que quedan dentro de su franja. */
 public record ResultadoBloqueoRespuesta(
         BloqueoRespuesta bloqueo,
-        @Schema(description = "Turnos activos dentro de la franja del bloqueo; no se modifican. "
-                + "Hasta que exista la agenda de turnos la lista es vacía: se completa a partir de C-09")
+        @Schema(description = "Turnos pendiente o confirmado del ámbito que se superponen con la franja del "
+                + "bloqueo, ordenados por inicio y sin datos del paciente; no se modifican (DD-12, PA-11)")
         List<TurnoAfectadoRespuesta> turnosAfectados) {
 
     static ResultadoBloqueoRespuesta de(ResultadoBloqueo resultado) {

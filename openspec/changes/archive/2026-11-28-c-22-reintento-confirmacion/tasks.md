@@ -50,7 +50,7 @@
 - [x] 9.2 Actualizar la KB: PA-08 resuelta en `knowledge-base/10_preguntas_abiertas.md` (X = 6 h, configurable), `07_flujos_principales.md` Flujo 2 paso 4 y el parámetro en `08_arquitectura_propuesta.md` si corresponde
 - [x] 9.3 Correr `./mvnw verify`, `./mvnw verify -Pit-mysql`, `npm test` y `npm run build`, y guardar la salida en `evidencia/verificacion-final.txt` junto con una tabla de trazabilidad escenario → test en `evidencia/trazabilidad.md`
 
-- [ ] 9.4 Revisión visual manual (Bruno): con el backend y el frontend en `dev`, un turno pendiente con recordatorio `enviada` de hace más de X (o X = 1) y `POST /api/tareas/recordatorios`, abrir la agenda en 390 px y en escritorio y comprobar que la tarjeta muestra "Sin confirmar: se reenvió el aviso" junto a "Pendiente" y que desaparece al confirmar
+- [ ] 9.4 Revisión visual manual (Bruno): con el backend y el frontend en `dev`, un turno pendiente con recordatorio `enviada` de hace más de X (o X = 1) y `POST /api/tareas/recordatorios`, abrir la agenda en 390 px y en escritorio y comprobar que la tarjeta muestra "Sin confirmar: se reenvió el aviso" junto a "Pendiente" y que desaparece al confirmar — **PENDIENTE (2026-11-30)**: sin revisión visual manual; la alerta la cubren los tests de frontend de la agenda
 
 ## Workflow follow-up
 

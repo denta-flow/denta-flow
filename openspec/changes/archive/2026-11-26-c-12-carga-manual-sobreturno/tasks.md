@@ -48,7 +48,7 @@
 ## 7. Verificación integrada y evidencia
 
 - [x] 7.1 Prueba visual con Playwright MCP a 390x844 y 1440x900 con la API simulada: formulario vacío, paciente precargado, 409 con alternativas y diálogo de sobreturno. Guardar capturas en `openspec/changes/c-12-carga-manual-sobreturno/evidencia/capturas/`, borrar `.playwright-mcp/` y detener `vite`.
-- [ ] 7.2 Punta a punta contra el backend real (perfil `test`, H2 en archivo en `target/`, usuario de recepción ficticio, sin `.env`): cargar un turno, provocar un conflicto y usar una alternativa, cargar un sobreturno y confirmar las filas en `turno` y `turno_historial`. Anotar en `evidencia/punta-a-punta.md` y limpiar procesos y archivos.
+- [ ] 7.2 Punta a punta contra el backend real (perfil `test`, H2 en archivo en `target/`, usuario de recepción ficticio, sin `.env`): cargar un turno, provocar un conflicto y usar una alternativa, cargar un sobreturno y confirmar las filas en `turno` y `turno_historial`. Anotar en `evidencia/punta-a-punta.md` y limpiar procesos y archivos. — **PENDIENTE (2026-11-30)**: no se ejecutó; el flujo lo cubren los tests MockMvc sobre H2 y los E2E de C-19
 - [x] 7.3 Correr `./mvnw verify`, `./mvnw verify -Pit-mysql`, `npm test`, `npm run lint`, `npm run build` y `openspec validate c-12-carga-manual-sobreturno --strict`; anotar los totales frente a la línea base en `evidencia/verificacion.txt`.
 - [x] 7.4 Actualizar `CHANGES.md` §C-12: estado, evidencia (`openspec/changes/c-12-carga-manual-sobreturno/evidencia/`) y corrección de "email opcional" a obligatorio según DD-12 (hallazgo H1 de `design.md`). Verificar con `git diff CHANGES.md`.
 

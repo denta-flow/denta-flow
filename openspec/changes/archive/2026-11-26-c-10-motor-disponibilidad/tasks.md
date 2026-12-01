@@ -51,8 +51,8 @@
 
 ## 8. (Opcional, Q15) Reprogramación por candidato para C-17
 
-- [ ] 8.1 ~~RED: `ServicioDeReservaDeHuecosTest` — `reprogramar(turnoId, inicio, profesional|null, actor)` pide candidatos con `turnoAExcluir = turnoId` y la prestación del turno, llama a `ServicioDeTurnos.reprogramar` por candidato con las mismas capturas, y agotados → `HuecoNoDisponibleException`; turno inexistente → 404 sin intentos. GREEN: implementar (design D6). Verificar que pasa~~ — **OMITIDA**: grupo 8 opcional (Q15); el contrato de reprogramación quedó anotado en la ficha de C-17.
-- [ ] 8.2 ~~RED: integración — correr el propio turno 15 minutos con el mismo profesional se acepta; a un horario bloqueado → 409 y el turno queda igual. GREEN: ajustar solo si falla. Verificar `./mvnw verify` en verde. Si no se hace, anotar en la ficha de C-17 que usa `buscarHuecos(..., turnoAExcluir)` + `ServicioDeTurnos.reprogramar`~~ — **OMITIDA**: grupo 8 opcional (Q15); C-17 usará `buscarHuecos(..., turnoAExcluir)` + `ServicioDeTurnos.reprogramar`.
+- [ ] 8.1 ~~RED: `ServicioDeReservaDeHuecosTest` — `reprogramar(turnoId, inicio, profesional|null, actor)` pide candidatos con `turnoAExcluir = turnoId` y la prestación del turno, llama a `ServicioDeTurnos.reprogramar` por candidato con las mismas capturas, y agotados → `HuecoNoDisponibleException`; turno inexistente → 404 sin intentos. GREEN: implementar (design D6). Verificar que pasa~~ — **OMITIDA (2026-11-26)**: grupo 8 opcional (Q15); el contrato de reprogramación quedó anotado en la ficha de C-17.
+- [ ] 8.2 ~~RED: integración — correr el propio turno 15 minutos con el mismo profesional se acepta; a un horario bloqueado → 409 y el turno queda igual. GREEN: ajustar solo si falla. Verificar `./mvnw verify` en verde. Si no se hace, anotar en la ficha de C-17 que usa `buscarHuecos(..., turnoAExcluir)` + `ServicioDeTurnos.reprogramar`~~ — **OMITIDA (2026-11-26)**: grupo 8 opcional (Q15); C-17 usará `buscarHuecos(..., turnoAExcluir)` + `ServicioDeTurnos.reprogramar`.
 
 ## 9. Verificación integral
 

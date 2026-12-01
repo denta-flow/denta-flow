@@ -67,6 +67,12 @@
 - [x] 10.2 Verificar con búsquedas que: no hay `Dockerfile`, `docker-compose*` ni `testcontainers`; `dominio/disponibilidad` no importa Spring, JPA ni Hibernate; no se usa `LocalDateTime` fuera de `ZonaHorariaConsultorio` y del cálculo interno del calendario; `V006_1` no usa sintaxis exclusiva de un motor; `ConfiguracionSeguridad` y `ManejadorDeErrores` no cambiaron (`git diff --stat main`); los archivos compartidos tocados son solo `application.yml`, `db/migration/README.md`, `ProfesionalRepositorio(Jpa)`, `SillonRepositorio(Jpa)` y `SeedRecursosDemo`
 - [x] 10.3 Verificación manual en `dev` contra el MySQL local: arrancar, ingresar como administrador en Swagger UI, crear un horario, intentar uno superpuesto (409), crear un bloqueo de consultorio el 25/12 y consultar `SELECT * FROM horario_atencion; SELECT * FROM bloqueo;`. Guardar la salida en `evidencia/horarios-bloqueos-dev.txt`
 
+## 11. Aviso real de turnos afectados (cierre 2026-11-30, rama `chore/cierre-prolijidad-y-bloqueos`; DD-12, PA-11)
+
+- [x] 11.1 RED: `TurnosAfectadosPorBloqueoBase` (heredada por `TurnosAfectadosPorBloqueoH2Test` y `TurnosAfectadosPorBloqueoMySqlTest` `@Tag("mysql")`): el bloqueo de profesional informa sus turnos `pendiente` y `confirmado` (sobreturnos incluidos) que se superponen; no informa cancelados, con asistencia registrada, de otro profesional ni contiguos; el de sillón informa los de cualquier profesional en ese sillón; el de consultorio, todos ordenados por inicio. Falló 4/5 con `SinTurnosAfectados`
+- [x] 11.2 GREEN: `infraestructura/persistencia/turnos/TurnosAfectadosPorBloqueoJpa` (JPQL de solo lectura, devuelve ids e instantes sin datos del paciente, Ley 25.326) y borrar `SinTurnosAfectados` y su test. Verificar que pasa
+- [x] 11.3 `BloqueosControllerTest`: alta de un bloqueo sobre un turno confirmado lo lista en `turnosAfectados` sin datos del paciente; al editar la franja fuera del turno la lista queda vacía y el turno sigue `confirmado`. Descripción OpenAPI de `turnosAfectados` actualizada. Verificar con `./mvnw verify` y `./mvnw verify -Pit-mysql`; evidencia en `evidencia/aviso-turnos-afectados.txt`
+
 ## Workflow follow-up
 
 - Marcar C-06 `[x]` en su ficha y su fila de `CHANGES.md` (solo C-06), con la migración `V006_1__crear_horarios_y_bloqueos.sql` y la evidencia; anotar en la ficha de C-09 que debe implementar `TurnosAfectadosPorBloqueo`, reutilizar `bloquearPorId` y consultar `DisponibilidadDeRecursos` dentro de su transacción.

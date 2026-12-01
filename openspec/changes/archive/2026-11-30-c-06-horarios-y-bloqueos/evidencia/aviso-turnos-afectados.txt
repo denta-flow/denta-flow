@@ -1,0 +1,18 @@
+# Aviso real de turnos afectados (tareas 11.x) — 2026-11-30, rama chore/cierre-prolijidad-y-bloqueos
+
+## RED (con SinTurnosAfectados)
+TurnosAfectadosPorBloqueoH2Test: Tests run: 5, Failures: 4 (lista vacía)
+
+## GREEN — ./mvnw verify (perfil test, H2 MODE=MySQL)
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.560 s -- in ar.dentaflow.aplicacion.disponibilidad.ServicioDeBloqueosTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in ar.dentaflow.infraestructura.persistencia.turnos.TurnosAfectadosPorBloqueoH2Test
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.739 s -- in ar.dentaflow.presentacion.disponibilidad.BloqueosControllerTest
+Total: Tests run: 1300, Failures: 0, Errors: 0, Skipped: 0
+
+## GREEN — ./mvnw verify -Pit-mysql (MySQL 8 real)
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.285 s -- in ar.dentaflow.infraestructura.persistencia.turnos.TurnosAfectadosPorBloqueoMySqlTest
+Total: Tests run: 244, Failures: 0, Errors: 0, Skipped: 0
+
+## Notas
+- Los turnos del test se guardan por JPA: insertar por JDBC con Timestamp.from usa la zona de la JVM y en MySQL corre los instantes 3 h respecto del mapeo UTC de Hibernate.
+- @Transactional va en la clase base abstracta (como RestriccionesTurnoBase): puesto solo en la subclase no se aplicó y los datos quedaban confirmados.
