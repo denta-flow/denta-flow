@@ -3,10 +3,14 @@ package ar.dentaflow.aplicacion.turnos;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import ar.dentaflow.dominio.auditoria.Actor;
+import ar.dentaflow.dominio.comun.ZonaHorariaConsultorio;
 import ar.dentaflow.dominio.turnos.OrigenTurno;
 import ar.dentaflow.dominio.turnos.TurnoSolapadoException;
 import ar.dentaflow.escenarios.EscenarioDeAgendaJdbc;
+import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -50,7 +54,10 @@ class CreacionSimultaneaTurnosMySqlTest {
     @BeforeEach
     void preparar() {
         escenario = new EscenarioDeAgendaJdbc(jdbc);
-        inicio = Instant.now().plus(30, ChronoUnit.DAYS).truncatedTo(ChronoUnit.MINUTES);
+        // Hora fija del consultorio: con la hora actual, después de las 21:30 el hueco de +2 h cruzaba la medianoche
+        // y el turno quedaba fuera del horario de atención (00:00 a 23:59), en vez de fallar por solapamiento.
+        inicio = ZonaHorariaConsultorio.aInstante(
+                LocalDateTime.of(ZonaHorariaConsultorio.hoy(Clock.systemUTC()).plusDays(30), LocalTime.of(10, 0)));
         paciente = escenario.paciente();
         prestacion = escenario.prestacion(30);
     }
