@@ -67,3 +67,28 @@ El contacto textual sigue saliendo del parámetro `contacto-consultorio` (`GET /
 - Approval: — (sin gate de mockups)
 - Preview: rendered (2026-12-01, `evidencia/*-390x844.png` y `evidencia/*-1440x900.png`)
 - Visual verify: passed (2026-12-01, revisión de las capturas; sin errores de consola)
+
+## Revisión 2 (2026-12-01)
+
+### D8. Isotipo oficial vectorizado a mano
+
+El molar de `logo-dentaflow.png` se calcó como 7 cintas (`path` con trazo de 46 unidades, extremos redondeados) en el sistema de coordenadas del PNG (`viewBox="465 465 1000 1000"`), con un `linearGradient` de `#0D9488` a `#2DD4BF` y `#34D399` y un contenedor `#0B132B` con radio 230. Las cintas y los colores viven en `components/marca/isotipo.ts` y los usan `LogoDentaFlow.tsx` y un test que verifica que `public/favicon.svg` tiene exactamente las mismas. Cada instancia genera su id de degradé con `useId`, así dos isotipos en pantalla no chocan. El PNG queda solo como referencia: pesa 4,6 MB y lleva la marca de agua del generador, así que no se publica.
+
+### D9. Modo oscuro por tokens y reasignación de escalas
+
+Tailwind v4 con `@custom-variant dark (&:where(.dark, .dark *))`. En lugar de agregar `dark:` en cada una de las ~40 pantallas, el modo oscuro redefine en `.dark` las variables CSS que ya usan las utilidades:
+
+- tokens semánticos nuevos (`tarjeta`, `tarjeta-suave`, `texto-suave`, `acento`, `acento-fuerte`, `foco`) que reemplazan `bg-white`, `text-marca-700/800`, `ring-marca-700` y `border-marca-700`;
+- la escala `slate` invertida hacia el azul pizarra, `marca-50…200` como tintes oscuros y los tonos 50 (fondos) y 800/900 (textos) de los colores de estado.
+
+Los tonos 600 y 700 de rojo, verde, ámbar y esmeralda no se tocan porque son fondos de botones con texto blanco. El botón de WhatsApp usa `bg-whatsapp` (fijo). La barra lateral usa colores fijos (`medianoche`, `turquesa`, `hielo`, `niebla`) y es oscura en los dos modos. Un test impide volver a usar `bg-white` fijo.
+
+### D10. Tema sin parpadeo
+
+`index.html` aplica `.dark` antes de cargar React con la misma regla que `resolverTemaInicial` (`src/lib/tema.ts`): el valor guardado y, si no hay, la preferencia del sistema. `ThemeToggle` lee el tema con `useSyncExternalStore`, así todos los selectores de la pantalla quedan sincronizados.
+
+### UI Mockups (revisión 2)
+
+- Decision: no (project policy), sin cambios.
+- Preview: rendered (2026-12-01): `evidencia/<pantalla>-<claro|oscuro>-<ancho>x<alto>.png` para portada, reserva, ingresar, manual, panel, agenda, recursos, lista de espera, ausentismo y usuarios a 1440×900, y portada, reserva, panel y agenda a 390×844.
+- Visual verify: passed (2026-12-01): capturas revisadas en los dos modos, sin errores de página.

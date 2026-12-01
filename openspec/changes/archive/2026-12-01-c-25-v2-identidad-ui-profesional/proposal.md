@@ -37,3 +37,13 @@ Fuera de alcance (otros changes de la fase 6): pantallas de horarios, bloqueos y
 - Variables nuevas opcionales del frontend (públicas, quedan en el bundle): `VITE_WHATSAPP_CONSULTORIO` y `VITE_HORARIO_ATENCION`.
 - Privacidad (Ley 25.326): la portada y el tablero no muestran datos personales nuevos; el comprobante compartible solo lleva fecha, prestación y profesional, nunca DNI, teléfono ni email.
 - Accesibilidad: se mantiene WCAG 2.1 AA (contraste de los tokens verificado en `design.md`).
+
+## Revisión 2 (2026-12-01): acabado tipo dashboard SaaS y modo oscuro
+
+Tras revisar la primera versión, el equipo la encontró demasiado plana y pidió:
+
+- **Isotipo oficial**: vectorizar en SVG el molar de cintas de `frontend/public/logo-dentaflow.png` (degradé `#0D9488` → `#2DD4BF` / `#34D399` sobre `#0B132B`) y usarlo en la cabecera pública, el sidebar, `/ingresar` y el `favicon`. Reemplaza el isotipo de la versión 1.
+- **Modo claro y modo oscuro** con selector accesible (`ThemeToggle`) en el panel, `/ingresar`, `/`, `/reservar` y `/manual`, persistido en `localStorage` (`dentaflow-tema`) y aplicado sin parpadeo desde `index.html`.
+- **Acabado tipo facturAR**: sidebar azul medianoche con indicador turquesa, KPIs con ícono en contenedor translúcido, tablas, filtros, diálogos y tarjetas refinados en todo el panel, login en pantalla dividida y hero con degradado en el portal.
+
+Sigue siendo solo frontend: sin cambios de API, base ni migraciones, y con los mismos `data-testid`, roles ARIA, textos accesibles y contratos.

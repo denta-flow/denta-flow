@@ -1,6 +1,7 @@
-# Verificación final C-25 (2026-12-01)
+# Verificación final C-25, revisión 2 (2026-12-01)
 npm notice run dentaflow-frontend@0.0.0 lint
 npm notice run oxlint --deny-warnings
- Test Files  59 passed (59)
-      Tests  431 passed (431)
-[32m✓ built in 619ms[39m
+ Test Files  60 passed (60)
+      Tests  444 passed (444)
+[32m✓ built in 752ms[39m
+Totals: 28 passed, 0 failed (28 items)

@@ -2,13 +2,13 @@
 
 ## Purpose
 
-Identidad visual propia de DentaFlow (isotipo, paleta y tokens) y los layouts del portal público y del panel interno, sin cambiar el comportamiento, los textos accesibles ni los contratos de la API de las pantallas existentes.
+Identidad visual propia de DentaFlow (isotipo, paleta, tokens y modos claro y oscuro) y los layouts del portal público y del panel interno, sin cambiar el comportamiento, los textos accesibles ni los contratos de la API de las pantallas existentes.
 
 ## Requirements
 
 ### Requirement: Isotipo propio de DentaFlow
 
-El frontend SHALL usar un isotipo SVG propio de DentaFlow, en verde petróleo `#0F766E` y turquesa `#0D9488`, en el header público, el sidebar del panel, la pantalla `/ingresar` y como `favicon`. El isotipo MUST ser decorativo (`aria-hidden`) cuando va acompañado del nombre "DentaFlow" en texto, para no duplicar el nombre accesible.
+El frontend SHALL usar el isotipo oficial de DentaFlow, vectorizado en SVG de `frontend/public/logo-dentaflow.png`: un molar de cintas fluidas entrelazadas con degradé de `#0D9488` a `#2DD4BF` y `#34D399`, sobre un contenedor azul medianoche `#0B132B`. Se usa en la cabecera pública, el sidebar del panel, `/ingresar` y como `favicon`, con el mismo dibujo en todos. El isotipo MUST ser decorativo (`aria-hidden`) cuando va acompañado del nombre "DentaFlow" en texto.
 
 #### Scenario: El nombre accesible de la portada no cambia
 
@@ -18,21 +18,47 @@ El frontend SHALL usar un isotipo SVG propio de DentaFlow, en verde petróleo `#
 #### Scenario: Favicon propio
 
 - **WHEN** el navegador carga cualquier ruta de la SPA
-- **THEN** el ícono de la pestaña es el isotipo de DentaFlow y no el logo por defecto de Vite
+- **THEN** el ícono de la pestaña es el molar de cintas sobre azul medianoche y no el logo por defecto de Vite
 
 ### Requirement: Paleta y tokens visuales
 
-El frontend SHALL definir sus colores como tokens de tema: primario `#0F766E`, hover `#115E59`, superficies `#F8FAFC` y `#F0FDFA`, bordes `#E2E8F0` y texto `#0F172A`. Cada estado de turno (`pendiente`, `confirmado`, `asistio`, `ausente`, `ausente_con_aviso`, `cancelado`) MUST tener un badge con color propio y distinto de los demás, y su texto MUST seguir leyéndose sin depender del color. Todo par de texto y fondo MUST superar el contraste 4.5:1 (WCAG 2.1 AA).
+El frontend SHALL definir sus colores como tokens de tema con un valor para el modo claro y otro para el modo oscuro, tomados del logo (azul medianoche y turquesa). Cada estado de turno MUST tener un badge con color propio y distinto, y su texto MUST leerse sin depender del color. Todo par de texto y fondo MUST superar el contraste 4.5:1 (WCAG 2.1 AA) en los dos modos.
+
+#### Scenario: Modo claro estilo dashboard
+
+- **WHEN** la SPA está en modo claro
+- **THEN** usa fondo `#F1F5F9`, tarjetas `#FFFFFF` con sombra sutil, bordes `#E2E8F0`, texto `#0F172A`, primario `#0F766E` (hover `#115E59`) y la barra lateral del panel en azul medianoche `#0B132B` con acentos turquesa
+
+#### Scenario: Modo oscuro del logo
+
+- **WHEN** la SPA está en modo oscuro
+- **THEN** usa fondo `#0B132B`, superficies `#111C35` y `#16223E`, bordes `#1E2E52`, acentos `#2DD4BF` y `#14B8A6`, texto `#F8FAFC` y texto secundario `#94A3B8`
 
 #### Scenario: Badges diferenciados por estado
 
 - **WHEN** la agenda muestra turnos en los seis estados
 - **THEN** cada badge muestra el nombre del estado en texto y usa una combinación de colores distinta a la de los otros cinco estados
 
-#### Scenario: Sin paleta por defecto
+#### Scenario: Sin paleta por defecto ni superficies fijas
 
 - **WHEN** se revisa el código del frontend
-- **THEN** no quedan clases `sky-*`: los colores de marca salen de los tokens
+- **THEN** no quedan clases `sky-*` ni fondos `bg-white` fijos: los colores salen de tokens que cambian con el tema
+
+### Requirement: Selector de modo claro y oscuro
+
+El frontend SHALL ofrecer un selector de tema (`ThemeToggle`) en la cabecera del panel, en `/ingresar` y en la cabecera de `/`, `/reservar` y `/manual`, con un nombre accesible que diga qué hace y un ícono decorativo de sol o luna. El modo MUST aplicarse con la clase `.dark` en `<html>` y guardarse en `localStorage` (`dentaflow-tema`); un script de `index.html` MUST aplicarlo antes de pintar, sin parpadeo.
+
+#### Scenario: Cambiar a modo oscuro
+
+- **GIVEN** la pantalla está en modo claro
+- **WHEN** el usuario activa "Cambiar a modo oscuro"
+- **THEN** `<html>` tiene la clase `dark`, `localStorage` guarda `oscuro` y el botón pasa a llamarse "Cambiar a modo claro"
+
+#### Scenario: Sin elección guardada
+
+- **GIVEN** no hay `dentaflow-tema` en `localStorage`
+- **WHEN** se abre la SPA
+- **THEN** se usa el modo que prefiere el sistema operativo
 
 ### Requirement: Portada pública con prestaciones y contacto
 

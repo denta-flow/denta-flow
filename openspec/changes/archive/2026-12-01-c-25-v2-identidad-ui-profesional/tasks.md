@@ -36,5 +36,18 @@
 
 - `evidencia/tdd-red.txt`: los tests nuevos fallando antes de implementar.
 - `evidencia/verificacion-final.txt`: lint, 431/431 tests (59 archivos) y build en verde.
-- Capturas a 390×844 y 1440×900 (`portada-*`, `reserva-paso1-*`, `ingresar-*`, `panel-*`, `agenda-*`), tomadas con Playwright contra `npm run dev`. La portada y la reserva usan la API local (los nombres de prestación que se ven son restos de tests en la base local, no el seed); el panel y la agenda usan una sesión y turnos ficticios simulados en el navegador, porque las credenciales del administrador viven en `.env`. Sin errores en la consola.
+- Capturas (reemplazadas en la revisión 2, ver sección 6), tomadas con Playwright contra `npm run dev` con una sesión y datos ficticios simulados en el navegador, porque las credenciales del administrador viven en `.env`.
 - Hallazgo: con un `frontend/.env` que define `VITE_API_BASE_URL`, 6 tests de `reservaApi` y `accionesTurnoApi` fallaban también en `main`. `src/test/setup.ts` ahora fija las variables públicas por test.
+
+## 6. Revisión 2 (2026-12-01): isotipo oficial, modo oscuro y acabado tipo dashboard
+
+- [x] 6.1 Vectorizar el molar de `logo-dentaflow.png` en `LogoDentaFlow.tsx` (constantes en `isotipo.ts`) y `favicon.svg`; test de colores, cintas e ids de degradé únicos
+- [x] 6.2 Tokens de modo claro y oscuro en `index.css` (`@custom-variant dark`), escalas reasignadas en `.dark` y reemplazo de `bg-white` y de los `marca-*` de texto, foco y borde por tokens
+- [x] 6.3 `lib/tema.ts`, `ThemeToggle` y script sin parpadeo en `index.html`; tests de alternancia de `.dark`, persistencia en `localStorage`, sincronía y regla inicial
+- [x] 6.4 Selector en el panel, `/ingresar`, `/`, `/reservar` y `/manual` (el test de Tab del manual incluye el selector)
+- [x] 6.5 Sidebar azul medianoche con indicador turquesa, KPIs con contenedor de ícono, tablas, diálogos, botones y controles compartidos refinados
+- [x] 6.6 `/ingresar` en pantalla dividida; portada con hero con degradado y tarjetas interactivas; barra de progreso estilizada
+- [x] 6.7 Spec `identidad-visual` actualizada (isotipo, paleta de dos modos, selector de tema)
+- [x] 6.8 Lint, 444/444 tests, build, `openspec validate --all --strict` y capturas en los dos modos
+
+- Evidencia de la revisión 2: `evidencia/verificacion-final.txt` (actualizado) y las capturas `*-claro-*` y `*-oscuro-*`. Las capturas de la versión 1 se reemplazaron. Todas usan API simulada con datos ficticios (Ley 25.326).
