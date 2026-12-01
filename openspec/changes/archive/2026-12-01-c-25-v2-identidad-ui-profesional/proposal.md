@@ -1,0 +1,39 @@
+# Proposal — C-25 `v2-identidad-ui-profesional`
+
+## Why
+
+El MVP de DentaFlow (C-01 a C-24) quedó funcionalmente completo, pero la interfaz se armó con la paleta por defecto de Tailwind (`sky`), sin logo ni identidad propia (`design-system/README.md`, política `off` por el plazo del 2026-11-26, DD-10). Para la presentación y para la evolución v2 (`CHANGES.md` §FASE 6, [C-25]) el equipo pidió una identidad visual propia y un rediseño de las pantallas más vistas:
+
+- el **portal público** (portada `/` y reserva `/reservar`, US-010, C-16), tomando como referencia el estilo de los portales de reserva por pasos (tipo ReservaSimple);
+- el **panel interno** (`/ingresar` y `/panel/*`, US-020, US-023, C-04, C-11), tomando como referencia los paneles con barra lateral y tarjetas de resumen de los software de gestión (tipo Dentalsoft o facturAR).
+
+Las referencias son solo de estructura y jerarquía visual: no se copia marca, logo, texto ni imagen de ningún producto.
+
+## What Changes
+
+- **Identidad**: isotipo SVG propio de DentaFlow (diente estilizado con una línea de flujo, en verde petróleo `#0F766E` y turquesa `#0D9488`), usado en el header público, el sidebar del panel, `/ingresar` y el `favicon`. Reemplaza el favicon por defecto de Vite.
+- **Tokens visuales** en `frontend/src/index.css` (Tailwind v4 `@theme`): primario Teal Clínico `#0F766E`, hover `#115E59`, superficies `#F8FAFC` y `#F0FDFA`, bordes `#E2E8F0`, texto `#0F172A`, foco, y badges semánticos por estado de turno (RN-TU-05: `pendiente`, `confirmado`, `asistio`, `ausente`, `ausente_con_aviso`, `cancelado`). Toda la UI deja de usar `sky-*` y usa la escala `marca-*`.
+- **Portada pública (`/`)**: header con logo, propuesta de valor, tarjetas de prestaciones activas leídas de `GET /api/publico/prestaciones` (sin endpoint nuevo), horarios de atención y contacto (`GET /api/publico/contacto`), accesos a reservar y al manual y botón flotante de WhatsApp (enlace `wa.me`, RN-NO-04) si el consultorio configuró su número.
+- **Reserva (`/reservar`)**: barra de progreso de **3 pasos visuales** (1 Prestación · 2 Profesional y horario · 3 Tus datos) sobre los sub-pasos existentes, sin cambiar el flujo ni el contrato de C-16; comprobante final con "Guardar en WhatsApp" (`wa.me/?text=`) e "Imprimir comprobante".
+- **Panel interno**: layout con sidebar fija en escritorio y menú colapsable en móvil (`BarraDelPanel`), cabecera con email y rol; `/panel` pasa a ser un tablero con tarjetas KPI del día (lectura de `GET /api/agenda/turnos`, mismo filtro por rol del backend); `/ingresar` con panel de marca.
+- **Agenda (`/panel/agenda`)**: tarjetas de turno con borde lateral coloreado por estado, mejor jerarquía (hora, paciente, prestación) y acciones agrupadas.
+- Se conservan todos los `data-testid`, roles ARIA, nombres accesibles, textos y contratos de API.
+
+Fuera de alcance (otros changes de la fase 6): pantallas de horarios, bloqueos y parámetros y el asistente virtual (C-26), email real y mejoras de WhatsApp (C-27), portada de la organización y despliegue (C-28).
+
+## Capabilities
+
+### New Capabilities
+
+- `identidad-visual`: identidad de marca, tokens y layouts del portal público y del panel interno.
+
+### Modified Capabilities
+
+— (ningún requisito existente cambia de comportamiento; los specs de `reserva-online`, `agenda-interna` y `autorizacion-por-rol` siguen vigentes tal cual).
+
+## Impact
+
+- Solo `frontend/` (React + Tailwind) y documentación. Sin cambios en backend, base de datos, migraciones Flyway ni endpoints.
+- Variables nuevas opcionales del frontend (públicas, quedan en el bundle): `VITE_WHATSAPP_CONSULTORIO` y `VITE_HORARIO_ATENCION`.
+- Privacidad (Ley 25.326): la portada y el tablero no muestran datos personales nuevos; el comprobante compartible solo lleva fecha, prestación y profesional, nunca DNI, teléfono ni email.
+- Accesibilidad: se mantiene WCAG 2.1 AA (contraste de los tokens verificado en `design.md`).

@@ -1,0 +1,1465 @@
+npm notice run dentaflow-frontend@0.0.0 npx
+npm notice run ^"vitest^" run src/components/marca src/routes/PortadaRediseno.test.tsx src/features/reserva/ProgresoDeReserva.test.tsx src/features/auth/LayoutDelPanel.test.tsx src/features/agenda/coloresDeEstado.test.ts
+
+ RUN  v5.1.1 C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/frontend
+
+ ❯ src/components/marca/paleta.test.ts (2 tests | 1 failed) 22ms
+   ❯ paleta propia (C-25, spec identidad-visual "Paleta y tokens visuales") (2)
+     × el tema define el primario, su hover y los tokens semánticos pedidos 14ms
+ ❯ src/features/agenda/coloresDeEstado.test.ts (0 test)
+ ❯ src/features/reserva/ProgresoDeReserva.test.tsx (0 test)
+ ❯ src/routes/PortadaRediseno.test.tsx (5 tests | 4 failed) 4224ms
+   ❯ portada pública (C-25, spec identidad-visual "Portada pública con prestaciones y contacto") (5)
+     × muestra una tarjeta por prestación activa, con su duración, leída de la API pública 1088ms
+     × muestra los horarios de atención y el contacto del consultorio 1013ms
+     × si las prestaciones no cargan, igual ofrece reservar y el manual 1010ms
+     × con el número configurado muestra el botón flotante hacia wa.me (RN-NO-04) 1016ms
+ ❯ src/features/auth/LayoutDelPanel.test.tsx (5 tests | 4 failed) 4162ms
+   ❯ layout del panel (C-25, spec identidad-visual "Layout del panel con sidebar") (2)
+     × el botón "Menú" despliega y pliega las secciones en móvil con aria-expanded 1064ms
+   ❯ tablero del panel (C-25, spec identidad-visual "Tablero del panel con KPIs del día") (3)
+     × recepción ve los KPIs de los turnos de hoy y el acceso a cargar un turno 1034ms
+     × el profesional no ve el acceso a cargar turnos 1017ms
+     × si la agenda no carga, los KPIs muestran "—" y el panel sigue usable 1016ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/agenda/coloresDeEstado.test.ts [ src/features/agenda/coloresDeEstado.test.ts ]
+Error: Failed to resolve import "./coloresDeEstado" from "src/features/agenda/coloresDeEstado.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/frontend/src/features/agenda/coloresDeEstado.test.ts:3:50
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { ESTADOS_TURNO } from "./api";
+  3  |  import { BORDE_DE_ESTADO, CLASES_DE_ESTADO } from "./coloresDeEstado";
+     |                                                     ^
+  4  |  describe("badges por estado (C-25, spec identidad-visual \"Paleta y tokens visuales\")", () => {
+  5  |  	it("cada uno de los seis estados tiene un badge con colores propios", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8865:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8862:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:26552:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:26651:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:26624:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8636:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20112:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/features/reserva/ProgresoDeReserva.test.tsx [ src/features/reserva/ProgresoDeReserva.test.tsx ]
+Error: Failed to resolve import "./ProgresoDeReserva" from "src/features/reserva/ProgresoDeReserva.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/frontend/src/features/reserva/ProgresoDeReserva.test.tsx:4:34
+  2  |  import { describe, expect, it } from "vitest";
+  3  |  import { PasoConfirmacion } from "./PasoConfirmacion";
+  4  |  import { ProgresoDeReserva } from "./ProgresoDeReserva";
+     |                                     ^
+  5  |  var _jsxFileName = "C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/frontend/src/features/reserva/Pr...
+  6  |  import { jsxDEV as _jsxDEV } from "react/jsx-dev-runtime";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8865:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8862:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:26552:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:26651:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:26624:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8636:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20112:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/PortadaRediseno.test.tsx > portada pública (C-25, spec identidad-visual "Portada pública con prestaciones y contacto") > muestra una tarjeta por prestación activa, con su duración, leída de la API pública
+TestingLibraryElementError: Unable to find role="region" and name "Nuestras prestaciones"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/routes/PortadaRediseno.test.tsx:24:34
+     22|     renderizarEn('/')
+     23|
+     24|     const seccion = await screen.findByRole('region', { name: 'Nuestra…
+       |                                  ^
+     25|     expect(await within(seccion).findByRole('heading', { level: 3, nam…
+     26|     expect(within(seccion).getByText('40 min')).toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/routes/PortadaRediseno.test.tsx > portada pública (C-25, spec identidad-visual "Portada pública con prestaciones y contacto") > muestra los horarios de atención y el contacto del consultorio
+TestingLibraryElementError: Unable to find role="region" and name "Horarios y contacto"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/routes/PortadaRediseno.test.tsx:37:34
+     35|     renderizarEn('/')
+     36|
+     37|     const seccion = await screen.findByRole('region', { name: 'Horario…
+       |                                  ^
+     38|     expect(within(seccion).getByText(/Lunes a viernes/)).toBeInTheDocu…
+     39|     expect(await within(seccion).findByText('Llamanos al consultorio.'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/routes/PortadaRediseno.test.tsx > portada pública (C-25, spec identidad-visual "Portada pública con prestaciones y contacto") > si las prestaciones no cargan, igual ofrece reservar y el manual
+TestingLibraryElementError: Unable to find an element with the text: Elegí la prestación al reservar tu turno.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/routes/PortadaRediseno.test.tsx:46:25
+     44|     renderizarEn('/')
+     45|
+     46|     expect(await screen.findByText('Elegí la prestación al reservar tu…
+       |                         ^
+     47|     expect(screen.getByRole('link', { name: 'Reservar un turno' })).to…
+     48|     expect(screen.getByRole('link', { name: 'Manual de uso' })).toHave…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/routes/PortadaRediseno.test.tsx > portada pública (C-25, spec identidad-visual "Portada pública con prestaciones y contacto") > con el número configurado muestra el botón flotante hacia wa.me (RN-NO-04)
+TestingLibraryElementError: Unable to find role="link" and name "Escribinos por WhatsApp"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-2 p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-3xl font-bold"[39m
+      [36m>[39m
+        [0mDentaFlow[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-base"[39m
+      [36m>[39m
+        [0mTurnos online para tu consultorio odontológico.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mt-4 flex flex-col gap-3 sm:flex-row"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block min-h-11 rounded-md bg-marca-700 px-4 py-2 text-center font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/reservar"[39m
+        [36m>[39m
+          [0mReservar un turno[0m
+        [36m</a>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-block rounded-md border border-marca-700 px-4 py-2 font-semibold text-marca-700 hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/ingresar"[39m
+        [36m>[39m
+          [0mIngreso del personal[0m
+        [36m</a>[39m
+      [36m</div>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"mt-2 text-base"[39m
+      [36m>[39m
+        [0m¿Primera vez?[0m
+        [0m [0m
+        [36m<a[39m
+          [33mclass[39m=[32m"rounded-sm font-semibold text-marca-700 underline underline-offset-2 hover:text-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 focus-visible:ring-offset-2"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/manual"[39m
+        [36m>[39m
+          [0mManual de uso[0m
+        [36m</a>[39m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/routes/PortadaRediseno.test.tsx:65:33
+     63|     renderizarEn('/')
+     64|
+     65|     const enlace = await screen.findByRole('link', { name: 'Escribinos…
+       |                                 ^
+     66|     expect(enlace.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/54…
+     67|     expect(enlace).toHaveAttribute('target', '_blank')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/features/auth/LayoutDelPanel.test.tsx > layout del panel (C-25, spec identidad-visual "Layout del panel con sidebar") > el botón "Menú" despliega y pliega las secciones en móvil con aria-expanded
+TestingLibraryElementError: Unable to find role="button" and name "Menú"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"font-bold text-marca-700"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/panel"[39m
+          [36m>[39m
+            [0mDentaFlow[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Secciones del panel"[39m
+            [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mPanel[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/agenda"[39m
+            [36m>[39m
+              [0mAgenda[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/lista-espera"[39m
+            [36m>[39m
+              [0mLista de espera[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/ausentismo"[39m
+            [36m>[39m
+              [0mAusentismo[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/recursos"[39m
+            [36m>[39m
+              [0mRecursos[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/manual"[39m
+            [36m>[39m
+              [0mManual[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"text-slate-900"[39m
+          [36m>[39m
+            [0mrecepcion@example.com[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+          [36m>[39m
+            [0mRecepción[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCerrar sesión[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+      [36m>[39m
+        [0mPanel[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-slate-700"[39m
+      [36m>[39m
+        [0mLa agenda del consultorio llega en los próximos cambios.[0m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"font-bold text-marca-700"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/panel"[39m
+          [36m>[39m
+            [0mDentaFlow[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Secciones del panel"[39m
+            [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mPanel[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/agenda"[39m
+            [36m>[39m
+              [0mAgenda[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/lista-espera"[39m
+            [36m>[39m
+              [0mLista de espera[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/ausentismo"[39m
+            [36m>[39m
+              [0mAusentismo[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/recursos"[39m
+            [36m>[39m
+              [0mRecursos[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/manual"[39m
+            [36m>[39m
+              [0mManual[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"text-slate-900"[39m
+          [36m>[39m
+            [0mrecepcion@example.com[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+          [36m>[39m
+            [0mRecepción[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCerrar sesión[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+      [36m>[39m
+        [0mPanel[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-slate-700"[39m
+      [36m>[39m
+        [0mLa agenda del consultorio llega en los próximos cambios.[0m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/auth/LayoutDelPanel.test.tsx:22:32
+     20|     const usuario = userEvent.setup()
+     21|
+     22|     const boton = await screen.findByRole('button', { name: 'Menú' })
+       |                                ^
+     23|     const menu = screen.getByRole('navigation', { name: 'Secciones del…
+     24|     expect(boton).toHaveAttribute('aria-expanded', 'false')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/features/auth/LayoutDelPanel.test.tsx > tablero del panel (C-25, spec identidad-visual "Tablero del panel con KPIs del día") > recepción ve los KPIs de los turnos de hoy y el acceso a cargar un turno
+TestingLibraryElementError: Unable to find an element with the text: Turnos de hoy. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"font-bold text-marca-700"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/panel"[39m
+          [36m>[39m
+            [0mDentaFlow[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Secciones del panel"[39m
+            [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mPanel[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/agenda"[39m
+            [36m>[39m
+              [0mAgenda[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/lista-espera"[39m
+            [36m>[39m
+              [0mLista de espera[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/ausentismo"[39m
+            [36m>[39m
+              [0mAusentismo[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/recursos"[39m
+            [36m>[39m
+              [0mRecursos[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/manual"[39m
+            [36m>[39m
+              [0mManual[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"text-slate-900"[39m
+          [36m>[39m
+            [0mrecepcion@example.com[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+          [36m>[39m
+            [0mRecepción[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCerrar sesión[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+      [36m>[39m
+        [0mPanel[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-slate-700"[39m
+      [36m>[39m
+        [0mLa agenda del consultorio llega en los próximos cambios.[0m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"font-bold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mDentaFlow[0m
+            [36m</a>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Secciones del panel"[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel"[39m
+              [36m>[39m
+                [0mPanel[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/agenda"[39m
+              [36m>[39m
+                [0mAgenda[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/lista-espera"[39m
+              [36m>[39m
+                [0mLista de espera[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/ausentismo"[39m
+              [36m>[39m
+                [0mAusentismo[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/recursos"[39m
+              [36m>[39m
+                [0mRecursos[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/manual"[39m
+              [36m>[39m
+                [0mManual[0m
+              [36m</a>[39m
+            [36m</nav>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-slate-900"[39m
+            [36m>[39m
+              [0mrecepcion@example.com[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+            [36m>[39m
+              [0mRecepción[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCerrar sesión[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+        [36m>[39m
+          [0mPanel[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-slate-700"[39m
+        [36m>[39m
+          [0mLa agenda del consultorio llega en los próximos cambios.[0m
+        [36m</p>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/features/auth/LayoutDelPanel.test.tsx:57:11
+     55|
+     56|     await screen.findByRole('heading', { level: 1, name: 'Panel' })
+     57|     await waitFor(() => expect(valorDe('Turnos de hoy')).toBe('6'))
+       |           ^
+     58|     expect(valorDe('Pendientes')).toBe('1')
+     59|     expect(valorDe('Confirmados')).toBe('2')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/features/auth/LayoutDelPanel.test.tsx > tablero del panel (C-25, spec identidad-visual "Tablero del panel con KPIs del día") > el profesional no ve el acceso a cargar turnos
+TestingLibraryElementError: Unable to find an element with the text: Turnos de hoy. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"font-bold text-marca-700"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/panel"[39m
+          [36m>[39m
+            [0mDentaFlow[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Secciones del panel"[39m
+            [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mPanel[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/agenda"[39m
+            [36m>[39m
+              [0mAgenda[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/ausentismo"[39m
+            [36m>[39m
+              [0mAusentismo[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/recursos"[39m
+            [36m>[39m
+              [0mRecursos[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/manual"[39m
+            [36m>[39m
+              [0mManual[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"text-slate-900"[39m
+          [36m>[39m
+            [0mprofesional@example.com[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+          [36m>[39m
+            [0mProfesional[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCerrar sesión[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+      [36m>[39m
+        [0mPanel[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-slate-700"[39m
+      [36m>[39m
+        [0mLa agenda del consultorio llega en los próximos cambios.[0m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"font-bold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mDentaFlow[0m
+            [36m</a>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Secciones del panel"[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel"[39m
+              [36m>[39m
+                [0mPanel[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/agenda"[39m
+              [36m>[39m
+                [0mAgenda[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/ausentismo"[39m
+              [36m>[39m
+                [0mAusentismo[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/recursos"[39m
+              [36m>[39m
+                [0mRecursos[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/manual"[39m
+              [36m>[39m
+                [0mManual[0m
+              [36m</a>[39m
+            [36m</nav>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-slate-900"[39m
+            [36m>[39m
+              [0mprofesional@example.com[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+            [36m>[39m
+              [0mProfesional[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCerrar sesión[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+        [36m>[39m
+          [0mPanel[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-slate-700"[39m
+        [36m>[39m
+          [0mLa agenda del consultorio llega en los próximos cambios.[0m
+        [36m</p>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/features/auth/LayoutDelPanel.test.tsx:68:11
+     66|     renderizarEn('/panel', sesionProfesional)
+     67|
+     68|     await waitFor(() => expect(valorDe('Turnos de hoy')).toBe('6'))
+       |           ^
+     69|     expect(screen.queryByRole('link', { name: 'Cargar un turno' })).no…
+     70|     expect(screen.getByRole('link', { name: 'Ver la agenda' })).toHave…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/features/auth/LayoutDelPanel.test.tsx > tablero del panel (C-25, spec identidad-visual "Tablero del panel con KPIs del día") > si la agenda no carga, los KPIs muestran "—" y el panel sigue usable
+TestingLibraryElementError: Unable to find an element with the text: Turnos de hoy. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"font-bold text-marca-700"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/panel"[39m
+          [36m>[39m
+            [0mDentaFlow[0m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33maria-label[39m=[32m"Secciones del panel"[39m
+            [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mPanel[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/agenda"[39m
+            [36m>[39m
+              [0mAgenda[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/lista-espera"[39m
+            [36m>[39m
+              [0mLista de espera[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/ausentismo"[39m
+            [36m>[39m
+              [0mAusentismo[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel/recursos"[39m
+            [36m>[39m
+              [0mRecursos[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/manual"[39m
+            [36m>[39m
+              [0mManual[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"text-slate-900"[39m
+          [36m>[39m
+            [0mrecepcion@example.com[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+          [36m>[39m
+            [0mRecepción[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCerrar sesión[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+    [36m>[39m
+      [36m<h1[39m
+        [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+      [36m>[39m
+        [0mPanel[0m
+      [36m</h1>[39m
+      [36m<p[39m
+        [33mclass[39m=[32m"text-slate-700"[39m
+      [36m>[39m
+        [0mLa agenda del consultorio llega en los próximos cambios.[0m
+      [36m</p>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"border-b border-slate-300 bg-white"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 p-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-x-5 gap-y-2"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"font-bold text-marca-700"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/panel"[39m
+            [36m>[39m
+              [0mDentaFlow[0m
+            [36m</a>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"Secciones del panel"[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-1"[39m
+            [36m>[39m
+              [36m<a[39m
+                [33maria-current[39m=[32m"page"[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 bg-marca-50 font-semibold text-marca-700"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel"[39m
+              [36m>[39m
+                [0mPanel[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/agenda"[39m
+              [36m>[39m
+                [0mAgenda[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/lista-espera"[39m
+              [36m>[39m
+                [0mLista de espera[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/ausentismo"[39m
+              [36m>[39m
+                [0mAusentismo[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/panel/recursos"[39m
+              [36m>[39m
+                [0mRecursos[0m
+              [36m</a>[39m
+              [36m<a[39m
+                [33mclass[39m=[32m"rounded-md px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900"[39m
+                [33mdata-discover[39m=[32m"true"[39m
+                [33mhref[39m=[32m"/manual"[39m
+              [36m>[39m
+                [0mManual[0m
+              [36m</a>[39m
+            [36m</nav>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center gap-3 text-sm"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-slate-900"[39m
+            [36m>[39m
+              [0mrecepcion@example.com[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"rounded-full bg-slate-100 px-2 py-0.5 text-slate-800"[39m
+            [36m>[39m
+              [0mRecepción[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"rounded-md border border-slate-500 px-3 py-1 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-700"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCerrar sesión[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-2xl font-bold text-slate-900"[39m
+        [36m>[39m
+          [0mPanel[0m
+        [36m</h1>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"text-slate-700"[39m
+        [36m>[39m
+          [0mLa agenda del consultorio llega en los próximos cambios.[0m
+        [36m</p>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/features/auth/LayoutDelPanel.test.tsx:77:11
+     75|     renderizarEn('/panel', sesionRecepcion)
+     76|
+     77|     await waitFor(() => expect(valorDe('Turnos de hoy')).toBe('—'))
+       |           ^
+     78|     expect(screen.getByRole('navigation', { name: 'Secciones del panel…
+     79|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/components/marca/paleta.test.ts > paleta propia (C-25, spec identidad-visual "Paleta y tokens visuales") > el tema define el primario, su hover y los tokens semánticos pedidos
+AssertionError: expected '' to contain '--color-marca-700: #0f766e'
+
+- Expected
++ Received
+
+- --color-marca-700: #0f766e
+
+ ❯ src/components/marca/paleta.test.ts:23:17
+     21|     const css = fuentes['/src/index.css']
+     22|
+     23|     expect(css).toContain('--color-marca-700: #0f766e')
+       |                 ^
+     24|     expect(css).toContain('--color-marca-800: #115e59')
+     25|     expect(css).toContain('--color-superficie: #f8fafc')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  9 failed | 5 passed (14)
+   Start at  02:29:22
+   Duration  10.24s (environment 42%, tests 33%, setup 10%, import 9%, transform 6%)
+
+Environment  jsdom was created 6 times · 10.82s total, 42% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
