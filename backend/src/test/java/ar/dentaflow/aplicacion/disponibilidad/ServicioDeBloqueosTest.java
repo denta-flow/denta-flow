@@ -182,13 +182,6 @@ class ServicioDeBloqueosTest {
         verifyNoMoreInteractions(turnosAfectados);
     }
 
-    @Test
-    void laImplementacionProvisoriaNoInformaTurnos() {
-        Bloqueo bloqueo = Bloqueo.delConsultorio(INICIO, FIN, MotivoBloqueo.FERIADO, null, ADMIN, AHORA);
-
-        assertThat(new SinTurnosAfectados().listar(bloqueo)).isEmpty();
-    }
-
     private Bloqueo guardadoDeProfesional() {
         return AyudanteDeIds.conId(
                 Bloqueo.deProfesional(PROFESIONAL, INICIO, FIN, MotivoBloqueo.AUSENCIA, null, ADMIN, AHORA), 20L);

@@ -5,8 +5,8 @@ import java.util.List;
 
 /**
  * Puerto del aviso de PA-11: turnos activos que se superponen con la franja y el ámbito de un
- * bloqueo, ordenados por inicio. Solo consulta; nunca cancela ni mueve turnos. C-09 lo implementa
- * sobre la tabla {@code turno}; hasta entonces rige {@link SinTurnosAfectados}.
+ * bloqueo, ordenados por inicio. Solo consulta; nunca cancela ni mueve turnos. Lo implementa
+ * {@code TurnosAfectadosPorBloqueoJpa} sobre la tabla {@code turno}.
  */
 public interface TurnosAfectadosPorBloqueo {
 

@@ -17,6 +17,7 @@ import ar.dentaflow.dominio.recursos.ProfesionalRepositorio;
 import ar.dentaflow.dominio.recursos.Sillon;
 import ar.dentaflow.dominio.recursos.SillonRepositorio;
 import ar.dentaflow.dominio.usuarios.Rol;
+import ar.dentaflow.escenarios.EscenarioDeAgendaJdbc;
 import ar.dentaflow.infraestructura.seguridad.EmisorDeTokensJwt;
 import com.jayway.jsonpath.JsonPath;
 import java.sql.Timestamp;
@@ -221,6 +222,33 @@ class BloqueosControllerTest {
     }
 
     @Test
+    void altaYEdicionAvisanLosTurnosActivosDeLaFranjaSinTocarlos() throws Exception {
+        EscenarioDeAgendaJdbc escenario = new EscenarioDeAgendaJdbc(jdbc);
+        long turno = escenario.turno(escenario.paciente(), profesionalA, sillon, escenario.prestacion(30),
+                Instant.parse("2031-03-10T13:00:00Z"), Instant.parse("2031-03-10T13:30:00Z"), "confirmado",
+                "recepcion", false, adminId, escenario.tokenNuevo());
+
+        String respuesta = mockMvc.perform(json(post("/api/bloqueos"),
+                        cuerpo("PROFESIONAL", profesionalA, null, dia31("09:00"), dia31("12:00")), admin))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.turnosAfectados.length()").value(1))
+                .andExpect(jsonPath("$.turnosAfectados[0].turnoId").value(turno))
+                .andExpect(jsonPath("$.turnosAfectados[0].inicio").value("2031-03-10T10:00:00-03:00"))
+                .andExpect(jsonPath("$.turnosAfectados[0].profesionalId").value(profesionalA))
+                .andExpect(jsonPath("$.turnosAfectados[0].sillonId").value(sillon))
+                .andExpect(jsonPath("$.turnosAfectados[0].paciente").doesNotExist())
+                .andReturn().getResponse().getContentAsString();
+        long id = ((Number) JsonPath.read(respuesta, "$.bloqueo.id")).longValue();
+
+        mockMvc.perform(json(put("/api/bloqueos/" + id),
+                        "{\"inicio\":\"" + dia31("11:00") + "\",\"fin\":\"" + dia31("12:00") + "\",\"motivo\":\"OTRO\"}", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.turnosAfectados.length()").value(0));
+        assertThat(jdbc.queryForObject("SELECT estado FROM turno WHERE id = ?", String.class, turno))
+                .isEqualTo("confirmado");
+    }
+
+    @Test
     void edicionBajaYConsultaPorId() throws Exception {
         long id = crear("PROFESIONAL", profesionalA, null, dia31("09:00"), dia31("12:00"));
 
@@ -330,6 +358,6 @@ class BloqueosControllerTest {
                 .andExpect(jsonPath("$.paths['/api/bloqueos/{id}'].put.tags[0]").value("Bloqueos"))
                 .andExpect(jsonPath("$.paths['/api/bloqueos/{id}'].delete.tags[0]").value("Bloqueos"))
                 .andExpect(jsonPath("$.components.schemas.ResultadoBloqueoRespuesta.properties.turnosAfectados.description",
-                        containsString("C-09")));
+                        containsString("pendiente o confirmado")));
     }
 }
