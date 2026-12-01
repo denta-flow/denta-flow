@@ -1,10 +1,10 @@
-# Spec Delta — bloqueos-agenda
+# bloqueos-agenda Specification
 
 ## Purpose
 
 Permite bloquear franjas de la agenda (vacaciones, feriados, ausencias) para un profesional, un sillón o todo el consultorio, de modo que esas franjas no se ofrezcan ni se acepten para turnos (US-002, RN-TU-04, RN-GL-01).
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Ámbito del bloqueo
 Un bloqueo SHALL tener exactamente un ámbito: `PROFESIONAL` (con un profesional), `SILLON` (con un sillón) o `CONSULTORIO` (sin recurso, afecta a todos). El recurso indicado MUST existir y estar activo, y MUST corresponder al ámbito.
@@ -109,16 +109,26 @@ La consulta SHALL exigir un rango `desde`–`hasta` (con desplazamiento, `desde`
 - **THEN** el sistema lo rechaza como dato inválido
 
 ### Requirement: Aviso de turnos afectados
-Al crear o editar un bloqueo, la respuesta SHALL incluir la lista de turnos activos que se superponen con la franja y el ámbito. El sistema MUST NOT cancelar, mover ni modificar esos turnos (PA-11 abierta). Mientras no existan turnos en el sistema la lista SHALL estar vacía.
+Al crear o editar un bloqueo, la respuesta SHALL incluir, ordenados por inicio, los turnos `pendiente` o `confirmado` (sobreturnos incluidos) que se superponen con la franja `[inicio, fin)` en el ámbito del bloqueo: los del profesional, los del sillón o todos los del consultorio. Cada turno informado SHALL llevar solo su id, inicio, fin, profesional y sillón, sin datos personales del paciente (Ley 25.326). El sistema MUST NOT cancelar, mover ni modificar esos turnos (DD-12, PA-11).
 
-#### Scenario: Sin turnos en el sistema
-- **WHEN** el administrador crea un bloqueo
+#### Scenario: Sin turnos en la franja
+- **WHEN** el administrador crea un bloqueo en una franja sin turnos activos del ámbito
 - **THEN** la respuesta incluye el bloqueo guardado y `turnosAfectados` vacío
 
 #### Scenario: Turnos existentes no se tocan
-- **GIVEN** el proceso de turnos informa un turno activo dentro de la franja
-- **WHEN** el administrador crea el bloqueo
+- **GIVEN** un turno confirmado del profesional dentro de la franja
+- **WHEN** el administrador crea un bloqueo de ese profesional
 - **THEN** el bloqueo se guarda, la respuesta lista ese turno y el turno conserva su estado
+
+#### Scenario: Solo turnos activos del ámbito
+- **GIVEN** turnos cancelados, con asistencia registrada, de otro profesional o de otro sillón dentro de la franja
+- **WHEN** el administrador crea un bloqueo de profesional o de sillón
+- **THEN** la respuesta no los lista
+
+#### Scenario: Turnos contiguos a la franja
+- **GIVEN** un turno que termina justo cuando empieza el bloqueo
+- **WHEN** el administrador crea el bloqueo
+- **THEN** la respuesta no lo lista
 
 ### Requirement: Permisos sobre los bloqueos
 Solo el administrador SHALL crear, editar y borrar bloqueos. Recepción SHALL consultar todos. Un usuario con rol profesional SHALL consultar solo los bloqueos de su profesional y los del consultorio. Sin sesión, el sistema MUST responder 401.
