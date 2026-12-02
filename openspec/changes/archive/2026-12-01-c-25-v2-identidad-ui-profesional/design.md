@@ -107,7 +107,7 @@ Los tonos 600 y 700 de rojo, verde, ámbar y esmeralda no se tocan porque son fo
 
 ### D12. Tarjeta y botón de marca
 
-`.tarjeta-marca` (en `@layer components`) dibuja la línea de 3 px con un `::before` que hereda el radio, sin `overflow: hidden` para no recortar los anillos de foco. `.tarjeta-marca-elevable` agrega la elevación. No se usa en `<dialog>`, porque su `position: relative` pisaría el `position: fixed` del diálogo modal.
+`.tarjeta-marca` (en `@layer components`) dibuja la línea de 3 px con un `::before`. Desde la revisión 4 la tarjeta usa `overflow: hidden` (ver D15). `.tarjeta-marca-elevable` agrega la elevación. No se usa en `<dialog>`, porque su `position: relative` pisaría el `position: fixed` del diálogo modal.
 
 `.boton-marca` aplica el degradé `#0F766E` → `#0E8278`. Ese segundo color es el más claro con el que el texto blanco todavía pasa AA (4.68:1). El turquesa `#14B8A6` queda en la sombra y en el hover.
 
@@ -126,3 +126,38 @@ Un listado o una búsqueda por nombre en el servidor necesitaría un endpoint nu
 - Decision: no (project policy), sin cambios.
 - Preview: rendered (2026-12-01). Se rehicieron las capturas de los dos modos y se sumaron `agenda-desplazada-*`, `agenda-filtro-rapido-*`, `buscador-pacientes-*` y `reserva-desplazada-*`.
 - Visual verify: passed (2026-12-01), sin errores de página.
+
+## Revisión 4 (2026-12-02)
+
+### D15. Línea de marca recortada por la tarjeta
+
+Con el `::before` heredando el radio, una línea de 3 px de alto no puede dibujar una curva de 16 px: se veía como una recta cortada por fuera de las esquinas. Ahora `.tarjeta-marca` tiene `overflow: hidden` e `isolation: isolate`, y la línea va pegada al borde interno (`inset: 0 0 auto`), así la recorta la propia curva de la tarjeta. Los anillos de foco internos quedan dentro del padding. El isotipo que sobresalía de la tarjeta del paso a paso de la portada pasó adentro (arriba a la derecha).
+
+### D16. Nombre de marca y acciones pill
+
+`NombreDentaFlow` usa `font-marca` (Plus Jakarta Sans 700/800 desde Google Fonts en `index.html`, con respaldo del sistema). Para no partir el nombre accesible, el texto "DentaFlow" va en un `sr-only` y la versión bicolor ("Denta" + "Flow" con `.marca-flow`) es `aria-hidden`. `sobreOscuro` fuerza el blanco hielo y el degradé luminoso en el sidebar y la columna de `/ingresar`. En modo claro "Flow" usa `#0D9488` → `#0284C7` (el degradé `#2DD4BF` → `#38BDF8` casi no se lee sobre blanco).
+
+`CLASES_ACCION_PILL` + `IconoDeAccion` reemplazan a los enlaces subrayados de acción. Los enlaces dentro de párrafos (manual, aviso de privacidad) siguen subrayados: ahí el subrayado es lo que los distingue del texto sin depender del color (WCAG 1.4.1).
+
+### D17. Días y horarios de la reserva
+
+`proximosDias` suma `diaSemana` ("mié") y `diaYMes` ("02/12"); `BotonDeDia` los muestra en dos renglones con `whitespace-nowrap` y lo comparten `/reservar` y la reprogramación. El nombre accesible del botón pasa a ser "mié 02/12".
+
+### D18. Badges de la lista de espera y `color-scheme`
+
+Los estados reales de la API son `activa`, `ofrecida`, `atendida` y `vencida` (no hay "cancelada": la baja no deja una entrada visible); sus rótulos no cambian. `EtiquetaDeListaEspera` les da ámbar, cian, esmeralda y rosa coral con variantes `dark:` explícitas, porque `index.css` reasigna algunos tonos (p. ej. `rose-300`) en modo oscuro.
+
+`:root { color-scheme: light }` estaba declarado después de `.dark` con la misma especificidad y lo pisaba: los íconos nativos de fecha y hora quedaban negros sobre fondo oscuro. Ahora es `:root:not(.dark)`.
+
+### D19. Confirmación de la carga y próximos turnos
+
+`TarjetaDeTurnoCargado` arma el resumen con los datos del formulario y los nombres ya cargados en los selectores (sin pedidos nuevos) y el estado y la hora de fin de la respuesta. El `role="status"` con "Turno cargado" sigue (ahora visualmente oculto) y el foco pasa al título de la tarjeta.
+
+`ProximosTurnos` pide dos rangos de 7 días (el máximo de `GET /api/agenda/turnos`) desde el día siguiente al mostrado, con la misma clave de caché que la agenda, así la invalidación al cargar un turno también los refresca. Solo en la vista diaria: la semanal ya muestra la semana. En los tests, `consultasDeAgenda` separa estas consultas (rangos de 7 días que no empiezan un lunes) con `consultasDeProximos`.
+
+### UI Mockups (revisión 4)
+
+- Decision: no (project policy), sin cambios.
+- Preview: rendered (2026-12-02): portada a 1440×900 en claro, reserva (paso día y horario) a 390×844 en oscuro y `/ingresar` a 1440×900 en claro, revisadas en el navegador. No se guardaron capturas nuevas en `evidencia/`.
+- Visual verify: manual (2026-12-02) para el panel (agenda con próximos turnos, tarjeta de confirmación y lista de espera): sin sesión en el navegador de verificación; quedan cubiertos por los tests de componentes.
+

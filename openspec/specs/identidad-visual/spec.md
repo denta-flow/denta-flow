@@ -20,6 +20,20 @@ El frontend SHALL usar el isotipo oficial de DentaFlow, vectorizado en SVG de `f
 - **WHEN** el navegador carga cualquier ruta de la SPA
 - **THEN** el ícono de la pestaña es el molar de cintas sobre azul medianoche y no el logo por defecto de Vite
 
+### Requirement: Tipografía del nombre de marca
+
+El nombre "DentaFlow" SHALL mostrarse en la cabecera pública, el hero de la portada, el sidebar del panel y `/ingresar` con la tipografía geométrica de marca (Plus Jakarta Sans, con respaldo del sistema) y en dos tonos: "Denta" sólido y "Flow" con un degradé turquesa-cian. El nombre accesible MUST seguir siendo exactamente "DentaFlow", leído una sola vez.
+
+#### Scenario: Nombre bicolor sin cambiar el nombre accesible
+
+- **WHEN** un visitante abre `/` con un lector de pantalla
+- **THEN** ve "Denta" sólido y "Flow" en degradé, y el encabezado de nivel 1 se anuncia como "DentaFlow"
+
+#### Scenario: Colores del nombre según el fondo
+
+- **WHEN** el nombre se muestra en modo oscuro, en el sidebar o en la columna medianoche de `/ingresar`
+- **THEN** "Denta" es blanco hielo y "Flow" va de `#2DD4BF` a `#38BDF8`; en modo claro "Denta" es pizarra oscuro y "Flow" usa una versión más profunda del mismo degradé (`#0D9488` → `#0284C7`) para leerse sobre blanco
+
 ### Requirement: Paleta y tokens visuales
 
 El frontend SHALL definir sus colores como tokens de tema con un valor para el modo claro y otro para el modo oscuro, tomados del logo (azul medianoche y turquesa). Cada estado de turno MUST tener un badge con color propio y distinto, y su texto MUST leerse sin depender del color. Todo par de texto y fondo MUST superar el contraste 4.5:1 (WCAG 2.1 AA) en los dos modos.
@@ -38,6 +52,16 @@ El frontend SHALL definir sus colores como tokens de tema con un valor para el m
 
 - **WHEN** la agenda muestra turnos en los seis estados
 - **THEN** cada badge muestra el nombre del estado en texto y usa una combinación de colores distinta a la de los otros cinco estados
+
+#### Scenario: Badges de la lista de espera
+
+- **WHEN** `/panel/lista-espera` muestra entradas activas, ofrecidas, atendidas y vencidas
+- **THEN** cada badge muestra el estado en texto y usa su color semántico (activa = pendiente de oferta en ámbar, ofrecida en cian, atendida en esmeralda y vencida en rosa coral), en modo claro y oscuro
+
+#### Scenario: Controles nativos legibles en modo oscuro
+
+- **WHEN** la SPA está en modo oscuro
+- **THEN** el documento declara `color-scheme: dark` (y `light` en modo claro), así los íconos nativos de calendario y reloj de los campos de fecha y hora se ven claros sobre el fondo oscuro
 
 #### Scenario: Sin paleta por defecto ni superficies fijas
 
@@ -169,12 +193,12 @@ Las pantallas del panel, `/`, `/reservar` y `/manual` SHALL mostrar un botón fl
 
 ### Requirement: Tarjetas y botones primarios de marca
 
-Las tarjetas principales SHALL tener una línea superior de 3 px con el degradé de marca (`#0F766E`, `#14B8A6`, `#38BDF8`) y, las de KPIs y prestaciones, elevación sutil al pasar el cursor. Los botones primarios SHALL usar un degradé de marca con sombra turquesa cuyo texto blanco MUST superar 4.5:1 en todo el ancho.
+Las tarjetas principales SHALL tener una línea superior de 3 px con el degradé de marca (`#0F766E`, `#14B8A6`, `#38BDF8`) que sigue exactamente el borde redondeado de la tarjeta (la tarjeta recorta su contenido) y, las de KPIs y prestaciones, elevación sutil al pasar el cursor. Los botones primarios SHALL usar un degradé de marca con sombra turquesa cuyo texto blanco MUST superar 4.5:1 en todo el ancho.
 
 #### Scenario: Tarjetas con línea de marca
 
 - **WHEN** se ven los KPIs del panel, las prestaciones y el paso a paso de la portada, el formulario de ingreso, la reserva o las secciones de ausentismo
-- **THEN** cada tarjeta muestra la línea de 3 px con el degradé, en modo claro y oscuro
+- **THEN** cada tarjeta muestra la línea de 3 px con el degradé, en modo claro y oscuro, curvada con las esquinas de la tarjeta y sin sobresalir de ellas
 
 #### Scenario: Contraste del botón con degradé
 
@@ -209,3 +233,50 @@ La pantalla "Nuevo turno" SHALL ofrecer "Buscar paciente existente", que abre un
 
 - **WHEN** el DNI buscado no está registrado y recepción elige "Cargar como paciente nuevo"
 - **THEN** el formulario queda con ese DNI, el resto vacío y el foco en "Nombre"
+
+### Requirement: Acciones secundarias tipo pill
+
+Los enlaces de acción ("Manual de uso", "Ver horarios disponibles", "Ir a la agenda", "Volver al panel") SHALL mostrarse como botones tipo pill, sin subrayado: fondo translúcido de marca, borde suave, ícono decorativo y transición al pasar el cursor, con al menos 44 px de alto. Los enlaces dentro de un párrafo de texto (por ejemplo, en el manual) siguen subrayados. El texto del enlace MUST seguir siendo su nombre accesible.
+
+#### Scenario: Manual de uso desde la portada
+
+- **WHEN** un visitante abre `/`
+- **THEN** "Manual de uso" es un enlace pill hacia `/manual`, sin subrayado, cuyo nombre accesible es "Manual de uso"
+
+### Requirement: Selector de día y horario uniforme
+
+El paso "día y horario" de `/reservar` (y la reprogramación del paciente) SHALL mostrar los días en una grilla de tarjetas de igual tamaño, sin saltos de línea: el día de la semana abreviado en mayúsculas suaves arriba (p. ej. "MIÉ") y la fecha compacta en negrita abajo ("02/12"). Los horarios SHALL tener el mismo ancho y alto. El día y el horario elegidos MUST destacarse y exponerse con `aria-pressed`.
+
+#### Scenario: Día elegido en el celular
+
+- **WHEN** el paciente elige el miércoles 2/12 en una pantalla de 390 px
+- **THEN** cada tarjeta ocupa dos renglones ("MIÉ" y "02/12"), ninguna se parte en más, y la elegida queda con fondo de marca y `aria-pressed="true"`
+
+### Requirement: Confirmación de la carga manual
+
+Después de cargar un turno o un sobreturno en `/panel/agenda/nuevo-turno`, la pantalla SHALL mostrar una tarjeta de confirmación con ícono de éxito, el resumen del turno (paciente, prestación, profesional, sillón, fecha, horario y badge de estado) y las acciones "Ver en la agenda" (a la fecha del turno) y "Cargar otro turno". El anuncio para lectores de pantalla MUST seguir siendo "Turno cargado" o "Sobreturno cargado". La tarjeta MUST NOT mostrar DNI, teléfono ni email.
+
+#### Scenario: Turno cargado para el martes
+
+- **WHEN** recepción carga un turno para el martes 1/12 de 09:00 a 09:40
+- **THEN** se anuncia "Turno cargado", la tarjeta muestra "martes 1 de diciembre de 2026", "09:00 a 09:40" y el badge "Pendiente", y "Ver en la agenda" lleva a `/panel/agenda?fecha=2026-12-01`
+
+#### Scenario: Cargar otro turno
+
+- **WHEN** recepción elige "Cargar otro turno" en la tarjeta
+- **THEN** la tarjeta se cierra y el foco queda en el campo DNI del formulario vacío
+
+### Requirement: Próximos turnos en la agenda
+
+En la vista diaria, `/panel/agenda` SHALL ofrecer un acceso rápido a los próximos días con turnos (hasta 5, dentro de los 14 días siguientes al día mostrado y con los mismos filtros), como botones con el día y la cantidad (p. ej. "Viernes 4 dic (4)") que llevan a esa fecha. Cuando el día mostrado no tiene turnos, el acceso MUST destacarse.
+
+#### Scenario: Hoy sin turnos y turnos el martes
+
+- **GIVEN** hoy no hay turnos y el martes 1/12 hay 5
+- **WHEN** recepción abre `/panel/agenda`
+- **THEN** ve destacado "Este día no tiene turnos. Próximos turnos:" con el botón "Martes 1 dic" y la cantidad 5, y al elegirlo la agenda pasa a `?fecha=2026-12-01`
+
+#### Scenario: Sin turnos en las próximas dos semanas
+
+- **WHEN** ni el día mostrado ni los 14 días siguientes tienen turnos
+- **THEN** la pantalla dice "No hay turnos agendados en los próximos 14 días." y consulta `GET /api/agenda/turnos` en dos rangos de 7 días
