@@ -87,6 +87,32 @@ describe('AsistenteDentaFlow — portal del paciente', () => {
     expect(screen.queryByRole('button', { name: AURA })).not.toBeInTheDocument()
   })
 
+  it('el botón flotante muestra el retrato ilustrado de Aura y la invitación "¿Dudas? Hablá con Aura"', async () => {
+    simularApi(CATALOGO)
+    renderizarEn('/')
+    const disparador = await screen.findByRole('button', { name: AURA })
+
+    expect(disparador).toHaveTextContent('¿Dudas? Hablá con Aura')
+    expect(disparador.querySelector('[data-avatar-aura]')).toHaveClass('h-14', 'w-14')
+    await userEvent.setup().click(disparador)
+    expect(disparador).not.toHaveTextContent('¿Dudas? Hablá con Aura')
+  })
+
+  it('el retrato aparece en la cabecera (44 px, con anillo y punto en línea) y en cada respuesta (28 px)', async () => {
+    simularApi(CATALOGO)
+    renderizarEn('/manual')
+    const { usuario, panel } = await abrir()
+
+    const cabecera = within(panel).getByRole('heading', { name: /Aura/ }).closest('.bg-medianoche')
+    const retrato = cabecera?.querySelector('[data-avatar-aura]')
+    expect(retrato).toHaveClass('h-11', 'w-11')
+    expect(retrato?.parentElement).toHaveClass('ring-2', 'ring-turquesa')
+    await escribir(usuario, panel, 'hola')
+    const respuestas = within(panel).getByRole('log').querySelectorAll('[data-autor="aura"] [data-avatar-aura]')
+    expect(respuestas).toHaveLength(1)
+    expect(respuestas[0]).toHaveClass('h-7', 'w-7')
+  })
+
   it('se presenta como Aura, en línea, con su avatar, un saludo cálido y sugerencias para el paciente', async () => {
     simularApi(CATALOGO)
     renderizarEn('/manual')
@@ -261,7 +287,7 @@ describe('AsistenteDentaFlow — portal del paciente', () => {
       renderizarEn('/')
       const { usuario, panel } = await abrir()
 
-      expect(boton()).toHaveClass('bg-medianoche')
+      expect(boton().querySelector('[data-retrato-aura]')).toHaveClass('bg-medianoche')
       expect(within(panel).getByRole('heading', { name: /Aura/ }).closest('.bg-medianoche')).not.toBeNull()
       await escribir(usuario, panel, 'hola!')
       expect(within(panel).getByRole('log')).toHaveTextContent('Contame qué necesitás')

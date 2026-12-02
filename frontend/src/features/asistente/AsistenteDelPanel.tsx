@@ -4,6 +4,7 @@ import { hoyEnConsultorio, rangoDeVista } from '../agenda/fechas'
 import type { Rol } from '../auth/sesion'
 import { accesosDe } from './catalogo'
 import { Cargando } from './Cargando'
+import { CLASES_OPCION_DE_AURA } from './estilosAura'
 
 /**
  * Asistente operativo del panel (C-26, spec asistente-virtual): resumen de los turnos de hoy y accesos directos por
@@ -47,7 +48,7 @@ export function AccesosDirectos({ rol, alNavegar }: { rol: Rol; alNavegar: () =>
             <Link
               to={acceso.ruta}
               onClick={alNavegar}
-              className="inline-flex min-h-9 items-center rounded-full border border-marca-200 bg-marca-50/70 px-3 text-sm font-semibold text-acento-fuerte hover:border-acento focus:outline-none focus-visible:ring-2 focus-visible:ring-foco dark:border-turquesa/30 dark:bg-turquesa/10 dark:text-turquesa"
+              className={`${CLASES_OPCION_DE_AURA} inline-flex min-h-9 items-center px-3 text-sm`}
             >
               {acceso.texto}
             </Link>

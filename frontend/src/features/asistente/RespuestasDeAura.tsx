@@ -8,6 +8,7 @@ import { ResumenDeHoy } from './AsistenteDelPanel'
 import { Cargando } from './Cargando'
 import { NOMBRE_DEL_ROL, destinoDelTema } from './catalogo'
 import { ROLES_POR_TEMA, type Respuesta, type TemaDelPanel } from './motorConversacional'
+import { CLASES_OPCION_DE_AURA } from './estilosAura'
 
 /**
  * Cómo responde Aura (C-26, spec asistente-virtual). Las respuestas con datos los piden al mostrarse a los endpoints
@@ -17,7 +18,7 @@ import { ROLES_POR_TEMA, type Respuesta, type TemaDelPanel } from './motorConver
 const ENLACE = 'font-semibold text-acento underline underline-offset-2 hover:text-acento-fuerte'
 const FOCO = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2'
 const BOTON_DE_ACCION = `inline-flex min-h-10 items-center gap-1 self-start rounded-xl bg-marca-700 px-4 py-2 text-left text-sm font-semibold text-white hover:bg-marca-800 dark:bg-marca-500 dark:text-medianoche dark:hover:bg-turquesa ${FOCO}`
-const OPCION = `rounded-full border border-marca-200 bg-marca-50/70 px-3 py-1.5 text-left text-xs font-semibold text-acento-fuerte hover:border-acento dark:border-turquesa/30 dark:bg-turquesa/10 dark:text-turquesa ${FOCO}`
+const OPCION = `${CLASES_OPCION_DE_AURA} px-3 py-1.5 text-left text-xs`
 
 /** Acciones que la respuesta le pide a la ventana del asistente. */
 export interface AccionesDeAura {

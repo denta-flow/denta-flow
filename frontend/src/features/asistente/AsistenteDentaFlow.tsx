@@ -5,10 +5,11 @@ import { useSesion } from '../auth/contextoSesion'
 import type { Rol, UsuarioSesion } from '../auth/sesion'
 import { usePrestacionesPublicas } from '../reserva/reservaApi'
 import { AccesosDirectos, ResumenDeHoy } from './AsistenteDelPanel'
-import { AvatarAura } from './AvatarAura'
+import { AuraAvatar } from './AuraAvatar'
 import { NOMBRE_DEL_ROL } from './catalogo'
 import { CONTEXTO_INICIAL, conversar, sugerenciasIniciales, type Contexto, type Respuesta } from './motorConversacional'
 import { RespuestaDelPaciente, RespuestaDelPanel, type AccionesDeAura } from './RespuestasDeAura'
+import { CLASES_OPCION_DE_AURA } from './estilosAura'
 
 /** Rutas públicas con Aura para el paciente (spec asistente-virtual). */
 const RUTAS_DEL_PACIENTE = ['/', '/reservar', '/manual']
@@ -75,18 +76,32 @@ export function AsistenteDentaFlow() {
         aria-expanded={abierto}
         aria-controls={abierto ? idPanel : undefined}
         onClick={() => setAbiertoEn(abierto ? null : pathname)}
-        className={`relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-medianoche text-white shadow-xl ring-4 ring-turquesa/30 transition hover:-translate-y-0.5 motion-reduce:transform-none ${FOCO}`}
+        data-disparador-aura
+        className={`group inline-flex items-center gap-2 rounded-full ${FOCO}`}
       >
-        {abierto ? (
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        ) : (
-          <>
-            <AvatarAura className="h-14 w-14" />
-            <span aria-hidden="true" className="absolute right-0.5 bottom-0.5 h-3.5 w-3.5 rounded-full border-2 border-medianoche bg-emerald-400" />
-          </>
+        {!abierto && (
+          <span
+            aria-hidden="true"
+            className="rounded-full border border-borde bg-tarjeta px-3 py-1.5 text-sm font-semibold text-texto shadow-lg transition group-hover:border-acento"
+          >
+            ¿Dudas? Hablá con Aura
+          </span>
         )}
+        <span
+          data-retrato-aura
+          className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-medianoche text-white shadow-xl ring-4 ring-turquesa/40 transition group-hover:-translate-y-0.5 motion-reduce:transform-none"
+        >
+          {abierto ? (
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          ) : (
+            <>
+              <AuraAvatar className="h-14 w-14" />
+              <span aria-hidden="true" className="absolute right-0 bottom-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500 dark:border-medianoche" />
+            </>
+          )}
+        </span>
       </button>
     </div>
   )
@@ -180,7 +195,10 @@ function PanelDeAura({ id, modo, alCerrar }: PanelDeAuraProps) {
       className="flex max-h-[min(38rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-borde bg-tarjeta text-texto shadow-2xl"
     >
       <div className="flex items-center gap-3 bg-medianoche px-4 py-3 text-white">
-        <AvatarAura className="h-11 w-11" />
+        <span className="relative shrink-0 rounded-full shadow-[0_0_14px_rgba(45,212,191,0.55)] ring-2 ring-turquesa">
+          <AuraAvatar className="h-11 w-11" />
+          <span aria-hidden="true" className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-medianoche bg-emerald-400" />
+        </span>
         <div className="min-w-0 flex-1">
           <h2 id={idTitulo} aria-label="Aura · Asistente Virtual de DentaFlow" className="leading-tight">
             <span className="block text-base font-extrabold">Aura</span>
@@ -255,7 +273,7 @@ function PanelDeAura({ id, modo, alCerrar }: PanelDeAuraProps) {
               key={sugerencia}
               type="button"
               onClick={() => preguntar(sugerencia)}
-              className={`shrink-0 rounded-full border border-marca-200 bg-marca-50/70 px-3 py-1 text-xs font-semibold whitespace-nowrap text-acento-fuerte hover:border-acento dark:border-turquesa/30 dark:bg-turquesa/10 dark:text-turquesa ${FOCO}`}
+              className={`${CLASES_OPCION_DE_AURA} shrink-0 px-3 py-1 text-xs whitespace-nowrap`}
             >
               {sugerencia}
             </button>
@@ -294,7 +312,7 @@ function saludoDelPanel(usuario: UsuarioSesion): string {
 function BurbujaDeAura({ children }: { children: ReactNode }) {
   return (
     <div className="flex max-w-[92%] items-end gap-2 self-start" data-autor="aura">
-      <AvatarAura className="h-7 w-7" />
+      <AuraAvatar className="h-7 w-7" />
       <div className="flex min-w-0 flex-col gap-1.5 rounded-2xl rounded-bl-sm bg-tarjeta-suave px-3 py-2 text-texto">{children}</div>
     </div>
   )
