@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 /**
  * Spec despliegue-publico, "Flujos del corte verificados de punta a punta": ingreso del administrador,
@@ -6,6 +6,23 @@ import { expect, test } from '@playwright/test'
  */
 const email = process.env.E2E_ADMIN_EMAIL
 const contrasena = process.env.E2E_ADMIN_PASSWORD
+
+/**
+ * Menú del panel (C-25): en escritorio la barra lateral siempre está a la vista; en el celular (proyecto `movil`) está
+ * colapsado detrás del botón "Menú" (`aria-expanded` / `aria-controls`). Lo abre si hace falta y devuelve la navegación.
+ */
+async function menuDelPanel(page: Page) {
+  const menu = page.getByRole('navigation', { name: 'Secciones del panel' })
+  const botonMenu = page.getByRole('button', { name: 'Menú' })
+  if (await botonMenu.isVisible()) {
+    if ((await botonMenu.getAttribute('aria-expanded')) !== 'true') {
+      await botonMenu.click()
+    }
+    await expect(botonMenu).toHaveAttribute('aria-expanded', 'true')
+  }
+  await expect(menu).toBeVisible()
+  return menu
+}
 
 test.describe('Panel del administrador', () => {
   test.skip(email === undefined || contrasena === undefined, 'Definí E2E_ADMIN_EMAIL y E2E_ADMIN_PASSWORD')
@@ -19,13 +36,14 @@ test.describe('Panel del administrador', () => {
   })
 
   test('ingresa y ve el menú completo del administrador', async ({ page }) => {
-    const menu = page.getByRole('navigation')
+    const menu = await menuDelPanel(page)
     await expect(menu.getByRole('link', { name: 'Recursos' })).toBeVisible()
     await expect(menu.getByRole('link', { name: 'Usuarios' })).toBeVisible()
   })
 
   test('ve los profesionales de demostración', async ({ page }) => {
-    await page.getByRole('navigation').getByRole('link', { name: 'Recursos' }).click()
+    const menu = await menuDelPanel(page)
+    await menu.getByRole('link', { name: 'Recursos' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Recursos' })).toBeVisible()
     await expect(page.getByText('Laura', { exact: false }).first()).toBeVisible()
   })
