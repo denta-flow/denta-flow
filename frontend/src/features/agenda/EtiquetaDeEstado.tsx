@@ -1,20 +1,14 @@
 import { NOMBRES_DE_ESTADO, type EstadoTurno } from './api'
+import { EstadoBadge } from '../../components/badge/EstadoBadge'
+import { CLASES_DE_ESTADO } from './coloresDeEstado'
 
-const BASE = 'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold'
-
-/** El color solo refuerza el texto; cada par fondo/texto supera el contraste AA (4.5:1). */
-const CLASES_DE_ESTADO: Record<EstadoTurno, string> = {
-  pendiente: 'border-amber-700 bg-amber-50 text-amber-900',
-  confirmado: 'border-sky-700 bg-sky-50 text-sky-900',
-  asistio: 'border-green-700 bg-green-50 text-green-900',
-  ausente: 'border-red-700 bg-red-50 text-red-900',
-  ausente_con_aviso: 'border-orange-700 bg-orange-50 text-orange-900',
-  cancelado: 'border-slate-500 bg-slate-100 text-slate-800 line-through',
-}
-
-/** Estado del turno en texto (spec "Estado y sobreturno visibles sin depender del color"). */
+/** Estado del turno en texto (spec "Estado y sobreturno visibles sin depender del color"), como pill con punto (C-25). */
 export function EtiquetaDeEstado({ estado }: { estado: EstadoTurno }) {
-  return <span className={`${BASE} ${CLASES_DE_ESTADO[estado]}`}>{NOMBRES_DE_ESTADO[estado]}</span>
+  return (
+    <EstadoBadge clases={CLASES_DE_ESTADO[estado]} punto className="font-semibold">
+      {NOMBRES_DE_ESTADO[estado]}
+    </EstadoBadge>
+  )
 }
 
 /**
@@ -23,18 +17,19 @@ export function EtiquetaDeEstado({ estado }: { estado: EstadoTurno }) {
  */
 export function AlertaSinConfirmar() {
   return (
-    <span
-      data-alerta="sin-confirmar"
-      className="inline-flex items-center gap-1 rounded-md border border-amber-700 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900"
-    >
+    <EstadoBadge data-alerta="sin-confirmar" tono="ambar" className="font-semibold">
       <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="currentColor">
         <path d="M10 1.5 19 18H1L10 1.5Zm-.9 6v5h1.8v-5H9.1Zm0 6.5v1.8h1.8V14H9.1Z" />
       </svg>
       Sin confirmar: se reenvió el aviso
-    </span>
+    </EstadoBadge>
   )
 }
 
 export function EtiquetaDeSobreturno() {
-  return <span className={`${BASE} border-violet-700 bg-violet-50 text-violet-900`}>Sobreturno</span>
+  return (
+    <EstadoBadge tono="violeta" className="font-semibold">
+      Sobreturno
+    </EstadoBadge>
+  )
 }

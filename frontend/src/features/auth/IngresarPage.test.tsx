@@ -16,6 +16,13 @@ describe('IngresarPage (spec "Pantalla de ingreso")', () => {
     vi.unstubAllGlobals()
   })
 
+  it('ofrece volver al portal público desde el logo y la pill "Volver al inicio" (C-25)', async () => {
+    renderizarEn('/ingresar')
+
+    expect(await screen.findByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'DentaFlow' })).toHaveAttribute('href', '/')
+  })
+
   it('los campos tienen etiqueta', async () => {
     simularApi({})
     renderizarEn('/ingresar')

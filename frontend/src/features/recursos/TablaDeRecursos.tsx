@@ -1,4 +1,10 @@
 import type { ReactNode } from 'react'
+import {
+  CLASES_CELDA_DE_ENCABEZADO,
+  CLASES_CONTENEDOR_DE_TABLA,
+  CLASES_ENCABEZADO_DE_TABLA,
+  CLASES_FILA_DE_TABLA,
+} from '../../components/formulario/estilos'
 
 interface TablaDeRecursosProps {
   etiqueta: string
@@ -12,11 +18,12 @@ interface TablaDeRecursosProps {
  */
 export function TablaDeRecursos({ etiqueta, columnas, children }: TablaDeRecursosProps) {
   return (
+    <div className={CLASES_CONTENEDOR_DE_TABLA}>
     <table role="table" aria-label={etiqueta} className="w-full text-left text-sm md:table">
-      <thead className="hidden border-b border-slate-300 md:table-header-group">
+      <thead className={CLASES_ENCABEZADO_DE_TABLA}>
         <tr role="row">
           {columnas.map((columna) => (
-            <th key={columna} role="columnheader" scope="col" className="px-3 py-2">
+            <th key={columna} role="columnheader" scope="col" className={CLASES_CELDA_DE_ENCABEZADO}>
               {columna}
             </th>
           ))}
@@ -24,6 +31,7 @@ export function TablaDeRecursos({ etiqueta, columnas, children }: TablaDeRecurso
       </thead>
       <tbody className="flex flex-col gap-3 md:table-row-group">{children}</tbody>
     </table>
+    </div>
   )
 }
 
@@ -32,7 +40,7 @@ export function FilaDeRecurso({ children }: { children: ReactNode }) {
   return (
     <tr
       role="row"
-      className="flex flex-col rounded-lg border border-slate-300 p-3 md:table-row md:rounded-none md:border-0 md:border-b md:p-0"
+      className={CLASES_FILA_DE_TABLA}
     >
       {children}
     </tr>

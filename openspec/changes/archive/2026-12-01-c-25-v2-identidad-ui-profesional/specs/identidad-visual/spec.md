@@ -1,0 +1,209 @@
+## Purpose
+
+Identidad visual propia de DentaFlow (isotipo, paleta, tokens y modos claro y oscuro) y los layouts del portal público y del panel interno, sin cambiar el comportamiento, los textos accesibles ni los contratos de la API de las pantallas existentes.
+
+## ADDED Requirements
+
+### Requirement: Isotipo propio de DentaFlow
+
+El frontend SHALL usar el isotipo oficial de DentaFlow, vectorizado en SVG de `frontend/public/logo-dentaflow.png`: un molar de cintas fluidas entrelazadas con degradé de `#0D9488` a `#2DD4BF` y `#34D399`, sobre un contenedor azul medianoche `#0B132B`. Se usa en la cabecera pública, el sidebar del panel, `/ingresar` y como `favicon`, con el mismo dibujo en todos. El isotipo MUST ser decorativo (`aria-hidden`) cuando va acompañado del nombre "DentaFlow" en texto.
+
+#### Scenario: El nombre accesible de la portada no cambia
+
+- **WHEN** un visitante abre `/`
+- **THEN** ve el isotipo junto al encabezado de nivel 1 cuyo nombre accesible es exactamente "DentaFlow"
+
+#### Scenario: Favicon propio
+
+- **WHEN** el navegador carga cualquier ruta de la SPA
+- **THEN** el ícono de la pestaña es el molar de cintas sobre azul medianoche y no el logo por defecto de Vite
+
+### Requirement: Paleta y tokens visuales
+
+El frontend SHALL definir sus colores como tokens de tema con un valor para el modo claro y otro para el modo oscuro, tomados del logo (azul medianoche y turquesa). Cada estado de turno MUST tener un badge con color propio y distinto, y su texto MUST leerse sin depender del color. Todo par de texto y fondo MUST superar el contraste 4.5:1 (WCAG 2.1 AA) en los dos modos.
+
+#### Scenario: Modo claro estilo dashboard
+
+- **WHEN** la SPA está en modo claro
+- **THEN** usa fondo `#F1F5F9`, tarjetas `#FFFFFF` con sombra sutil, bordes `#E2E8F0`, texto `#0F172A`, primario `#0F766E` (hover `#115E59`) y la barra lateral del panel en azul medianoche `#0B132B` con acentos turquesa
+
+#### Scenario: Modo oscuro del logo
+
+- **WHEN** la SPA está en modo oscuro
+- **THEN** usa fondo `#0B132B`, superficies `#111C35` y `#16223E`, bordes `#1E2E52`, acentos `#2DD4BF` y `#14B8A6`, texto `#F8FAFC` y texto secundario `#94A3B8`
+
+#### Scenario: Badges diferenciados por estado
+
+- **WHEN** la agenda muestra turnos en los seis estados
+- **THEN** cada badge muestra el nombre del estado en texto y usa una combinación de colores distinta a la de los otros cinco estados
+
+#### Scenario: Sin paleta por defecto ni superficies fijas
+
+- **WHEN** se revisa el código del frontend
+- **THEN** no quedan clases `sky-*` ni fondos `bg-white` fijos: los colores salen de tokens que cambian con el tema
+
+### Requirement: Selector de modo claro y oscuro
+
+El frontend SHALL ofrecer un selector de tema (`ThemeToggle`) en la cabecera del panel, en `/ingresar` y en la cabecera de `/`, `/reservar` y `/manual`, con un nombre accesible que diga qué hace y un ícono decorativo de sol o luna. El modo MUST aplicarse con la clase `.dark` en `<html>` y guardarse en `localStorage` (`dentaflow-tema`); un script de `index.html` MUST aplicarlo antes de pintar, sin parpadeo.
+
+#### Scenario: Cambiar a modo oscuro
+
+- **GIVEN** la pantalla está en modo claro
+- **WHEN** el usuario activa "Cambiar a modo oscuro"
+- **THEN** `<html>` tiene la clase `dark`, `localStorage` guarda `oscuro` y el botón pasa a llamarse "Cambiar a modo claro"
+
+#### Scenario: Sin elección guardada
+
+- **GIVEN** no hay `dentaflow-tema` en `localStorage`
+- **WHEN** se abre la SPA
+- **THEN** se usa el modo que prefiere el sistema operativo
+
+### Requirement: Portada pública con prestaciones y contacto
+
+La portada `/` SHALL mostrar la propuesta de valor del consultorio, las prestaciones activas leídas de `GET /api/publico/prestaciones` (nombre y duración), los horarios de atención, el contacto del consultorio y los accesos "Reservar un turno", "Ingreso del personal" (o "Ir al panel" con sesión) y "Manual de uso". Si las prestaciones no cargan, la portada MUST seguir mostrando los accesos a reservar y al manual.
+
+#### Scenario: Tarjetas de prestaciones activas
+
+- **GIVEN** la API pública devuelve "Limpieza" de 40 minutos
+- **WHEN** un visitante abre `/`
+- **THEN** ve una tarjeta "Limpieza" con "40 min" y un acceso para reservar
+
+### Requirement: Botón flotante de WhatsApp en la portada
+
+Cuando el consultorio configuró su número de WhatsApp, la portada SHALL mostrar un botón flotante con un enlace `wa.me` a ese número (sin API, RN-NO-04) y nombre accesible "Escribinos por WhatsApp".
+
+#### Scenario: Número configurado
+
+- **GIVEN** `VITE_WHATSAPP_CONSULTORIO` vale `5491100000000`
+- **WHEN** un visitante abre `/`
+- **THEN** ve el enlace "Escribinos por WhatsApp" hacia `https://wa.me/5491100000000`
+
+#### Scenario: Sin número de WhatsApp configurado
+
+- **GIVEN** `VITE_WHATSAPP_CONSULTORIO` está vacío
+- **WHEN** un visitante abre `/`
+- **THEN** no aparece el botón flotante de WhatsApp
+
+### Requirement: Reserva en tres pasos visuales
+
+La reserva `/reservar` SHALL mostrar una barra de progreso accesible ("Progreso de la reserva") con tres pasos: 1 Prestación, 2 Profesional y horario, 3 Tus datos. El paso actual MUST marcarse con `aria-current="step"`. La elección de profesional y la de día y horario MUST quedar dentro del paso 2. El flujo, los encabezados de cada sub-paso, el foco y el contrato con la API de C-16 MUST no cambiar.
+
+#### Scenario: Progreso en el paso 2
+
+- **WHEN** el paciente eligió la prestación y está eligiendo el profesional o el día y horario
+- **THEN** la barra marca "Profesional y horario" como paso actual y "Prestación" como completado
+
+### Requirement: Comprobante de reserva compartible
+
+El comprobante final de la reserva SHALL ofrecer guardarlo en WhatsApp (`wa.me/?text=`) e imprimirlo, sin incluir DNI, teléfono ni email del paciente (Ley 25.326).
+
+#### Scenario: Comprobante sin datos personales
+
+- **WHEN** la reserva se confirmó
+- **THEN** el enlace "Guardar en WhatsApp" lleva fecha, hora, prestación y profesional, y no lleva DNI, teléfono ni email
+
+### Requirement: Layout del panel con sidebar
+
+Las pantallas del panel SHALL compartir un layout con barra lateral fija en escritorio (desde 1024 px) y un menú colapsable en móvil, con un botón "Menú" que indica su estado con `aria-expanded`. La cabecera MUST mostrar el email y el rol del usuario y el botón "Cerrar sesión". La navegación MUST seguir siendo `navigation` con nombre "Secciones del panel", con las mismas secciones por rol y el mismo `aria-current`.
+
+#### Scenario: Menú móvil colapsable
+
+- **GIVEN** una pantalla angosta
+- **WHEN** el usuario toca "Menú"
+- **THEN** se despliegan las secciones y el botón pasa a `aria-expanded="true"`
+
+### Requirement: Tablero del panel con KPIs del día
+
+La vista `/panel` SHALL mostrar tarjetas de resumen de los turnos de hoy en hora del consultorio: total de turnos vigentes, pendientes, confirmados y asistencias registradas, leídas de `GET /api/agenda/turnos` con el mismo filtro por rol que la agenda (el profesional solo ve los suyos, forzado por el backend). Si la consulta falla, las tarjetas MUST mostrar "—" sin romper el resto del panel.
+
+#### Scenario: KPIs de recepción
+
+- **GIVEN** hoy hay 2 turnos pendientes, 1 confirmado y 1 con asistencia
+- **WHEN** recepción abre `/panel`
+- **THEN** ve "Turnos de hoy" 4, "Pendientes" 2, "Confirmados" 1 y "Asistencias" 1
+
+### Requirement: Agenda codificada por color
+
+Cada turno de `/panel/agenda` SHALL mostrar un borde lateral con el color de su estado, la hora como dato principal y el paciente y la prestación con jerarquía tipográfica clara. Las acciones de asistencia, WhatsApp e historial MUST mantener sus nombres accesibles y permisos por rol.
+
+#### Scenario: Turno confirmado
+
+- **WHEN** la agenda muestra un turno `confirmado`
+- **THEN** la tarjeta tiene el borde del color de "Confirmado" y el badge con el texto "Confirmado"
+
+### Requirement: Estructura fija del panel y encabezados a la vista
+
+En escritorio, el panel interno SHALL ocupar el alto de la pantalla con la barra lateral fija, la cabecera (usuario, rol, selector de tema y cierre de sesión) fija arriba con fondo translúcido desenfocado y el desplazamiento solo en el contenido. El encabezado de acción de cada pantalla (título y botones principales, o la barra de fechas y filtros de la agenda) MUST quedar pegado arriba al desplazarse.
+
+#### Scenario: Agenda larga en escritorio
+
+- **GIVEN** la agenda del día tiene más turnos de los que entran en pantalla
+- **WHEN** el usuario se desplaza hacia abajo
+- **THEN** siguen a la vista la barra lateral, la cabecera, el título "Agenda" con "Nuevo turno" y los filtros
+
+#### Scenario: Panel en el celular
+
+- **WHEN** el usuario se desplaza en una pantalla del panel en el celular
+- **THEN** la barra con el logo, el botón "Menú" y la cabecera queda fija arriba
+
+### Requirement: Cabecera pública fija y progreso de la reserva a la vista
+
+Las cabeceras de `/`, `/reservar` y `/manual` SHALL quedar fijas arriba con fondo translúcido desenfocado. En `/reservar`, la barra de progreso de los tres pasos MUST ir dentro de la cabecera fija, así queda siempre a la vista.
+
+#### Scenario: Paso actual siempre visible
+
+- **WHEN** el paciente se desplaza en `/reservar`
+- **THEN** sigue viendo en qué paso está
+
+### Requirement: Botón para volver arriba
+
+Las pantallas del panel, `/`, `/reservar` y `/manual` SHALL mostrar un botón flotante "Volver arriba" cuando el desplazamiento supera los 300 px, sea el de la página o el del contenido del panel. Al usarlo, MUST volver al principio (sin animación si el usuario pidió reducir el movimiento) y dejar el foco en el título de la pantalla.
+
+#### Scenario: Aparece y vuelve arriba
+
+- **GIVEN** el usuario se desplazó 800 px
+- **WHEN** activa "Volver arriba"
+- **THEN** la pantalla vuelve al principio y el foco queda en el encabezado de nivel 1
+
+### Requirement: Tarjetas y botones primarios de marca
+
+Las tarjetas principales SHALL tener una línea superior de 3 px con el degradé de marca (`#0F766E`, `#14B8A6`, `#38BDF8`) y, las de KPIs y prestaciones, elevación sutil al pasar el cursor. Los botones primarios SHALL usar un degradé de marca con sombra turquesa cuyo texto blanco MUST superar 4.5:1 en todo el ancho.
+
+#### Scenario: Tarjetas con línea de marca
+
+- **WHEN** se ven los KPIs del panel, las prestaciones y el paso a paso de la portada, el formulario de ingreso, la reserva o las secciones de ausentismo
+- **THEN** cada tarjeta muestra la línea de 3 px con el degradé, en modo claro y oscuro
+
+#### Scenario: Contraste del botón con degradé
+
+- **WHEN** se mide el contraste del texto blanco sobre cualquier punto del degradé del botón primario
+- **THEN** es de al menos 4.5:1, porque el degradé va de `#0F766E` a `#0E8278` y no llega a `#14B8A6` (2.5:1)
+
+### Requirement: Filtro rápido de la agenda
+
+La agenda SHALL ofrecer una barra de filtro rápido sobre los turnos ya cargados: búsqueda por texto en paciente, prestación, profesional y sillón (sin distinguir mayúsculas ni tildes) y botones de estado con su cantidad e `aria-pressed`. El filtro MUST NOT cambiar la URL ni volver a consultar la API, y MUST NOT buscar por DNI, porque la agenda no recibe el DNI (Ley 25.326).
+
+#### Scenario: Buscar un paciente en el día
+
+- **GIVEN** la agenda del día muestra 6 turnos
+- **WHEN** recepción escribe "carla"
+- **THEN** ve solo el turno de Carla y el texto "Mostrando 1 de 6 turnos", sin un pedido nuevo a la API
+
+#### Scenario: Sin coincidencias
+
+- **WHEN** la búsqueda no coincide con ningún turno
+- **THEN** la pantalla dice "Ningún turno coincide con la búsqueda" y ofrece "Limpiar la búsqueda"
+
+### Requirement: Buscador de pacientes en la carga manual
+
+La pantalla "Nuevo turno" SHALL ofrecer "Buscar paciente existente", que abre un diálogo con efecto cristal para buscar pacientes por DNI con el mismo endpoint de C-12 (`POST /api/pacientes/busqueda`, el DNI en el cuerpo). Los encontrados mientras el diálogo está abierto MUST poder filtrarse por nombre o DNI y elegirse para completar el formulario. Un DNI no registrado MUST ofrecer cargarlo como paciente nuevo. La API MUST NOT listar pacientes.
+
+#### Scenario: Elegir un paciente encontrado
+
+- **WHEN** recepción busca un DNI registrado y elige "Usar a Ana Ejemplo"
+- **THEN** el diálogo se cierra y el formulario queda con el DNI, nombre, apellido, teléfono y email de Ana
+
+#### Scenario: Paciente nuevo
+
+- **WHEN** el DNI buscado no está registrado y recepción elige "Cargar como paciente nuevo"
+- **THEN** el formulario queda con ese DNI, el resto vacío y el foco en "Nombre"

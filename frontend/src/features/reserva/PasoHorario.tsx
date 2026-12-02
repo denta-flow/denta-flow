@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
 import { ContactoDelConsultorio } from './ContactoDelConsultorio'
-import { CLASES_ALERTA, CLASES_CHIP } from './estilosReserva'
-import { horaDe, proximosDias } from './fechasDelConsultorio'
+import { BotonDeDia } from './BotonDeDia'
+import { CLASES_ALERTA } from './estilosReserva'
+import { proximosDias } from './fechasDelConsultorio'
+import { GrillaDeHorarios } from './GrillaDeHorarios'
 import { useHuecosDelDia, type HuecoPublico } from './reservaApi'
 import { TituloDePaso } from './TituloDePaso'
 
@@ -34,15 +36,7 @@ export function PasoHorario(props: PasoHorarioProps) {
       )}
       <div role="group" aria-label="Días" className="grid grid-cols-4 gap-2 sm:grid-cols-7">
         {dias.map((dia) => (
-          <button
-            key={dia.fecha}
-            type="button"
-            className={CLASES_CHIP}
-            aria-pressed={dia.fecha === fecha}
-            onClick={() => alElegirFecha(dia.fecha)}
-          >
-            {dia.etiqueta}
-          </button>
+          <BotonDeDia key={dia.fecha} dia={dia} elegido={dia.fecha === fecha} alElegir={alElegirFecha} />
         ))}
       </div>
       {fecha !== null && huecos.isPending && <p>Buscando horarios…</p>}
@@ -61,19 +55,7 @@ export function PasoHorario(props: PasoHorarioProps) {
         </div>
       )}
       {huecos.isSuccess && huecos.data.length > 0 && (
-        <div role="group" aria-label="Horarios" className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-          {huecos.data.map((opcion) => (
-            <button
-              key={opcion.inicio}
-              type="button"
-              className={CLASES_CHIP}
-              aria-pressed={opcion.inicio === hueco?.inicio}
-              onClick={() => alElegirHueco(opcion)}
-            >
-              {horaDe(opcion.inicio)}
-            </button>
-          ))}
-        </div>
+        <GrillaDeHorarios huecos={huecos.data} elegido={hueco?.inicio ?? null} alElegir={alElegirHueco} />
       )}
       <div>
         <button type="button" className={CLASES_BOTON_SECUNDARIO} onClick={alVolver}>

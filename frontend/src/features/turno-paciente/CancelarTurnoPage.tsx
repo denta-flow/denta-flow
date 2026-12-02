@@ -4,7 +4,7 @@ import { ContactoDelConsultorio } from '../reserva/ContactoDelConsultorio'
 import { CLASES_ALERTA } from '../reserva/estilosReserva'
 import { TituloDePaso } from '../reserva/TituloDePaso'
 import { motivoDelError, useCancelarTurno } from './accionesTurnoApi'
-import { AvisoFueraDeTermino, PantallaDelTurno } from './PantallaDelTurno'
+import { AccionesFinales, AvisoFueraDeTermino, PantallaDelTurno } from './PantallaDelTurno'
 import { ResumenDelTurno } from './ResumenDelTurno'
 
 /**
@@ -20,11 +20,11 @@ export function CancelarTurnoPage() {
       <TituloDePaso>Cancelaste tu turno</TituloDePaso>
       <ResumenDelTurno {...cancelar.data} />
       <p>El horario quedó libre. Cuando quieras, podés reservar un turno nuevo.</p>
-      <div>
+      <AccionesFinales>
         <Link to="/reservar" className={`${CLASES_BOTON_SECUNDARIO} inline-flex min-h-11 items-center`}>
           Reservar un turno nuevo
         </Link>
-      </div>
+      </AccionesFinales>
     </section>
   ) : undefined
 

@@ -12,7 +12,7 @@ export interface RespuestaSimulada {
   headers?: Record<string, string>
 }
 
-type Manejador = RespuestaSimulada | ((cuerpo: unknown) => RespuestaSimulada)
+export type Manejador = RespuestaSimulada | ((cuerpo: unknown, url: URL) => RespuestaSimulada)
 
 /**
  * Simula la API en el borde HTTP (`fetch`), nunca los hooks. Las claves son "MÉTODO /ruta" y los
@@ -20,7 +20,8 @@ type Manejador = RespuestaSimulada | ((cuerpo: unknown) => RespuestaSimulada)
  */
 export function simularApi(manejadores: Record<string, Manejador>) {
   const fetchSimulado = vi.fn(async (url: string, init?: RequestInit) => {
-    const ruta = new URL(url, 'http://localhost').pathname
+    const direccion = new URL(url, 'http://localhost')
+    const ruta = direccion.pathname
     const clave = `${init?.method ?? 'GET'} ${ruta}`
     const manejador = manejadores[clave]
     const cuerpoPedido: unknown = typeof init?.body === 'string' ? JSON.parse(init.body) : undefined
@@ -28,7 +29,7 @@ export function simularApi(manejadores: Record<string, Manejador>) {
       manejador === undefined
         ? { status: 404, cuerpo: { detail: `Sin simular: ${clave}` } }
         : typeof manejador === 'function'
-          ? manejador(cuerpoPedido)
+          ? manejador(cuerpoPedido, direccion)
           : manejador
     const contenido = respuesta.cuerpo === undefined ? null : JSON.stringify(respuesta.cuerpo)
     return new Response(contenido, {

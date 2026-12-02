@@ -34,7 +34,7 @@ export function AvisoDeArranque({ demoraMs = 4000 }: AvisoDeArranqueProps) {
   return (
     <p
       role="status"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md rounded-md bg-slate-900 px-4 py-3 text-center text-sm text-white shadow-lg"
+      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md rounded-md bg-medianoche px-4 py-3 text-center text-sm text-white shadow-lg"
     >
       {MENSAJE_ARRANQUE}
     </p>

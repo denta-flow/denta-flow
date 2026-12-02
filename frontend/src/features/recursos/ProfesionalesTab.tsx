@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Dialogo } from '../../components/formulario/Dialogo'
-import { CLASES_ACCION } from '../../components/formulario/estilos'
+import { CLASES_ACCION, CLASES_ACCION_DESACTIVAR, CLASES_ACCION_REACTIVAR } from '../../components/formulario/estilos'
 import { Celda } from '../../components/tabla/Celda'
 import {
   useActivarProfesional,
@@ -126,7 +126,7 @@ export function ProfesionalesTab() {
                           type="button"
                           aria-label={`Desactivar ${nombre}`}
                           onClick={() => setDialogo({ tipo: 'desactivar', profesional })}
-                          className={CLASES_ACCION}
+                          className={CLASES_ACCION_DESACTIVAR}
                         >
                           Desactivar
                         </button>
@@ -136,7 +136,7 @@ export function ProfesionalesTab() {
                           aria-label={`Reactivar ${nombre}`}
                           disabled={activar.isPending}
                           onClick={() => void reactivar(profesional)}
-                          className={CLASES_ACCION}
+                          className={CLASES_ACCION_REACTIVAR}
                         >
                           Reactivar
                         </button>

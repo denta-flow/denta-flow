@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { pedidos, renderizarEn, simularApi } from '../../test/apiSimulada'
@@ -44,6 +44,26 @@ describe('pantalla /turno/:token/confirmar (US-011, design Q1 opción B)', () =>
     const titulo = await screen.findByRole('heading', { level: 2, name: '¡Turno confirmado!' })
     await waitFor(() => expect(titulo).toHaveFocus())
     expect(pedidos(api)).toContain('POST /api/publico/turnos/tok-1/confirmar')
+  })
+
+  it('la cabecera lleva al inicio desde el logo y la pill, y al terminar también se ofrece volver (C-25)', async () => {
+    simularApi({
+      'GET /api/publico/turnos/tok-1': { status: 200, cuerpo: TURNO },
+      'POST /api/publico/turnos/tok-1/confirmar': { status: 200, cuerpo: { ...TURNO, estado: 'confirmado' } },
+    })
+    const user = userEvent.setup()
+    renderizarEn('/turno/tok-1/confirmar')
+
+    const cabecera = await screen.findByRole('banner')
+    expect(within(cabecera).getByRole('link', { name: 'DentaFlow' })).toHaveAttribute('href', '/')
+    expect(within(cabecera).getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')
+
+    await user.click(await screen.findByRole('button', { name: 'Confirmar mi turno' }))
+
+    await screen.findByRole('heading', { level: 2, name: '¡Turno confirmado!' })
+    const enlaces = screen.getAllByRole('link', { name: 'Volver al inicio' })
+    expect(enlaces).toHaveLength(2)
+    enlaces.forEach((enlace) => expect(enlace).toHaveAttribute('href', '/'))
   })
 
   it('un turno ya confirmado lo informa sin ofrecer el botón', async () => {

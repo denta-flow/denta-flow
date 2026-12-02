@@ -4,15 +4,11 @@ import { useForm, useWatch } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { Campo } from '../../components/formulario/Campo'
 import { Dialogo } from '../../components/formulario/Dialogo'
-import {
-  CLASES_BOTON_PRIMARIO,
-  CLASES_BOTON_SECUNDARIO,
-  CLASES_CONTROL,
-  ariaDeError,
-} from '../../components/formulario/estilos'
+import { CLASES_ACCION_PILL, CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CONTROL, CLASES_ENCABEZADO_FIJO, ariaDeError } from '../../components/formulario/estilos'
+import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { ErrorApi } from '../../lib/apiClient'
 import { leerErrorDeApi } from '../../lib/erroresApi'
-import { BarraDelPanel } from '../auth/BarraDelPanel'
+import { PanelLayout } from '../auth/PanelLayout'
 import { usePrestaciones, useProfesionales, useSillones } from '../recursos/api'
 import {
   alternativasDeError,
@@ -20,14 +16,18 @@ import {
   useCargarSobreturno,
   useCargarTurno,
   type Alternativa,
+  type PacienteEncontrado,
   type PedidoDeCarga,
+  type TurnoCargado,
 } from './api'
+import { BuscadorDePacientesDialogo } from './BuscadorDePacientesDialogo'
 import {
   esquemaCargaDeTurno,
   esquemaDni,
   type DatosCargaDeTurno,
   type EntradaCargaDeTurno,
 } from './esquemaCargaDeTurno'
+import { TarjetaDeTurnoCargado, type ResumenDeTurnoCargado } from './TarjetaDeTurnoCargado'
 import { fechaCorta, fechaDeInstante, horaEnConsultorio, hoyEnConsultorio, inicioEnConsultorio } from './fechas'
 
 type TipoDeCarga = 'comun' | 'sobreturno'
@@ -81,11 +81,12 @@ export function CargaDeTurnoPage() {
   const cargarSobreturno = useCargarSobreturno()
 
   const [avisoDePaciente, setAvisoDePaciente] = useState('')
-  const [resultado, setResultado] = useState<{ mensaje: string; fecha: string } | null>(null)
+  const [resultado, setResultado] = useState<{ mensaje: string; resumen: ResumenDeTurnoCargado } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [alternativas, setAlternativas] = useState<Alternativa[]>([])
   const [sinAlternativas, setSinAlternativas] = useState(false)
   const [sobreturnoPendiente, setSobreturnoPendiente] = useState<DatosCargaDeTurno | null>(null)
+  const [buscadorAbierto, setBuscadorAbierto] = useState(false)
 
   const {
     register,
@@ -95,6 +96,7 @@ export function CargaDeTurnoPage() {
     setError: marcarCampo,
     clearErrors,
     reset,
+    setFocus,
     control,
     formState: { errors },
   } = useForm<EntradaCargaDeTurno, unknown, DatosCargaDeTurno>({
@@ -137,6 +139,32 @@ export function CargaDeTurnoPage() {
     }
   }
 
+  /** C-25 (D14): el paciente elegido en el buscador completa el formulario igual que "Buscar paciente". */
+  function usarPaciente(paciente: PacienteEncontrado) {
+    setValue('paciente.dni', paciente.dni)
+    setValue('paciente.nombre', paciente.nombre)
+    setValue('paciente.apellido', paciente.apellido)
+    setValue('paciente.telefono', paciente.telefono)
+    setValue('paciente.email', paciente.email)
+    clearErrors('paciente')
+    setError(null)
+    setAvisoDePaciente('Paciente encontrado: revisá sus datos y corregilos si hace falta')
+    setBuscadorAbierto(false)
+  }
+
+  function cargarPacienteNuevo(dni: string) {
+    setValue('paciente.dni', dni)
+    setValue('paciente.nombre', '')
+    setValue('paciente.apellido', '')
+    setValue('paciente.telefono', '')
+    setValue('paciente.email', '')
+    clearErrors('paciente')
+    setAvisoDePaciente('Paciente nuevo: completá sus datos')
+    setBuscadorAbierto(false)
+    // Después de cerrar: el diálogo devuelve el foco a quien lo abrió y acá se pasa al primer dato a completar.
+    window.setTimeout(() => setFocus(dni === '' ? 'paciente.dni' : 'paciente.nombre'), 0)
+  }
+
   async function enviar(datos: DatosCargaDeTurno, tipo: TipoDeCarga) {
     setError(null)
     setResultado(null)
@@ -144,13 +172,39 @@ export function CargaDeTurnoPage() {
     setSinAlternativas(false)
     const mutacion = tipo === 'comun' ? cargarTurno : cargarSobreturno
     try {
-      await mutacion.mutateAsync(pedidoDe(datos))
-      setResultado({ mensaje: tipo === 'comun' ? 'Turno cargado' : 'Sobreturno cargado', fecha: datos.fecha })
+      const turno = await mutacion.mutateAsync(pedidoDe(datos))
+      setResultado({
+        mensaje: tipo === 'comun' ? 'Turno cargado' : 'Sobreturno cargado',
+        resumen: resumenDe(datos, turno, tipo),
+      })
       setAvisoDePaciente('')
       reset(valoresIniciales())
     } catch (causa) {
       tratarError(causa, tipo)
     }
+  }
+
+  /** Resumen para la tarjeta de confirmación, con los nombres que ya estaban cargados en los selectores. */
+  function resumenDe(datos: DatosCargaDeTurno, turno: TurnoCargado, tipo: TipoDeCarga): ResumenDeTurnoCargado {
+    const prestacion = prestaciones.data?.find((opcion) => opcion.id === datos.prestacionId)
+    const profesional = profesionales.data?.find((opcion) => opcion.id === datos.profesionalId)
+    return {
+      esSobreturno: tipo === 'sobreturno' || turno.esSobreturno,
+      paciente: `${datos.paciente.nombre} ${datos.paciente.apellido}`.trim(),
+      prestacion: prestacion?.nombre ?? `Prestación ${datos.prestacionId}`,
+      profesional:
+        profesional === undefined ? `Profesional ${datos.profesionalId}` : `${profesional.nombre} ${profesional.apellido}`,
+      sillon: nombreDelSillon(sillones.data, datos.sillonId),
+      fecha: datos.fecha,
+      horaInicio: datos.hora,
+      horaFin: typeof turno.fin === 'string' ? horaEnConsultorio(turno.fin) : '',
+      estado: turno.estado,
+    }
+  }
+
+  function cargarOtro() {
+    setResultado(null)
+    setFocus('paciente.dni')
   }
 
   function tratarError(causa: unknown, tipo: TipoDeCarga) {
@@ -203,24 +257,21 @@ export function CargaDeTurnoPage() {
   }
 
   return (
-    <>
-      <BarraDelPanel />
+    <PanelLayout>
       <main className="mx-auto flex max-w-3xl flex-col gap-4 p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-slate-900">Nuevo turno</h1>
-          <Link to="/panel/agenda" className="font-semibold text-sky-800 underline">
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-wrap items-center justify-between gap-3`}>
+          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Nuevo turno</h1>
+          <Link to="/panel/agenda" className={CLASES_ACCION_PILL}>
+            <IconoDeAccion tipo="calendario" />
             Ir a la agenda
+            <IconoDeAccion tipo="ir" />
           </Link>
         </div>
 
-        <p role="status" aria-live="polite" className="min-h-6 text-sm font-medium text-green-800">
+        <p role="status" aria-live="polite" className="sr-only">
           {resultado?.mensaje ?? ''}
         </p>
-        {resultado !== null && (
-          <Link to={`/panel/agenda?fecha=${resultado.fecha}`} className="font-semibold text-sky-800 underline">
-            Volver a la agenda
-          </Link>
-        )}
+        {resultado !== null && <TarjetaDeTurnoCargado resumen={resultado.resumen} alCargarOtro={cargarOtro} />}
         {error !== null && (
           <p role="alert" className="rounded-md border border-red-700 bg-red-50 p-3 text-sm text-red-800">
             {error}
@@ -270,6 +321,14 @@ export function CargaDeTurnoPage() {
                 Buscar paciente
               </button>
             </div>
+            <button
+              type="button"
+              onClick={() => setBuscadorAbierto(true)}
+              className="inline-flex w-fit items-center gap-2 rounded-lg border border-dashed border-acento px-3 py-1.5 text-sm font-semibold text-acento transition-colors hover:bg-marca-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            >
+              <span aria-hidden="true">🔍</span>
+              Buscar paciente existente
+            </button>
             <p role="status" aria-live="polite" className="min-h-6 text-sm font-medium text-slate-800">
               {avisoDePaciente}
             </p>
@@ -401,6 +460,14 @@ export function CargaDeTurnoPage() {
         </form>
       </main>
 
+      {buscadorAbierto && (
+        <BuscadorDePacientesDialogo
+          alElegir={usarPaciente}
+          alCargarNuevo={cargarPacienteNuevo}
+          alCerrar={() => setBuscadorAbierto(false)}
+        />
+      )}
+
       {sobreturnoPendiente !== null && (
         <Dialogo titulo="¿Cargar un sobreturno?" alCerrar={() => setSobreturnoPendiente(null)}>
           <p className="text-slate-700">
@@ -416,7 +483,7 @@ export function CargaDeTurnoPage() {
           </div>
         </Dialogo>
       )}
-    </>
+    </PanelLayout>
   )
 }
 

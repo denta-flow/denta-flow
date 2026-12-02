@@ -55,6 +55,12 @@ C-21 whatsapp-prellenado    ← C-11
 C-22 reintento-confirmacion ← C-18
 C-23 panel-ausentismo       ← C-13
 C-24 manual-publico         ← C-19
+
+Evolución v2 (fase 6, post-presentación):
+C-25 v2-identidad-ui-profesional ← C-11 + C-16 + C-24
+  ├── C-26 v2-config-ui-y-asistente   ← + C-06 + C-07
+  ├── C-27 v2-email-real-y-whatsapp   ← + C-14 + C-21
+  └── C-28 v2-org-y-despliegue-nube   ← + C-19 (toma su despliegue pendiente)
 ```
 
 ### Tabla de changes (responsable, oleada y dependencias)
@@ -89,6 +95,10 @@ C-24 manual-publico         ← C-19
 | C-20 | lista-de-espera [DIF] | C-10, C-17 | 8 | Renzo | Florencia | MEDIO | M | no | `[x]` |
 | C-21 | whatsapp-prellenado [DIF] | C-11 | 8 | Jessica | Florencia | BAJO | S | no | `[x]` |
 | C-24 | manual-publico [DIF] | C-19 | 9 | Jessica | Florencia | BAJO | S | no | `[x]` |
+| C-25 | v2-identidad-ui-profesional [v2] | C-11, C-16, C-24 | 10 | Florencia | Bruno | BAJO | L | no | `[x]` |
+| C-26 | v2-config-ui-y-asistente [v2] | C-06, C-07, C-25 | 11 | Florencia | Bruno | MEDIO | L | no | `[ ]` |
+| C-27 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 11 | Florencia | Bruno | ALTO | M | no | `[ ]` |
+| C-28 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 12 | Florencia | Bruno | MEDIO | M | no | `[ ]` |
 
 ### Paralelismo por oleada (1 change activo por persona)
 
@@ -105,9 +115,13 @@ Oleada | Arranca cuando            | Florencia        | Bruno            | Jessi
   7    | C-13/16/18 ✓    ← FORK x3 | C-23 [DIF]       | C-22 [DIF]       | C-17             | revisa C-17 / E2E
   8    | C-17 ✓ (+12,13,18)        | revisión final   | C-19             | C-21 [DIF]       | C-20 [DIF]
   9    | C-19 ✓                    | —                | —                | C-24 [DIF]       | —
+ 10    | C-24 ✓ (fase 6, v2)       | C-25 [v2]        | revisa C-25      | —                | —
+ 11    | C-25 ✓                    | C-26 → C-27 [v2] | revisa           | —                | —
+ 12    | C-25 ✓ (+ C-19 abierto)   | C-28 [v2]        | revisa C-28      | —                | —
 ```
 
 - Las oleadas 0, 1, 2 y 4 tienen **un solo change** porque el bloqueo es real (C-01 → C-02 → C-03 → C-04 y C-08 → C-09). Quien no tiene change activo hace preparación sin código de producción (ver `docs/plan-trabajo-equipo.md`).
+- [v2] = evolución posterior a la presentación (fase 6). Las tiene Florencia en secuencia (un change activo por persona); Bruno revisa.
 - [DIF] = diferenciador opcional. Si PA-01 recorta el plazo, se omite y su responsable apoya el cierre del MVP; el MVP no depende de ninguno.
 
 ### Camino crítico (10 changes — mínimo irreducible)
@@ -125,7 +139,7 @@ Flor   Flor   Renzo  Bruno  Bruno  Renzo  Renzo  Jess.  Jess.  Bruno
 
 | Integrante | Área | Changes propios | Puntos | Aprueba PR de |
 |------------|------|-----------------|--------|---------------|
-| **Florencia** (líder) | Base del proyecto y frontend de paneles internos | C-01, C-02, C-05, C-11, C-13, C-23 | 12 | Todos los changes de Bruno, Jessica y Renzo |
+| **Florencia** (líder) | Base del proyecto y frontend de paneles internos | C-01, C-02, C-05, C-11, C-13, C-23; fase 6: C-25 a C-28 | 12 (+ 10 en la fase 6) | Todos los changes de Bruno, Jessica y Renzo |
 | **Bruno** | Plataforma, seguridad, auditoría y tareas programadas | C-04, C-08, C-15, C-18, C-22, C-19 | 12 | Los changes de Florencia |
 | **Jessica** | Configuración de agenda, notificaciones y paciente (reserva pública) | C-06, C-14, C-16, C-17, C-21, C-24 | 11 | — (revisión de apoyo opcional) |
 | **Renzo** | Núcleo de turnos (backend) | C-03, C-07, C-09, C-10, C-12, C-20 | 13 | — (revisión de apoyo opcional) |
@@ -668,9 +682,91 @@ Criterios del reparto:
 
 ---
 
+## FASE 6 — Evolución v2 (post-presentación)
+
+> Marcados [v2]. Se agregaron el 2026-12-01, después de cerrar el MVP y los diferenciadores, para llevar DentaFlow a una versión presentable y desplegada. No cambian reglas de negocio del MVP y respetan las mismas reglas duras (`CLAUDE.md`). Rama de la fase 1: `feat/v2-identidad-ui-profesional`.
+
+### [C-25] `v2-identidad-ui-profesional`
+- **Estado**: `[x]` completo (2026-12-01, rama `feat/v2-identidad-ui-profesional`; archivado en `openspec/changes/archive/2026-12-01-c-25-v2-identidad-ui-profesional/`). Solo frontend: isotipo oficial (molar de cintas turquesa sobre azul medianoche, vectorizado de `frontend/public/logo-dentaflow.png`) en la cabecera pública, el sidebar, `/ingresar` y el favicon; modo claro y modo oscuro con selector accesible persistido en `localStorage` (`dentaflow-tema`) y sin parpadeo; acabado tipo dashboard (app shell con sidebar y cabecera fijas y scroll solo en el contenido, encabezados de acción sticky, "Volver arriba", tarjetas con línea de marca, botones con degradé AA, KPIs con íconos, login en pantalla dividida); filtro rápido en la agenda y buscador de pacientes con efecto cristal en la carga manual (por DNI, sin endpoints nuevos); portada con prestaciones de la API; reserva con progreso de 3 pasos siempre visible y comprobante por WhatsApp; agenda con borde por estado. Frontend 458/458 tests, lint y build en verde; capturas en los dos modos a 390×844 y 1440×900 en la evidencia. Variables opcionales nuevas: `VITE_WHATSAPP_CONSULTORIO` y `VITE_HORARIO_ATENCION` (falta sumarlas a `frontend/.env.example`)
+- **Scope**:
+  - Isotipo SVG propio de DentaFlow (verde petróleo `#0F766E` y turquesa `#0D9488`) en el header público, el sidebar del panel, `/ingresar` y el `favicon`.
+  - Paleta clínica propia como tokens de Tailwind (primario `#0F766E`, hover `#115E59`, superficies `#F8FAFC` y `#F0FDFA`, bordes `#E2E8F0`, texto `#0F172A`) y badges diferenciados por estado de turno (RN-TU-05).
+  - Portal público en 3 pasos estilo ReservaSimple: portada con prestaciones activas de la API, horarios, contacto y WhatsApp flotante; `/reservar` con barra de progreso (prestación · profesional y horario · datos) y comprobante para guardar por WhatsApp.
+  - Panel administrativo estilo Dentalsoft/facturAR: sidebar fija en escritorio y colapsable en móvil, cabecera con usuario y rol, tarjetas KPI del día y agenda codificada por color.
+  - Sin cambios de API ni de base; se mantienen `data-testid`, roles ARIA, textos accesibles y contratos.
+- **Dependencias**: `C-11, C-16, C-24`
+- **Governance**: BAJO
+- **Responsable**: Florencia
+- **Oleada**: 10
+- **Revisor (aprueba el PR)**: Bruno
+- **Tamaño estimado**: L
+- **Zona**: `frontend/src/`, `frontend/public/`, `design-system/README.md`
+- **Leer antes**:
+  - `knowledge-base/06_funcionalidades.md` §US-010, §US-020, §US-023
+  - `knowledge-base/03_actores_y_roles.md` §RBAC
+  - `design-system/README.md`
+
+### [C-26] `v2-config-ui-y-asistente`
+- **Estado**: `[ ]` pendiente
+- **Scope**:
+  - Pantallas de administración en el panel para horarios semanales y bloqueos (API de C-06), con el aviso de turnos afectados, y para los parámetros del consultorio (API de C-07). Hoy solo se configuran por API (Swagger).
+  - Asistente virtual / chatbot contextual para pacientes (cómo reservar, confirmar, cancelar, privacidad) y para el personal del consultorio (cómo usar cada pantalla), con respuestas basadas en el manual de C-24.
+  - Tests: permisos por rol (solo el administrador edita), validaciones de horarios y bloqueos, respuestas del asistente sin datos personales.
+- **Dependencias**: `C-06, C-07, C-25`
+- **Governance**: MEDIO
+- **Responsable**: Florencia
+- **Oleada**: 11
+- **Revisor (aprueba el PR)**: Bruno
+- **Tamaño estimado**: L
+- **Zona**: `frontend/src/features/`, `backend/src/main/java/ar/dentaflow/presentacion/` (solo si el asistente necesita API)
+- **Bloqueado por**: definir el motor del asistente (preguntas frecuentes por reglas o un modelo de lenguaje: costo, privacidad Ley 25.326 y uso sin conexión); sin PA asignada
+- **Leer antes**:
+  - `openspec/specs/horarios-atencion/spec.md`, `openspec/specs/bloqueos-agenda/spec.md`, `openspec/specs/parametros-consultorio/spec.md`
+  - `openspec/specs/manual-publico/spec.md`
+  - `knowledge-base/05_reglas_de_negocio.md` §RN-DI, §RN-CA
+
+### [C-27] `v2-email-real-y-whatsapp`
+- **Estado**: `[ ]` pendiente
+- **Scope**:
+  - Configurar y verificar el envío real de los correos transaccionales por Brevo SMTP (`APP_MAIL_MODO=smtp`, variables `SPRING_MAIL_*` solo en el entorno, nunca en el repo): confirmación, recordatorio, reintento y lista de espera.
+  - Flujo mejorado de WhatsApp: número del consultorio configurable, plantillas por tipo de mensaje y enlaces `wa.me` desde el comprobante y la agenda (sin WhatsApp Business API, RN-NO-04).
+  - Tests: modo `smtp` contra un servidor SMTP de prueba en memoria, sin credenciales reales; construcción de enlaces y plantillas.
+- **Dependencias**: `C-14, C-21, C-25`
+- **Governance**: ALTO
+- **Responsable**: Florencia
+- **Oleada**: 11
+- **Revisor (aprueba el PR)**: Bruno
+- **Tamaño estimado**: M
+- **Zona**: `backend/src/main/java/ar/dentaflow/infraestructura/email/`, `frontend/src/features/agenda/`, `frontend/src/features/reserva/`
+- **Bloqueado por**: cuenta de Brevo del equipo y remitente o dominio verificado
+- **Leer antes**:
+  - `openspec/specs/recordatorios-turnos/spec.md`, `openspec/specs/mensajes-whatsapp/spec.md`
+  - `knowledge-base/05_reglas_de_negocio.md` §RN-NO
+  - `knowledge-base/08_arquitectura_propuesta.md` §Variables de entorno
+
+### [C-28] `v2-org-y-despliegue-nube`
+- **Estado**: `[ ]` pendiente
+- **Scope**:
+  - Portada de la organización de GitHub (`.github/profile/README.md`): qué es DentaFlow, equipo, stack y enlaces a la demo y al manual.
+  - Despliegue gratuito productivo: MySQL en Aiven, API en Render (`backend/Dockerfile`, DD-13), frontend en Vercel y cron externo de recordatorios. Toma el despliegue que sigue abierto en C-19.
+  - Verificación de humo en la nube: salud, reserva, ingreso y agenda.
+- **Dependencias**: `C-19, C-25`
+- **Governance**: MEDIO
+- **Responsable**: Florencia
+- **Oleada**: 12
+- **Revisor (aprueba el PR)**: Bruno
+- **Tamaño estimado**: M
+- **Zona**: `.github/`, `backend/Dockerfile`, `frontend/vercel.json`, `docs/`
+- **Leer antes**:
+  - `CHANGES.md` §[C-19]
+  - `knowledge-base/09_decisiones_y_supuestos.md` §DD-13, §PA-14
+  - `openspec/specs/configuracion-entorno/spec.md`
+
+---
+
 ## Fuera de este roadmap (post-MVP, sin ID)
 
-Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes anteriores: ficha clínica y Ley 26.529, odontograma, imágenes, presupuestos, cobros y Mercado Pago, obras sociales, ARCA, WhatsApp Business API, Google Calendar, multisede, campañas y app nativa. Al decidirse su incorporación, agregar changes con IDs nuevos (C-25 en adelante), sin renumerar los existentes.
+Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes anteriores: ficha clínica y Ley 26.529, odontograma, imágenes, presupuestos, cobros y Mercado Pago, obras sociales, ARCA, WhatsApp Business API, Google Calendar, multisede, campañas y app nativa. Al decidirse su incorporación, agregar changes con IDs nuevos (C-29 en adelante, porque C-25 a C-28 ya son la fase 6), sin renumerar los existentes.
 
 ---
 
@@ -684,5 +780,6 @@ Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes a
 | 3 — Paciente | C-14 a C-18 | ALTO |
 | 4 — Cierre MVP | C-19 | MEDIO |
 | 5 — Diferenciadores | C-20 a C-24 | MEDIO |
+| 6 — Evolución v2 | C-25 a C-28 | ALTO |
 
-**Estado del roadmap (2026-11-30)**: C-01 a C-18 y C-20 a C-24 completos y archivados en `openspec/changes/archive/`. Sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.
+**Estado del roadmap (2026-12-01)**: C-01 a C-18, C-20 a C-24 y C-25 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-26, C-27 y C-28. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.

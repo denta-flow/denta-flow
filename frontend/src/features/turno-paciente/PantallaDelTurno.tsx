@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { CabeceraPublica, PillVolverAlInicio } from '../../components/marca/CabeceraPublica'
 import { ContactoDelConsultorio } from '../reserva/ContactoDelConsultorio'
 import { CLASES_ALERTA } from '../reserva/estilosReserva'
 import { TituloDePaso } from '../reserva/TituloDePaso'
@@ -24,10 +25,13 @@ export function PantallaDelTurno({ titulo, children, resultado }: PantallaDelTur
   const turno = useTurnoPublico(token)
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col gap-4 p-4 sm:p-6">
-      <h1 className="text-2xl font-bold text-slate-900">{titulo}</h1>
-      {resultado ?? <Contenido turno={turno} token={token} contenido={children} />}
-    </main>
+    <div className="min-h-screen bg-superficie">
+      <CabeceraPublica />
+      <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 sm:p-6">
+        <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">{titulo}</h1>
+        {resultado ?? <Contenido turno={turno} token={token} contenido={children} />}
+      </main>
+    </div>
   )
 }
 
@@ -79,6 +83,16 @@ function Contenido({
     )
   }
   return <>{contenido(datos, token)}</>
+}
+
+/** Acciones al terminar de confirmar, cancelar o reprogramar (C-25): siempre "Volver al inicio", más las que sume la pantalla. */
+export function AccionesFinales({ children }: { children?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 border-t border-borde pt-4">
+      {children}
+      <PillVolverAlInicio />
+    </div>
+  )
 }
 
 /** Aviso de plazo vencido para cancelar o reprogramar online (RN-CA-03, design Q3) con el contacto del consultorio. */

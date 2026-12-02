@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Dialogo } from '../../components/formulario/Dialogo'
-import { CLASES_ACCION } from '../../components/formulario/estilos'
+import { CLASES_ACCION, CLASES_ACCION_DESACTIVAR, CLASES_ACCION_REACTIVAR } from '../../components/formulario/estilos'
 import { Celda } from '../../components/tabla/Celda'
 import { useActivarPrestacion, useDesactivarPrestacion, usePrestaciones, type Prestacion } from './api'
 import { useAvisos, useEsAdministrador } from './avisosYErrores'
@@ -83,7 +83,7 @@ export function PrestacionesTab() {
                         type="button"
                         aria-label={`Desactivar ${prestacion.nombre}`}
                         onClick={() => setDialogo({ tipo: 'desactivar', prestacion })}
-                        className={CLASES_ACCION}
+                        className={CLASES_ACCION_DESACTIVAR}
                       >
                         Desactivar
                       </button>
@@ -93,7 +93,7 @@ export function PrestacionesTab() {
                         aria-label={`Reactivar ${prestacion.nombre}`}
                         disabled={activar.isPending}
                         onClick={() => void reactivar(prestacion)}
-                        className={CLASES_ACCION}
+                        className={CLASES_ACCION_REACTIVAR}
                       >
                         Reactivar
                       </button>

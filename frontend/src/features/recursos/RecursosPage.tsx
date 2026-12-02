@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { BarraDelPanel } from '../auth/BarraDelPanel'
+import { CLASES_ENCABEZADO_FIJO } from '../../components/formulario/estilos'
+import { PanelLayout } from '../auth/PanelLayout'
 
 const PESTANAS = [
   { ruta: 'profesionales', nombre: 'Profesionales' },
@@ -9,9 +10,9 @@ const PESTANAS = [
 
 function clasesDePestana({ isActive }: { isActive: boolean }): string {
   const base =
-    '-mb-px border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700'
+    '-mb-px border-b-2 px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
   return isActive
-    ? `${base} border-sky-800 font-semibold text-sky-800`
+    ? `${base} border-acento font-semibold text-acento`
     : `${base} border-transparent text-slate-700 hover:border-slate-400 hover:text-slate-900`
 }
 
@@ -22,19 +23,20 @@ function clasesDePestana({ isActive }: { isActive: boolean }): string {
  */
 export function RecursosPage() {
   return (
-    <>
-      <BarraDelPanel />
+    <PanelLayout>
       <main className="mx-auto flex max-w-5xl flex-col gap-4 p-4 sm:p-6">
-        <h1 className="text-2xl font-bold text-slate-900">Recursos</h1>
-        <nav aria-label="Tipos de recurso" className="flex flex-wrap gap-1 border-b border-slate-300">
-          {PESTANAS.map((pestana) => (
-            <NavLink key={pestana.ruta} to={pestana.ruta} className={clasesDePestana}>
-              {pestana.nombre}
-            </NavLink>
-          ))}
-        </nav>
+        <div className={`${CLASES_ENCABEZADO_FIJO} flex flex-col gap-3 pb-0`}>
+          <h1 className="text-2xl font-bold tracking-tight text-texto sm:text-3xl">Recursos</h1>
+          <nav aria-label="Tipos de recurso" className="flex flex-wrap gap-1">
+            {PESTANAS.map((pestana) => (
+              <NavLink key={pestana.ruta} to={pestana.ruta} className={clasesDePestana}>
+                {pestana.nombre}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
         <Outlet />
       </main>
-    </>
+    </PanelLayout>
   )
 }

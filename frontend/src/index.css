@@ -1,10 +1,340 @@
 @import "tailwindcss";
 
-/* DentaFlow tiene un solo tema (claro), con contraste AA sobre fondo blanco. */
-:root {
-  color-scheme: only light;
+/*
+ * Tema de DentaFlow (C-25). Hay modo claro y modo oscuro: la clase `.dark` en <html> la pone el script de index.html
+ * antes de pintar (sin parpadeo) y después `ThemeToggle` (`src/lib/tema.ts`, clave `dentaflow-tema`).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Escala de marca (teal clínico). 700 (#0F766E) es el fondo de los botones primarios, con texto blanco (5.5:1). */
+  --color-marca-50: #f0fdfa;
+  --color-marca-100: #ccfbf1;
+  --color-marca-200: #99f6e4;
+  --color-marca-300: #5eead4;
+  --color-marca-400: #2dd4bf;
+  --color-marca-500: #14b8a6;
+  --color-marca-600: #0d9488;
+  --color-marca-700: #0f766e;
+  --color-marca-800: #115e59;
+  --color-marca-900: #134e4a;
+  --color-marca-950: #042f2e;
+
+  /* Colores fijos del isotipo y de la barra lateral (iguales en los dos modos). */
+  --color-medianoche: #0b132b;
+  --color-medianoche-800: #111c35;
+  --color-medianoche-700: #16223e;
+  --color-medianoche-linea: #1e2e52;
+  --color-turquesa: #2dd4bf;
+  --color-agua: #34d399;
+  --color-hielo: #f8fafc;
+  --color-niebla: #94a3b8;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-hover: #166534;
+
+  /*
+   * Tokens semánticos del modo claro (estilo dashboard, revisión 5): fondo gris azulado para que las tarjetas blancas
+   * se despeguen, bordes bien definidos y campos con fondo propio para ver de un vistazo qué hay que completar.
+   */
+  --color-superficie: #e8eef5;
+  --color-superficie-marca: #f0fdfa;
+  --color-tarjeta: #ffffff;
+  --color-tarjeta-suave: #f8fafc;
+  --color-tarjeta-hover: #e2e8f0;
+  --color-borde: #cbd5e1;
+  /* Campos editables. El borde es el tono más cercano a #94A3B8 que llega a 3:1 sobre el fondo del campo (WCAG 1.4.11). */
+  --color-campo: #f8fafc;
+  --color-borde-campo: #8291a7;
+  --color-placeholder: #64748b;
+  --color-anillo-campo: rgb(13 148 136 / 0.2);
+
+  /* Sombra de tarjetas, paneles y botones (`shadow-sm`): sutil pero visible sobre el fondo gris azulado. */
+  --shadow-sm: 0 4px 14px -2px rgb(15 23 42 / 0.08);
+  --color-texto: #0f172a;
+  --color-texto-suave: #475569;
+  --color-acento: #0f766e;
+  --color-acento-fuerte: #115e59;
+  --color-foco: #0f766e;
+
+  /* Tipografía de marca (C-25): solo el nombre "DentaFlow". */
+  --font-marca: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+/*
+ * Modo oscuro, tomado del logo: fondo azul medianoche, superficies azul pizarra, bordes sutiles, acentos turquesa
+ * luminoso y texto blanco hielo. Además de los tokens semánticos, se reasignan las escalas que usan las pantallas
+ * (slate, marca 50 a 200 y los fondos 50 y textos 800/900 de los estados) para que todo el panel cambie sin tocar
+ * pantalla por pantalla. Los tonos 600 y 700 de los colores semánticos no cambian: son fondos de botones con texto
+ * blanco. Cada texto sobre su fondo supera 4.5:1.
+ */
+.dark,
+:root.dark {
+  color-scheme: dark;
+
+  --color-superficie: #0b132b;
+  --color-superficie-marca: #0f2a3a;
+  --color-tarjeta: #111c35;
+  --color-tarjeta-suave: #16223e;
+  --color-tarjeta-hover: #1e2e52;
+  --color-borde: #2a3b5c;
+  --color-campo: #0d1730;
+  --color-borde-campo: #5b6f96;
+  --color-placeholder: #94a3b8;
+  --color-anillo-campo: rgb(45 212 191 / 0.25);
+  --shadow-sm: 0 4px 14px -2px rgb(0 0 0 / 0.45);
+  --color-texto: #f8fafc;
+  --color-texto-suave: #94a3b8;
+  --color-acento: #2dd4bf;
+  --color-acento-fuerte: #5eead4;
+  --color-foco: #2dd4bf;
+
+  --color-slate-50: #16223e;
+  --color-slate-100: #1a2848;
+  --color-slate-200: #1e2e52;
+  --color-slate-300: #26385f;
+  --color-slate-400: #3a4d78;
+  --color-slate-500: #5b6f96;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #a9b6c9;
+  --color-slate-800: #cbd5e1;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+
+  --color-marca-50: #0f2a3a;
+  --color-marca-100: #134e4a;
+  --color-marca-200: #115e59;
+
+  --color-red-50: #3b1219;
+  --color-red-800: #fca5a5;
+  --color-red-900: #fecaca;
+  --color-amber-50: #36270a;
+  --color-amber-900: #fde68a;
+  --color-green-50: #0c2e1d;
+  --color-green-100: #14532d;
+  --color-green-800: #86efac;
+  --color-green-900: #bbf7d0;
+  --color-blue-50: #10224a;
+  --color-blue-900: #bfdbfe;
+  --color-orange-50: #3a1d08;
+  --color-orange-900: #fed7aa;
+  --color-violet-50: #2a1a4a;
+  --color-violet-900: #ddd6fe;
+  --color-emerald-50: #0b2e24;
+  --color-emerald-800: #6ee7b7;
+  --color-emerald-900: #a7f3d0;
+  --color-rose-50: #3a1220;
+  --color-rose-300: #7f1d3a;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+}
+
+/* El anillo de foco deja un hueco del color del fondo, no blanco. */
+.dark * {
+  --tw-ring-offset-color: var(--color-superficie);
+}
+
+:root:not(.dark) {
+  color-scheme: light;
 }
 
 body {
-  @apply bg-white text-slate-900;
+  @apply bg-superficie text-texto antialiased transition-colors;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+/*
+ * Layout del panel (C-25, design D3 y D11): la barra lateral es fija desde 1024 px y el contenido se corre a la derecha.
+ * `PanelLayout` arma el resto del "app shell": cabecera fija arriba y scroll solo en el contenido.
+ */
+@media (min-width: 64rem) {
+  body:has([data-layout-panel]) {
+    padding-left: 16rem;
+  }
+}
+
+@layer components {
+  /*
+   * Tarjeta principal (C-25, D12): línea superior luminosa de 3 px con el degradé de marca y elevación sutil al pasar el
+   * cursor. La tarjeta recorta su contenido (`overflow: hidden`) y la línea va pegada al borde interno, así sigue
+   * exactamente la curva de `rounded-xl` / `rounded-2xl` / `rounded-3xl` en vez de verse como una recta cortada. Los
+   * anillos de foco internos quedan dentro del padding de la tarjeta, por eso no se recortan.
+   */
+  .tarjeta-marca {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .tarjeta-marca::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 3px;
+    background: linear-gradient(90deg, #0f766e, #0d9488, #0284c7);
+    pointer-events: none;
+  }
+
+  .dark .tarjeta-marca::before {
+    background: linear-gradient(90deg, #14b8a6, #2dd4bf, #38bdf8);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.55);
+  }
+
+  .tarjeta-marca-elevable:hover {
+    transform: translateY(-0.125rem);
+  }
+
+  /*
+   * Botón primario con degradé de marca (C-25, D12). Va de #0F766E (5.5:1) a #0E8278 (4.7:1) y no hasta #14B8A6: el texto blanco tiene
+   * que superar 4.5:1 en todo el ancho (WCAG 2.1 AA) y sobre #14B8A6 da 2.5:1. El turquesa vibrante queda en la sombra.
+   */
+  .boton-marca {
+    background-image: linear-gradient(90deg, #0f766e, #0e8278);
+    box-shadow: 0 4px 14px -4px rgba(20, 184, 166, 0.55);
+    transition:
+      background-image 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+
+  .boton-marca:hover:not(:disabled) {
+    background-image: linear-gradient(90deg, #115e59, #0f766e);
+    box-shadow: 0 6px 20px -4px rgba(20, 184, 166, 0.7);
+  }
+
+  .boton-marca:disabled {
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .dark .boton-marca {
+    box-shadow: 0 0 20px -4px rgba(45, 212, 191, 0.6);
+  }
+
+  /*
+   * Nombre "DentaFlow" (C-25): "Denta" en pizarra / blanco hielo según el tema y "Flow" con el degradé clínico
+   * turquesa-cian. En modo claro el degradé es un tono más profundo para que se lea sobre blanco; en oscuro y sobre la
+   * barra lateral (siempre medianoche) va el degradé luminoso #2DD4BF → #38BDF8.
+   */
+  .marca-flow {
+    background-image: linear-gradient(90deg, #0d9488, #0284c7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .marca-flow,
+  .marca-sobre-oscuro .marca-flow {
+    background-image: linear-gradient(90deg, #2dd4bf, #38bdf8);
+  }
+
+  /*
+   * Acción secundaria tipo "pill" (C-25): reemplaza a los enlaces subrayados ("Manual de uso", "Ver horarios
+   * disponibles", "Ir a la agenda"...). Fondo translúcido de marca, borde suave e ícono que se desplaza al pasar el cursor.
+   */
+  .accion-pill {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .accion-pill:hover {
+    box-shadow: 0 4px 14px -6px rgba(20, 184, 166, 0.55);
+  }
+
+  .accion-pill [data-icono-accion] {
+    transition: transform 150ms ease;
+  }
+
+  .accion-pill:hover [data-icono-accion="ir"] {
+    transform: translateX(2px);
+  }
+
+  .accion-pill:hover [data-icono-accion="volver"] {
+    transform: translateX(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accion-pill,
+    .accion-pill [data-icono-accion] {
+      transition: none;
+    }
+
+    .accion-pill:hover [data-icono-accion] {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta-marca,
+    .boton-marca {
+      transition: none;
+    }
+
+    .tarjeta-marca-elevable:hover {
+      transform: none;
+    }
+  }
+}
+
+/*
+ * Campos editables (revisión 5). Van en la capa de utilidades y con un selector de elemento, así le ganan a los
+ * `bg-tarjeta` / `border-slate-*` sueltos de cada pantalla sin editar campo por campo, pero pierden contra los
+ * estados más específicos como `aria-[invalid=true]:border-red-700`. Casillas, radios y otros controles nativos no cambian.
+ */
+@layer utilities {
+  :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="hidden"]),
+      select,
+      textarea
+    ) {
+    background-color: var(--color-campo);
+    border-color: var(--color-borde-campo);
+    color: var(--color-texto);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  :is(input, textarea)::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+
+  :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="hidden"]),
+      select,
+      textarea
+    ):focus {
+    background-color: var(--color-tarjeta);
+    border-color: var(--color-acento);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-anillo-campo);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(input, select, textarea) {
+      transition: none;
+    }
+  }
+}
+
+/* El comprobante de la reserva se imprime sin la barra de progreso ni los botones, y siempre en claro. */
+@media print {
+  [data-no-imprimir] {
+    display: none !important;
+  }
 }

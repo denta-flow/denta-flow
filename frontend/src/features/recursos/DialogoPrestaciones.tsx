@@ -60,7 +60,7 @@ export function DialogoPrestaciones({ profesional, prestaciones, alTerminar, alC
               type="checkbox"
               checked={elegidas.has(prestacion.id)}
               onChange={() => alternar(prestacion.id)}
-              className="h-5 w-5 accent-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
+              className="h-5 w-5 accent-acento focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
             />
             <span>{prestacion.activa ? prestacion.nombre : `${prestacion.nombre} (inactiva)`}</span>
           </label>

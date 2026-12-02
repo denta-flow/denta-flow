@@ -3,7 +3,7 @@ import { CLASES_ALERTA } from '../reserva/estilosReserva'
 import { TituloDePaso } from '../reserva/TituloDePaso'
 import { useParams } from 'react-router-dom'
 import { motivoDelError, useConfirmarTurno } from './accionesTurnoApi'
-import { PantallaDelTurno } from './PantallaDelTurno'
+import { AccionesFinales, PantallaDelTurno } from './PantallaDelTurno'
 import { ResumenDelTurno } from './ResumenDelTurno'
 
 /**
@@ -19,6 +19,7 @@ export function ConfirmarTurnoPage() {
       <TituloDePaso>¡Turno confirmado!</TituloDePaso>
       <ResumenDelTurno {...confirmar.data} />
       <p>Te esperamos. Si no podés ir, cancelá o reprogramá desde el email con anticipación.</p>
+      <AccionesFinales />
     </section>
   ) : undefined
 

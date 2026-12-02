@@ -15,7 +15,7 @@ export function TituloDePaso({ children }: { children: ReactNode }) {
     <h2
       ref={titulo}
       tabIndex={-1}
-      className="text-xl font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700"
+      className="text-xl font-semibold text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
     >
       {children}
     </h2>

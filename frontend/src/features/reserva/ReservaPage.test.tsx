@@ -62,6 +62,8 @@ describe('pantalla de reserva /reservar (US-010, spec "Pantalla de reserva mobil
     await user.click(await screen.findByRole('button', { name: 'Limpieza (30 min)' }))
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Elegí el profesional' })).toHaveFocus()
+    // C-25: el paso 2 recuerda la prestación elegida y su duración.
+    expect(screen.getByText('Limpieza · 30 min')).toBeInTheDocument()
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toContain('Ana Pérez')
     await user.click(screen.getByRole('button', { name: 'Cualquier profesional' }))
 

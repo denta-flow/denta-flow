@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom'
+import { CLASES_ACCION_PILL } from '../../components/formulario/estilos'
+import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
+import { BotonVolverArriba } from '../../components/marca/BotonVolverArriba'
+import { CabeceraPublica, PillVolverAlInicio } from '../../components/marca/CabeceraPublica'
 import { useSesion } from '../auth/contextoSesion'
 import { ManualAdministrador } from './ManualAdministrador'
 import { ManualPaciente } from './ManualPaciente'
@@ -21,21 +25,21 @@ export function ManualPage() {
   const { usuario } = useSesion()
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <header className="border-b border-slate-300">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <span className="font-bold text-sky-800">DentaFlow</span>
-          {usuario === null ? (
-            <Link to="/" className={CLASES_ENLACE}>
-              Volver al inicio
-            </Link>
-          ) : (
-            <Link to="/panel" className={CLASES_ENLACE}>
-              Volver al panel
-            </Link>
-          )}
-        </div>
-      </header>
+    <div className="min-h-screen bg-tarjeta text-slate-900">
+      <CabeceraPublica
+        ancho="max-w-4xl"
+        acciones={
+          usuario === null ? undefined : (
+            <>
+              <Link to="/panel" className={CLASES_ACCION_PILL}>
+                <IconoDeAccion tipo="volver" />
+                Volver al panel
+              </Link>
+              <PillVolverAlInicio />
+            </>
+          )
+        }
+      />
       <main className="mx-auto w-full max-w-4xl px-4 py-8">
         <h1 className="text-3xl font-bold break-words text-slate-900">DentaFlow — Manual de Uso</h1>
         <p className="mt-3 text-base text-slate-800">
@@ -44,7 +48,7 @@ export function ManualPage() {
           son ficticios.
         </p>
 
-        <nav id="indice" aria-label="Índice del manual" className="mt-6 scroll-mt-4 rounded-lg bg-slate-50 p-4">
+        <nav id="indice" aria-label="Índice del manual" className="mt-6 scroll-mt-4 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm">
           <p className="font-semibold text-slate-900">¿Quién sos?</p>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {ACTORES.map((actor) => (
@@ -65,6 +69,7 @@ export function ManualPage() {
           <ManualAdministrador />
         </div>
       </main>
+      <BotonVolverArriba />
     </div>
   )
 }
