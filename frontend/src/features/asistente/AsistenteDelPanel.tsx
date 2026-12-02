@@ -3,16 +3,13 @@ import { NOMBRES_DE_ESTADO, ESTADOS_TURNO, useTurnosDeAgenda } from '../agenda/a
 import { hoyEnConsultorio, rangoDeVista } from '../agenda/fechas'
 import type { Rol } from '../auth/sesion'
 import { accesosDe } from './catalogo'
-import type { IntencionDelPanel } from './intenciones'
-import { Cargando } from './RespuestasDelPaciente'
+import { Cargando } from './Cargando'
 
 /**
  * Asistente operativo del panel (C-26, spec asistente-virtual): resumen de los turnos de hoy y accesos directos por
  * rol. El resumen usa la misma consulta que la agenda, así el backend aplica el filtro por rol (el profesional cuenta
  * solo los suyos).
  */
-
-const ENLACE = 'font-semibold text-acento underline underline-offset-2 hover:text-acento-fuerte'
 
 export function ResumenDeHoy() {
   const turnos = useTurnosDeAgenda(rangoDeVista('dia', hoyEnConsultorio()), {})
@@ -58,26 +55,5 @@ export function AccesosDirectos({ rol, alNavegar }: { rol: Rol; alNavegar: () =>
         ))}
       </ul>
     </nav>
-  )
-}
-
-export function RespuestaDelPanel({ intencion, rol, alNavegar }: { intencion: IntencionDelPanel | null; rol: Rol; alNavegar: () => void }) {
-  if (intencion === null) {
-    return <p>No entendí. Probá con &quot;cargar un sobreturno&quot;, &quot;lista de espera&quot;, &quot;feriado&quot;, &quot;turnos de hoy&quot; o &quot;guía&quot;.</p>
-  }
-  if (intencion === 'resumen') {
-    return <ResumenDeHoy />
-  }
-  const acceso = accesosDe(rol).find((item) => item.intencion === intencion)
-  if (acceso === undefined) {
-    return <p>Esa acción no está disponible para tu rol. Si la necesitás, pedísela al administrador.</p>
-  }
-  return (
-    <p>
-      Te llevo:{' '}
-      <Link to={acceso.ruta} onClick={alNavegar} className={ENLACE}>
-        {acceso.texto}
-      </Link>
-    </p>
   )
 }

@@ -59,18 +59,24 @@ export const CLAVES_RESERVA = {
   contacto: ['publico', 'contacto'] as const,
 }
 
-export function usePrestacionesPublicas() {
+/** `habilitado = false` (C-26): el asistente del panel no necesita el catálogo público. */
+export function usePrestacionesPublicas(habilitado = true) {
   return useQuery({
     queryKey: CLAVES_RESERVA.prestaciones,
     queryFn: () => apiClient.get<PrestacionPublica[]>('/api/publico/prestaciones', SIN_TOKEN),
+    enabled: habilitado,
   })
+}
+
+/** Profesionales activos que hacen una prestación (el endpoint público exige la prestación). */
+export function pedirProfesionalesDe(prestacionId: number) {
+  return apiClient.get<ProfesionalPublico[]>(`/api/publico/profesionales?prestacionId=${prestacionId}`, SIN_TOKEN)
 }
 
 export function useProfesionalesDe(prestacionId: number | null) {
   return useQuery({
     queryKey: CLAVES_RESERVA.profesionales(prestacionId),
-    queryFn: () =>
-      apiClient.get<ProfesionalPublico[]>(`/api/publico/profesionales?prestacionId=${prestacionId}`, SIN_TOKEN),
+    queryFn: () => pedirProfesionalesDe(prestacionId ?? 0),
     enabled: prestacionId !== null,
   })
 }

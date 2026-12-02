@@ -94,6 +94,25 @@ describe('pantalla de reserva /reservar (US-010, spec "Pantalla de reserva mobil
     })
   })
 
+  it('con ?prestacion= (acceso de Aura, C-26) arranca con esa prestación elegida y se puede volver a cambiarla', async () => {
+    api()
+    const user = userEvent.setup()
+    renderizarEn('/reservar?prestacion=2')
+
+    expect(await screen.findByRole('heading', { level: 2, name: 'Elegí el profesional' })).toBeInTheDocument()
+    expect(screen.getByText('Limpieza · 30 min')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Volver' }))
+    expect(await screen.findByRole('heading', { level: 2, name: 'Elegí la prestación' })).toBeInTheDocument()
+  })
+
+  it('una prestación de la URL que no existe deja la reserva en el primer paso', async () => {
+    api()
+    renderizarEn('/reservar?prestacion=999')
+
+    expect(await screen.findByRole('button', { name: 'Limpieza (30 min)' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Elegí la prestación' })).toBeInTheDocument()
+  })
+
   it('con un profesional elegido pide sus huecos y lo manda en la reserva', async () => {
     const simulada = api()
     const user = userEvent.setup()

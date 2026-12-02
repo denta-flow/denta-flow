@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useSearchParams } from 'react-router-dom'
 import { BotonVolverArriba } from '../../components/marca/BotonVolverArriba'
 import { CabeceraPublica } from '../../components/marca/CabeceraPublica'
 import { esquemaDatosReserva, type DatosReserva, type DatosReservaEnFormulario } from './esquemasReserva'
@@ -19,6 +20,7 @@ import {
   type PrestacionPublica,
   type ProfesionalPublico,
   type ReservaConfirmada,
+  usePrestacionesPublicas,
 } from './reservaApi'
 
 type Paso = PasoDeReserva
@@ -44,6 +46,22 @@ export function ReservaPage() {
   const [hueco, setHueco] = useState<HuecoPublico | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const [reserva, setReserva] = useState<ReservaConfirmada | null>(null)
+  // C-26: Aura puede abrir la reserva con la prestación ya elegida (`?prestacion=<id>`). Se aplica una sola vez,
+  // cuando llega el catálogo; si el id no existe, la reserva arranca en el primer paso como siempre.
+  const [parametros] = useSearchParams()
+  const [preelegida, setPreelegida] = useState<number | null>(() => Number(parametros.get('prestacion')) || null)
+  const catalogo = usePrestacionesPublicas()
+  if (preelegida !== null && catalogo.data !== undefined) {
+    const encontrada = catalogo.data.find((opcion) => opcion.id === preelegida)
+    setPreelegida(null)
+    if (encontrada !== undefined) {
+      setPrestacion(encontrada)
+      setPaso('profesional')
+    }
+  }
+  if (preelegida !== null && catalogo.isError) {
+    setPreelegida(null)
+  }
 
   const formulario = useForm<DatosReservaEnFormulario, unknown, DatosReserva>({
     resolver: zodResolver(esquemaDatosReserva),
