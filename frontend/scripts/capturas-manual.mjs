@@ -55,6 +55,52 @@ const RECEPCION = usuario(2, 'recepcion@example.com', 'recepcion')
 const PROFESIONAL = usuario(3, 'valeria.blanco@example.com', 'profesional', VALERIA)
 const USUARIOS = [ADMIN, RECEPCION, PROFESIONAL, { ...usuario(4, 'martin.silva@example.com', 'profesional', MARTIN), activo: false }]
 
+// --- Configuración clínica (C-26) ----------------------------------------------------------------------------------
+const HORARIOS_VALERIA = ['LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES'].flatMap((dia, i) => [
+  { id: i * 2 + 1, profesionalId: 10, dia, inicio: '09:00', fin: '13:00' },
+  { id: i * 2 + 2, profesionalId: 10, dia, inicio: '14:00', fin: '18:00' },
+])
+const BLOQUEOS = [
+  {
+    id: 40,
+    ambito: 'CONSULTORIO',
+    profesionalId: null,
+    sillonId: null,
+    inicio: '2026-12-24T08:00:00-03:00',
+    fin: '2026-12-24T20:00:00-03:00',
+    motivo: 'FERIADO',
+    detalle: 'Nochebuena',
+    modificadoPor: 1,
+    modificadoEn: '2026-12-01T12:00:00Z',
+  },
+]
+const parametro = (clave, descripcion, extra) => ({
+  clave,
+  descripcion,
+  unidad: null,
+  minimo: null,
+  maximo: null,
+  longitudMaxima: null,
+  provisorio: false,
+  actualizadoEn: null,
+  actualizadoPor: null,
+  ...extra,
+})
+const PARAMETROS = [
+  parametro('anticipacion-minima-horas', 'Anticipación mínima, en horas, para reservar, reprogramar o cancelar un turno', {
+    tipo: 'entero', unidad: 'horas', minimo: 0, maximo: 168, valor: '24', provisorio: true,
+  }),
+  parametro('recordatorio-horas-antes', 'Horas antes del turno en que sale el recordatorio por email', {
+    tipo: 'entero', unidad: 'horas', minimo: 1, maximo: 72, valor: '24',
+  }),
+  parametro('contacto-consultorio', 'Contacto del consultorio que ve el paciente cuando no puede reservar online', {
+    tipo: 'texto', longitudMaxima: 300, valor: 'Teléfono 011 15 5555-0000 o consultorio@example.com',
+  }),
+  parametro('reintento-confirmacion-horas', 'Horas desde el recordatorio hasta el segundo aviso', {
+    tipo: 'entero', unidad: 'horas', minimo: 1, maximo: 48, valor: '6',
+  }),
+]
+
 const enUtc = (fecha, hora) => new Date(`${fecha}T${hora}:00-03:00`).toISOString()
 // Los endpoints públicos devuelven la hora con el offset del consultorio, como el backend (OffsetDateTime).
 const enArgentina = (fecha, hora) => `${fecha}T${hora}:00-03:00`
@@ -274,6 +320,10 @@ function responder(metodo, url, sesion) {
     ],
     'GET /api/usuarios/profesionales-disponibles': [],
     'GET /api/lista-espera': LISTA_ESPERA,
+    'GET /api/profesionales/10/horarios': HORARIOS_VALERIA,
+    'GET /api/bloqueos': BLOQUEOS,
+    'GET /api/parametros': PARAMETROS,
+    'GET /api/publico/reglas-reserva': { anticipacionMinimaHoras: 24, diasMaximosConsulta: 14 },
     'GET /api/reportes/ausentismo': REPORTE,
     'POST /api/pacientes/busqueda': {
       id: 7,
@@ -432,6 +482,14 @@ const RECORRIDOS = [
     const tarjeta = p.getByRole('listitem').filter({ hasText: 'Ana Gómez' })
     await tarjeta.getByRole('button', { name: 'Ver historial' }).click()
     await p.getByText('recepcion@example.com').first().waitFor()
+  }],
+  ['horarios-bloqueos', ESCRITORIO_MEDIA, ADMIN, async (p) => {
+    await p.goto(`${BASE}/panel/horarios`)
+    await p.getByText('09:00').first().waitFor()
+  }],
+  ['configuracion', ESCRITORIO, ADMIN, async (p) => {
+    await p.goto(`${BASE}/panel/configuracion`)
+    await titulo(p, 'Anticipación mínima')
   }],
 ]
 
