@@ -161,3 +161,34 @@ Los estados reales de la API son `activa`, `ofrecida`, `atendida` y `vencida` (n
 - Preview: rendered (2026-12-02): portada a 1440×900 en claro, reserva (paso día y horario) a 390×844 en oscuro y `/ingresar` a 1440×900 en claro, revisadas en el navegador. No se guardaron capturas nuevas en `evidencia/`.
 - Visual verify: manual (2026-12-02) para el panel (agenda con próximos turnos, tarjeta de confirmación y lista de espera): sin sesión en el navegador de verificación; quedan cubiertos por los tests de componentes.
 
+## Revisión 5 (2026-12-02)
+
+### D20. Capas del modo claro y campos editables
+
+Con el modo claro anterior todo se veía plano: el fondo `#F1F5F9` y los bordes `#E2E8F0` casi no se distinguían de las tarjetas blancas. Ahora:
+
+- **Fondo, bordes y sombra:** el fondo es `#E8EEF5`, los bordes `#CBD5E1` y la sombra `shadow-sm` (token `--shadow-sm`) es `0 4px 14px -2px rgba(15, 23, 42, 0.08)`.
+- **Línea de las tarjetas:** usa el degradé clínico `#0F766E` → `#0D9488` → `#0284C7`.
+- **Modo oscuro:** los bordes suben a `#2A3B5C`.
+- **Botones secundarios y selector de tema:** borde `borde` y hover con el token nuevo `tarjeta-hover` (`#E2E8F0` / `#1E2E52`).
+
+Los campos (inputs de texto, fecha y hora, selects y textareas) toman fondo, borde, placeholder y foco de los tokens `campo`, `borde-campo`, `placeholder` y `anillo-campo`:
+
+- **Dónde está la regla:** en `@layer utilities`, con un selector de elemento `:is(input:not(...), select, textarea)` de especificidad (0,1,1).
+- **A qué le gana:** a los `bg-tarjeta` y `border-slate-*` sueltos de cada pantalla, sin editar campo por campo.
+- **Contra qué pierde:** contra los estados más específicos, como `aria-[invalid=true]:border-red-700` (0,2,0). Casillas y radios no cambian.
+
+El borde pedido, `#94A3B8`, da 2.4:1 sobre `#F8FAFC` y no llega al 3:1 de WCAG 1.4.11. Por eso se usa `#8291A7`, el tono más cercano que sí llega. Un test de `paleta.test.ts` mide estos contrastes en los dos modos.
+
+### D21. Volver al portal
+
+- **`/ingresar`:** el logo ya enlazaba a `/` y ahora se suma la pill "Volver al inicio" junto al selector de tema.
+- **`/manual`:** "Volver al inicio" y "Volver al panel" usan la misma pill.
+- **Isotipo:** `frontend/public/logo-dentaflow.png`, el original del que se vectorizó el isotipo, queda versionado como recurso de marca.
+
+### UI Mockups (revisión 5)
+
+- Decision: no (project policy), sin cambios.
+- Preview: rendered (2026-12-02): `/ingresar` en claro (con el campo enfocado), `/reservar` en el paso "Tus datos" en claro y `/manual` en oscuro, revisados en el navegador. No se guardaron capturas en `evidencia/`.
+- Visual verify: manual (2026-12-02) para el panel: no hubo sesión en el navegador de verificación; queda cubierto por los tests.
+

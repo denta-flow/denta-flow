@@ -41,17 +41,22 @@ El frontend SHALL definir sus colores como tokens de tema con un valor para el m
 #### Scenario: Modo claro estilo dashboard
 
 - **WHEN** la SPA está en modo claro
-- **THEN** usa fondo `#F1F5F9`, tarjetas `#FFFFFF` con sombra sutil, bordes `#E2E8F0`, texto `#0F172A`, primario `#0F766E` (hover `#115E59`) y la barra lateral del panel en azul medianoche `#0B132B` con acentos turquesa
+- **THEN** usa fondo gris azulado `#E8EEF5`, tarjetas `#FFFFFF` con borde `#CBD5E1` y sombra `0 4px 14px -2px rgba(15, 23, 42, 0.08)`, botones secundarios blancos con borde `#CBD5E1` y hover `#E2E8F0`, texto `#0F172A`, primario `#0F766E` (hover `#115E59`) y la barra lateral del panel en azul medianoche `#0B132B` con acentos turquesa
 
 #### Scenario: Modo oscuro del logo
 
 - **WHEN** la SPA está en modo oscuro
-- **THEN** usa fondo `#0B132B`, superficies `#111C35` y `#16223E`, bordes `#1E2E52`, acentos `#2DD4BF` y `#14B8A6`, texto `#F8FAFC` y texto secundario `#94A3B8`
+- **THEN** usa fondo `#0B132B`, superficies `#111C35` y `#16223E`, bordes `#2A3B5C`, acentos `#2DD4BF` y `#14B8A6`, texto `#F8FAFC` y texto secundario `#94A3B8`
 
 #### Scenario: Badges diferenciados por estado
 
 - **WHEN** la agenda muestra turnos en los seis estados
 - **THEN** cada badge muestra el nombre del estado en texto y usa una combinación de colores distinta a la de los otros cinco estados
+
+#### Scenario: Campos editables bien visibles
+
+- **WHEN** un formulario muestra campos de texto, fechas, horas o selects
+- **THEN** en modo claro tienen fondo `#F8FAFC`, borde `#8291A7` (lo más cercano a `#94A3B8` que llega a 3:1), texto `#0F172A` y placeholder `#64748B`; en oscuro, fondo `#0D1730` y borde `#5B6F96`; y al enfocarlos pasan a fondo de tarjeta, borde del acento y un anillo suave turquesa
 
 #### Scenario: Badges de la lista de espera
 
@@ -236,7 +241,17 @@ La pantalla "Nuevo turno" SHALL ofrecer "Buscar paciente existente", que abre un
 
 ### Requirement: Acciones secundarias tipo pill
 
-Los enlaces de acción ("Manual de uso", "Ver horarios disponibles", "Ir a la agenda", "Volver al panel") SHALL mostrarse como botones tipo pill, sin subrayado: fondo translúcido de marca, borde suave, ícono decorativo y transición al pasar el cursor, con al menos 44 px de alto. Los enlaces dentro de un párrafo de texto (por ejemplo, en el manual) siguen subrayados. El texto del enlace MUST seguir siendo su nombre accesible.
+Los enlaces de acción ("Manual de uso", "Ver horarios disponibles", "Ir a la agenda", "Volver al inicio", "Volver al panel") SHALL mostrarse como botones tipo pill, sin subrayado: fondo translúcido de marca, borde suave, ícono decorativo y transición al pasar el cursor, con al menos 44 px de alto. Los enlaces dentro de un párrafo de texto (por ejemplo, en el manual) siguen subrayados. El texto del enlace MUST seguir siendo su nombre accesible.
+
+#### Scenario: Volver al portal desde el ingreso
+
+- **WHEN** alguien abre `/ingresar` (por ejemplo, después de cerrar sesión)
+- **THEN** el logo "DentaFlow" y la pill "Volver al inicio", junto al selector de tema, llevan a `/`
+
+#### Scenario: Retornos del manual
+
+- **WHEN** alguien abre `/manual`
+- **THEN** "Volver al inicio" (sin sesión) o "Volver al panel" (con sesión) es una pill con ícono, sin subrayado
 
 #### Scenario: Manual de uso desde la portada
 
