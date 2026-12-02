@@ -52,7 +52,7 @@ La pantalla SHALL permitir registrar un bloqueo con ámbito profesional, sillón
 - **THEN** el formulario muestra el error y no envía el bloqueo
 
 ### Requirement: Parámetros del consultorio
-La pantalla de configuración SHALL listar los parámetros del catálogo con su descripción, una explicación en lenguaje simple, su valor actual y la marca "Provisorio" cuando corresponda. El administrador SHALL poder guardar un valor nuevo. Los enteros MUST validarse contra su rango y su unidad, y los textos contra su largo máximo, antes de enviar. La pantalla MUST mostrar en solo lectura el horizonte de días de la reserva online.
+La pantalla de configuración SHALL listar los parámetros del catálogo con su descripción, una explicación en lenguaje simple, su valor actual y la marca "Provisorio" cuando corresponda. El administrador SHALL poder guardar un valor nuevo. Los enteros MUST validarse contra su rango y su unidad, y los textos contra su largo máximo, antes de enviar. La pantalla MUST mostrar en solo lectura la ventana de reserva online.
 
 #### Scenario: Anticipación mínima fuera de rango
 - **WHEN** el administrador escribe 200 en "anticipación mínima" (rango 0–168 horas)
@@ -65,3 +65,32 @@ La pantalla de configuración SHALL listar los parámetros del catálogo con su 
 #### Scenario: Horizonte de reserva
 - **WHEN** se abre la pantalla de configuración
 - **THEN** se ve la cantidad máxima de días que abarca una consulta de horarios, con la aclaración de que se configura en el entorno del servidor
+
+### Requirement: Resumen semanal de atención
+Arriba del horario de cada profesional SHALL mostrarse un resumen compacto de lunes a sábado con los bloques de atención, las horas totales y los días con atención. Cada día MUST tener una lectura en texto equivalente, así no depende de ver las barras.
+
+#### Scenario: Resumen semanal
+- **WHEN** el profesional elegido atiende los lunes de 09:00 a 13:00 y de 14:00 a 18:00 y los miércoles de 09:00 a 13:00
+- **THEN** el resumen indica "12 h por semana" y "2 días con atención", y el martes se lee "sin atención"
+
+### Requirement: Lenguaje funcional en la configuración
+La configuración clínica MUST usar lenguaje del consultorio. La ventana de reserva online SHALL explicarse como "los próximos N días corridos" con el valor vigente, aclarando que para cambiarla hay que pedírselo al soporte del sistema. MUST NOT mostrarse claves internas de parámetros, propiedades de configuración, nombres de archivos ni referencias al servidor.
+
+#### Scenario: Ventana de reserva online
+- **WHEN** el administrador abre la configuración y la reserva online abarca 14 días
+- **THEN** ve "14 días corridos", la explicación de que el paciente reserva dentro de los próximos 14 días corridos y que para ampliarlo se lo pide al soporte del sistema, sin ninguna clave ni propiedad técnica
+
+#### Scenario: Parámetro sin explicación propia
+- **WHEN** el backend devuelve un parámetro que la pantalla no conoce
+- **THEN** se titula con su descripción y no con su clave interna
+
+### Requirement: Accesos rápidos en el inicio del panel
+El inicio del panel (`/panel`) SHALL mostrar tarjetas de acceso rápido según el rol: "Horarios y bloqueos" y "Configuración clínica" solo para el administrador, y "Guía interactiva" (a `/manual?rol=<rol>&paso=1`) para todos. El permiso MUST seguir verificándose en la ruta y en el backend.
+
+#### Scenario: Administrador
+- **WHEN** el administrador entra a `/panel`
+- **THEN** ve las tarjetas de horarios y bloqueos, configuración clínica y la guía de su rol
+
+#### Scenario: Recepción o profesional
+- **WHEN** recepción o un profesional entra a `/panel`
+- **THEN** solo ve la tarjeta de la guía interactiva de su rol

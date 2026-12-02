@@ -16,3 +16,30 @@
    Start at  04:06:08
    Duration  20.83s (tests 63%, environment 25%, setup 5%, import 4%, transform 3%)
 
+     × explica la ventana de reserva online en lenguaje del consultorio y en solo lectura 1063ms
+     × no muestra claves internas, propiedades ni detalles del servidor (C-26) 1056ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 5 passed (7)
+     × muestra un resumen semanal compacto de lunes a sábado con los bloques activos y las horas totales 1068ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 passed (9)
+     × el administrador ve horarios y bloqueos, configuración clínica y la guía de su rol 189ms
+     × recepcion solo ve la guía interactiva de su rol 53ms
+     × profesional solo ve la guía interactiva de su rol 63ms
+     × cada tarjeta lleva a su pantalla 52ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed (4)
+     × avanza y retrocede con Siguiente y Anterior, y en el último paso ofrece "Finalizar recorrido" 184ms
+     × avisa sobre la captura que los números son interactivos 56ms
+     × un número abre un mensaje flotante con su explicación, recorre los puntos y se cierra con Escape 104ms
+     × en el último punto el mensaje ofrece "Cerrar", y la lista de la derecha también abre cada punto 92ms
+     × al finalizar muestra el cierre con elegir otro rol, repetir y probar la sección 57ms
+     × el cierre de recepcion lleva a /panel/agenda 1046ms
+     × el cierre de profesional lleva a /panel/agenda 1031ms
+     × el cierre de administrador lleva a /panel/horarios 1032ms
+     × "Elegir otro rol" cierra el recorrido y deja el foco en las tarjetas de rol 1033ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  9 failed | 10 passed (19)
+     × recepción ve el resumen de hoy por estado y sus accesos, sin horarios y bloqueos 104ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 42 passed (43)

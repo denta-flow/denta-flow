@@ -33,6 +33,14 @@
 - [x] 5.3 Tests que fallan: asistente operativo con resumen del día y accesos por rol
 - [x] 5.4 Modo operativo del asistente
 
+## 5b. Ajustes previos al PR
+
+- [x] 5b.1 Guía: aviso visible sobre la captura, marcadores con halo pulsante, mensaje flotante por punto con "Siguiente punto →"/"Cerrar" dentro de la tarjeta y sincronizado con la lista
+- [x] 5b.2 Guía: "✓ Finalizar recorrido" en el último paso y cierre con "Ir a probar esta sección", "Repetir recorrido" y "Elegir otro rol"
+- [x] 5b.3 Seed: reconocer todas las firmas de las pruebas MySQL y dejar activo solo el catálogo de demostración
+- [x] 5b.4 Configuración clínica sin claves ni detalles técnicos; ventana de reserva online en días corridos con el valor real
+- [x] 5b.5 Resumen semanal lunes a sábado en `/panel/horarios`, accesos rápidos en `/panel`, saludo del asistente en el panel y espacio para los botones flotantes
+
 ## 6. Verificación y cierre
 
 - [x] 6.1 `./mvnw verify` (H2) y `./mvnw verify -Pit-mysql` (MySQL 8) en verde

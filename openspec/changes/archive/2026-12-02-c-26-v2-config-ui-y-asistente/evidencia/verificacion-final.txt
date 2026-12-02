@@ -27,3 +27,23 @@ Revisión visual (Chrome, API simulada con datos ficticios)
 - /manual con recorrido: 1440×900 claro (recepción, paso 3), 1440×900 oscuro (administrador, paso 2), 390×844 claro (paciente)
 - Asistente: 390×844 claro (paciente, conversación con prestaciones y cancelación), 1440×900 oscuro (panel de recepción
   con resumen y accesos), portada 1440×900 con "Volver arriba" apilado encima del asistente.
+
+Ajustes previos al PR (2026-12-02): guía con mensaje flotante y cierre, catálogo demo, lenguaje funcional, panel
+Backend
+- ./mvnw verify (H2 MODE=MySQL): 1314 tests, 0 fallas (SeedEscenarioDemoTest: 7 casos, incluido el de todas las firmas
+  de las pruebas MySQL y el catálogo de demostración como único activo)
+- ./mvnw verify -Pit-mysql (MySQL 8 nativo): 244 tests, 0 fallas
+Seed dev contra MySQL 8 real, justo después de it-mysql
+- 1.er arranque: "Limpieza de residuos de pruebas: 32 filas retiradas de la base de desarrollo"
+                 "Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración activos"
+- 2.º arranque: sin limpieza ni escenario nuevo (idempotente).
+- API pública: profesionales activos = Laura Méndez, Martín Pereyra y Sofía Quiroga; 6 prestaciones de demostración;
+  reglas-reserva = {anticipacionMinimaHoras: 24, diasMaximosConsulta: 14}.
+Frontend
+- npm run lint: sin avisos · tsc -b: sin errores · npm test: 69 archivos, 533/533 · npm run build: OK
+- Captura horarios-bloqueos.webp regenerada (1280×1100, con el resumen semanal) y puntos de la guía recalibrados.
+Revisión visual (Chrome, API simulada, 390×844 y 1440×900, claro y oscuro, sin errores de consola)
+- /manual: mensaje flotante del punto dentro de la tarjeta en los 8 casos medidos (recepción paso 1 y administrador
+  paso 2, último punto cerca del borde); cierre "¡Recorrido completado!" con sus tres acciones.
+- /panel con accesos rápidos, /panel/horarios con el resumen semanal, /panel/configuracion con la ventana de reserva
+  en días corridos, asistente del panel con el saludo inicial.

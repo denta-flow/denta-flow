@@ -44,6 +44,14 @@ El manual SHALL presentarse como una guía interactiva por rol (Paciente, Área 
 - **WHEN** el usuario está en el paso 2 de 5 y elige otra tarjeta de rol
 - **THEN** la barra indica el paso 1 del nuevo rol y la URL refleja el rol y el paso
 
+#### Scenario: Puntos de atención con mensaje flotante
+- **WHEN** el usuario ve la captura de un paso
+- **THEN** un aviso visible le indica que toque los números pulsantes; al tocar uno se abre junto al marcador un mensaje con "Punto N de M", su explicación y "Siguiente punto →" (o "Cerrar" en el último), que queda dentro de la tarjeta en celular y escritorio, se cierra con Escape devolviendo el foco al número y marca el mismo punto en la lista de texto
+
+#### Scenario: Fin del recorrido
+- **WHEN** el usuario está en el último paso
+- **THEN** en lugar de "Siguiente" ve el botón primario "✓ Finalizar recorrido", y al tocarlo aparece un cierre de éxito con "Ir a probar esta sección" (Paciente → `/reservar`, Recepción y Profesional → `/panel/agenda`, Administrador → `/panel/horarios`), "Repetir recorrido" y "Elegir otro rol"
+
 ### Requirement: Enlaces de acceso al manual
 La aplicación SHALL incluir accesos directos visibles hacia la ruta `/manual` tanto en la portada pública para pacientes como en la barra de navegación del panel interno para el personal autenticado.
 

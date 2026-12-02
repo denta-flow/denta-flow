@@ -55,3 +55,17 @@ El asistente MUST NOT guardar ni enviar a ningún servicio el texto que escribe 
 #### Scenario: Teclado
 - **WHEN** el usuario abre el asistente con Enter y luego pulsa Escape
 - **THEN** el panel se cierra y el foco vuelve al botón del asistente
+
+### Requirement: Saludo del asistente en el panel
+Al abrirse en el panel, el asistente SHALL empezar con un saludo que indique el rol con el que acompaña al usuario, antes del resumen del día y los accesos.
+
+#### Scenario: Saludo inicial
+- **WHEN** recepción abre el asistente en el panel
+- **THEN** lo primero que ve es "¡Hola! Soy el asistente de DentaFlow" con su rol, "Área de Recepción"
+
+### Requirement: Espacio para los botones flotantes
+Las pantallas del panel y la guía MUST dejar espacio al final para que los botones flotantes (asistente, WhatsApp y "Volver arriba") no tapen sus últimas acciones. El mensaje de un punto de la guía MUST quedar dentro de la tarjeta del recorrido.
+
+#### Scenario: Última acción visible
+- **WHEN** el usuario baja hasta el final de una pantalla del panel o de la guía
+- **THEN** los botones de la última fila quedan por encima de los botones flotantes y se pueden tocar

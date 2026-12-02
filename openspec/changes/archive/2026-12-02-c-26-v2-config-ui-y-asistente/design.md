@@ -68,7 +68,9 @@ Hay tres botones posibles: WhatsApp (solo en `/` y si está configurado), el asi
 - Sin `rol` se ve el selector de cuatro tarjetas (botones con `aria-pressed`).
 - Contenido: los pasos de cada rol son datos tipados (`guias.ts`). Cada paso tiene título, explicación, acción a realizar, la captura de C-24 (`/manual/*.webp`) y los puntos de atención, con posición en porcentaje y texto.
 - Vista previa: la captura dentro de un marco de navegador o celular, con los puntos numerados superpuestos. Cada punto es un botón que muestra su texto y tiene una lista equivalente debajo (no depende solo de la imagen).
-- La barra de progreso es un `role="progressbar"` con `aria-valuenow` y el texto "Paso N de M". Los botones "Anterior" y "Siguiente" están deshabilitados en los extremos.
+- La barra de progreso es un `role="progressbar"` con `aria-valuenow` y el texto "Paso N de M". "Anterior" está deshabilitado en el primer paso.
+- Ajuste previo al PR: un aviso visible ("💡 Tocá los números pulsantes…") sobre la captura, marcadores ámbar de alto contraste con halo `animate-ping` (solo con `motion-safe`) y un mensaje flotante (`role="dialog"`, "Punto N de M") junto al marcador. El mensaje trae "Siguiente punto →" o "Cerrar" en el último. Se ubica midiendo con `useLayoutEffect` y se limita al ancho de la vista previa: debajo del marcador si entra, si no arriba. Escape lo cierra y devuelve el foco al número, y la lista de texto marca el mismo punto (`aria-current`) y también lo abre.
+- En el último paso "Siguiente" se reemplaza por el botón primario "✓ Finalizar recorrido", que muestra un cierre de éxito con "Ir a probar esta sección" (destino por rol en `guias.ts`), "Repetir recorrido" y "Elegir otro rol" (limpia la URL y lleva el foco a la primera tarjeta).
 - Se borran los cuatro componentes `Manual*.tsx` de texto: su contenido pasa a `guias.ts`. Se conservan `capturas.ts` y las imágenes.
 
 ### D7. Seed `dev`: limpieza y escenario
@@ -100,6 +102,14 @@ Hay tres botones posibles: WhatsApp (solo en `/` y si está configurado), el asi
    Si hoy es sábado o domingo, el "hoy" del escenario es el lunes siguiente.
 
 Los turnos de un escenario que falle (por ejemplo, si la base ya tenía otros turnos en ese horario) se omiten con un `WARN` sin datos personales. El arranque no se cae.
+
+### D7b. Ajustes previos al PR en el panel y la configuración
+
+- `/panel/configuracion` usa solo lenguaje del consultorio. La tarjeta "Ventana de reserva online" muestra el valor real de `diasMaximosConsulta` (hoy 14) como "los próximos N días corridos", y dice que para cambiarlo hay que pedírselo al soporte del sistema. Un parámetro que la pantalla no conoce se titula con su descripción, nunca con su clave.
+- `/panel/horarios` suma un resumen semanal compacto de lunes a sábado (`ResumenSemanal.tsx`): barras sobre una regla horaria, horas totales y días con atención, con `aria-label` en texto por día.
+- `/panel` suma tarjetas de acceso rápido: "Horarios y bloqueos" y "Configuración clínica" solo para el administrador, y "Guía interactiva" para todos.
+- El asistente saluda en el panel con el rol del usuario. `PanelLayout` y `/manual` dejan espacio al final (`pb-24`/`pb-28`), así los botones flotantes no tapan las últimas acciones.
+- El seed, después de sembrar, desactiva todo profesional, sillón o prestación activo que no sea del catálogo de demostración. La limpieza reconoce además las firmas `prof-…`, `agenda-…`, `…-simultaneo-…`, `Sillon-…`, `pac-…` y la matrícula `MMY-…`.
 
 ### D8. Tests
 

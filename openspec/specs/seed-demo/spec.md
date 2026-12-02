@@ -52,3 +52,10 @@ Correr el seed varias veces MUST NOT duplicar prestaciones, profesionales, sillo
 #### Scenario: Arranques siguientes
 - **WHEN** la aplicación vuelve a arrancar en `dev`
 - **THEN** la cantidad de cada registro de demostración no cambia
+
+### Requirement: Solo el catálogo de demostración activo en desarrollo
+Después de sembrar en la base de desarrollo, MUST quedar activo solo el catálogo de demostración. Cualquier otro profesional, sillón o prestación activo SHALL desactivarse, sin borrarse, para que las pantallas muestren únicamente los recursos de demostración.
+
+#### Scenario: Solo el catálogo de demostración activo
+- **WHEN** la base de desarrollo tiene además un sillón "Sillón prestado" activo o restos de pruebas con otras firmas (por ejemplo `prof-…@example.com`, `…-simultaneo-…@example.com` o la matrícula `MMY-…`)
+- **THEN** los restos de pruebas se retiran y quedan activos solo los 3 profesionales, los 2 sillones y las 6 prestaciones de demostración
