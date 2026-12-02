@@ -15,6 +15,7 @@ import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -70,7 +71,7 @@ class SeedRecursosDemoTest {
     void alArrancarConLaPropiedadEnTrueLaBaseVaciaQuedaSembrada() {
         assertThat(filas("profesional")).isEqualTo(3);
         assertThat(filas("sillon")).isEqualTo(2);
-        assertThat(filas("prestacion")).isEqualTo(5);
+        assertThat(filas("prestacion")).isEqualTo(6);
         assertThat(filas("horario_atencion")).isEqualTo(30);
     }
 
@@ -93,22 +94,39 @@ class SeedRecursosDemoTest {
         }
 
         @Test
-        void creaTresProfesionalesDosSillonesYCincoPrestacionesActivos() {
+        void creaTresProfesionalesDosSillonesYSeisPrestacionesActivos() {
             seed.run(null);
             em.flush();
 
             assertThat(profesionales.listarActivos()).hasSize(3);
             assertThat(sillones.listarActivos()).hasSize(2);
-            assertThat(prestaciones.listarActivas()).hasSize(5);
+            assertThat(prestaciones.listarActivas()).hasSize(6);
             assertThat(profesionales.listarTodos()).hasSize(3);
         }
 
         @Test
-        void lasPrestacionesTienenCincoDuracionesDistintas() {
+        void lasPrestacionesSonOdontologicasConSuDuracion() {
             seed.run(null);
 
-            assertThat(prestaciones.listarActivas().stream().map(Prestacion::getDuracionMinutos)
-                    .collect(Collectors.toSet())).hasSize(5);
+            assertThat(prestaciones.listarActivas().stream()
+                    .collect(Collectors.toMap(Prestacion::getNombre, Prestacion::getDuracionMinutos)))
+                    .containsExactlyInAnyOrderEntriesOf(Map.of(
+                            "Consulta y Diagnóstico", 30,
+                            "Limpieza Dental y Profilaxis", 30,
+                            "Restauración con Resina", 45,
+                            "Endodoncia / Conducto", 60,
+                            "Blanqueamiento Dental", 60,
+                            "Control de Ortodoncia", 30));
+        }
+
+        @Test
+        void losProfesionalesSonLauraMendezMartinPereyraYSofiaQuiroga() {
+            seed.run(null);
+            em.flush();
+            em.clear();
+
+            assertThat(profesionales.listarActivos()).extracting(p -> p.getNombre() + " " + p.getApellido())
+                    .containsExactlyInAnyOrder("Laura Méndez", "Martín Pereyra", "Sofía Quiroga");
         }
 
         @Test
@@ -144,7 +162,7 @@ class SeedRecursosDemoTest {
 
             assertThat(filas("profesional")).isEqualTo(3);
             assertThat(filas("sillon")).isEqualTo(2);
-            assertThat(filas("prestacion")).isEqualTo(5);
+            assertThat(filas("prestacion")).isEqualTo(6);
             assertThat(filas("horario_atencion")).isEqualTo(30);
         }
 
@@ -204,6 +222,27 @@ class SeedRecursosDemoTest {
             assertThat(filas("profesional")).isZero();
             assertThat(filas("prestacion")).isZero();
             assertThat(sillones.listarTodos()).extracting(Sillon::getNombre).containsExactly("Sillón propio");
+        }
+
+        @Test
+        void unaBaseSembradaAntesDeC26SeActualizaSinDuplicar() {
+            Prestacion vieja = prestaciones.guardar(Prestacion.nueva("Limpieza (profilaxis)", 40));
+            sillones.guardar(Sillon.nuevo("Sillón 1"));
+            Profesional laura = Profesional.nuevo("Laura", "Ejemplo", "MP-0001", "laura.ejemplo@example.com");
+            laura.habilitarPrestacion(vieja);
+            profesionales.guardar(laura);
+            em.flush();
+
+            seed.run(null);
+            em.flush();
+            em.clear();
+
+            assertThat(filas("profesional")).isEqualTo(3);
+            assertThat(filas("sillon")).isEqualTo(2);
+            assertThat(prestaciones.listarActivas()).hasSize(6);
+            assertThat(prestaciones.buscarPorId(vieja.getId()).orElseThrow().isActiva()).isFalse();
+            assertThat(profesionales.listarTodos()).extracting(Profesional::getApellido)
+                    .contains("Méndez").doesNotContain("Ejemplo");
         }
     }
 

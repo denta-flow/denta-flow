@@ -4,6 +4,7 @@ import { useTurnosDeAgenda, type EstadoTurno, type TurnoDeAgenda } from '../agen
 import { fechaLarga, hoyEnConsultorio, rangoDeVista } from '../agenda/fechas'
 import { PanelLayout } from './PanelLayout'
 import { useSesion } from './contextoSesion'
+import type { Rol } from './sesion'
 
 interface Indicador {
   rotulo: string
@@ -50,6 +51,71 @@ function valor(turnos: TurnoDeAgenda[] | undefined, estado: EstadoTurno | undefi
     return '—'
   }
   return String(estado === undefined ? turnos.length : turnos.filter((turno) => turno.estado === estado).length)
+}
+
+interface AccesoRapido {
+  titulo: string
+  descripcion: string
+  ruta: string
+  icono: string
+}
+
+/** Accesos rápidos del inicio (C-26): las pantallas de configuración son solo del administrador. */
+function accesosRapidos(rol: Rol): AccesoRapido[] {
+  const guia: AccesoRapido = {
+    titulo: 'Guía interactiva',
+    descripcion: 'Recorré paso a paso las pantallas de tu rol.',
+    ruta: `/manual?rol=${rol}&paso=1`,
+    icono: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Zm0 14a2 2 0 0 1 2-2h12M9 7h6M9 11h4',
+  }
+  if (rol !== 'administrador') {
+    return [guia]
+  }
+  return [
+    {
+      titulo: 'Horarios y bloqueos',
+      descripcion: 'Franjas semanales de cada profesional, feriados y vacaciones.',
+      ruta: '/panel/horarios',
+      icono: 'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+    },
+    {
+      titulo: 'Configuración clínica',
+      descripcion: 'Anticipación, avisos, privacidad y mensajes del consultorio.',
+      ruta: '/panel/configuracion',
+      icono: 'M10.3 4.3a2 2 0 0 1 3.4 0l.6 1a2 2 0 0 0 2.1.9l1.1-.2a2 2 0 0 1 2.4 2.4l-.2 1.1a2 2 0 0 0 .9 2.1l1 .6a2 2 0 0 1 0 3.4l-1 .6a2 2 0 0 0-.9 2.1l.2 1.1a2 2 0 0 1-2.4 2.4l-1.1-.2a2 2 0 0 0-2.1.9l-.6 1a2 2 0 0 1-3.4 0l-.6-1a2 2 0 0 0-2.1-.9l-1.1.2a2 2 0 0 1-2.4-2.4l.2-1.1a2 2 0 0 0-.9-2.1l-1-.6a2 2 0 0 1 0-3.4l1-.6a2 2 0 0 0 .9-2.1l-.2-1.1a2 2 0 0 1 2.4-2.4l1.1.2a2 2 0 0 0 2.1-.9l.6-1ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+    },
+    guia,
+  ]
+}
+
+function AccesosRapidos({ rol }: { rol: Rol }) {
+  return (
+    <nav aria-label="Accesos rápidos">
+      <h2 className="mb-3 text-lg font-bold text-texto">Accesos rápidos</h2>
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {accesosRapidos(rol).map((acceso) => (
+          <li key={acceso.ruta}>
+            <Link
+              to={acceso.ruta}
+              className="tarjeta-marca tarjeta-marca-elevable group flex h-full items-start gap-4 rounded-2xl border border-borde bg-tarjeta p-5 shadow-sm transition hover:border-acento focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
+            >
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-700 dark:text-turquesa">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={acceso.icono} />
+                </svg>
+              </span>
+              <span className="flex flex-col gap-1">
+                <span data-titulo className="font-bold text-texto group-hover:text-acento">
+                  {acceso.titulo}
+                </span>
+                <span className="text-sm text-texto-suave">{acceso.descripcion}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
 }
 
 /**
@@ -102,6 +168,8 @@ export function PanelPage() {
             </div>
           ))}
         </dl>
+
+        {usuario !== null && <AccesosRapidos rol={usuario.rol} />}
 
         {consulta.isError && (
           <p className="rounded-xl border border-amber-600 bg-amber-50 p-3 text-sm text-amber-900">

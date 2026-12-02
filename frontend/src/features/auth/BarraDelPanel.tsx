@@ -60,6 +60,19 @@ const SECCIONES: Seccion[] = [
     conSubrutas: true,
     icono: <Icono d="M4 7h16M4 12h16M4 17h10" />,
   },
+  // C-26: configuración clínica, solo del administrador.
+  {
+    ruta: '/panel/horarios',
+    nombre: 'Horarios y bloqueos',
+    roles: ['administrador'],
+    icono: <Icono d="M12 7v5l3 2M4 4h4M6 2v4m10-2h4m-2-2v4M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />,
+  },
+  {
+    ruta: '/panel/configuracion',
+    nombre: 'Configuración',
+    roles: ['administrador'],
+    icono: <Icono d="M10.3 4.3a1.7 1.7 0 0 1 3.4 0l.2 1a1.7 1.7 0 0 0 2.5 1l.9-.5a1.7 1.7 0 0 1 2.4 2.4l-.5.9a1.7 1.7 0 0 0 1 2.5l1 .2a1.7 1.7 0 0 1 0 3.4l-1 .2a1.7 1.7 0 0 0-1 2.5l.5.9a1.7 1.7 0 0 1-2.4 2.4l-.9-.5a1.7 1.7 0 0 0-2.5 1l-.2 1a1.7 1.7 0 0 1-3.4 0l-.2-1a1.7 1.7 0 0 0-2.5-1l-.9.5a1.7 1.7 0 0 1-2.4-2.4l.5-.9a1.7 1.7 0 0 0-1-2.5l-1-.2a1.7 1.7 0 0 1 0-3.4l1-.2a1.7 1.7 0 0 0 1-2.5l-.5-.9a1.7 1.7 0 0 1 2.4-2.4l.9.5a1.7 1.7 0 0 0 2.5-1l.2-1ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />,
+  },
   {
     ruta: '/panel/usuarios',
     nombre: 'Usuarios',

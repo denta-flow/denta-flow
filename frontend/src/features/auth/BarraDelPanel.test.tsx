@@ -11,7 +11,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     vi.unstubAllGlobals()
   })
 
-  it('un administrador en usuarios ve Panel, Agenda, Ausentismo, Recursos, Usuarios y Manual, con Usuarios como página actual', async () => {
+  it('un administrador en usuarios ve Panel, Agenda, Ausentismo, Recursos, Horarios y bloqueos, Configuración (C-26), Usuarios y Manual, con Usuarios como página actual', async () => {
     simularApi(apiDeUsuarios())
     renderizarEn('/panel/usuarios', { ...sesionDe('administrador'), usuario: ADMIN })
 
@@ -22,6 +22,8 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
       'Lista de espera',
       'Ausentismo',
       'Recursos',
+      'Horarios y bloqueos',
+      'Configuración',
       'Usuarios',
       'Manual',
     ])

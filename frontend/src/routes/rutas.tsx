@@ -17,10 +17,13 @@ import { AceptarOfertaPage } from '../features/lista-espera/AceptarOfertaPage'
 import { ListaEsperaPage } from '../features/lista-espera/ListaEsperaPage'
 import { ManualPage } from '../features/manual/ManualPage'
 import { UsuariosPage } from '../features/usuarios/UsuariosPage'
+import { ConfiguracionPage } from '../features/configuracion/ConfiguracionPage'
+import { HorariosPage } from '../features/configuracion/HorariosPage'
+import { DisposicionRaiz } from './DisposicionRaiz'
 import { InicioPage } from './InicioPage'
 
-/** Rutas de la SPA. Cada feature agrega las suyas acá; las del panel van dentro de RutaProtegida. */
-export const rutas: RouteObject[] = [
+/** Pantallas de la SPA. Cada feature agrega las suyas acá; las del panel van dentro de RutaProtegida. */
+const pantallas: RouteObject[] = [
   {
     path: '/',
     element: <InicioPage />,
@@ -100,6 +103,24 @@ export const rutas: RouteObject[] = [
     ),
   },
   {
+    // C-26: horarios semanales y bloqueos (API de C-06), solo del administrador (el backend también lo verifica).
+    path: '/panel/horarios',
+    element: (
+      <RutaProtegida roles={['administrador']}>
+        <HorariosPage />
+      </RutaProtegida>
+    ),
+  },
+  {
+    // C-26: parámetros del consultorio (API de C-07), solo del administrador.
+    path: '/panel/configuracion',
+    element: (
+      <RutaProtegida roles={['administrador']}>
+        <ConfiguracionPage />
+      </RutaProtegida>
+    ),
+  },
+  {
     path: '/panel/usuarios',
     element: (
       <RutaProtegida roles={['administrador']}>
@@ -108,3 +129,6 @@ export const rutas: RouteObject[] = [
     ),
   },
 ]
+
+/** Rutas de la SPA: todas dentro de la disposición raíz, que agrega el asistente flotante (C-26). */
+export const rutas: RouteObject[] = [{ element: <DisposicionRaiz />, children: pantallas }]

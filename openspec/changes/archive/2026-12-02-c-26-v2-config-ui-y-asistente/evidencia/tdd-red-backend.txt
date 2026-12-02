@@ -1,0 +1,27 @@
+           Status = 404
+           Status = 200
+           Status = 404
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 29.47 s <<< FAILURE! -- in ar.dentaflow.presentacion.publico.ReglasReservaPublicoControllerTest
+[ERROR] ar.dentaflow.presentacion.publico.ReglasReservaPublicoControllerTest.consultaSinTokenDevuelveSoloLasDosReglasSinCache -- Time elapsed: 2.883 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+[ERROR] ar.dentaflow.presentacion.publico.ReglasReservaPublicoControllerTest.reflejaLaAnticipacionQueGuardaElAdministrador -- Time elapsed: 0.875 s <<< FAILURE!
+[ERROR]   symbol:   class CalendarioDelEscenario
+[ERROR]   symbol:   class LimpiezaDeResiduosDePrueba
+[ERROR]   symbol:   class SeedEscenarioDemo
+[ERROR]   symbol:   variable CalendarioDelEscenario
+[ERROR] Tests run: 6, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 23.79 s <<< FAILURE! -- in ar.dentaflow.infraestructura.seed.SeedEscenarioDemoTest
+org.springframework.dao.DataIntegrityViolationException: 
+Caused by: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Violación de Check constraint: "ck_parametro_autor_y_fecha: "
+org.springframework.dao.DataIntegrityViolationException: 
+Caused by: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Violación de una restricción de Integridad Referencial: "fk_usuario_profesional: public.usuario FOREIGN KEY(profesional_id) REFERENCES public.profesional(id) (CAST(5 AS BIGINT))"
+[ERROR] Tests run: 6, Failures: 0, Errors: 2, Skipped: 0
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 23.26 s <<< FAILURE! -- in ar.dentaflow.infraestructura.seed.SeedEscenarioDemoTest
+expected: 0
+ but was: 3
+expected: 3
+ but was: 6
+expected: 0
+
+=== Limpieza: Maria Lopez sin firma y pacientes de las pruebas de concurrencia (rojo, 2026-12-02T11:57:22-03:00) ===
+SeedEscenarioDemoTest: Tests run: 7, Failures: 2 (Order 6: profesional Maria Lopez esperado 0 pero fue 1; Order 7: pacientes esperado 8)

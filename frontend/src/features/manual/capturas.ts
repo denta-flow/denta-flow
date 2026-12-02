@@ -90,4 +90,15 @@ export const CAPTURAS = {
     alt: 'Ventana "Historial de cambios" de un turno: creación, reprogramación, confirmación y registro de asistencia, cada uno con la fecha y hora, quién lo hizo y el valor anterior y nuevo.',
     ...ESCRITORIO,
   },
+  horariosBloqueos: {
+    src: '/manual/horarios-bloqueos.webp',
+    alt: 'Pantalla "Horarios y bloqueos": el selector de profesional, el resumen de la semana con las horas de atención, el horario con las franjas de cada día y el formulario para registrar un bloqueo con su ámbito, fechas y motivo.',
+    ...ESCRITORIO,
+    alto: 1100,
+  },
+  configuracion: {
+    src: '/manual/configuracion.webp',
+    alt: 'Pantalla "Configuración clínica": tarjetas de los parámetros del consultorio, como la anticipación mínima en horas, con su explicación, la marca Provisorio y el botón Guardar.',
+    ...ESCRITORIO,
+  },
 } as const satisfies Record<string, Captura>

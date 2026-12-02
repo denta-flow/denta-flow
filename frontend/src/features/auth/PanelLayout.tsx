@@ -14,7 +14,7 @@ export function PanelLayout({ children }: { children: ReactNode }) {
   return (
     <div className="lg:flex lg:h-screen lg:flex-col lg:overflow-hidden">
       <BarraDelPanel />
-      <div data-contenedor-scroll className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
+      <div data-contenedor-scroll className="pb-24 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
         {children}
       </div>
       <BotonVolverArriba />

@@ -10,14 +10,15 @@ function desplazamientoDe(origen: Desplazable): number {
 }
 
 interface BotonVolverArribaProps {
-  /** Corre el botón hacia arriba para no tapar otro botón flotante (WhatsApp de la portada). */
+  /** Hay otro botón flotante debajo del asistente (WhatsApp de la portada): el botón sube un lugar más. */
   sobreOtroFlotante?: boolean
 }
 
 /**
  * Botón flotante "Volver arriba" (C-25, D11). Escucha el scroll de la página y el del contenedor del panel (que en
  * escritorio scrollea solo, sin mover la ventana) y aparece pasados 300 px. Al usarlo, sube y deja el foco en el
- * título de la pantalla, así quien usa teclado no queda perdido cuando el botón desaparece.
+ * título de la pantalla, así quien usa teclado no queda perdido cuando el botón desaparece. Va encima del asistente
+ * flotante (C-26), que ocupa la esquina.
  */
 export function BotonVolverArriba({ sobreOtroFlotante = false }: BotonVolverArribaProps) {
   const [visible, setVisible] = useState(false)
@@ -64,7 +65,7 @@ export function BotonVolverArriba({ sobreOtroFlotante = false }: BotonVolverArri
       onClick={volverArriba}
       data-no-imprimir
       className={`fixed right-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-borde bg-tarjeta/90 text-acento shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:border-acento focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 motion-reduce:transform-none ${
-        sobreOtroFlotante ? 'bottom-20' : 'bottom-4'
+        sobreOtroFlotante ? 'bottom-36' : 'bottom-20'
       }`}
     >
       <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

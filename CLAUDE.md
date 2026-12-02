@@ -73,7 +73,7 @@ El plan de implementación completo está en [CHANGES.md](CHANGES.md). Resumen:
 - **Entrega**: jueves 2026-11-26, 12:00 (DD-10). Corte de entrega: C-01 a C-04, C-06 a C-10, C-14 a C-17 y C-19 (columna `Corte 26/11` de `CHANGES.md`). Si no llega completo, prioridad C-09 + C-10.
 - **Reparto y protocolo del equipo**: [docs/plan-trabajo-equipo.md](docs/plan-trabajo-equipo.md).
 - **Camino crítico** (10): `C-01 → C-02 → C-03 → C-04 → C-08 → C-09 → C-10 → C-16 → C-17 → C-19`.
-- **Estado (2026-12-01)**: C-01 a C-18, C-20 a C-24 y C-25 completos y archivados. Siguen abiertos `C-19` (despliegue en la nube, E2E del bloque B y cron de C-18; la presentación usa el plan B local) y la fase 6: C-26, C-27 y C-28.
+- **Estado (2026-12-02)**: C-01 a C-18, C-20 a C-24, C-25 y C-26 completos y archivados. Siguen abiertos `C-19` (despliegue en la nube, E2E del bloque B y cron de C-18; la presentación usa el plan B local) y la fase 6: C-27 y C-28.
 - **Governance CRÍTICO**: C-03, C-04, C-08, C-09, C-10, C-12. **ALTO**: C-14 a C-18 (incluye privacidad Ley 25.326 en C-15).
 
 **Antes de iniciar un change**: leé [CHANGES.md](CHANGES.md), identificá sus dependencias, el campo "Bloqueado por" y los archivos de "Leer antes".

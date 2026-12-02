@@ -1,0 +1,86 @@
+C-26 v2-config-ui-y-asistente — verificación final (2026-12-02)
+
+Backend
+- ./mvnw verify (perfil test, H2 MODE=MySQL): Tests run: 1314, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS
+- ./mvnw verify -Pit-mysql (MySQL 8 nativo): Tests run: 244, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS
+- UnicaViaDeEscrituraDeTurnosTest en verde: el borrado de turnos de prueba vive en
+  infraestructura/persistencia/turnos/PurgaDeTurnosDeResiduos (la guarda no se modificó).
+
+Seed dev contra MySQL 8 real (spring-boot:run -Dspring-boot.run.profiles=dev, programador de recordatorios apagado)
+- 1.er arranque: "Limpieza de residuos de pruebas: 72 filas retiradas de la base de desarrollo"
+                 "Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración"
+                 "Escenario de demostración: 8 pacientes y 14 turnos"
+                 "Lista de espera de demostración: 2 entradas activas"
+- 2.º arranque: sin limpieza (no quedan residuos), sin escenario nuevo (idempotente); solo el upsert de recursos.
+- La primera corrida real falló por usuarios de prueba vinculados a profesionales de prueba (fk_usuario_profesional):
+  se agregó el caso al test (rojo en tdd-red-backend.txt), la desactivación como alternativa al borrado y el
+  arranque nunca se frena por la limpieza.
+
+Frontend
+- npm run lint (oxlint --deny-warnings): sin avisos
+- npm test (vitest): Test Files 68 passed (68) — Tests 519 passed (519)
+- npm run build: built (aviso de Vite por un chunk > 500 kB, no es error)
+- npm run capturas-manual: 16 capturas WebP regeneradas con la UI actual (14 + horarios-bloqueos y configuracion)
+
+Revisión visual (Chrome, API simulada con datos ficticios)
+- /panel/horarios y /panel/configuracion a 1280 px (capturas del manual)
+- /manual con recorrido: 1440×900 claro (recepción, paso 3), 1440×900 oscuro (administrador, paso 2), 390×844 claro (paciente)
+- Asistente: 390×844 claro (paciente, conversación con prestaciones y cancelación), 1440×900 oscuro (panel de recepción
+  con resumen y accesos), portada 1440×900 con "Volver arriba" apilado encima del asistente.
+
+Ajustes previos al PR (2026-12-02): guía con mensaje flotante y cierre, catálogo demo, lenguaje funcional, panel
+Backend
+- ./mvnw verify (H2 MODE=MySQL): 1314 tests, 0 fallas (SeedEscenarioDemoTest: 7 casos, incluido el de todas las firmas
+  de las pruebas MySQL y el catálogo de demostración como único activo)
+- ./mvnw verify -Pit-mysql (MySQL 8 nativo): 244 tests, 0 fallas
+Seed dev contra MySQL 8 real, justo después de it-mysql
+- 1.er arranque: "Limpieza de residuos de pruebas: 32 filas retiradas de la base de desarrollo"
+                 "Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración activos"
+- 2.º arranque: sin limpieza ni escenario nuevo (idempotente).
+- API pública: profesionales activos = Laura Méndez, Martín Pereyra y Sofía Quiroga; 6 prestaciones de demostración;
+  reglas-reserva = {anticipacionMinimaHoras: 24, diasMaximosConsulta: 14}.
+Frontend
+- npm run lint: sin avisos · tsc -b: sin errores · npm test: 69 archivos, 533/533 · npm run build: OK
+- Captura horarios-bloqueos.webp regenerada (1280×1100, con el resumen semanal) y puntos de la guía recalibrados.
+Revisión visual (Chrome, API simulada, 390×844 y 1440×900, claro y oscuro, sin errores de consola)
+- /manual: mensaje flotante del punto dentro de la tarjeta en los 8 casos medidos (recepción paso 1 y administrador
+  paso 2, último punto cerca del borde); cierre "¡Recorrido completado!" con sus tres acciones.
+- /panel con accesos rápidos, /panel/horarios con el resumen semanal, /panel/configuracion con la ventana de reserva
+  en días corridos, asistente del panel con el saludo inicial.
+
+=== Aura, asistente virtual conversacional (2026-12-02) ===
+- Tests nuevos: motorConversacional.test.ts (54 casos: normalización, prestaciones, profesionales, reserva guiada,
+  memoria, cortesía, fallback, sugerencias y modo panel); AsistenteDentaFlow.test.tsx (portal y panel, claro y
+  oscuro, texto libre con Enter, reserva guiada, "Limpiar chat"); ReservaPage.test.tsx (?prestacion= válido e inválido).
+- ./mvnw verify: 1314 tests, 0 fallas (H2 MODE=MySQL).
+- ./mvnw verify -Pit-mysql: 244 tests, 0 fallas (MySQL 8). Una primera corrida tuvo 1 error en la limpieza de
+  ReprogramacionConcurrenciaMySqlTest (FK fk_notificacion_turno): otro backend dev, levantado desde el día anterior
+  contra la misma base, generó un recordatorio para el turno de prueba. La segunda corrida pasó completa; no se tocó
+  código del backend en este bloque.
+- npm run lint sin avisos; npm test 579/579 (corrido solo, sin Maven en paralelo: con Maven al mismo tiempo hubo
+  timeouts de 5 s); npm run build OK; openspec validate --all --strict 31/31.
+- Revisión visual con Playwright contra la API dev: 390×844 claro y oscuro en /manual, 1440×900 claro en /. La reserva
+  guiada abre /reservar?prestacion=<id> en el paso del profesional con la prestación elegida. La charla queda pegada al
+  último mensaje cuando llegan los datos. El panel quedó cubierto por los tests de componente (sin credenciales de dev
+  a mano para iniciar sesión en el navegador).
+
+=== Retrato de Aura, contraste y limpieza final (2026-12-02) ===
+- Retrato ilustrado propio (AuraAvatar.tsx, SVG sin imágenes externas): botón flotante con "¿Dudas? Hablá con Aura",
+  cabecera a 44×44 px con anillo luminoso y punto "En línea", y burbujas de respuesta a 28×28 px. Revisado a 256, 96, 44
+  y 28 px sobre blanco y sobre azul medianoche.
+- Contraste (estilosAura.test.ts, WCAG 2.1 AA, en reposo y al pasar el cursor, contra #FFFFFF/#F8FAFC y #111C35/#16223E):
+  claro #115E59 sobre #F0FDFA, borde #0D9488 de 1.5px, hover #FFFFFF sobre #0F766E; oscuro #99F6E4 sobre #0B132B,
+  borde #2DD4BF, hover #0B132B sobre #2DD4BF. Estilos calculados en el navegador: claro rgb(240,253,250) /
+  rgb(17,94,89) / rgb(13,148,136); hover rgb(15,118,110) / blanco; oscuro rgb(11,19,43) / rgb(153,246,228) /
+  rgb(45,212,191).
+- Limpieza: SeedEscenarioDemoTest (orden 6) suma "Maria Lopez" sin firma y los pacientes de las pruebas de concurrencia
+  (pacienteA/B, pacienteConcurrente, simultaneo, ana-<dni>, …-simultaneo-…); en rojo 2 fallas y en verde después
+  de ampliar los patrones de LimpiezaDeResiduosDePrueba.
+- Orden pedido, en secuencia: ./mvnw verify y ./mvnw verify -Pit-mysql (1558 tests en total: 1314 con H2 y 244 con
+  MySQL 8, 0 fallas), npm run lint sin avisos, npm test 585/585, npm run build OK, openspec validate --all --strict 31/31.
+- Después: se detuvo el backend dev viejo que ocupaba el puerto 8080 (levantado el día anterior, sin la limpieza de
+  C-26) y se levantó uno nuevo con el perfil dev, justo después de it-mysql. Log: "Limpieza de residuos de pruebas: 184
+  filas retiradas" y "Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración activos".
+  La API pública muestra solo las 6 prestaciones reales y a Laura Méndez, Martín Pereyra y Sofía Quiroga. Aura en "¿hay
+  turnos libres?" ofrece solo esas 6 prestaciones, sin errores de consola. Al terminar se detuvo el backend: el puerto
+  8080 quedó libre.
