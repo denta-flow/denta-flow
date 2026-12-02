@@ -1,0 +1,4 @@
+=== C-27 rojo backend (2026-12-02): PacientePanelControllerTest + ListaEsperaControllerTest ===
+./mvnw test -Dtest=PacientePanelControllerTest,ListaEsperaControllerTest
+Tests run: 23 — Failures: 18, Errors: 1 (endpoints inexistentes: 404 en /api/pacientes/consulta, /api/pacientes/{id}, /{id}/turnos, PUT /{id} y /api/lista-espera/{id}/whatsapp).
+Pasa ya en rojo: rechazaUnaFranjaQueTerminaAntesDeEmpezar (el dominio de C-20 valida horaHasta > horaDesde; queda cubierto por HTTP).
