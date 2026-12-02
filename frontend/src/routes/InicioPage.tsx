@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
-import { IsotipoDentaFlow, LogoDentaFlow } from '../components/marca/LogoDentaFlow'
+import { CLASES_ACCION_PILL } from '../components/formulario/estilos'
+import { IconoDeAccion } from '../components/marca/IconoDeAccion'
+import { IsotipoDentaFlow, LogoDentaFlow, NombreDentaFlow } from '../components/marca/LogoDentaFlow'
 import { BotonVolverArriba } from '../components/marca/BotonVolverArriba'
 import { ThemeToggle } from '../components/marca/ThemeToggle'
 import { useSesion } from '../features/auth/contextoSesion'
@@ -71,7 +73,7 @@ export function InicioPage() {
     <div className="flex min-h-screen flex-col bg-superficie">
       <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <LogoDentaFlow claseIsotipo="h-10 w-10" />
+          <LogoDentaFlow claseTexto="text-xl font-extrabold" claseIsotipo="h-10 w-10" />
           <div className="flex items-center gap-3">
             <span className="hidden text-sm font-medium text-texto-suave sm:inline">Turnos online</span>
             <ThemeToggle />
@@ -89,7 +91,9 @@ export function InicioPage() {
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-turquesa shadow-[0_0_8px_rgba(45,212,191,0.9)]" />
                 Consultorio odontológico
               </p>
-              <h1 className="bg-linear-to-r from-texto to-acento bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl">DentaFlow</h1>
+              <h1>
+                <NombreDentaFlow className="text-5xl leading-tight font-extrabold sm:text-6xl" />
+              </h1>
               <p className="max-w-xl text-lg text-texto-suave">
                 Turnos online para tu consultorio odontológico. Reservá en minutos, elegí el horario que te queda cómodo y
                 recibí la confirmación por email.
@@ -108,12 +112,10 @@ export function InicioPage() {
                   {usuario === null ? 'Ingreso del personal' : 'Ir al panel'}
                 </Link>
               </div>
-              <p className="text-base text-texto-suave">
-                ¿Primera vez?{' '}
-                <Link
-                  to="/manual"
-                  className={`rounded-sm font-semibold text-acento underline underline-offset-2 hover:text-acento-fuerte ${FOCO}`}
-                >
+              <p className="flex flex-wrap items-center gap-2 text-base text-texto-suave">
+                ¿Primera vez?
+                <Link to="/manual" className={CLASES_ACCION_PILL}>
+                  <IconoDeAccion tipo="manual" />
                   Manual de uso
                 </Link>
               </p>
@@ -130,8 +132,8 @@ export function InicioPage() {
             </div>
 
             <div className="tarjeta-marca rounded-3xl border border-borde bg-tarjeta/90 p-7 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.35)] backdrop-blur dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
-              <IsotipoDentaFlow className="absolute -top-6 -right-6 h-16 w-16 drop-shadow-[0_8px_24px_rgba(45,212,191,0.45)]" />
-              <h2 className="text-lg font-semibold text-texto">Reservar es así de simple</h2>
+              <IsotipoDentaFlow className="absolute top-5 right-5 h-12 w-12 drop-shadow-[0_8px_24px_rgba(45,212,191,0.45)]" />
+              <h2 className="pr-14 text-lg font-semibold text-texto">Reservar es así de simple</h2>
               <ol className="mt-4 flex flex-col gap-4">
                 {PASOS.map((paso, i) => (
                   <li key={paso.titulo} className="flex gap-3">
@@ -157,11 +159,10 @@ export function InicioPage() {
             <h2 id="titulo-prestaciones" className="text-2xl font-bold text-texto">
               Nuestras prestaciones
             </h2>
-            <Link
-              to="/reservar"
-              className={`rounded-sm font-semibold text-acento underline underline-offset-2 hover:text-acento-fuerte ${FOCO}`}
-            >
+            <Link to="/reservar" className={CLASES_ACCION_PILL}>
+              <IconoDeAccion tipo="calendario" />
               Ver horarios disponibles
+              <IconoDeAccion tipo="ir" />
             </Link>
           </div>
           <Prestaciones />

@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
 import { ContactoDelConsultorio } from '../reserva/ContactoDelConsultorio'
-import { CLASES_ALERTA, CLASES_CHIP } from '../reserva/estilosReserva'
+import { BotonDeDia } from '../reserva/BotonDeDia'
+import { CLASES_ALERTA, CLASES_TARJETA_HORA } from '../reserva/estilosReserva'
 import { horaDe, proximosDias } from '../reserva/fechasDelConsultorio'
 import type { HuecoPublico } from '../reserva/reservaApi'
 import { TituloDePaso } from '../reserva/TituloDePaso'
@@ -100,15 +101,7 @@ function EleccionDeHorario({ token, turno, reprogramar }: EleccionDeHorarioProps
       )}
       <div role="group" aria-label="Días" className="grid grid-cols-4 gap-2 sm:grid-cols-7">
         {dias.map((dia) => (
-          <button
-            key={dia.fecha}
-            type="button"
-            className={CLASES_CHIP}
-            aria-pressed={dia.fecha === fecha}
-            onClick={() => setFecha(dia.fecha)}
-          >
-            {dia.etiqueta}
-          </button>
+          <BotonDeDia key={dia.fecha} dia={dia} elegido={dia.fecha === fecha} alElegir={setFecha} />
         ))}
       </div>
       {fecha !== null && huecos.isPending && <p role="status">Buscando horarios…</p>}
@@ -127,9 +120,9 @@ function EleccionDeHorario({ token, turno, reprogramar }: EleccionDeHorarioProps
         </div>
       )}
       {huecos.isSuccess && huecos.data.length > 0 && (
-        <div role="group" aria-label="Horarios" className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+        <div role="group" aria-label="Horarios" className="grid grid-cols-3 gap-2 min-[400px]:grid-cols-4 sm:grid-cols-6">
           {huecos.data.map((opcion) => (
-            <button key={opcion.inicio} type="button" className={CLASES_CHIP} onClick={() => setHueco(opcion)}>
+            <button key={opcion.inicio} type="button" className={CLASES_TARJETA_HORA} onClick={() => setHueco(opcion)}>
               {horaDe(opcion.inicio)}
             </button>
           ))}

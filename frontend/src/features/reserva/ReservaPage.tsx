@@ -113,7 +113,7 @@ export function ReservaPage() {
             to="/"
             className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
           >
-            <LogoDentaFlow />
+            <LogoDentaFlow claseTexto="text-xl font-extrabold" />
           </Link>
           <div className="flex items-center gap-3">
             <span className="hidden text-sm font-medium text-texto-suave sm:inline">Reserva online</span>

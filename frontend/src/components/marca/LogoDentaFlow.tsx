@@ -36,18 +36,41 @@ export function IsotipoDentaFlow({ className = 'h-9 w-9', sinFondo = false }: Is
   )
 }
 
+interface NombreProps {
+  /** Tamaño, peso y color de "Denta" (por defecto pizarra oscuro / blanco hielo según el tema). */
+  className?: string
+  /** Para fondos siempre oscuros (barra lateral, columna de marca de `/ingresar`): "Denta" en blanco hielo. */
+  sobreOscuro?: boolean
+}
+
+/**
+ * Nombre "DentaFlow" con la tipografía de marca (C-25): "Denta" sólido y "Flow" con el degradé turquesa-cian. El nombre
+ * accesible sigue siendo un único texto "DentaFlow" (oculto a la vista); la versión bicolor es decorativa.
+ */
+export function NombreDentaFlow({ className = 'text-lg font-extrabold', sobreOscuro = false }: NombreProps) {
+  return (
+    <span className={`font-marca tracking-tight ${sobreOscuro ? 'marca-sobre-oscuro text-hielo' : 'text-texto'} ${className}`}>
+      <span className="sr-only">DentaFlow</span>
+      <span aria-hidden="true">
+        Denta<span className="marca-flow">Flow</span>
+      </span>
+    </span>
+  )
+}
+
 interface LogoProps {
-  /** Clases del texto "DentaFlow" (tamaño y color). */
+  /** Clases del nombre "DentaFlow" (tamaño y peso). */
   claseTexto?: string
   claseIsotipo?: string
+  sobreOscuro?: boolean
 }
 
 /** Isotipo + nombre. El texto "DentaFlow" es el único nombre accesible. */
-export function LogoDentaFlow({ claseTexto = 'text-lg font-bold text-texto', claseIsotipo = 'h-9 w-9' }: LogoProps) {
+export function LogoDentaFlow({ claseTexto = 'text-lg font-extrabold', claseIsotipo = 'h-9 w-9', sobreOscuro = false }: LogoProps) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <IsotipoDentaFlow className={`${claseIsotipo} shrink-0 drop-shadow-[0_0_10px_rgba(45,212,191,0.25)]`} />
-      <span className={`tracking-tight ${claseTexto}`}>DentaFlow</span>
+      <NombreDentaFlow className={claseTexto} sobreOscuro={sobreOscuro} />
     </span>
   )
 }

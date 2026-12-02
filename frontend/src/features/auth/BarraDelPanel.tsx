@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
+import { LogoDentaFlow, NombreDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { useSesion } from './contextoSesion'
 import { NOMBRES_DE_ROL, type Rol } from './sesion'
@@ -129,7 +129,7 @@ export function BarraDelPanel() {
             to="/panel"
             className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-turquesa"
           >
-            <LogoDentaFlow claseTexto="text-lg font-bold text-hielo" claseIsotipo="h-10 w-10" />
+            <LogoDentaFlow claseTexto="text-xl font-extrabold" claseIsotipo="h-10 w-10" sobreOscuro />
           </Link>
           <button
             type="button"
@@ -164,7 +164,9 @@ export function BarraDelPanel() {
           ))}
         </nav>
         <div className="hidden border-t border-medianoche-linea px-5 py-4 lg:block">
-          <p className="text-xs font-medium text-hielo">DentaFlow</p>
+          <p className="text-xs">
+            <NombreDentaFlow className="font-bold" sobreOscuro />
+          </p>
           <p className="text-xs text-niebla">Turnos online para tu consultorio</p>
         </div>
       </aside>

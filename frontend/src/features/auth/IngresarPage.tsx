@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
-import { IsotipoDentaFlow, LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
+import { IsotipoDentaFlow, LogoDentaFlow, NombreDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { ErrorApi } from '../../lib/apiClient'
 import { useSesion } from './contextoSesion'
@@ -65,9 +65,9 @@ export function IngresarPage() {
       >
         <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-turquesa/15 blur-3xl" />
         <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-marca-600/20 blur-3xl" />
-        <span className="relative inline-flex items-center gap-3 text-2xl font-bold tracking-tight">
+        <span className="relative inline-flex items-center gap-3">
           <IsotipoDentaFlow className="h-11 w-11" />
-          DentaFlow
+          <NombreDentaFlow className="text-3xl font-extrabold" sobreOscuro />
         </span>
         <div className="relative flex flex-col items-start gap-8">
           <IsotipoDentaFlow
@@ -95,7 +95,7 @@ export function IngresarPage() {
           to="/"
           className="self-start rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
         >
-          <LogoDentaFlow claseIsotipo="h-10 w-10" />
+          <LogoDentaFlow claseTexto="text-2xl font-extrabold" claseIsotipo="h-10 w-10" />
         </Link>
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-texto">Ingresar</h1>

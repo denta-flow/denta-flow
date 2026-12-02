@@ -6,6 +6,7 @@ import {
   TURNOS_DEL_1_12,
   apiDeAgenda,
   consultasDeAgenda,
+  consultasDeProximos,
   sesionProfesional,
   sesionRecepcion,
 } from '../../test/datosAgenda'
@@ -105,6 +106,47 @@ describe('pantalla de agenda (spec agenda-interna)', () => {
       expect(screen.getByRole('combobox', { name: 'Estado' })).toBeInTheDocument()
       await waitFor(() => expect(consultasDeAgenda(api)).toHaveLength(1))
       expect(consultasDeAgenda(api)[0].has('profesionalId')).toBe(false)
+    })
+  })
+
+  describe('próximos turnos (C-25)', () => {
+    /** Hoy (26/11) vacío; los turnos guardados están el martes 1/12. */
+    function agendaConTurnosEl1De12() {
+      return apiDeAgenda(sesionRecepcion.usuario, (_cuerpo, url) =>
+        url.searchParams.get('desde') === '2026-11-27'
+          ? { status: 200, cuerpo: TURNOS_DEL_1_12 }
+          : { status: 200, cuerpo: [] },
+      )
+    }
+
+    it('si hoy no hay turnos, destaca los próximos días con turnos y salta a esa fecha', async () => {
+      const usuario = userEvent.setup()
+      const api = simularApi(agendaConTurnosEl1De12())
+      const { router } = renderizarEn('/panel/agenda', sesionRecepcion)
+
+      const barra = await screen.findByRole('navigation', { name: 'Próximos turnos' })
+      expect(barra).toHaveTextContent('Este día no tiene turnos. Próximos turnos:')
+      const dia = within(barra).getByRole('button', { name: `Martes 1 dic, ${TURNOS_DEL_1_12.length} turnos` })
+      expect(consultasDeProximos(api).map((params) => Object.fromEntries(params))).toEqual(
+        expect.arrayContaining([
+          { desde: '2026-11-27', hasta: '2026-12-03' },
+          { desde: '2026-12-04', hasta: '2026-12-10' },
+        ]),
+      )
+
+      await usuario.click(dia)
+
+      expect(await screen.findByRole('heading', { level: 2, name: 'martes 1 de diciembre de 2026' })).toBeInTheDocument()
+      expect(router.state.location.search).toBe('?fecha=2026-12-01')
+    })
+
+    it('sin turnos en los próximos 14 días lo dice, sin barra de acceso rápido', async () => {
+      const api = simularApi(apiDeAgenda(sesionRecepcion.usuario, { status: 200, cuerpo: [] }))
+      renderizarEn('/panel/agenda', sesionRecepcion)
+
+      expect(await screen.findByText('No hay turnos agendados en los próximos 14 días.')).toBeInTheDocument()
+      expect(screen.queryByRole('navigation', { name: 'Próximos turnos' })).not.toBeInTheDocument()
+      expect(consultasDeProximos(api)).toHaveLength(2)
     })
   })
 

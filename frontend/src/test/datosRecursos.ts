@@ -1,6 +1,6 @@
 import type { Prestacion, Profesional, Sillon } from '../features/recursos/api'
 import type { UsuarioSesion } from '../features/auth/sesion'
-import { sesionDe, type RespuestaSimulada } from './apiSimulada'
+import { sesionDe, type Manejador } from './apiSimulada'
 import { ADMIN } from './datosUsuarios'
 
 /** Datos ficticios para los tests de recursos (Ley 25.326: nada real). */
@@ -29,7 +29,7 @@ export const PROFESIONALES: Profesional[] = [
   { id: 11, nombre: 'Martín', apellido: 'Prueba', email: 'martin@example.com', activo: false, prestacionIds: [] },
 ]
 
-type Manejadores = Record<string, RespuestaSimulada | ((cuerpo: unknown) => RespuestaSimulada)>
+type Manejadores = Record<string, Manejador>
 
 /** API simulada con la sesión del usuario indicado y los tres listados de recursos. */
 export function apiDeRecursos(usuario: UsuarioSesion = ADMIN, extra: Manejadores = {}): Manejadores {

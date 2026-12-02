@@ -233,7 +233,7 @@ describe('pantalla Nuevo turno (C-12)', () => {
   })
 
   describe('carga exitosa', () => {
-    it('envía el pedido con el inicio en hora del consultorio, anuncia "Turno cargado" y ofrece volver a la agenda', async () => {
+    it('envía el pedido con el inicio en hora del consultorio, anuncia "Turno cargado" y muestra la tarjeta de confirmación', async () => {
       const simulada = api({ 'POST /api/turnos': { status: 201, cuerpo: TURNO } })
       const { usuario } = await abrir()
       await completarTodo(usuario)
@@ -243,9 +243,30 @@ describe('pantalla Nuevo turno (C-12)', () => {
       const anuncio = await screen.findByText('Turno cargado')
       expect(anuncio).toHaveAttribute('aria-live', 'polite')
       expect(cuerpos(simulada, 'POST /api/turnos')).toEqual([PEDIDO_ESPERADO])
-      expect(screen.getByRole('link', { name: 'Volver a la agenda' })).toHaveAttribute('href', '/panel/agenda?fecha=2026-12-01')
+      const tarjeta = screen.getByRole('region', { name: '¡Listo! El turno quedó agendado' })
+      expect(within(tarjeta).getByText('Pendiente')).toBeInTheDocument()
+      expect(within(tarjeta).getByText('martes 1 de diciembre de 2026')).toBeInTheDocument()
+      expect(within(tarjeta).getByText('09:00 a 09:40')).toBeInTheDocument()
+      expect(within(tarjeta).getByRole('link', { name: 'Ver en la agenda' })).toHaveAttribute(
+        'href',
+        '/panel/agenda?fecha=2026-12-01',
+      )
+      expect(within(tarjeta).getByRole('heading', { level: 2 })).toHaveFocus()
       expect(screen.getByLabelText('Nombre')).toHaveValue('')
       expect(screen.getByLabelText('DNI')).toHaveValue('')
+    })
+
+    it('"Cargar otro turno" cierra la tarjeta y deja el foco en el DNI', async () => {
+      api({ 'POST /api/turnos': { status: 201, cuerpo: TURNO } })
+      const { usuario } = await abrir()
+      await completarTodo(usuario)
+      await usuario.click(screen.getByRole('button', { name: 'Cargar turno' }))
+      await screen.findByTestId('tarjeta-turno-cargado')
+
+      await usuario.click(screen.getByRole('button', { name: 'Cargar otro turno' }))
+
+      expect(screen.queryByTestId('tarjeta-turno-cargado')).not.toBeInTheDocument()
+      expect(screen.getByLabelText('DNI')).toHaveFocus()
     })
 
     it('el administrador también puede cargar', async () => {

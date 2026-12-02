@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { CLASES_BOTON_SECUNDARIO, CLASES_CONTROL, CLASES_ENCABEZADO_FIJO } from '../../components/formulario/estilos'
+import { CLASES_ACCION_PILL, CLASES_BOTON_SECUNDARIO, CLASES_CONTROL, CLASES_ENCABEZADO_FIJO } from '../../components/formulario/estilos'
+import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { Celda } from '../../components/tabla/Celda'
 import { ErrorApi } from '../../lib/apiClient'
 import { hoyEnConsultorio } from '../agenda/fechas'
@@ -221,8 +222,10 @@ function ContenidoAusentismo({ reporte, error, esProfesional, alReintentar }: Co
           No hay turnos con asistencia registrada en este período. Registrá asistencia desde la agenda para ver las
           métricas de ausentismo.
         </p>
-        <Link to="/panel/agenda" className={CLASES_BOTON_SECUNDARIO}>
+        <Link to="/panel/agenda" className={CLASES_ACCION_PILL}>
+          <IconoDeAccion tipo="calendario" />
           Ir a la agenda
+          <IconoDeAccion tipo="ir" />
         </Link>
       </section>
     )

@@ -10,6 +10,7 @@ import { FiltroRapidoDeTurnos } from './FiltroRapidoDeTurnos'
 import { filtrarTurnos, type EstadoDelFiltroRapido } from './filtroRapido'
 import { FiltrosDeAgenda } from './FiltrosDeAgenda'
 import { NavegacionDeFecha } from './NavegacionDeFecha'
+import { ProximosTurnos } from './ProximosTurnos'
 import { normalizarParametros, parametrosDeAgenda } from './parametros'
 import { VistaDiaria } from './VistaDiaria'
 import { VistaSemanal } from './VistaSemanal'
@@ -86,6 +87,14 @@ export function AgendaPage() {
         <p role="status" aria-live="polite" className="sr-only">
           {consulta.data !== undefined && !consulta.isPlaceholderData ? anuncio(vista, fecha, consulta.data.length) : ''}
         </p>
+        {vista === 'dia' && !consulta.isError && (
+          <ProximosTurnos
+            fecha={fecha}
+            filtros={filtrosDeConsulta}
+            diaVacio={cargados !== undefined && cargados.length === 0 && !consulta.isPlaceholderData}
+            alElegir={(elegida) => cambiar({ fecha: elegida })}
+          />
+        )}
         {filtrando && visibles !== undefined && visibles.length === 0 ? (
           <div className="flex flex-col items-start gap-3 rounded-2xl border border-dashed border-slate-400 bg-tarjeta p-6">
             <p className="text-texto">Ningún turno coincide con la búsqueda</p>

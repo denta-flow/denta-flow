@@ -81,7 +81,7 @@ export const TURNO_DEL_3_12 = turno({
   sillon: SILLON_2,
 })
 
-type Manejador = RespuestaSimulada | ((cuerpo: unknown) => RespuestaSimulada)
+type Manejador = RespuestaSimulada | ((cuerpo: unknown, url: URL) => RespuestaSimulada)
 
 /** API simulada con la sesión, los recursos y la agenda (por defecto, los turnos del 1/12). */
 export function apiDeAgenda(
@@ -94,10 +94,30 @@ export function apiDeAgenda(
 export const sesionRecepcion = sesionDe('recepcion')
 export const sesionProfesional = sesionDe('profesional')
 
-/** Parámetros de consulta de cada pedido a la agenda que recibió la API simulada. */
-export function consultasDeAgenda(fetchSimulado: { mock: { calls: unknown[][] } }): URLSearchParams[] {
+function todasLasConsultas(fetchSimulado: { mock: { calls: unknown[][] } }): URLSearchParams[] {
   return fetchSimulado.mock.calls
     .map(([url]) => new URL(String(url), 'http://localhost'))
     .filter((url) => url.pathname === RUTA_AGENDA)
     .map((url) => url.searchParams)
+}
+
+/**
+ * C-25: las consultas de "Próximos turnos" son rangos de 7 días que no empiezan un lunes (la vista semanal siempre
+ * empieza un lunes y la diaria pide un solo día). Los tests de la vista diaria no usan domingos, el único caso en que
+ * las dos coincidirían.
+ */
+function esConsultaDeProximos(params: URLSearchParams): boolean {
+  const desde = params.get('desde') ?? ''
+  const hasta = params.get('hasta') ?? ''
+  return desde !== hasta && new Date(`${desde}T12:00:00Z`).getUTCDay() !== 1
+}
+
+/** Parámetros de consulta de cada pedido de la vista (día o semana) que recibió la API simulada. */
+export function consultasDeAgenda(fetchSimulado: { mock: { calls: unknown[][] } }): URLSearchParams[] {
+  return todasLasConsultas(fetchSimulado).filter((params) => !esConsultaDeProximos(params))
+}
+
+/** Parámetros de las consultas de "Próximos turnos" (C-25). */
+export function consultasDeProximos(fetchSimulado: { mock: { calls: unknown[][] } }): URLSearchParams[] {
+  return todasLasConsultas(fetchSimulado).filter(esConsultaDeProximos)
 }

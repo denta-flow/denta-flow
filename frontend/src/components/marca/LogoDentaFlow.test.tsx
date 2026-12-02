@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import faviconSvg from '../../../public/favicon.svg?raw'
 import { CINTAS_DEL_ISOTIPO } from './isotipo'
-import { IsotipoDentaFlow, LogoDentaFlow } from './LogoDentaFlow'
+import { IsotipoDentaFlow, LogoDentaFlow, NombreDentaFlow } from './LogoDentaFlow'
 
 describe('isotipo oficial de DentaFlow (C-25, spec identidad-visual "Isotipo propio de DentaFlow")', () => {
   it('el logo se lee "DentaFlow" y el isotipo es decorativo', () => {
@@ -40,5 +40,17 @@ describe('isotipo oficial de DentaFlow (C-25, spec identidad-visual "Isotipo pro
     CINTAS_DEL_ISOTIPO.forEach((cinta) => expect(faviconSvg).toContain(`d="${cinta}"`))
     expect(faviconSvg).toContain('fill="#0B132B"')
     expect(faviconSvg).toContain('stop-color="#2DD4BF"')
+  })
+
+  it('el nombre bicolor se lee una sola vez como "DentaFlow" y usa la tipografía de marca', () => {
+    render(
+      <h1>
+        <NombreDentaFlow />
+      </h1>,
+    )
+
+    const titulo = screen.getByRole('heading', { level: 1, name: 'DentaFlow' })
+    expect(titulo.querySelector('.font-marca')).not.toBeNull()
+    expect(titulo.querySelector('[aria-hidden="true"] .marca-flow')).toHaveTextContent('Flow')
   })
 })

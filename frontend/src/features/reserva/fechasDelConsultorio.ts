@@ -11,8 +11,12 @@ export const DIAS_OFRECIDOS = 14
 export interface DiaDeReserva {
   /** AAAA-MM-DD en el consultorio. */
   fecha: string
-  /** Texto corto visible, p. ej. "mié 2/12". */
+  /** Texto corto, p. ej. "mié 2/12". */
   etiqueta: string
+  /** Día de la semana abreviado, p. ej. "mié" (se muestra en mayúsculas suaves). */
+  diaSemana: string
+  /** Fecha compacta "02/12". */
+  diaYMes: string
 }
 
 const FECHA_ISO = new Intl.DateTimeFormat('en-CA', {
@@ -23,13 +27,20 @@ const FECHA_ISO = new Intl.DateTimeFormat('en-CA', {
 })
 
 const ETIQUETA_DIA = new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'numeric' })
+const DIA_SEMANA = new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', weekday: 'short' })
 
 /** Hoy y los días siguientes en el consultorio, a partir del instante `ahora`. */
 export function proximosDias(ahora: Date, cantidad = DIAS_OFRECIDOS): DiaDeReserva[] {
   const [anio, mes, dia] = FECHA_ISO.format(ahora).split('-').map(Number)
   return Array.from({ length: cantidad }, (_, i) => {
     const fecha = new Date(Date.UTC(anio, mes - 1, dia + i))
-    return { fecha: fecha.toISOString().slice(0, 10), etiqueta: ETIQUETA_DIA.format(fecha).replace(',', '') }
+    const iso = fecha.toISOString().slice(0, 10)
+    return {
+      fecha: iso,
+      etiqueta: ETIQUETA_DIA.format(fecha).replace(',', ''),
+      diaSemana: DIA_SEMANA.format(fecha).replace('.', ''),
+      diaYMes: `${iso.slice(8, 10)}/${iso.slice(5, 7)}`,
+    }
   })
 }
 

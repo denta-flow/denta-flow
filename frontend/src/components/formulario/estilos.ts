@@ -47,3 +47,10 @@ export function ariaDeError(id: string, error: string | undefined) {
     'aria-describedby': error !== undefined ? `${id}-error` : undefined,
   }
 }
+
+/**
+ * Acción secundaria tipo "pill" (C-25): enlaces de acción sin subrayado ("Manual de uso", "Ver horarios disponibles",
+ * "Ir a la agenda"...). Fondo translúcido de marca, borde suave e ícono sutil (`IconoDeAccion`); al menos 44 px de alto.
+ */
+export const CLASES_ACCION_PILL =
+  'accion-pill inline-flex min-h-11 items-center gap-1.5 rounded-full border border-marca-200 bg-marca-50/70 px-4 py-2 text-sm font-semibold text-acento-fuerte no-underline hover:border-acento hover:bg-marca-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 dark:border-turquesa/30 dark:bg-turquesa/10 dark:text-turquesa dark:hover:border-turquesa/60 dark:hover:bg-turquesa/20'

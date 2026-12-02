@@ -43,6 +43,9 @@
   --color-acento: #0f766e;
   --color-acento-fuerte: #115e59;
   --color-foco: #0f766e;
+
+  /* Tipografía de marca (C-25): solo el nombre "DentaFlow". */
+  --font-marca: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 }
 
 /*
@@ -52,7 +55,8 @@
  * pantalla por pantalla. Los tonos 600 y 700 de los colores semánticos no cambian: son fondos de botones con texto
  * blanco. Cada texto sobre su fondo supera 4.5:1.
  */
-.dark {
+.dark,
+:root.dark {
   color-scheme: dark;
 
   --color-superficie: #0b132b;
@@ -111,7 +115,7 @@
   --tw-ring-offset-color: var(--color-superficie);
 }
 
-:root {
+:root:not(.dark) {
   color-scheme: light;
 }
 
@@ -138,10 +142,14 @@ body {
 @layer components {
   /*
    * Tarjeta principal (C-25, D12): línea superior luminosa de 3 px con el degradé de marca y elevación sutil al pasar el
-   * cursor. La línea es un pseudo-elemento: no recorta el foco de los controles internos (sin overflow hidden).
+   * cursor. La tarjeta recorta su contenido (`overflow: hidden`) y la línea va pegada al borde interno, así sigue
+   * exactamente la curva de `rounded-xl` / `rounded-2xl` / `rounded-3xl` en vez de verse como una recta cortada. Los
+   * anillos de foco internos quedan dentro del padding de la tarjeta, por eso no se recortan.
    */
   .tarjeta-marca {
     position: relative;
+    overflow: hidden;
+    isolation: isolate;
     transition:
       transform 150ms ease,
       box-shadow 150ms ease,
@@ -151,18 +159,16 @@ body {
   .tarjeta-marca::before {
     content: "";
     position: absolute;
-    top: -1px;
-    right: -1px;
-    left: -1px;
+    inset: 0 0 auto;
+    z-index: 1;
     height: 3px;
-    border-top-left-radius: inherit;
-    border-top-right-radius: inherit;
     background: linear-gradient(90deg, #0f766e, #14b8a6, #38bdf8);
     pointer-events: none;
   }
 
   .dark .tarjeta-marca::before {
-    box-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
+    background: linear-gradient(90deg, #14b8a6, #2dd4bf, #38bdf8);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.55);
   }
 
   .tarjeta-marca-elevable:hover {
@@ -194,6 +200,62 @@ body {
 
   .dark .boton-marca {
     box-shadow: 0 0 20px -4px rgba(45, 212, 191, 0.6);
+  }
+
+  /*
+   * Nombre "DentaFlow" (C-25): "Denta" en pizarra / blanco hielo según el tema y "Flow" con el degradé clínico
+   * turquesa-cian. En modo claro el degradé es un tono más profundo para que se lea sobre blanco; en oscuro y sobre la
+   * barra lateral (siempre medianoche) va el degradé luminoso #2DD4BF → #38BDF8.
+   */
+  .marca-flow {
+    background-image: linear-gradient(90deg, #0d9488, #0284c7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .marca-flow,
+  .marca-sobre-oscuro .marca-flow {
+    background-image: linear-gradient(90deg, #2dd4bf, #38bdf8);
+  }
+
+  /*
+   * Acción secundaria tipo "pill" (C-25): reemplaza a los enlaces subrayados ("Manual de uso", "Ver horarios
+   * disponibles", "Ir a la agenda"...). Fondo translúcido de marca, borde suave e ícono que se desplaza al pasar el cursor.
+   */
+  .accion-pill {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .accion-pill:hover {
+    box-shadow: 0 4px 14px -6px rgba(20, 184, 166, 0.55);
+  }
+
+  .accion-pill [data-icono-accion] {
+    transition: transform 150ms ease;
+  }
+
+  .accion-pill:hover [data-icono-accion="ir"] {
+    transform: translateX(2px);
+  }
+
+  .accion-pill:hover [data-icono-accion="volver"] {
+    transform: translateX(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accion-pill,
+    .accion-pill [data-icono-accion] {
+      transition: none;
+    }
+
+    .accion-pill:hover [data-icono-accion] {
+      transform: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

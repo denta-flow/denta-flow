@@ -12,6 +12,7 @@ import {
   type EstadoListaEspera,
   type PacienteEncontrado,
 } from './api'
+import { EtiquetaDeListaEspera } from './EtiquetaDeListaEspera'
 
 interface OpcionRecurso {
   id: number
@@ -19,13 +20,6 @@ interface OpcionRecurso {
   apellido?: string
   activo?: boolean
   activa?: boolean
-}
-
-const ETIQUETAS_ESTADO: Record<EstadoListaEspera, string> = {
-  activa: 'Activa',
-  ofrecida: 'Ofrecida',
-  atendida: 'Atendida',
-  vencida: 'Vencida',
 }
 
 export function ListaEsperaPage() {
@@ -276,9 +270,7 @@ export function ListaEsperaPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-800">
-                      {ETIQUETAS_ESTADO[item.estado]}
-                    </span>
+                    <EtiquetaDeListaEspera estado={item.estado} />
                     {item.estado === 'activa' && (
                       <button
                         type="button"
