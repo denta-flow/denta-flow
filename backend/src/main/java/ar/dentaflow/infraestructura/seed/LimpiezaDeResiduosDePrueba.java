@@ -28,20 +28,24 @@ public class LimpiezaDeResiduosDePrueba implements ApplicationRunner {
 
     private static final Logger LOG = LoggerFactory.getLogger(LimpiezaDeResiduosDePrueba.class);
 
+    // Firmas de las pruebas (EscenarioDeAgendaJdbc, LecturaDeAgendaBase, AceptacionListaEsperaConcurrenciaMySqlTest,
+    // AltaSimultaneaHorariosMySqlTest, HorarioAtencionHoraLocalMySqlTest, EdicionSimultaneaParametrosMySqlTest…).
     private static final String PRESTACIONES = "SELECT id FROM prestacion WHERE nombre LIKE 'Limpieza MySQL %' "
-            + "OR nombre LIKE 'Prestacion-____________'";
+            + "OR nombre LIKE 'Prestacion-%'";
     private static final String SILLONES = "SELECT id FROM sillon WHERE nombre LIKE 'Sillon MySQL %' "
-            + "OR nombre LIKE 'Sillon-____________'";
-    private static final String PROFESIONALES = "SELECT id FROM profesional WHERE email LIKE 'maria-my-%@example.com' "
-            + "OR email LIKE 'prof-____________@example.com'";
+            + "OR nombre LIKE 'Sillon-%'";
+    private static final String PROFESIONALES = "SELECT id FROM profesional WHERE email LIKE '%-my-%@example.com' "
+            + "OR email LIKE 'prof-%@example.com' OR email LIKE '%-simultaneo-%@example.com' "
+            + "OR matricula LIKE 'MMY-%'";
     /** Los de prueba por su email y, aunque su email no lo delate, los vinculados a un profesional de prueba. */
-    private static final String USUARIOS = "SELECT id FROM usuario WHERE email LIKE 'mysql-le-%@example.com' "
-            + "OR email LIKE 'agenda-____________@example.com' OR profesional_id IN (" + PROFESIONALES + ")";
+    private static final String USUARIOS = "SELECT id FROM usuario WHERE email LIKE 'mysql-%@example.com' "
+            + "OR email LIKE 'agenda-%@example.com' OR email LIKE 'simultaneo-%@example.com' "
+            + "OR profesional_id IN (" + PROFESIONALES + ")";
     private static final String TURNOS = "SELECT id FROM turno WHERE prestacion_id IN (" + PRESTACIONES + ") "
             + "OR sillon_id IN (" + SILLONES + ") OR profesional_id IN (" + PROFESIONALES + ") "
             + "OR creado_por_usuario_id IN (" + USUARIOS + ")";
     private static final String PACIENTES_DE_PRUEBA = "SELECT id FROM paciente WHERE (email LIKE '%-my-%@example.com' "
-            + "OR email LIKE 'pac-____________@example.com') AND id NOT IN (SELECT paciente_id FROM turno) "
+            + "OR email LIKE 'pac-%@example.com') AND id NOT IN (SELECT paciente_id FROM turno) "
             + "AND id NOT IN (SELECT paciente_id FROM lista_espera)";
 
     private final JdbcTemplate jdbc;

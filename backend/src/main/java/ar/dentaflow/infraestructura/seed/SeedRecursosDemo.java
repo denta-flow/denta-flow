@@ -31,7 +31,9 @@ import org.springframework.transaction.annotation.Transactional;
  * {@code test} ni en {@code it-mysql}. Actúa solo sobre una base vacía o que ya tiene los profesionales de
  * demostración (por su email {@code example.com}); una base con recursos propios no se toca. Es idempotente: busca
  * cada recurso por nombre o email, completa lo que falta, renombra lo de versiones anteriores del seed y desactiva
- * (sin borrar) las prestaciones de demostración viejas. Todos los datos son ficticios.
+ * (sin borrar) las prestaciones de demostración viejas. Al terminar, en una base de demostración solo queda activo el
+ * catálogo de demostración: cualquier otro profesional, sillón o prestación se desactiva (es reversible desde
+ * Recursos). Todos los datos son ficticios.
  */
 @Component
 @Order(1)
@@ -116,7 +118,37 @@ public class SeedRecursosDemo implements ApplicationRunner {
         asegurarProfesional("Sofía", "Quiroga", "MP-0003", EMAIL_SOFIA, EMAIL_SOFIA_ANTERIOR, porNombre,
                 CONSULTA, LIMPIEZA, ENDODONCIA, BLANQUEAMIENTO);
         sembrarHorarios();
-        LOG.info("Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración");
+        int desactivados = dejarActivoSoloElCatalogo();
+        LOG.info("Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración activos{}",
+                desactivados == 0 ? "" : "; " + desactivados + " recursos ajenos al catálogo desactivados");
+    }
+
+    /** Desactiva lo que no es del catálogo de demostración (por ejemplo, residuos de pruebas que no se pudieron borrar). */
+    private int dejarActivoSoloElCatalogo() {
+        Set<String> emails = Set.of(EMAIL_LAURA, EMAIL_MARTIN, EMAIL_SOFIA);
+        int total = 0;
+        for (Profesional profesional : profesionales.listarTodos()) {
+            if (profesional.isActivo() && !emails.contains(profesional.getEmail().toLowerCase(Locale.ROOT))) {
+                profesional.desactivar();
+                profesionales.guardar(profesional);
+                total++;
+            }
+        }
+        for (Sillon sillon : sillones.listarTodos()) {
+            if (sillon.isActivo() && !sillon.getNombre().equals(SILLON_1) && !sillon.getNombre().equals(SILLON_2)) {
+                sillon.desactivar();
+                sillones.guardar(sillon);
+                total++;
+            }
+        }
+        for (Prestacion prestacion : prestaciones.listarTodas()) {
+            if (prestacion.isActiva() && !PRESTACIONES.containsKey(prestacion.getNombre())) {
+                prestacion.desactivar();
+                prestaciones.guardar(prestacion);
+                total++;
+            }
+        }
+        return total;
     }
 
     private boolean esBaseDeDemostracion() {

@@ -125,6 +125,28 @@ class SeedEscenarioDemoTest {
 
     @Test
     @Order(6)
+    void reconoceTodasLasFirmasDeLasPruebasMySqlYDejaActivoSoloElCatalogoDeDemostracion() throws Exception {
+        sembrarOtrasFirmasDePrueba();
+        jdbc.update("INSERT INTO sillon (nombre) VALUES ('Sillón prestado')");
+
+        limpieza.run(null);
+        recursos.run(null);
+
+        assertThat(contar("SELECT COUNT(*) FROM profesional WHERE email LIKE 'prof-hora-%' "
+                + "OR email LIKE '%-simultaneo-%' OR matricula LIKE 'MMY-%'")).isZero();
+        assertThat(contar("SELECT COUNT(*) FROM usuario WHERE email LIKE 'simultaneo-%' OR email LIKE 'mysql-%'"))
+                .isZero();
+        assertThat(contar("SELECT COUNT(*) FROM profesional WHERE activo")).isEqualTo(3);
+        assertThat(contar("SELECT COUNT(*) FROM profesional WHERE activo AND email IN ('laura.mendez@example.com', "
+                + "'martin.pereyra@example.com', 'sofia.quiroga@example.com')")).isEqualTo(3);
+        assertThat(contar("SELECT COUNT(*) FROM sillon WHERE activo")).isEqualTo(2);
+        assertThat(contar("SELECT COUNT(*) FROM sillon WHERE nombre = 'Sillón prestado' AND activo = FALSE"))
+                .isEqualTo(1);
+        assertThat(contar("SELECT COUNT(*) FROM prestacion WHERE activa")).isEqualTo(6);
+    }
+
+    @Test
+    @Order(7)
     void volverACorrerTodoNoDuplicaNada() throws Exception {
         int turnos = contar("SELECT COUNT(*) FROM turno");
 
@@ -134,7 +156,7 @@ class SeedEscenarioDemoTest {
 
         assertThat(contar("SELECT COUNT(*) FROM prestacion")).isEqualTo(6);
         assertThat(contar("SELECT COUNT(*) FROM profesional WHERE activo")).isEqualTo(3);
-        assertThat(contar("SELECT COUNT(*) FROM sillon")).isEqualTo(2);
+        assertThat(contar("SELECT COUNT(*) FROM sillon WHERE activo")).isEqualTo(2);
         assertThat(contar("SELECT COUNT(*) FROM horario_atencion")).isEqualTo(30);
         assertThat(contar("SELECT COUNT(*) FROM paciente")).isEqualTo(8);
         assertThat(contar("SELECT COUNT(*) FROM turno")).isEqualTo(turnos);
@@ -189,6 +211,20 @@ class SeedEscenarioDemoTest {
         long otro = id("SELECT id FROM usuario WHERE email = 'otro-a1b2c3@example.com'");
         jdbc.update("UPDATE parametro SET actualizado_por = ?, actualizado_en = ? WHERE clave = 'whatsapp-plantilla'",
                 otro, Timestamp.from(Instant.parse("2026-11-20T12:00:00Z")));
+    }
+
+    /** Lo que dejan las otras pruebas MySQL: emails con sufijo variable, matrícula MMY- y usuarios simultaneo-. */
+    private void sembrarOtrasFirmasDePrueba() {
+        jdbc.update("INSERT INTO profesional (nombre, apellido, email) "
+                + "VALUES ('Sofía', 'Reloj', 'prof-hora-1a2b3c4d@example.com')");
+        jdbc.update("INSERT INTO profesional (nombre, apellido, email) "
+                + "VALUES ('Ana', 'Simultaneo', 'ana-simultaneo-1a2b3c4d@example.com')");
+        jdbc.update("INSERT INTO profesional (nombre, apellido, matricula, email) "
+                + "VALUES ('Maria', 'Lopez', 'MMY-z9y8x7', 'mlopez-z9y8x7@example.com')");
+        jdbc.update("INSERT INTO usuario (email, credencial_hash, rol) VALUES "
+                + "('simultaneo-uno-1a2b3c4d@example.com', '$2a$10$hashDePrueba', 'administrador')");
+        jdbc.update("INSERT INTO usuario (email, credencial_hash, rol) VALUES "
+                + "('mysql-xy-1a2b3c@example.com', '$2a$10$hashDePrueba', 'recepcion')");
     }
 
     private long id(String sql) {

@@ -16,3 +16,9 @@ Caused by: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Violación d
 org.springframework.dao.DataIntegrityViolationException: 
 Caused by: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Violación de una restricción de Integridad Referencial: "fk_usuario_profesional: public.usuario FOREIGN KEY(profesional_id) REFERENCES public.profesional(id) (CAST(5 AS BIGINT))"
 [ERROR] Tests run: 6, Failures: 0, Errors: 2, Skipped: 0
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 23.26 s <<< FAILURE! -- in ar.dentaflow.infraestructura.seed.SeedEscenarioDemoTest
+expected: 0
+ but was: 3
+expected: 3
+ but was: 6
+expected: 0
