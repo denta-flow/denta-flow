@@ -22,3 +22,6 @@ expected: 0
 expected: 3
  but was: 6
 expected: 0
+
+=== Limpieza: Maria Lopez sin firma y pacientes de las pruebas de concurrencia (rojo, 2026-12-02T11:57:22-03:00) ===
+SeedEscenarioDemoTest: Tests run: 7, Failures: 2 (Order 6: profesional Maria Lopez esperado 0 pero fue 1; Order 7: pacientes esperado 8)

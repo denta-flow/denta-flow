@@ -63,3 +63,24 @@ Revisión visual (Chrome, API simulada, 390×844 y 1440×900, claro y oscuro, si
   guiada abre /reservar?prestacion=<id> en el paso del profesional con la prestación elegida. La charla queda pegada al
   último mensaje cuando llegan los datos. El panel quedó cubierto por los tests de componente (sin credenciales de dev
   a mano para iniciar sesión en el navegador).
+
+=== Retrato de Aura, contraste y limpieza final (2026-12-02) ===
+- Retrato ilustrado propio (AuraAvatar.tsx, SVG sin imágenes externas): botón flotante con "¿Dudas? Hablá con Aura",
+  cabecera a 44×44 px con anillo luminoso y punto "En línea", y burbujas de respuesta a 28×28 px. Revisado a 256, 96, 44
+  y 28 px sobre blanco y sobre azul medianoche.
+- Contraste (estilosAura.test.ts, WCAG 2.1 AA, en reposo y al pasar el cursor, contra #FFFFFF/#F8FAFC y #111C35/#16223E):
+  claro #115E59 sobre #F0FDFA, borde #0D9488 de 1.5px, hover #FFFFFF sobre #0F766E; oscuro #99F6E4 sobre #0B132B,
+  borde #2DD4BF, hover #0B132B sobre #2DD4BF. Estilos calculados en el navegador: claro rgb(240,253,250) /
+  rgb(17,94,89) / rgb(13,148,136); hover rgb(15,118,110) / blanco; oscuro rgb(11,19,43) / rgb(153,246,228) /
+  rgb(45,212,191).
+- Limpieza: SeedEscenarioDemoTest (orden 6) suma "Maria Lopez" sin firma y los pacientes de las pruebas de concurrencia
+  (pacienteA/B, pacienteConcurrente, simultaneo, ana-<dni>, …-simultaneo-…); en rojo 2 fallas y en verde después
+  de ampliar los patrones de LimpiezaDeResiduosDePrueba.
+- Orden pedido, en secuencia: ./mvnw verify y ./mvnw verify -Pit-mysql (1558 tests en total: 1314 con H2 y 244 con
+  MySQL 8, 0 fallas), npm run lint sin avisos, npm test 585/585, npm run build OK, openspec validate --all --strict 31/31.
+- Después: se detuvo el backend dev viejo que ocupaba el puerto 8080 (levantado el día anterior, sin la limpieza de
+  C-26) y se levantó uno nuevo con el perfil dev, justo después de it-mysql. Log: "Limpieza de residuos de pruebas: 184
+  filas retiradas" y "Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración activos".
+  La API pública muestra solo las 6 prestaciones reales y a Laura Méndez, Martín Pereyra y Sofía Quiroga. Aura en "¿hay
+  turnos libres?" ofrece solo esas 6 prestaciones, sin errores de consola. Al terminar se detuvo el backend: el puerto
+  8080 quedó libre.

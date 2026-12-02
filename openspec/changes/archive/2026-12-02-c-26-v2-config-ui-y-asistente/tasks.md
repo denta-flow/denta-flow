@@ -49,6 +49,12 @@
 - [x] 5c.4 Reserva guiada con botones de prestaciones reales y acceso a `/reservar?prestacion=<id>`, que abre la reserva con la prestación elegida
 - [x] 5c.5 Modo operativo del panel: turnos de hoy, sobreturno, bloqueos, franjas, lista de espera y asistencia según el rol; tests de componente en portal y panel, en claro y oscuro
 
+## 5d. Retrato de Aura, contraste y limpieza final
+
+- [x] 5d.1 Retrato ilustrado propio de Aura (`AuraAvatar.tsx`) en el botón flotante con "¿Dudas? Hablá con Aura", en la cabecera (44 px, anillo y punto en línea) y en cada respuesta (28 px)
+- [x] 5d.2 Opciones y sugerencias con alto contraste en modo claro y oscuro, verificadas con WCAG AA en `estilosAura.test.ts`
+- [x] 5d.3 Limpieza de `dev`: profesional "Maria Lopez" sin firma y pacientes de las pruebas de concurrencia; verificación en MySQL real después de `it-mysql`, sin procesos en el puerto 8080 al terminar
+
 ## 6. Verificación y cierre
 
 - [x] 6.1 `./mvnw verify` (H2) y `./mvnw verify -Pit-mysql` (MySQL 8) en verde

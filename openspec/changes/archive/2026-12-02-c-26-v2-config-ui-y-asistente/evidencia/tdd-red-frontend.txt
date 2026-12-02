@@ -54,3 +54,8 @@ Error: Failed to resolve import "./motorConversacional" from "src/features/asist
      × con ?prestacion= (acceso de Aura, C-26) arranca con esa prestación elegida y se puede volver a cambiarla 1062ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
       Tests  1 failed | 10 passed (11)
+
+=== Aura: contraste de opciones y sugerencias (rojo, 2026-12-02T11:51:47-03:00) ===
+ FAIL  src/features/asistente/estilosAura.test.ts [ src/features/asistente/estilosAura.test.ts ]
+Error: Failed to resolve import "./estilosAura" from "src/features/asistente/estilosAura.test.ts". Does the file exist?
+      Tests  no tests

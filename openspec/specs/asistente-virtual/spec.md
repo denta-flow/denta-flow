@@ -77,11 +77,15 @@ Las pantallas del panel y la guía MUST dejar espacio al final para que los boto
 - **THEN** los botones de la última fila quedan por encima de los botones flotantes y se pueden tocar
 
 ### Requirement: Identidad de Aura
-El asistente SHALL presentarse como "Aura · Asistente Virtual de DentaFlow", con un avatar propio que combina el isotipo de DentaFlow con una burbuja de asistente en turquesa `#14B8A6` y azul medianoche `#0B132B`, y el estado "En línea" con un indicador verde. MUST saludar con calidez según el contexto: al paciente en el portal y al equipo en el panel, nombrando su rol. La identidad MUST verse igual en modo claro y oscuro.
+El asistente SHALL presentarse como "Aura · Asistente Virtual de DentaFlow", con un retrato ilustrado propio: asistente cercana con sonrisa cálida, cabello azul medianoche `#0B132B` y turquesa `#14B8A6`, auricular y chaqueta clínica con el emblema de DentaFlow en `#2DD4BF`, y el estado "En línea" con un indicador verde. MUST saludar con calidez según el contexto: al paciente en el portal y al equipo en el panel, nombrando su rol. La identidad MUST verse igual en modo claro y oscuro.
 
 #### Scenario: Presentación en el portal
 - **WHEN** el paciente abre a Aura en `/manual`
 - **THEN** ve "Aura", "Asistente Virtual de DentaFlow", "En línea" y el saludo "¡Hola! Soy Aura, la asistente virtual de DentaFlow."
+
+#### Scenario: Retrato en el botón, la cabecera y las respuestas
+- **WHEN** el paciente ve el botón flotante y abre a Aura
+- **THEN** el botón muestra el retrato con la etiqueta "¿Dudas? Hablá con Aura", la cabecera lo muestra a 44×44 px con un anillo luminoso y el punto "En línea", y cada respuesta lo lleva a 28×28 px
 
 #### Scenario: Modo oscuro
 - **WHEN** el usuario abre a Aura con el modo oscuro activo
@@ -134,3 +138,14 @@ En `/panel/*` Aura SHALL responder en lenguaje natural preguntas operativas: los
 #### Scenario: Tarea de otro rol
 - **WHEN** un profesional escribe "quiero cargar un sobreturno"
 - **THEN** Aura le indica que no está disponible para su rol y que lo hace Administrador del Sistema o Área de Recepción
+
+### Requirement: Opciones legibles en los dos modos
+Las opciones dentro del chat y las sugerencias de Aura MUST cumplir WCAG 2.1 AA en modo claro y oscuro: texto 4.5:1 sobre su fondo y borde 3:1 contra el chat, en reposo y al pasar el cursor. En modo claro SHALL usar fondo menta `#F0FDFA`, borde de 1.5px `#0D9488`, texto `#115E59` en negrita y, al pasar el cursor, fondo `#0F766E` con texto blanco.
+
+#### Scenario: Opción en modo claro
+- **WHEN** el paciente ve la opción "Blanqueamiento Dental · 60 min" con el modo claro activo
+- **THEN** la lee en verde petróleo oscuro sobre menta con borde definido, y al pasar el cursor se invierte a texto blanco sobre petróleo
+
+#### Scenario: Contraste verificado
+- **WHEN** se corre el test de contraste de las opciones
+- **THEN** texto y borde cumplen WCAG AA en los dos modos, en reposo y al pasar el cursor

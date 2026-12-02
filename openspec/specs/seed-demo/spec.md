@@ -59,3 +59,7 @@ Después de sembrar en la base de desarrollo, MUST quedar activo solo el catálo
 #### Scenario: Solo el catálogo de demostración activo
 - **WHEN** la base de desarrollo tiene además un sillón "Sillón prestado" activo o restos de pruebas con otras firmas (por ejemplo `prof-…@example.com`, `…-simultaneo-…@example.com` o la matrícula `MMY-…`)
 - **THEN** los restos de pruebas se retiran y quedan activos solo los 3 profesionales, los 2 sillones y las 6 prestaciones de demostración
+
+#### Scenario: Pacientes de las pruebas de concurrencia
+- **WHEN** quedaron pacientes de pruebas cortadas a mitad de camino (`pacienteA@example.com`, `pacienteConcurrente@example.com`, `simultaneo@example.com`, `ana-<dni>@example.com`) o una profesional "Maria Lopez" sin firma reconocible
+- **THEN** se retiran, y quedan solo los 8 pacientes de demostración

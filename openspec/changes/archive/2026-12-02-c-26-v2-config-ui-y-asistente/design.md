@@ -109,6 +109,7 @@ Los turnos de un escenario que falle (por ejemplo, si la base ya tenía otros tu
 - `/panel/horarios` suma un resumen semanal compacto de lunes a sábado (`ResumenSemanal.tsx`): barras sobre una regla horaria, horas totales y días con atención, con `aria-label` en texto por día.
 - `/panel` suma tarjetas de acceso rápido: "Horarios y bloqueos" y "Configuración clínica" solo para el administrador, y "Guía interactiva" para todos.
 - El asistente saluda en el panel con el rol del usuario. `PanelLayout` y `/manual` dejan espacio al final (`pb-24`/`pb-28`), así los botones flotantes no tapan las últimas acciones.
+- La limpieza reconoce además a la profesional "Maria Lopez" sin firma y a los pacientes de las pruebas de concurrencia (`paciente…@`, `ana-…@`, `simultaneo@`, `…-simultaneo-…@example.com`) cuando ya no tienen turnos, por si la limpieza propia de esas pruebas se cortó.
 - El seed, después de sembrar, desactiva todo profesional, sillón o prestación activo que no sea del catálogo de demostración. La limpieza reconoce además las firmas `prof-…`, `agenda-…`, `…-simultaneo-…`, `Sillon-…`, `pac-…` y la matrícula `MMY-…`.
 
 ### D7c. Aura, asistente virtual conversacional
@@ -116,7 +117,9 @@ Los turnos de un escenario que falle (por ejemplo, si la base ya tenía otros tu
 El asistente pasa a llamarse **Aura · Asistente Virtual de DentaFlow**. Sigue funcionando con reglas y sin LLM (D1): no se suma ningún servicio ni clave.
 
 - Identidad:
-  - `AvatarAura.tsx` dibuja el molar del isotipo dentro de una burbuja azul medianoche `#0B132B`, con un aro turquesa `#14B8A6`, una chispa y dos ojos;
+  - `AuraAvatar.tsx` es un retrato ilustrado propio (SVG, sin imágenes externas): una asistente con sonrisa cálida, cabello azul medianoche `#0B132B` con un mechón turquesa `#14B8A6`, vincha con auricular y micrófono, y chaqueta clínica con el emblema del molar en `#2DD4BF`. Es un diseño original de DentaFlow, no copia a ningún otro asistente;
+  - el retrato va en el botón flotante con la etiqueta "¿Dudas? Hablá con Aura", en la cabecera a 44×44 px con anillo luminoso y punto "En línea", y en cada respuesta a 28×28 px;
+  - las opciones del chat y las sugerencias comparten `CLASES_OPCION_DE_AURA` (`estilosAura.ts`). En claro: menta `#F0FDFA`, borde de 1.5px `#0D9488` y texto `#115E59`, con hover `#0F766E` y texto blanco. En oscuro: medianoche, borde `#2DD4BF` y texto `#99F6E4`, con hover turquesa. `estilosAura.test.ts` verifica WCAG AA en los dos modos;
   - el encabezado es medianoche en los dos modos y muestra "En línea" con un punto verde;
   - el saludo cambia entre el portal y el panel (con el rol, y con el nombre del profesional si lo tiene).
 - Motor (`motorConversacional.ts`), una función pura `conversar(texto, contexto, entorno)` que devuelve la respuesta, el contexto nuevo y las sugerencias:
