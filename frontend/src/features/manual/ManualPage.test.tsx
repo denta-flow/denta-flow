@@ -62,7 +62,7 @@ describe('ManualPage — guía interactiva (C-26)', () => {
     expect(router.state.location.search).toBe('?rol=recepcion&paso=1')
   })
 
-  it('avanza y retrocede con Siguiente y Anterior, deshabilitados en los extremos, y refleja el paso en la URL', async () => {
+  it('avanza y retrocede con Siguiente y Anterior, y en el último paso ofrece "Finalizar recorrido"', async () => {
     const usuario = userEvent.setup()
     const { router } = await abrir('/manual?rol=profesional&paso=1')
     const recorrido = await screen.findByRole('region', { name: 'Recorrido: Profesional' })
@@ -73,7 +73,8 @@ describe('ManualPage — guía interactiva (C-26)', () => {
       await usuario.click(within(recorrido).getByRole('button', { name: 'Siguiente' }))
       expect(within(recorrido).getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(paso))
     }
-    expect(within(recorrido).getByRole('button', { name: 'Siguiente' })).toBeDisabled()
+    expect(within(recorrido).queryByRole('button', { name: 'Siguiente' })).not.toBeInTheDocument()
+    expect(within(recorrido).getByRole('button', { name: 'Finalizar recorrido' })).toBeEnabled()
     expect(router.state.location.search).toBe(`?rol=profesional&paso=${total}`)
 
     await usuario.click(within(recorrido).getByRole('button', { name: 'Anterior' }))
@@ -103,6 +104,91 @@ describe('ManualPage — guía interactiva (C-26)', () => {
     await usuario.click(boton)
     expect(boton).toHaveAttribute('aria-expanded', 'true')
     expect(within(recorrido).getByRole('status')).toHaveTextContent(primero.texto)
+  })
+
+  it('avisa sobre la captura que los números son interactivos', async () => {
+    await abrir('/manual?rol=recepcion&paso=1')
+    const recorrido = await screen.findByRole('region', { name: 'Recorrido: Área de Recepción' })
+
+    expect(within(recorrido).getByText(/Tocá los números pulsantes sobre la pantalla/)).toBeInTheDocument()
+  })
+
+  it('un número abre un mensaje flotante con su explicación, recorre los puntos y se cierra con Escape', async () => {
+    const usuario = userEvent.setup()
+    await abrir('/manual?rol=recepcion&paso=1')
+    const recorrido = await screen.findByRole('region', { name: 'Recorrido: Área de Recepción' })
+    const puntos = GUIAS.recepcion.pasos[0].puntos
+    const lista = within(recorrido).getByRole('list', { name: 'Puntos de atención' })
+
+    await usuario.click(within(recorrido).getByRole('button', { name: `Punto 1: ${puntos[0].texto}` }))
+    let mensaje = within(recorrido).getByRole('dialog', { name: `Punto 1 de ${puntos.length}` })
+    expect(mensaje).toHaveTextContent(puntos[0].texto)
+    expect(within(lista).getAllByRole('listitem')[0]).toHaveAttribute('aria-current', 'true')
+
+    await usuario.click(within(mensaje).getByRole('button', { name: 'Siguiente punto' }))
+    mensaje = within(recorrido).getByRole('dialog', { name: `Punto 2 de ${puntos.length}` })
+    expect(mensaje).toHaveTextContent(puntos[1].texto)
+    expect(within(lista).getAllByRole('listitem')[1]).toHaveAttribute('aria-current', 'true')
+
+    await usuario.keyboard('{Escape}')
+    expect(within(recorrido).queryByRole('dialog')).not.toBeInTheDocument()
+    expect(within(recorrido).getByRole('button', { name: `Punto 2: ${puntos[1].texto}` })).toHaveFocus()
+  })
+
+  it('en el último punto el mensaje ofrece "Cerrar", y la lista de la derecha también abre cada punto', async () => {
+    const usuario = userEvent.setup()
+    await abrir('/manual?rol=recepcion&paso=1')
+    const recorrido = await screen.findByRole('region', { name: 'Recorrido: Área de Recepción' })
+    const ultimo = GUIAS.recepcion.pasos[0].puntos.length
+
+    await usuario.click(within(recorrido).getByRole('button', { name: `Mostrar el punto ${ultimo} en la pantalla` }))
+    const mensaje = within(recorrido).getByRole('dialog', { name: `Punto ${ultimo} de ${ultimo}` })
+    expect(within(mensaje).queryByRole('button', { name: 'Siguiente punto' })).not.toBeInTheDocument()
+
+    await usuario.click(within(mensaje).getByRole('button', { name: 'Cerrar' }))
+    expect(within(recorrido).queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('al finalizar muestra el cierre con elegir otro rol, repetir y probar la sección', async () => {
+    const usuario = userEvent.setup()
+    const total = GUIAS.paciente.pasos.length
+    const { router } = await abrir(`/manual?rol=paciente&paso=${total}`)
+    const recorrido = await screen.findByRole('region', { name: 'Recorrido: Paciente' })
+
+    await usuario.click(within(recorrido).getByRole('button', { name: 'Finalizar recorrido' }))
+
+    expect(within(recorrido).getByRole('heading', { name: '¡Recorrido completado!' })).toHaveFocus()
+    expect(within(recorrido).getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Recorrido completado')
+    expect(within(recorrido).getByRole('link', { name: 'Ir a probar esta sección' })).toHaveAttribute('href', '/reservar')
+
+    await usuario.click(within(recorrido).getByRole('button', { name: 'Repetir recorrido' }))
+    expect(router.state.location.search).toBe('?rol=paciente&paso=1')
+    expect(within(recorrido).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
+  })
+
+  it.each([
+    ['recepcion', '/panel/agenda'],
+    ['profesional', '/panel/agenda'],
+    ['administrador', '/panel/horarios'],
+  ] as const)('el cierre de %s lleva a %s', async (rol, destino) => {
+    const usuario = userEvent.setup()
+    await abrir(`/manual?rol=${rol}&paso=${GUIAS[rol].pasos.length}`)
+
+    await usuario.click(await screen.findByRole('button', { name: 'Finalizar recorrido' }))
+
+    expect(screen.getByRole('link', { name: 'Ir a probar esta sección' })).toHaveAttribute('href', destino)
+  })
+
+  it('"Elegir otro rol" cierra el recorrido y deja el foco en las tarjetas de rol', async () => {
+    const usuario = userEvent.setup()
+    const { router } = await abrir(`/manual?rol=recepcion&paso=${GUIAS.recepcion.pasos.length}`)
+
+    await usuario.click(await screen.findByRole('button', { name: 'Finalizar recorrido' }))
+    await usuario.click(screen.getByRole('button', { name: 'Elegir otro rol' }))
+
+    expect(router.state.location.search).toBe('')
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    expect(tarjetas()[0]).toHaveFocus()
   })
 
   it('un rol o un paso inválido en la URL no rompe la guía', async () => {

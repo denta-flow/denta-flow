@@ -483,9 +483,11 @@ const RECORRIDOS = [
     await tarjeta.getByRole('button', { name: 'Ver historial' }).click()
     await p.getByText('recepcion@example.com').first().waitFor()
   }],
-  ['horarios-bloqueos', ESCRITORIO_MEDIA, ADMIN, async (p) => {
+  ['horarios-bloqueos', { width: 1280, height: 1100 }, ADMIN, async (p) => {
     await p.goto(`${BASE}/panel/horarios`)
     await p.getByText('09:00').first().waitFor()
+    // El botón flotante del asistente taparía "Agregar franja" en la foto.
+    await p.addStyleTag({ content: '[data-asistente] { display: none !important; }' })
   }],
   ['configuracion', ESCRITORIO, ADMIN, async (p) => {
     await p.goto(`${BASE}/panel/configuracion`)

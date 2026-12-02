@@ -92,8 +92,9 @@ export const CAPTURAS = {
   },
   horariosBloqueos: {
     src: '/manual/horarios-bloqueos.webp',
-    alt: 'Pantalla "Horarios y bloqueos": el selector de profesional, el horario semanal con las franjas de cada día y el formulario para registrar un bloqueo con su ámbito, fechas y motivo.',
-    ...ESCRITORIO_MEDIA,
+    alt: 'Pantalla "Horarios y bloqueos": el selector de profesional, el resumen de la semana con las horas de atención, el horario con las franjas de cada día y el formulario para registrar un bloqueo con su ámbito, fechas y motivo.',
+    ...ESCRITORIO,
+    alto: 1100,
   },
   configuracion: {
     src: '/manual/configuracion.webp',

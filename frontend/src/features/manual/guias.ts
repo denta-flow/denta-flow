@@ -33,6 +33,8 @@ export interface PasoDeGuia {
 export interface GuiaDeRol {
   nombre: string
   descripcion: string
+  /** Pantalla real para practicar al terminar el recorrido. */
+  destino: { ruta: string; texto: string }
   pasos: PasoDeGuia[]
 }
 
@@ -40,6 +42,7 @@ export const GUIAS: Record<RolDeGuia, GuiaDeRol> = {
   paciente: {
     nombre: 'Paciente',
     descripcion: 'Reservar, confirmar, cancelar o reprogramar tu turno, sin crear una cuenta.',
+    destino: { ruta: '/reservar', texto: 'la reserva online' },
     pasos: [
       {
         titulo: 'Reservá tu turno: elegí la prestación',
@@ -110,6 +113,7 @@ export const GUIAS: Record<RolDeGuia, GuiaDeRol> = {
   recepcion: {
     nombre: 'Área de Recepción',
     descripcion: 'Agenda del día, carga de turnos y sobreturnos, asistencia, WhatsApp y lista de espera.',
+    destino: { ruta: '/panel/agenda', texto: 'la agenda del consultorio' },
     pasos: [
       {
         titulo: 'Consultá la agenda del día',
@@ -187,6 +191,7 @@ export const GUIAS: Record<RolDeGuia, GuiaDeRol> = {
   profesional: {
     nombre: 'Profesional',
     descripcion: 'Tu agenda personal y la asistencia de tus pacientes.',
+    destino: { ruta: '/panel/agenda', texto: 'tu agenda' },
     pasos: [
       {
         titulo: 'Consultá Mi agenda',
@@ -220,6 +225,7 @@ export const GUIAS: Record<RolDeGuia, GuiaDeRol> = {
   administrador: {
     nombre: 'Administrador del Sistema',
     descripcion: 'Recursos, horarios y bloqueos, parámetros, usuarios y auditoría.',
+    destino: { ruta: '/panel/horarios', texto: 'horarios y bloqueos' },
     pasos: [
       {
         titulo: 'Administrá los recursos',
@@ -247,9 +253,10 @@ export const GUIAS: Record<RolDeGuia, GuiaDeRol> = {
         ],
         captura: CAPTURAS.horariosBloqueos,
         puntos: [
-          { x: 91, y: 29, texto: 'Selector de profesional.' },
-          { x: 50, y: 41, texto: 'Horario semanal: cada franja es un botón para editarla.' },
-          { x: 30, y: 80, texto: 'Registro de bloqueos con ámbito, fechas y motivo.' },
+          { x: 91, y: 24, texto: 'Selector de profesional.' },
+          { x: 42, y: 30, texto: 'Resumen de la semana: bloques de atención de lunes a sábado y horas totales.' },
+          { x: 47, y: 56, texto: 'Horario por día: cada franja es un botón para editarla.' },
+          { x: 46, y: 87, texto: 'Registro de bloqueos con ámbito, fechas y motivo.' },
         ],
       },
       {

@@ -44,6 +44,15 @@ export function ManualPage() {
     setParametros({ rol: nuevoRol, paso: String(nuevoPaso) })
   }
 
+  /** "Elegir otro rol" desde el cierre: se quita el recorrido y el foco vuelve a las tarjetas de rol. */
+  function elegirOtroRol() {
+    // Las tarjetas de rol están siempre en pantalla, así el foco se mueve en el acto (sin esperar un cuadro).
+    const primera = document.querySelector<HTMLButtonElement>('[aria-label="Elegí tu rol"] button')
+    primera?.focus({ preventScroll: true })
+    primera?.scrollIntoView?.({ block: 'center' })
+    setParametros({})
+  }
+
   return (
     <div className="min-h-screen bg-superficie text-texto">
       <CabeceraPublica
@@ -60,7 +69,7 @@ export function ManualPage() {
           )
         }
       />
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pt-8 pb-28 sm:px-6">
         <div className="flex flex-col gap-3">
           <p className="self-start rounded-full border border-marca-200 bg-marca-50/70 px-3 py-1 text-xs font-semibold tracking-wide text-acento-fuerte uppercase dark:border-turquesa/30 dark:bg-turquesa/10 dark:text-turquesa">
             Guía interactiva
@@ -119,7 +128,13 @@ export function ManualPage() {
         </section>
 
         {rol !== null && guia !== null && (
-          <SimuladorDeRol key={rol} guia={guia} paso={paso} alCambiarPaso={(nuevo) => ir(rol, nuevo)} />
+          <SimuladorDeRol
+            key={rol}
+            guia={guia}
+            paso={paso}
+            alCambiarPaso={(nuevo) => ir(rol, nuevo)}
+            alElegirOtroRol={elegirOtroRol}
+          />
         )}
       </main>
       <BotonVolverArriba />
