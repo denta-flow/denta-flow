@@ -39,7 +39,8 @@ export interface TurnoDeAgenda {
   esSobreturno: boolean
   /** C-22: sigue `pendiente` y ya se le disparó el segundo aviso; recepción debería contactar al paciente. */
   sinConfirmar: boolean
-  paciente: { nombre: string; apellido: string }
+  /** C-28: `id` para abrir la historia clínica desde la agenda (nunca el DNI). */
+  paciente: { id: number; nombre: string; apellido: string }
   prestacion: { id: number; nombre: string }
   profesional: { id: number; nombre: string; apellido: string }
   sillon: { id: number; nombre: string }

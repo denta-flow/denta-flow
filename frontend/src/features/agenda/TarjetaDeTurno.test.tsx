@@ -1,9 +1,10 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { crearQueryClient } from '../../lib/queryClient'
-import { TURNOS_DEL_1_12 } from '../../test/datosAgenda'
+import { renderizarEn, sesionDe, simularApi } from '../../test/apiSimulada'
+import { apiDeAgenda, TURNOS_DEL_1_12 } from '../../test/datosAgenda'
 import { TarjetaDeTurno } from './TarjetaDeTurno'
 
 const TURNO = TURNOS_DEL_1_12[0]
@@ -47,5 +48,29 @@ describe('tarjeta de turno', () => {
     const tarjeta = screen.getByRole('listitem')
     expect(within(tarjeta).getByText('Prestación')).toHaveClass('sr-only')
     expect(tarjeta.querySelector('dl')).toHaveClass('grid-cols-1')
+  })
+})
+
+describe('acceso a la historia clínica desde la agenda (C-28)', () => {
+  afterEach(() => {
+    sessionStorage.clear()
+    vi.unstubAllGlobals()
+  })
+
+  it('el profesional ve "Historia clínica" solo en los turnos asistidos, con el id del paciente en la URL', async () => {
+    simularApi(apiDeAgenda(sesionDe('profesional').usuario))
+    renderizarEn('/panel/agenda?vista=dia&fecha=2026-12-01', sesionDe('profesional'))
+
+    const enlace = await screen.findByRole('link', { name: 'Historia clínica de Carla Modelo' })
+    expect(enlace).toHaveAttribute('href', '/panel/pacientes?paciente=103&vista=historia-clinica')
+    expect(screen.getAllByRole('link', { name: /^Historia clínica de/ })).toHaveLength(1)
+  })
+
+  it.each(['administrador', 'recepcion'] as const)('el rol %s no ve el acceso en la agenda', async (rol) => {
+    simularApi(apiDeAgenda(sesionDe(rol).usuario))
+    renderizarEn('/panel/agenda?vista=dia&fecha=2026-12-01', sesionDe(rol))
+
+    await screen.findAllByText('Carla Modelo')
+    expect(screen.queryByRole('link', { name: /^Historia clínica de/ })).not.toBeInTheDocument()
   })
 })

@@ -267,7 +267,7 @@ describe('cliente de la agenda (design D1 y D3)', () => {
       const { result } = renderHook(() => useTurnosDeAgenda(UN_DIA, {}), { wrapper: envoltorio(crearQueryClient()) })
 
       await waitFor(() => expect(result.current.data).toHaveLength(TURNOS_DEL_1_12.length))
-      expect(result.current.data?.[0]?.paciente).toEqual({ nombre: 'Ana', apellido: 'Ejemplar' })
+      expect(result.current.data?.[0]?.paciente).toEqual({ id: 101, nombre: 'Ana', apellido: 'Ejemplar' })
     })
 
     it('envía el rango y los filtros en la URL', async () => {

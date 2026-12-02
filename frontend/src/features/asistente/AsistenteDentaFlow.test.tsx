@@ -37,7 +37,7 @@ function turno(id: number, estado: TurnoDeAgenda['estado']): TurnoDeAgenda {
     origen: 'recepcion',
     esSobreturno: false,
     sinConfirmar: false,
-    paciente: { nombre: 'Lucía', apellido: 'Fernández' },
+    paciente: { id: 1, nombre: 'Lucía', apellido: 'Fernández' },
     prestacion: { id: 1, nombre: 'Consulta y Diagnóstico' },
     profesional: { id: 10, nombre: 'Laura', apellido: 'Méndez' },
     sillon: { id: 1, nombre: 'Sillón 1' },

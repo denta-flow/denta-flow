@@ -1,17 +1,29 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { CLASES_ACCION, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
 import { leerErrorDeApi } from '../../lib/erroresApi'
 import { EtiquetaDeEstado, EtiquetaDeSobreturno } from '../agenda/EtiquetaDeEstado'
 import { fechaCorta, fechaDeInstante, horaEnConsultorio } from '../agenda/fechas'
+import { HistoriaClinicaPestana } from '../historia-clinica/HistoriaClinicaPestana'
 import { useFichaDePaciente, useHistorialDePaciente, type PacienteDelPanel } from './api'
 import { FormularioDeContacto } from './FormularioDeContacto'
 
+/** Pestañas del panel del paciente (C-28): la clínica solo existe para profesional y administrador. */
+export type VistaDelPaciente = 'ficha' | 'historia-clinica'
+
 interface FichaDePacienteDialogoProps {
-  paciente: PacienteDelPanel
+  paciente: Pick<PacienteDelPanel, 'id' | 'nombre' | 'apellido'>
   puedeEditar: boolean
   alCerrar: () => void
+  /** C-28: muestra la pestaña "Historia clínica" (profesional y administrador; nunca recepción). */
+  conHistoriaClinica?: boolean
+  vistaInicial?: VistaDelPaciente
 }
+
+const PESTANAS: { vista: VistaDelPaciente; nombre: string }[] = [
+  { vista: 'ficha', nombre: 'Ficha e historial' },
+  { vista: 'historia-clinica', nombre: 'Historia clínica' },
+]
 
 const INDICADORES = [
   { clave: 'asistidos', nombre: 'Asistidos', tono: 'text-emerald-800 dark:text-emerald-200' },
@@ -21,20 +33,104 @@ const INDICADORES = [
 ] as const
 
 /**
- * Ficha del paciente en un panel lateral (C-27; spec panel-pacientes "Ficha con resumen de asistencia" e "Historial"):
- * contacto, resumen de asistencia y cronología de turnos (del más reciente al más antiguo), en la zona del consultorio.
- * No es una ficha clínica (RN-PR-02). Administrador y recepción pueden editar el contacto.
+ * Panel lateral del paciente (C-27; spec panel-pacientes). La pestaña "Ficha e historial" muestra contacto, resumen de
+ * asistencia y cronología de turnos; administrador y recepción pueden editar el contacto. C-28 suma la pestaña
+ * "Historia clínica" para profesional y administrador (spec historia-clinica), con el patrón de pestañas de WAI-ARIA.
  */
-export function FichaDePacienteDialogo({ paciente, puedeEditar, alCerrar }: FichaDePacienteDialogoProps) {
-  const ficha = useFichaDePaciente(paciente.id)
-  const historial = useHistorialDePaciente(paciente.id)
+export function FichaDePacienteDialogo({
+  paciente,
+  puedeEditar,
+  alCerrar,
+  conHistoriaClinica = false,
+  vistaInicial = 'ficha',
+}: FichaDePacienteDialogoProps) {
+  const [vista, setVista] = useState<VistaDelPaciente>(conHistoriaClinica ? vistaInicial : 'ficha')
+  const pestanas = useRef<Record<VistaDelPaciente, HTMLButtonElement | null>>({ ficha: null, 'historia-clinica': null })
+  const titulo = `${paciente.nombre} ${paciente.apellido}`
+
+  function moverConTeclado(evento: KeyboardEvent<HTMLDivElement>) {
+    if (evento.key !== 'ArrowRight' && evento.key !== 'ArrowLeft' && evento.key !== 'Home' && evento.key !== 'End') {
+      return
+    }
+    evento.preventDefault()
+    const indice = PESTANAS.findIndex((pestana) => pestana.vista === vista)
+    const siguiente =
+      evento.key === 'Home'
+        ? 0
+        : evento.key === 'End'
+          ? PESTANAS.length - 1
+          : (indice + (evento.key === 'ArrowRight' ? 1 : PESTANAS.length - 1)) % PESTANAS.length
+    const destino = PESTANAS[siguiente].vista
+    setVista(destino)
+    pestanas.current[destino]?.focus()
+  }
+
+  return (
+    <Dialogo titulo={titulo} alCerrar={alCerrar} lateral>
+      {conHistoriaClinica && (
+        <div
+          role="tablist"
+          aria-label={`Secciones de ${titulo}`}
+          onKeyDown={moverConTeclado}
+          className="flex gap-1 border-b border-borde"
+        >
+          {PESTANAS.map((pestana) => {
+            const actual = pestana.vista === vista
+            return (
+              <button
+                key={pestana.vista}
+                ref={(elemento) => {
+                  pestanas.current[pestana.vista] = elemento
+                }}
+                type="button"
+                role="tab"
+                id={`pestana-${pestana.vista}`}
+                aria-selected={actual}
+                aria-controls={`panel-${pestana.vista}`}
+                tabIndex={actual ? 0 : -1}
+                onClick={() => setVista(pestana.vista)}
+                className={`-mb-px rounded-t-lg border-b-2 px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-foco ${
+                  actual ? 'border-acento text-texto' : 'border-transparent text-texto-suave hover:text-texto'
+                }`}
+              >
+                {pestana.nombre}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      {conHistoriaClinica ? (
+        <div role="tabpanel" id={`panel-${vista}`} aria-labelledby={`pestana-${vista}`} className="flex flex-col gap-5">
+          {vista === 'ficha' ? (
+            <FichaEHistorial pacienteId={paciente.id} puedeEditar={puedeEditar} />
+          ) : (
+            <HistoriaClinicaPestana pacienteId={paciente.id} />
+          )}
+        </div>
+      ) : (
+        <FichaEHistorial pacienteId={paciente.id} puedeEditar={puedeEditar} />
+      )}
+
+      <div className="flex justify-end">
+        <button type="button" onClick={alCerrar} className={CLASES_BOTON_SECUNDARIO}>
+          Cerrar
+        </button>
+      </div>
+    </Dialogo>
+  )
+}
+
+/** Contacto, resumen de asistencia y cronología de turnos (C-27). No es la historia clínica. */
+function FichaEHistorial({ pacienteId, puedeEditar }: { pacienteId: number; puedeEditar: boolean }) {
+  const ficha = useFichaDePaciente(pacienteId)
+  const historial = useHistorialDePaciente(pacienteId)
   const [editando, setEditando] = useState(false)
   const [aviso, setAviso] = useState('')
 
   const datos = ficha.data
 
   return (
-    <Dialogo titulo={`${paciente.nombre} ${paciente.apellido}`} alCerrar={alCerrar} lateral>
+    <>
       {ficha.isPending && <p className="text-sm text-texto-suave">Cargando la ficha…</p>}
       {ficha.isError && (
         <p role="alert" className="rounded-md border border-red-700 bg-red-50 p-3 text-sm text-red-800">
@@ -134,12 +230,6 @@ export function FichaDePacienteDialogo({ paciente, puedeEditar, alCerrar }: Fich
           </ol>
         )}
       </section>
-
-      <div className="flex justify-end">
-        <button type="button" onClick={alCerrar} className={CLASES_BOTON_SECUNDARIO}>
-          Cerrar
-        </button>
-      </div>
-    </Dialogo>
+    </>
   )
 }
