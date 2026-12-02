@@ -12,11 +12,11 @@ El sistema SHALL exponer un endpoint público `GET /api/publico/reglas-reserva`,
 - **THEN** la consulta siguiente devuelve `anticipacionMinimaHoras` igual a 48
 
 ### Requirement: Asistente del paciente en el portal público
-En `/`, `/reservar` y `/manual` el sistema SHALL ofrecer un asistente flotante abajo a la derecha con chips de preguntas rápidas. Las respuestas sobre prestaciones y duraciones, el horario de atención, la anticipación mínima y el contacto MUST armarse con los datos vigentes de DentaFlow. Las respuestas sobre cómo reservar, confirmar, cancelar y reprogramar MUST describir los pasos reales del sistema.
+En `/`, `/reservar` y `/manual` el sistema SHALL ofrecer a Aura, la asistente virtual, en un botón flotante abajo a la derecha. Las respuestas sobre prestaciones y duraciones, el horario de atención, la anticipación mínima y el contacto MUST armarse con los datos vigentes de DentaFlow. Las respuestas sobre cómo reservar, confirmar, cancelar y reprogramar MUST describir los pasos reales del sistema.
 
 #### Scenario: Prestaciones y duraciones
-- **WHEN** el paciente elige el chip de prestaciones
-- **THEN** el asistente lista las prestaciones activas con su duración en minutos, tal como las devuelve el catálogo público
+- **WHEN** el paciente escribe "¿qué tratamientos hacen?"
+- **THEN** Aura lista las prestaciones activas con su duración en minutos, tal como las devuelve el catálogo público
 
 #### Scenario: Anticipación mínima
 - **WHEN** el paciente pregunta con cuánta anticipación puede reservar, cancelar o reprogramar
@@ -28,7 +28,7 @@ En `/`, `/reservar` y `/manual` el sistema SHALL ofrecer un asistente flotante a
 
 #### Scenario: Pregunta no reconocida
 - **WHEN** el paciente escribe algo que no coincide con ninguna intención
-- **THEN** el asistente lo indica, ofrece las preguntas disponibles y el contacto del consultorio
+- **THEN** Aura se disculpa con calidez, cuenta con qué puede ayudar y ofrece sugerencias; si vuelve a pasar, suma el contacto del consultorio
 
 ### Requirement: Asistente operativo en el panel
 En `/panel/*` el asistente SHALL actuar como asistente del consultorio para el personal con sesión. MUST mostrar un resumen de los turnos del día y accesos directos según el rol: cargar turno o sobreturno y lista de espera para administrador y recepción, horarios y bloqueos solo para el administrador, y la agenda y la guía interactiva para todos. El resumen MUST respetar el mismo filtro por rol del backend (el profesional cuenta solo sus turnos).
@@ -61,7 +61,7 @@ Al abrirse en el panel, el asistente SHALL empezar con un saludo que indique el 
 
 #### Scenario: Saludo inicial
 - **WHEN** recepción abre el asistente en el panel
-- **THEN** lo primero que ve es "¡Hola! Soy el asistente de DentaFlow" con su rol, "Área de Recepción"
+- **THEN** lo primero que ve es "¡Hola! Soy Aura, tu asistente virtual" con su rol, "Área de Recepción"
 
 ### Requirement: Espacio para los botones flotantes
 Las pantallas del panel y la guía MUST dejar espacio al final para que los botones flotantes (asistente, WhatsApp y "Volver arriba") no tapen sus últimas acciones. El mensaje de un punto de la guía MUST quedar dentro de la tarjeta del recorrido.
@@ -69,3 +69,62 @@ Las pantallas del panel y la guía MUST dejar espacio al final para que los boto
 #### Scenario: Última acción visible
 - **WHEN** el usuario baja hasta el final de una pantalla del panel o de la guía
 - **THEN** los botones de la última fila quedan por encima de los botones flotantes y se pueden tocar
+
+### Requirement: Identidad de Aura
+El asistente SHALL presentarse como "Aura · Asistente Virtual de DentaFlow", con un avatar propio que combina el isotipo de DentaFlow con una burbuja de asistente en turquesa `#14B8A6` y azul medianoche `#0B132B`, y el estado "En línea" con un indicador verde. MUST saludar con calidez según el contexto: al paciente en el portal y al equipo en el panel, nombrando su rol. La identidad MUST verse igual en modo claro y oscuro.
+
+#### Scenario: Presentación en el portal
+- **WHEN** el paciente abre a Aura en `/manual`
+- **THEN** ve "Aura", "Asistente Virtual de DentaFlow", "En línea" y el saludo "¡Hola! Soy Aura, la asistente virtual de DentaFlow."
+
+#### Scenario: Modo oscuro
+- **WHEN** el usuario abre a Aura con el modo oscuro activo
+- **THEN** el encabezado y el botón conservan el fondo azul medianoche y la conversación funciona igual
+
+### Requirement: Conversación por texto libre con memoria
+Aura SHALL tener un campo de texto (placeholder "Escribí tu consulta...") con el botón "Enviar" y envío con Enter. Un motor de reglas en TypeScript MUST normalizar el texto (sin tildes, minúsculas, letras estiradas y abreviaturas de chat), reconocer la intención y recordar el tema y la prestación de la charla. Las sugerencias SHALL cambiar según el tema, y "Limpiar chat" MUST reiniciar la conversación y su memoria.
+
+#### Scenario: Memoria de la prestación
+- **WHEN** el paciente pregunta "¿cuánto dura un tratamiento de conducto?" y después "¿y quién lo hace?"
+- **THEN** Aura responde la duración de Endodoncia y luego los profesionales activos de esa prestación
+
+#### Scenario: Sugerencias según el tema
+- **WHEN** el paciente pregunta cómo cancelar su turno
+- **THEN** las sugerencias pasan a reprogramar, confirmar y lista de espera, sin repetir la de cancelar
+
+#### Scenario: Limpiar chat
+- **WHEN** el paciente toca "Limpiar chat"
+- **THEN** la conversación queda vacía, las sugerencias vuelven a las iniciales y el foco queda en el campo de texto
+
+### Requirement: Reserva guiada por Aura
+Cuando el paciente pide un turno sin decir cuál ("quiero sacar un turno", "necesito atenderme", "¿hay turnos libres?"), Aura SHALL preguntar qué prestación necesita y ofrecer como botones las prestaciones reales. Con la prestación elegida MUST entregar un acceso a `/reservar?prestacion=<id>`, y la reserva pública MUST arrancar con esa prestación elegida. Un id inexistente deja la reserva en el primer paso.
+
+#### Scenario: Turno para una prestación
+- **WHEN** el paciente escribe "necesito atenderme" y toca "Endodoncia / Conducto · 60 min"
+- **THEN** Aura ofrece "Reservar Endodoncia / Conducto" hacia `/reservar?prestacion=4`, y la reserva abre en el paso del profesional
+
+#### Scenario: Sin prestación decidida
+- **WHEN** el paciente toca "Todavía no sé"
+- **THEN** Aura ofrece "Ir a reservar" hacia `/reservar`
+
+### Requirement: Profesionales y horarios en la conversación
+Cuando el paciente pregunta quién atiende, qué especialistas hay o en qué horarios trabajan, Aura SHALL responder con los profesionales activos que devuelve `GET /api/publico/profesionales` (de una prestación o de todas), el horario de atención y la anticipación vigente.
+
+#### Scenario: Quién atiende
+- **WHEN** el paciente escribe "¿qué especialistas hay?"
+- **THEN** Aura lista los profesionales activos sin repetir, el horario de atención y la anticipación mínima y los días que abarca la reserva
+
+### Requirement: Modo operativo conversacional en el panel
+En `/panel/*` Aura SHALL responder en lenguaje natural preguntas operativas: los turnos de hoy con los datos reales del día, y los pasos para cargar un turno o un sobreturno, bloquear un feriado o vacaciones, cambiar franjas, agregar a la lista de espera y marcar la asistencia, con un botón a la pantalla de cada tarea. Si el rol no puede hacerla, MUST explicar quién la hace. Las sugerencias MUST depender del rol.
+
+#### Scenario: Turnos de hoy
+- **WHEN** recepción escribe "¿Cuántos turnos hay hoy?"
+- **THEN** Aura muestra la cantidad de turnos de hoy por estado y el botón "Ir a Agenda"
+
+#### Scenario: Bloquear un feriado
+- **WHEN** el administrador escribe "¿Cómo bloqueo un feriado?"
+- **THEN** Aura explica los pasos de "Registrar un bloqueo" y ofrece "Ir a Horarios y bloqueos"
+
+#### Scenario: Tarea de otro rol
+- **WHEN** un profesional escribe "quiero cargar un sobreturno"
+- **THEN** Aura le indica que no está disponible para su rol y que lo hace Administrador del Sistema o Área de Recepción

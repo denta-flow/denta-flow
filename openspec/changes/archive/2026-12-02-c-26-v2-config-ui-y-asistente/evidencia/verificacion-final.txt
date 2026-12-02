@@ -47,3 +47,19 @@ Revisión visual (Chrome, API simulada, 390×844 y 1440×900, claro y oscuro, si
   paso 2, último punto cerca del borde); cierre "¡Recorrido completado!" con sus tres acciones.
 - /panel con accesos rápidos, /panel/horarios con el resumen semanal, /panel/configuracion con la ventana de reserva
   en días corridos, asistente del panel con el saludo inicial.
+
+=== Aura, asistente virtual conversacional (2026-12-02) ===
+- Tests nuevos: motorConversacional.test.ts (54 casos: normalización, prestaciones, profesionales, reserva guiada,
+  memoria, cortesía, fallback, sugerencias y modo panel); AsistenteDentaFlow.test.tsx (portal y panel, claro y
+  oscuro, texto libre con Enter, reserva guiada, "Limpiar chat"); ReservaPage.test.tsx (?prestacion= válido e inválido).
+- ./mvnw verify: 1314 tests, 0 fallas (H2 MODE=MySQL).
+- ./mvnw verify -Pit-mysql: 244 tests, 0 fallas (MySQL 8). Una primera corrida tuvo 1 error en la limpieza de
+  ReprogramacionConcurrenciaMySqlTest (FK fk_notificacion_turno): otro backend dev, levantado desde el día anterior
+  contra la misma base, generó un recordatorio para el turno de prueba. La segunda corrida pasó completa; no se tocó
+  código del backend en este bloque.
+- npm run lint sin avisos; npm test 579/579 (corrido solo, sin Maven en paralelo: con Maven al mismo tiempo hubo
+  timeouts de 5 s); npm run build OK; openspec validate --all --strict 31/31.
+- Revisión visual con Playwright contra la API dev: 390×844 claro y oscuro en /manual, 1440×900 claro en /. La reserva
+  guiada abre /reservar?prestacion=<id> en el paso del profesional con la prestación elegida. La charla queda pegada al
+  último mensaje cuando llegan los datos. El panel quedó cubierto por los tests de componente (sin credenciales de dev
+  a mano para iniciar sesión en el navegador).

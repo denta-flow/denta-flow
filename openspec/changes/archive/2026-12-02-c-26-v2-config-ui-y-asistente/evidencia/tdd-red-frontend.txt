@@ -43,3 +43,14 @@
      × recepción ve el resumen de hoy por estado y sus accesos, sin horarios y bloqueos 104ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
       Tests  1 failed | 42 passed (43)
+
+=== Aura: motor conversacional (rojo, 2026-12-02T10:58:04-03:00) ===
+ FAIL  src/features/asistente/motorConversacional.test.ts [ src/features/asistente/motorConversacional.test.ts ]
+Error: Failed to resolve import "./motorConversacional" from "src/features/asistente/motorConversacional.test.ts". Does the file exist?
+ Test Files  1 failed (1)
+      Tests  no tests
+
+=== Aura: /reservar?prestacion= (rojo, 2026-12-02T11:01:08-03:00) ===
+     × con ?prestacion= (acceso de Aura, C-26) arranca con esa prestación elegida y se puede volver a cambiarla 1062ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 10 passed (11)

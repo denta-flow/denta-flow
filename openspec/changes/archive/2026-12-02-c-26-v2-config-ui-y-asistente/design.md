@@ -19,7 +19,7 @@ El asistente reconoce una **intención** de un catálogo cerrado, ya sea con un 
 
 - Alternativa descartada: un LLM. Tiene costo por uso, necesita una clave en el entorno, envía el texto del paciente a un tercero (Ley 25.326) y no anda sin conexión.
 - Lo que escribe el usuario no se guarda (ni `localStorage` ni API) y no se manda a ningún endpoint. Solo vive en el estado del componente mientras el panel está abierto.
-- Si no reconoce la pregunta, responde con los chips disponibles y el contacto del consultorio.
+- Si no reconoce la pregunta, responde con las sugerencias disponibles y, si se repite, el contacto del consultorio (D7c).
 
 ### D2. Contexto según la ruta
 
@@ -110,6 +110,36 @@ Los turnos de un escenario que falle (por ejemplo, si la base ya tenía otros tu
 - `/panel` suma tarjetas de acceso rápido: "Horarios y bloqueos" y "Configuración clínica" solo para el administrador, y "Guía interactiva" para todos.
 - El asistente saluda en el panel con el rol del usuario. `PanelLayout` y `/manual` dejan espacio al final (`pb-24`/`pb-28`), así los botones flotantes no tapan las últimas acciones.
 - El seed, después de sembrar, desactiva todo profesional, sillón o prestación activo que no sea del catálogo de demostración. La limpieza reconoce además las firmas `prof-…`, `agenda-…`, `…-simultaneo-…`, `Sillon-…`, `pac-…` y la matrícula `MMY-…`.
+
+### D7c. Aura, asistente virtual conversacional
+
+El asistente pasa a llamarse **Aura · Asistente Virtual de DentaFlow**. Sigue funcionando con reglas y sin LLM (D1): no se suma ningún servicio ni clave.
+
+- Identidad:
+  - `AvatarAura.tsx` dibuja el molar del isotipo dentro de una burbuja azul medianoche `#0B132B`, con un aro turquesa `#14B8A6`, una chispa y dos ojos;
+  - el encabezado es medianoche en los dos modos y muestra "En línea" con un punto verde;
+  - el saludo cambia entre el portal y el panel (con el rol, y con el nombre del profesional si lo tiene).
+- Motor (`motorConversacional.ts`), una función pura `conversar(texto, contexto, entorno)` que devuelve la respuesta, el contexto nuevo y las sugerencias:
+  - normaliza el texto: sin tildes, minúsculas, letras estiradas ("holaaa") y abreviaturas ("q", "xq", "k");
+  - reconoce la intención con reglas ordenadas;
+  - reconoce las prestaciones reales por su nombre o por cómo se las llama ("conducto", "brackets", "arreglo");
+  - guarda en el contexto el tema, la última prestación, si está esperando una prestación y cuántas veces seguidas no entendió.
+  - Reemplaza a `intenciones.ts`.
+- La UI (`RespuestasDeAura.tsx`) dibuja cada respuesta con los datos vigentes:
+  - prestaciones y duraciones;
+  - profesionales: el endpoint público exige la prestación, así que sin una prestación se consultan todas con `useQueries` y se juntan sin repetir;
+  - horario, anticipación y contacto;
+  - en el panel, el resumen de hoy, con pasos y un botón a cada pantalla según el rol.
+- Reserva guiada:
+  - "quiero sacar un turno" lleva a la pregunta "¿Qué prestación necesitás?" con botones de las prestaciones reales;
+  - con la prestación elegida, Aura ofrece un acceso a `/reservar?prestacion=<id>`.
+  - `ReservaPage` acepta ese parámetro opcional: lo aplica una sola vez, cuando llega el catálogo, y si el id no existe arranca en el primer paso.
+  - `/reservar` sin parámetro sigue igual.
+- Sugerencias:
+  - dependen del tema y, en el panel, del rol;
+  - un chip manda su texto por el mismo motor, así siempre se entiende.
+- "Limpiar chat" reinicia los mensajes, la memoria y las sugerencias.
+- El fallback se disculpa con calidez; desde el segundo intento seguido suma el contacto del consultorio.
 
 ### D8. Tests
 

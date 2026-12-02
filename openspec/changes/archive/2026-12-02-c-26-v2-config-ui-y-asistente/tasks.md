@@ -41,6 +41,14 @@
 - [x] 5b.4 Configuración clínica sin claves ni detalles técnicos; ventana de reserva online en días corridos con el valor real
 - [x] 5b.5 Resumen semanal lunes a sábado en `/panel/horarios`, accesos rápidos en `/panel`, saludo del asistente en el panel y espacio para los botones flotantes
 
+## 5c. Aura, asistente virtual conversacional
+
+- [x] 5c.1 Identidad de Aura: avatar propio, encabezado medianoche, "En línea" y saludo según portal o panel
+- [x] 5c.2 Motor conversacional (`motorConversacional.ts`): normalización, intenciones, memoria del tema y la prestación, sugerencias dinámicas y fallback empático, con tests unitarios
+- [x] 5c.3 Texto libre ("Escribí tu consulta...", "Enviar" y Enter), "Limpiar chat" y respuestas con datos reales (prestaciones, profesionales, horario, anticipación, contacto)
+- [x] 5c.4 Reserva guiada con botones de prestaciones reales y acceso a `/reservar?prestacion=<id>`, que abre la reserva con la prestación elegida
+- [x] 5c.5 Modo operativo del panel: turnos de hoy, sobreturno, bloqueos, franjas, lista de espera y asistencia según el rol; tests de componente en portal y panel, en claro y oscuro
+
 ## 6. Verificación y cierre
 
 - [x] 6.1 `./mvnw verify` (H2) y `./mvnw verify -Pit-mysql` (MySQL 8) en verde
