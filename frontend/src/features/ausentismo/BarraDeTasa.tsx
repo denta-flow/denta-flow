@@ -1,3 +1,5 @@
+import { EstadoBadge } from '../../components/badge/EstadoBadge'
+import type { TonoDeBadge } from '../../components/badge/tonos'
 import { formatearPorcentaje } from './parametros'
 
 interface BarraDeTasaProps {
@@ -16,11 +18,11 @@ function colorDeBarra(tasa: number, totalEvaluados: number): string {
   return 'bg-emerald-700'
 }
 
-function colorDeTexto(tasa: number, totalEvaluados: number): string {
-  if (totalEvaluados === 0) return 'text-slate-600'
-  if (tasa >= 30) return 'text-red-800'
-  if (tasa >= 15) return 'text-amber-900'
-  return 'text-emerald-800'
+function tonoDeTasa(tasa: number, totalEvaluados: number): TonoDeBadge {
+  if (totalEvaluados === 0) return 'gris'
+  if (tasa >= 30) return 'rojo'
+  if (tasa >= 15) return 'ambar'
+  return 'esmeralda'
 }
 
 /** Barra horizontal accesible para mostrar tasa y conteo de ausentismo por franja o día. */
@@ -43,9 +45,9 @@ export function BarraDeTasa({
             {totalAusentes}/{totalEvaluados} ausentes
             {totalAusentes > 0 ? ` (${ausentesSinAviso} s/a · ${ausentesConAviso} c/a)` : ''}
           </span>
-          <span className={`font-semibold tabular-nums ${colorDeTexto(tasa, totalEvaluados)}`}>
+          <EstadoBadge tono={tonoDeTasa(tasa, totalEvaluados)} className="font-semibold tabular-nums">
             {formatearPorcentaje(tasa)}
-          </span>
+          </EstadoBadge>
         </span>
       </div>
       <div

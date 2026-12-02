@@ -1,10 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router-dom'
 import { BotonVolverArriba } from '../../components/marca/BotonVolverArriba'
-import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
-import { ThemeToggle } from '../../components/marca/ThemeToggle'
+import { CabeceraPublica } from '../../components/marca/CabeceraPublica'
 import { esquemaDatosReserva, type DatosReserva, type DatosReservaEnFormulario } from './esquemasReserva'
 import { horaDe } from './fechasDelConsultorio'
 import { PasoConfirmacion } from './PasoConfirmacion'
@@ -13,6 +11,7 @@ import { PasoHorario } from './PasoHorario'
 import { PasoPrestacion } from './PasoPrestacion'
 import { PasoProfesional } from './PasoProfesional'
 import { ProgresoDeReserva, type PasoDeReserva } from './ProgresoDeReserva'
+import { ResumenElegido } from './ResumenElegido'
 import {
   motivoDelRechazo,
   useReservar,
@@ -51,6 +50,18 @@ export function ReservaPage() {
     defaultValues: { dni: '', nombre: '', apellido: '', telefono: '', email: '', aceptaAvisoPrivacidad: false },
   })
   const reservar = useReservar()
+
+  /** "Reservar otro turno" (C-25): vuelve al primer paso con todo limpio. */
+  function reservarOtro() {
+    setPrestacion(null)
+    setProfesional(undefined)
+    setFecha(null)
+    setHueco(null)
+    setReserva(null)
+    formulario.reset()
+    irA('prestacion')
+    window.scrollTo({ top: 0 })
+  }
 
   function irA(siguiente: Paso) {
     setAviso(null)
@@ -107,23 +118,11 @@ export function ReservaPage() {
 
   return (
     <div className="min-h-screen bg-superficie">
-      <header data-no-imprimir className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link
-            to="/"
-            className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
-          >
-            <LogoDentaFlow claseTexto="text-xl font-extrabold" />
-          </Link>
-          <div className="flex items-center gap-3">
-            <span className="hidden text-sm font-medium text-texto-suave sm:inline">Reserva online</span>
-            <ThemeToggle />
-          </div>
-        </div>
+      <CabeceraPublica noImprimir>
         <div className="mx-auto max-w-xl px-4 pb-3 sm:px-6">
           <ProgresoDeReserva paso={paso} enCabecera />
         </div>
-      </header>
+      </CabeceraPublica>
     <main className="mx-auto flex w-full max-w-xl flex-col gap-5 p-4 sm:p-6">
       <h1 className="text-3xl font-bold tracking-tight text-texto">Reservá tu turno</h1>
       <div className="tarjeta-marca rounded-2xl border border-borde bg-tarjeta p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.25)] sm:p-7 dark:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)]">
@@ -140,6 +139,11 @@ export function ReservaPage() {
             irA('profesional')
           }}
         />
+      )}
+      {(paso === 'profesional' || paso === 'horario') && prestacion !== null && (
+        <div className="mb-4">
+          <ResumenElegido>{`${prestacion.nombre} · ${prestacion.duracionMinutos} min`}</ResumenElegido>
+        </div>
       )}
       {paso === 'profesional' && prestacion !== null && (
         <PasoProfesional
@@ -183,7 +187,7 @@ export function ReservaPage() {
           alVolver={() => irA('horario')}
         />
       )}
-      {paso === 'confirmacion' && reserva !== null && <PasoConfirmacion reserva={reserva} />}
+      {paso === 'confirmacion' && reserva !== null && <PasoConfirmacion reserva={reserva} alReservarOtro={reservarOtro} />}
       </div>
     </main>
     <BotonVolverArriba />

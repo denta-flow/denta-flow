@@ -100,11 +100,12 @@ describe('ManualPage (C-24, US-034)', () => {
     expect(await screen.findByRole('link', { name: 'Volver al panel' })).toHaveAttribute('href', '/panel')
   })
 
-  it('con Tab se recorren, en orden, el retorno, el selector de tema (C-25) y las cuatro anclas del índice, todas con foco visible', async () => {
+  it('con Tab se recorren, en orden, el logo, el retorno, el selector de tema (C-25) y las cuatro anclas del índice, todas con foco visible', async () => {
     await abrirManual()
     const usuario = userEvent.setup()
     const indice = screen.getByRole('navigation', { name: 'Índice del manual' })
     const esperados = [
+      screen.getByRole('link', { name: 'DentaFlow' }),
       screen.getByRole('link', { name: 'Volver al inicio' }),
       screen.getByRole('button', { name: 'Cambiar a modo oscuro' }),
       ...within(indice).getAllByRole('link'),

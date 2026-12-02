@@ -16,6 +16,14 @@ const PASOS = [
   { titulo: 'Dejás tus datos y listo', texto: 'Te llega un email para confirmar, cancelar o reprogramar.' },
 ]
 
+/** Accesos rápidos de la cabecera (C-25): secciones de la portada; el manual y el ingreso van aparte (son rutas). */
+const ACCESOS = [
+  { texto: 'Prestaciones', destino: '#prestaciones' },
+  { texto: 'Horarios', destino: '#horarios' },
+] as const
+
+const CLASES_ACCESO = `inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold whitespace-nowrap text-texto-suave transition-colors hover:bg-tarjeta-hover hover:text-texto ${FOCO}`
+
 const BENEFICIOS = ['Las 24 horas, sin llamar', 'Sin crear una cuenta', 'Tus datos protegidos (Ley 25.326)']
 
 function Prestaciones() {
@@ -72,12 +80,32 @@ export function InicioPage() {
   return (
     <div className="flex min-h-screen flex-col bg-superficie">
       <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <LogoDentaFlow claseTexto="text-xl font-extrabold" claseIsotipo="h-10 w-10" />
-          <div className="flex items-center gap-3">
-            <span className="hidden text-sm font-medium text-texto-suave sm:inline">Turnos online</span>
-            <ThemeToggle />
-          </div>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6">
+          <Link to="/" className={`rounded-md ${FOCO}`}>
+            <LogoDentaFlow claseTexto="text-xl font-extrabold" claseIsotipo="h-10 w-10" />
+          </Link>
+          <nav aria-label="Accesos rápidos" className="order-last -mx-1 w-full overflow-x-auto md:order-none md:mx-0 md:w-auto">
+            <ul className="flex items-center gap-1">
+              {ACCESOS.map((acceso) => (
+                <li key={acceso.texto}>
+                  <a href={acceso.destino} className={CLASES_ACCESO}>
+                    {acceso.texto}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <Link to="/manual" className={CLASES_ACCESO}>
+                  Manual
+                </Link>
+              </li>
+              <li>
+                <Link to={usuario === null ? '/ingresar' : '/panel'} className={CLASES_ACCESO}>
+                  {usuario === null ? 'Ingresar' : 'Panel'}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -154,7 +182,7 @@ export function InicioPage() {
           </div>
         </section>
 
-        <section aria-labelledby="titulo-prestaciones" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <section id="prestaciones" aria-labelledby="titulo-prestaciones" className="scroll-mt-28 mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <h2 id="titulo-prestaciones" className="text-2xl font-bold text-texto">
               Nuestras prestaciones
@@ -168,7 +196,7 @@ export function InicioPage() {
           <Prestaciones />
         </section>
 
-        <section aria-labelledby="titulo-horarios" className="border-t border-borde bg-tarjeta-suave">
+        <section id="horarios" aria-labelledby="titulo-horarios" className="scroll-mt-28 border-t border-borde bg-tarjeta-suave">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-2">
             <h2 id="titulo-horarios" className="text-2xl font-bold text-texto md:col-span-2">
               Horarios y contacto

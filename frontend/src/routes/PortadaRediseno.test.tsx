@@ -49,6 +49,19 @@ describe('portada pública (C-25, spec identidad-visual "Portada pública con pr
     expect(screen.getByRole('link', { name: 'Manual de uso' })).toHaveAttribute('href', '/manual')
   })
 
+  it('la cabecera ofrece accesos rápidos a prestaciones, horarios, manual e ingreso (C-25)', async () => {
+    simularApi({})
+    renderizarEn('/')
+
+    const accesos = await screen.findByRole('navigation', { name: 'Accesos rápidos' })
+    expect(within(accesos).getByRole('link', { name: 'Prestaciones' })).toHaveAttribute('href', '#prestaciones')
+    expect(within(accesos).getByRole('link', { name: 'Horarios' })).toHaveAttribute('href', '#horarios')
+    expect(within(accesos).getByRole('link', { name: 'Manual' })).toHaveAttribute('href', '/manual')
+    expect(within(accesos).getByRole('link', { name: 'Ingresar' })).toHaveAttribute('href', '/ingresar')
+    expect(document.getElementById('prestaciones')).toHaveAccessibleName('Nuestras prestaciones')
+    expect(document.getElementById('horarios')).toHaveAccessibleName('Horarios y contacto')
+  })
+
   it('sin número de WhatsApp configurado no muestra el botón flotante', async () => {
     vi.stubEnv('VITE_WHATSAPP_CONSULTORIO', '')
     simularApi({})

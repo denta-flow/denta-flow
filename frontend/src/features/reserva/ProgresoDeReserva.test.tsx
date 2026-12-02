@@ -1,5 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
+import { describe, expect, it, vi } from 'vitest'
 import { PasoConfirmacion } from './PasoConfirmacion'
 import { ProgresoDeReserva } from './ProgresoDeReserva'
 
@@ -55,8 +57,17 @@ describe('comprobante compartible (C-25, spec identidad-visual "Comprobante de r
     estado: 'pendiente',
   }
 
+  function renderizarConfirmacion(alReservarOtro = vi.fn()) {
+    render(
+      <MemoryRouter>
+        <PasoConfirmacion reserva={RESERVA} alReservarOtro={alReservarOtro} />
+      </MemoryRouter>,
+    )
+    return alReservarOtro
+  }
+
   it('ofrece guardarlo en WhatsApp con fecha, hora, prestación y profesional', () => {
-    render(<PasoConfirmacion reserva={RESERVA} />)
+    renderizarConfirmacion()
 
     const enlace = screen.getByRole('link', { name: 'Guardar en WhatsApp' })
     const href = enlace.getAttribute('href') ?? ''
@@ -69,8 +80,16 @@ describe('comprobante compartible (C-25, spec identidad-visual "Comprobante de r
   })
 
   it('ofrece imprimir el comprobante', () => {
-    render(<PasoConfirmacion reserva={RESERVA} />)
+    renderizarConfirmacion()
 
     expect(screen.getByRole('button', { name: 'Imprimir comprobante' })).toBeInTheDocument()
+  })
+
+  it('ofrece volver al inicio y reservar otro turno (C-25)', async () => {
+    const alReservarOtro = renderizarConfirmacion()
+
+    expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Reservar otro turno' }))
+    expect(alReservarOtro).toHaveBeenCalledOnce()
   })
 })

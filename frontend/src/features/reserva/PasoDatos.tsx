@@ -5,6 +5,7 @@ import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CONTROL, ariaDeE
 import { AvisoPrivacidad } from './AvisoPrivacidad'
 import type { DatosReserva, DatosReservaEnFormulario } from './esquemasReserva'
 import { CLASES_ALERTA } from './estilosReserva'
+import { ResumenElegido } from './ResumenElegido'
 import { TituloDePaso } from './TituloDePaso'
 
 type CampoDeTexto = 'dni' | 'nombre' | 'apellido' | 'telefono' | 'email'
@@ -39,7 +40,7 @@ export function PasoDatos({ formulario, resumen, aviso, enviando, alEnviar, alVo
   return (
     <section className="flex flex-col gap-3">
       <TituloDePaso>Tus datos</TituloDePaso>
-      <p className="text-base text-slate-800">{resumen}</p>
+      <ResumenElegido>{resumen}</ResumenElegido>
       {aviso !== null && (
         <p role="alert" className={CLASES_ALERTA}>
           {aviso}

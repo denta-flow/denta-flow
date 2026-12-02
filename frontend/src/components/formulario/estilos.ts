@@ -7,8 +7,10 @@ export const CLASES_BOTON_PRIMARIO =
   'boton-marca inline-flex items-center justify-center gap-2 rounded-lg bg-marca-700 px-4 py-2 font-semibold text-white hover:bg-marca-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-500'
 
 /** Botón chico de acción dentro de una fila de tabla. */
-export const CLASES_ACCION =
-  'rounded-lg border border-borde bg-tarjeta px-2.5 py-1 text-sm font-medium text-texto transition-colors hover:border-acento hover:bg-tarjeta-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
+const BASE_ACCION =
+  'rounded-lg border border-borde bg-tarjeta px-2.5 py-1 text-sm font-medium text-texto transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
+
+export const CLASES_ACCION = `${BASE_ACCION} hover:border-acento hover:bg-tarjeta-hover`
 
 export const CLASES_BOTON_SECUNDARIO =
   'inline-flex items-center justify-center gap-2 rounded-lg border border-borde bg-tarjeta px-4 py-2 font-medium text-texto shadow-sm transition-colors hover:border-acento hover:bg-tarjeta-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
@@ -54,3 +56,9 @@ export function ariaDeError(id: string, error: string | undefined) {
  */
 export const CLASES_ACCION_PILL =
   'accion-pill inline-flex min-h-11 items-center gap-1.5 rounded-full border border-marca-200 bg-marca-50/70 px-4 py-2 text-sm font-semibold text-acento-fuerte no-underline hover:border-acento hover:bg-marca-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 dark:border-turquesa/30 dark:bg-turquesa/10 dark:text-turquesa dark:hover:border-turquesa/60 dark:hover:bg-turquesa/20'
+
+/** Acción que da de baja (Desactivar): mismo botón chico con hover en coral suave (C-25). */
+export const CLASES_ACCION_DESACTIVAR = `${BASE_ACCION} hover:border-rose-400 hover:bg-rose-500/10 hover:text-rose-800 dark:hover:border-rose-400/60 dark:hover:bg-rose-400/15 dark:hover:text-rose-200`
+
+/** Acción que reactiva: hover en esmeralda suave (C-25). */
+export const CLASES_ACCION_REACTIVAR = `${BASE_ACCION} hover:border-emerald-500 hover:bg-emerald-500/10 hover:text-emerald-800 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-400/15 dark:hover:text-emerald-200`

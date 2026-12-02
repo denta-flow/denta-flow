@@ -1,4 +1,6 @@
-import { CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { Link } from 'react-router-dom'
+import { CLASES_ACCION_PILL, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { enlaceWhatsapp } from '../../lib/consultorio'
 import { fechaYHoraDe } from './fechasDelConsultorio'
 import type { ReservaConfirmada } from './reservaApi'
@@ -19,7 +21,7 @@ function textoDelComprobante(reserva: ReservaConfirmada): string {
  * Último paso: el turno quedó reservado y pendiente (PA-10). No muestra a qué email se envió la confirmación: si el
  * DNI ya existía se usa el email registrado (C-16 design D7). C-25: comprobante para guardar en WhatsApp o imprimir.
  */
-export function PasoConfirmacion({ reserva }: { reserva: ReservaConfirmada }) {
+export function PasoConfirmacion({ reserva, alReservarOtro }: { reserva: ReservaConfirmada; alReservarOtro: () => void }) {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
@@ -53,6 +55,16 @@ export function PasoConfirmacion({ reserva }: { reserva: ReservaConfirmada }) {
         </a>
         <button type="button" onClick={() => window.print()} className={`${CLASES_BOTON_SECUNDARIO} min-h-11`}>
           Imprimir comprobante
+        </button>
+      </div>
+      <div data-no-imprimir className="flex flex-col gap-2 border-t border-borde pt-4 sm:flex-row">
+        <Link to="/" className={`${CLASES_ACCION_PILL} justify-center`}>
+          <IconoDeAccion tipo="volver" />
+          Volver al inicio
+        </Link>
+        <button type="button" onClick={alReservarOtro} className={`${CLASES_ACCION_PILL} justify-center`}>
+          Reservar otro turno
+          <IconoDeAccion tipo="ir" />
         </button>
       </div>
     </section>

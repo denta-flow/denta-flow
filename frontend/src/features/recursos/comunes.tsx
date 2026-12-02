@@ -1,24 +1,21 @@
 import type { ReactNode } from 'react'
+import { AvisoDeExito, MensajeDeErrorBanner } from '../../components/badge/BannerDeAviso'
+import { EstadoBadge } from '../../components/badge/EstadoBadge'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
 
+/** Avisos de las pestañas (C-25): banner de éxito con `role="status"` y banner de error con `role="alert"`. */
 export function Avisos({ aviso, error }: { aviso: string; error: string | null }) {
   return (
     <>
-      <p role="status" aria-live="polite" className="min-h-6 text-sm font-medium text-green-800">
-        {aviso}
-      </p>
+      <AvisoDeExito mensaje={aviso} />
       {error !== null && <MensajeDeError>{error}</MensajeDeError>}
     </>
   )
 }
 
 export function MensajeDeError({ children }: { children: ReactNode }) {
-  return (
-    <p role="alert" className="rounded-md border border-red-700 bg-red-50 p-3 text-sm text-red-800">
-      {children}
-    </p>
-  )
+  return <MensajeDeErrorBanner>{children}</MensajeDeErrorBanner>
 }
 
 /** Título de la pestaña y, para el administrador, el botón de alta. */
@@ -38,7 +35,11 @@ export function EncabezadoDeTab({ titulo, alta }: { titulo: string; alta?: { tex
 /** Estado en texto (no solo color), en masculino o femenino según el recurso. */
 export function Estado({ activo, femenino = false }: { activo: boolean; femenino?: boolean }) {
   const texto = activo ? (femenino ? 'Activa' : 'Activo') : femenino ? 'Inactiva' : 'Inactivo'
-  return <span className={activo ? 'text-green-800' : 'text-slate-700'}>{texto}</span>
+  return (
+    <EstadoBadge tono={activo ? 'esmeralda' : 'gris'} punto>
+      {texto}
+    </EstadoBadge>
+  )
 }
 
 interface ConfirmarDesactivacionProps {

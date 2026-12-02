@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Dialogo } from '../../components/formulario/Dialogo'
-import { CLASES_ACCION } from '../../components/formulario/estilos'
+import { CLASES_ACCION, CLASES_ACCION_DESACTIVAR, CLASES_ACCION_REACTIVAR } from '../../components/formulario/estilos'
 import { Celda } from '../../components/tabla/Celda'
 import { useActivarSillon, useDesactivarSillon, useSillones, type Sillon } from './api'
 import { useAvisos, useEsAdministrador } from './avisosYErrores'
@@ -80,7 +80,7 @@ export function SillonesTab() {
                         type="button"
                         aria-label={`Desactivar ${sillon.nombre}`}
                         onClick={() => setDialogo({ tipo: 'desactivar', sillon })}
-                        className={CLASES_ACCION}
+                        className={CLASES_ACCION_DESACTIVAR}
                       >
                         Desactivar
                       </button>
@@ -90,7 +90,7 @@ export function SillonesTab() {
                         aria-label={`Reactivar ${sillon.nombre}`}
                         disabled={activar.isPending}
                         onClick={() => void reactivar(sillon)}
-                        className={CLASES_ACCION}
+                        className={CLASES_ACCION_REACTIVAR}
                       >
                         Reactivar
                       </button>

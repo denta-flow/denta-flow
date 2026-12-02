@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { EstadoBadge } from '../../components/badge/EstadoBadge'
+import { TONO_DE_ROL } from '../../components/badge/tonos'
 import { LogoDentaFlow, NombreDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { useSesion } from './contextoSesion'
@@ -173,9 +175,9 @@ export function BarraDelPanel() {
       <header className="border-b border-borde bg-tarjeta/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3 px-4 py-3 text-sm sm:px-6">
           <span className="min-w-0 truncate font-medium text-texto">{usuario.email}</span>
-          <span className="rounded-full bg-marca-50 px-2.5 py-0.5 text-xs font-semibold text-acento-fuerte ring-1 ring-marca-200">
+          <EstadoBadge tono={TONO_DE_ROL[usuario.rol]} className="font-semibold">
             {NOMBRES_DE_ROL[usuario.rol]}
-          </span>
+          </EstadoBadge>
           <ThemeToggle />
           <button
             type="button"

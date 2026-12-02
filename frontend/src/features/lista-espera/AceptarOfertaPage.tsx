@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CLASES_BOTON_PRIMARIO } from '../../components/formulario/estilos'
+import { CabeceraPublica } from '../../components/marca/CabeceraPublica'
 import { CLASES_ALERTA } from '../reserva/estilosReserva'
 import { TituloDePaso } from '../reserva/TituloDePaso'
 import { mensajeErrorListaEspera, useAceptarOfertaListaEspera, useOfertaListaEspera } from './api'
@@ -23,17 +24,22 @@ export function AceptarOfertaPage() {
 
   if (!token) {
     return (
-      <main className="mx-auto max-w-lg p-6">
-        <TituloDePaso>Enlace inválido</TituloDePaso>
-        <p role="alert" className={`mt-4 ${CLASES_ALERTA}`}>
-          El enlace de oferta de lista de espera no es válido.
-        </p>
-      </main>
+      <div className="min-h-screen bg-superficie">
+        <CabeceraPublica />
+        <main className="mx-auto max-w-xl p-4 sm:p-6">
+          <TituloDePaso>Enlace inválido</TituloDePaso>
+          <p role="alert" className={`mt-4 ${CLASES_ALERTA}`}>
+            El enlace de oferta de lista de espera no es válido.
+          </p>
+        </main>
+      </div>
     )
   }
 
   return (
-    <main className="mx-auto max-w-lg p-6">
+    <div className="min-h-screen bg-superficie">
+    <CabeceraPublica />
+    <main className="mx-auto max-w-xl p-4 sm:p-6">
       <h1 className="text-xl font-bold text-slate-900">Oferta de turno — Lista de espera</h1>
 
       {consulta.isLoading && <p className="mt-4 text-slate-700">Consultando disponibilidad de la oferta...</p>}
@@ -45,7 +51,7 @@ export function AceptarOfertaPage() {
       )}
 
       {consulta.data && (
-        <section className="mt-4 flex flex-col gap-4 rounded-lg border border-slate-200 bg-tarjeta p-5">
+        <section className="tarjeta-marca mt-4 flex flex-col gap-4 rounded-2xl border border-borde bg-tarjeta p-5">
           <div>
             <p className="text-sm text-slate-600">Prestación</p>
             <p className="font-semibold text-slate-900">{consulta.data.prestacionNombre}</p>
@@ -93,5 +99,6 @@ export function AceptarOfertaPage() {
         </section>
       )}
     </main>
+    </div>
   )
 }

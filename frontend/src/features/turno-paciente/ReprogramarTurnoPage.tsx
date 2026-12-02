@@ -3,12 +3,13 @@ import { useParams } from 'react-router-dom'
 import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
 import { ContactoDelConsultorio } from '../reserva/ContactoDelConsultorio'
 import { BotonDeDia } from '../reserva/BotonDeDia'
-import { CLASES_ALERTA, CLASES_TARJETA_HORA } from '../reserva/estilosReserva'
-import { horaDe, proximosDias } from '../reserva/fechasDelConsultorio'
+import { CLASES_ALERTA } from '../reserva/estilosReserva'
+import { GrillaDeHorarios } from '../reserva/GrillaDeHorarios'
+import { proximosDias } from '../reserva/fechasDelConsultorio'
 import type { HuecoPublico } from '../reserva/reservaApi'
 import { TituloDePaso } from '../reserva/TituloDePaso'
 import { motivoDelError, useHuecosReprogramacion, useReprogramarTurno, type TurnoPublico } from './accionesTurnoApi'
-import { AvisoFueraDeTermino, PantallaDelTurno } from './PantallaDelTurno'
+import { AccionesFinales, AvisoFueraDeTermino, PantallaDelTurno } from './PantallaDelTurno'
 import { ResumenDelTurno } from './ResumenDelTurno'
 
 /**
@@ -24,6 +25,7 @@ export function ReprogramarTurnoPage() {
     <section className="flex flex-col gap-3">
       <TituloDePaso>¡Reprogramaste tu turno!</TituloDePaso>
       <ResumenDelTurno {...reprogramar.data} />
+      <AccionesFinales />
     </section>
   ) : undefined
 
@@ -120,13 +122,7 @@ function EleccionDeHorario({ token, turno, reprogramar }: EleccionDeHorarioProps
         </div>
       )}
       {huecos.isSuccess && huecos.data.length > 0 && (
-        <div role="group" aria-label="Horarios" className="grid grid-cols-3 gap-2 min-[400px]:grid-cols-4 sm:grid-cols-6">
-          {huecos.data.map((opcion) => (
-            <button key={opcion.inicio} type="button" className={CLASES_TARJETA_HORA} onClick={() => setHueco(opcion)}>
-              {horaDe(opcion.inicio)}
-            </button>
-          ))}
-        </div>
+        <GrillaDeHorarios huecos={huecos.data} alElegir={setHueco} />
       )}
     </section>
   )

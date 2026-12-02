@@ -25,6 +25,20 @@ describe('UsuariosPage (spec "Pantalla de gestión de usuarios")', () => {
     expect(within(filas[2]).getByText('Inactivo')).toBeInTheDocument()
   })
 
+  it('estado y rol se ven como pills de color (C-25), sin depender solo del color', async () => {
+    simularApi(apiDeUsuarios())
+    renderizarEn('/panel/usuarios', sesionAdmin)
+
+    const tabla = await screen.findByRole('table', { name: 'Usuarios del consultorio' })
+    const filas = within(tabla).getAllByRole('row').slice(1)
+    expect(within(filas[1]).getByText('Activo').className).toContain('bg-emerald-50')
+    expect(within(filas[1]).getByText('Recepción').className).toContain('bg-cyan-50')
+    expect(within(filas[2]).getByText('Inactivo').className).toContain('rounded-full')
+    expect(within(filas[1]).getByRole('button', { name: 'Desactivar a recepcion@example.com' }).className).toContain(
+      'hover:bg-rose-500/10',
+    )
+  })
+
   it('la fila propia lleva "(vos)" y no ofrece cambiar rol, desactivar ni blanquear', async () => {
     simularApi(apiDeUsuarios())
     renderizarEn('/panel/usuarios', sesionAdmin)

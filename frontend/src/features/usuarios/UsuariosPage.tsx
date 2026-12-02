@@ -10,8 +10,11 @@ import {
   type UsuarioGestionado,
 } from './api'
 import { leerErrorDeApi } from '../../lib/erroresApi'
+import { AvisoDeExito, MensajeDeErrorBanner } from '../../components/badge/BannerDeAviso'
+import { EstadoBadge } from '../../components/badge/EstadoBadge'
+import { TONO_DE_ROL } from '../../components/badge/tonos'
 import { Celda } from '../../components/tabla/Celda'
-import { CLASES_ACCION, CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CELDA_DE_ENCABEZADO, CLASES_CONTENEDOR_DE_TABLA, CLASES_ENCABEZADO_DE_TABLA, CLASES_ENCABEZADO_FIJO, CLASES_FILA_DE_TABLA } from '../../components/formulario/estilos'
+import { CLASES_ACCION, CLASES_ACCION_DESACTIVAR, CLASES_ACCION_REACTIVAR, CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CELDA_DE_ENCABEZADO, CLASES_CONTENEDOR_DE_TABLA, CLASES_ENCABEZADO_DE_TABLA, CLASES_ENCABEZADO_FIJO, CLASES_FILA_DE_TABLA } from '../../components/formulario/estilos'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { FormularioBlanqueo } from './FormularioBlanqueo'
 import { FormularioCambioRol } from './FormularioCambioRol'
@@ -76,20 +79,12 @@ export function UsuariosPage() {
           </button>
         </div>
 
-        <p role="status" aria-live="polite" className="min-h-6 text-sm font-medium text-green-800">
-          {aviso}
-        </p>
-        {errorAccion !== null && (
-          <p role="alert" className="rounded-md border border-red-700 bg-red-50 p-3 text-sm text-red-800">
-            {errorAccion}
-          </p>
-        )}
+        <AvisoDeExito mensaje={aviso} />
+        {errorAccion !== null && <MensajeDeErrorBanner>{errorAccion}</MensajeDeErrorBanner>}
 
         {usuarios.isPending && <p className="text-slate-700">Cargando usuarios…</p>}
         {usuarios.isError && (
-          <p role="alert" className="rounded-md border border-red-700 bg-red-50 p-3 text-sm text-red-800">
-            No pudimos cargar los usuarios. Probá de nuevo en unos minutos.
-          </p>
+          <MensajeDeErrorBanner>No pudimos cargar los usuarios. Probá de nuevo en unos minutos.</MensajeDeErrorBanner>
         )}
 
         {usuarios.data !== undefined && (
@@ -114,15 +109,23 @@ export function UsuariosPage() {
                     className={CLASES_FILA_DE_TABLA}
                   >
                     <Celda etiqueta="Email">
-                      <span className="break-all text-slate-900">{usuario.email}</span>
-                      {esPropio && <span className="text-slate-700">(vos)</span>}
+                      <span className="inline-flex flex-wrap items-center gap-2">
+                        <span className="break-all text-slate-900">{usuario.email}</span>
+                        {esPropio && (
+                          <span className="rounded-full border border-borde bg-tarjeta-suave px-2 py-0.5 text-xs font-medium text-texto-suave">
+                            (vos)
+                          </span>
+                        )}
+                      </span>
                     </Celda>
-                    <Celda etiqueta="Rol">{nombreDeRol(usuario.rol)}</Celda>
+                    <Celda etiqueta="Rol">
+                      <EstadoBadge tono={TONO_DE_ROL[usuario.rol] ?? 'gris'}>{nombreDeRol(usuario.rol)}</EstadoBadge>
+                    </Celda>
                     <Celda etiqueta="Profesional">{usuario.profesionalNombre ?? '—'}</Celda>
                     <Celda etiqueta="Estado">
-                      <span className={usuario.activo ? 'text-green-800' : 'text-slate-700'}>
+                      <EstadoBadge tono={usuario.activo ? 'esmeralda' : 'gris'} punto>
                         {usuario.activo ? 'Activo' : 'Inactivo'}
-                      </span>
+                      </EstadoBadge>
                     </Celda>
                     <Celda etiqueta="Acciones">
                       {!esPropio && (
@@ -140,7 +143,7 @@ export function UsuariosPage() {
                               type="button"
                               aria-label={`Desactivar a ${usuario.email}`}
                               onClick={() => setDialogo({ tipo: 'desactivar', usuario })}
-                              className={CLASES_ACCION}
+                              className={CLASES_ACCION_DESACTIVAR}
                             >
                               Desactivar
                             </button>
@@ -149,7 +152,7 @@ export function UsuariosPage() {
                               type="button"
                               aria-label={`Reactivar a ${usuario.email}`}
                               onClick={() => void reactivar(usuario)}
-                              className={CLASES_ACCION}
+                              className={CLASES_ACCION_REACTIVAR}
                             >
                               Reactivar
                             </button>

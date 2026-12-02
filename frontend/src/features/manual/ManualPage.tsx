@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import { CLASES_ACCION_PILL } from '../../components/formulario/estilos'
 import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { BotonVolverArriba } from '../../components/marca/BotonVolverArriba'
-import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
-import { ThemeToggle } from '../../components/marca/ThemeToggle'
+import { CabeceraPublica, PillVolverAlInicio } from '../../components/marca/CabeceraPublica'
 import { useSesion } from '../auth/contextoSesion'
 import { ManualAdministrador } from './ManualAdministrador'
 import { ManualPaciente } from './ManualPaciente'
@@ -27,25 +26,20 @@ export function ManualPage() {
 
   return (
     <div className="min-h-screen bg-tarjeta text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <LogoDentaFlow claseTexto="text-xl font-extrabold" claseIsotipo="h-9 w-9" />
-          <div className="flex items-center gap-3">
-          {usuario === null ? (
-            <Link to="/" className={CLASES_ACCION_PILL}>
-              <IconoDeAccion tipo="volver" />
-              Volver al inicio
-            </Link>
-          ) : (
-            <Link to="/panel" className={CLASES_ACCION_PILL}>
-              <IconoDeAccion tipo="volver" />
-              Volver al panel
-            </Link>
-          )}
-          <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <CabeceraPublica
+        ancho="max-w-4xl"
+        acciones={
+          usuario === null ? undefined : (
+            <>
+              <Link to="/panel" className={CLASES_ACCION_PILL}>
+                <IconoDeAccion tipo="volver" />
+                Volver al panel
+              </Link>
+              <PillVolverAlInicio />
+            </>
+          )
+        }
+      />
       <main className="mx-auto w-full max-w-4xl px-4 py-8">
         <h1 className="text-3xl font-bold break-words text-slate-900">DentaFlow — Manual de Uso</h1>
         <p className="mt-3 text-base text-slate-800">
