@@ -1,7 +1,8 @@
+import type { UseQueryResult } from '@tanstack/react-query'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
 import { leerErrorDeApi } from '../../lib/erroresApi'
-import { useMensajeWhatsapp, type TurnoDeAgenda } from './api'
+import { useMensajeWhatsapp, type MensajeWhatsapp, type TurnoDeAgenda } from './api'
 import { horaEnConsultorio } from './fechas'
 
 interface WhatsappDialogoProps {
@@ -17,12 +18,28 @@ const CLASES_AVISO = 'rounded-md border border-red-700 bg-red-50 p-3 text-sm tex
  */
 export function WhatsappDialogo({ turno, alCerrar }: WhatsappDialogoProps) {
   const consulta = useMensajeWhatsapp(turno.id)
-
   return (
-    <Dialogo
+    <DialogoDeWhatsapp
       titulo={`WhatsApp — ${turno.paciente.nombre} ${turno.paciente.apellido} (${horaEnConsultorio(turno.inicio)})`}
+      consulta={consulta}
       alCerrar={alCerrar}
-    >
+    />
+  )
+}
+
+interface DialogoDeWhatsappProps {
+  titulo: string
+  consulta: UseQueryResult<MensajeWhatsapp>
+  alCerrar: () => void
+}
+
+/**
+ * Vista previa del mensaje y enlace `wa.me` (C-21), compartida por el turno de la agenda y la oferta de la lista de
+ * espera (C-27, design D6). No envía nada.
+ */
+export function DialogoDeWhatsapp({ titulo, consulta, alCerrar }: DialogoDeWhatsappProps) {
+  return (
+    <Dialogo titulo={titulo} alCerrar={alCerrar}>
       {consulta.isPending && <p className="text-sm text-slate-700">Preparando el mensaje…</p>}
       {consulta.isError && (
         <div role="alert" className={`${CLASES_AVISO} flex flex-col items-start gap-2`}>

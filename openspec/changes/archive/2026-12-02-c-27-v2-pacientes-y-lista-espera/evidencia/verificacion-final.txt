@@ -1,0 +1,35 @@
+=== C-27 v2-pacientes-y-lista-espera — verificación final (2026-12-02) ===
+
+Decisiones acordadas con el equipo antes de implementar:
+- Precarga con ?paciente=<id> (id interno) en lugar de ?dni=, y búsqueda con POST /api/pacientes/consulta en lugar de
+  GET ?q=: el DNI y el texto buscado no quedan en URLs, historial ni logs (Ley 25.326, misma regla que C-12).
+- El rol profesional solo ve a los pacientes con turnos suyos y solo esos turnos; una ficha ajena responde 404.
+
+Suites, en secuencia:
+- ./mvnw verify (H2 MODE=MySQL): 1340 tests, 0 fallas, 0 errores. BUILD SUCCESS.
+- ./mvnw verify -Pit-mysql (MySQL 8): 244 tests, 0 fallas, 0 errores. BUILD SUCCESS.
+- npm run lint (oxlint --deny-warnings): sin avisos.
+- npm test: 73 archivos, 611/611.
+- npm run build: OK.
+- openspec validate --all --strict: 32/32.
+
+Backend (nuevo y aditivo, sin migraciones):
+- PacientePanelControllerTest (18): búsqueda por apellido, DNI con puntos, nombre completo y email; paginación;
+  validación del pedido; anonimizados fuera; 401; alcance del profesional (propios, contadores, 404 ajeno); ficha con
+  resumen por estado; historial inverso sin token; edición 200/400 sin repetir el valor/409 anonimizado/403 profesional/
+  404; datos fuera de los logs; OpenAPI.
+- ConsultaDePacientesTest (4): escape de comodines LIKE, prefijo de DNI, criterio sin datos en toString, profesional
+  sin vínculo → 403.
+- ListaEsperaControllerTest (+3): franja 17:30–00:00 → 400 sin crear; WhatsApp de una oferta sin token ni enlace de
+  aceptación, con wa.me/549…; 409 activa, 404 inexistente, 403 profesional.
+- UnicaViaDeEscrituraDeTurnosTest y pruebas de arquitectura en verde: las consultas son de solo lectura.
+
+Frontend:
+- PacientesPage.test.tsx (9), esquemaListaEspera.test.ts (7), ListaEsperaPageC27.test.tsx (8), CargaDeTurnoPage
+  (+2), BarraDelPanel (menú con "Pacientes" para los tres roles).
+
+Revisión visual (Playwright, API simulada con datos ficticios porque las credenciales del panel están en .env):
+- /panel/pacientes, la ficha lateral y /panel/lista-espera?paciente=42 con el aviso desplegado y el atajo "Tarde",
+  a 1440×900 y 390×844, en modo claro y oscuro. Capturas en evidencia/capturas/. Sin errores de consola.
+- No verificado de punta a punta con el backend real en el navegador (sin credenciales); la integración HTTP la cubren
+  los tests MockMvc con H2 y la suite it-mysql.

@@ -138,4 +138,77 @@ class ListaEsperaControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[?(@.id == " + id + ")]").exists());
     }
+
+    // ---- C-27: franja clínica y WhatsApp de la oferta ----
+
+    @Test
+    void rechazaUnaFranjaQueTerminaAntesDeEmpezar() throws Exception {
+        LocalDate desde = LocalDate.now().plusDays(1);
+        String cuerpo = """
+                {
+                  "pacienteId": %d,
+                  "prestacionId": %d,
+                  "fechaDesde": "%s",
+                  "fechaHasta": "%s",
+                  "horaDesde": "17:30",
+                  "horaHasta": "00:00"
+                }
+                """.formatted(pacienteId, prestacionId, desde, desde.plusDays(3));
+
+        mockMvc.perform(post("/api/lista-espera").header("Authorization", recepcionToken)
+                        .contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                .andExpect(status().isBadRequest());
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
+                "SELECT COUNT(*) FROM lista_espera WHERE paciente_id = ?", Integer.class, pacienteId)).isZero();
+    }
+
+    private long entrada(String estado) {
+        Instant inicio = Instant.parse("2026-12-10T13:30:00Z");
+        boolean ofrecida = estado.equals("ofrecida");
+        jdbc.update("INSERT INTO lista_espera (paciente_id, prestacion_id, profesional_id, fecha_desde, fecha_hasta, "
+                + "estado, profesional_ofrecido_id, inicio_ofrecido, token_aceptacion, ofrecida_en, ofrecida_hasta, "
+                + "creado_por_usuario_id, creado_en) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                pacienteId, prestacionId, java.sql.Date.valueOf("2026-12-08"), java.sql.Date.valueOf("2026-12-12"),
+                estado, ofrecida ? profesionalId : null, ofrecida ? java.sql.Timestamp.from(inicio) : null,
+                ofrecida ? "tok-" + UUID.randomUUID() : null,
+                ofrecida ? java.sql.Timestamp.from(Instant.parse("2026-12-08T12:00:00Z")) : null,
+                ofrecida ? java.sql.Timestamp.from(Instant.parse("2026-12-09T21:00:00Z")) : null,
+                recepcionUsuarioId, java.sql.Timestamp.from(Instant.parse("2026-12-08T11:00:00Z")));
+        return jdbc.queryForObject("SELECT MAX(id) FROM lista_espera WHERE paciente_id = ?", Long.class, pacienteId);
+    }
+
+    @Test
+    void armaElWhatsappDeUnaOfertaSinTokenNiEnlaceDeAceptacion() throws Exception {
+        long id = entrada("ofrecida");
+        String token = jdbc.queryForObject("SELECT token_aceptacion FROM lista_espera WHERE id = ?", String.class, id);
+
+        String cuerpo = mockMvc.perform(get("/api/lista-espera/" + id + "/whatsapp")
+                        .header("Authorization", recepcionToken))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                        .string("Cache-Control", org.hamcrest.Matchers.containsString("no-store")))
+                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("Ana")))
+                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("Limpieza")))
+                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("10/12/2026")))
+                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("10:30")))
+                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("09/12/2026")))
+                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("18:00")))
+                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("Maria Lopez")))
+                .andExpect(jsonPath("$.enlace").value(org.hamcrest.Matchers.startsWith("https://wa.me/5491122334455?text=")))
+                .andReturn().getResponse().getContentAsString();
+
+        org.assertj.core.api.Assertions.assertThat(cuerpo).doesNotContain(token).doesNotContain("lista-espera/aceptar");
+    }
+
+    @Test
+    void elWhatsappSoloSirveParaOfertasEnCurso() throws Exception {
+        long activa = entrada("activa");
+
+        mockMvc.perform(get("/api/lista-espera/" + activa + "/whatsapp").header("Authorization", recepcionToken))
+                .andExpect(status().isConflict());
+        mockMvc.perform(get("/api/lista-espera/987654321/whatsapp").header("Authorization", recepcionToken))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/lista-espera/" + activa + "/whatsapp").header("Authorization", profesionalToken))
+                .andExpect(status().isForbidden());
+    }
 }

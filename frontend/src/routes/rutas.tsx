@@ -15,6 +15,7 @@ import { ConfirmarTurnoPage } from '../features/turno-paciente/ConfirmarTurnoPag
 import { ReprogramarTurnoPage } from '../features/turno-paciente/ReprogramarTurnoPage'
 import { AceptarOfertaPage } from '../features/lista-espera/AceptarOfertaPage'
 import { ListaEsperaPage } from '../features/lista-espera/ListaEsperaPage'
+import { PacientesPage } from '../features/pacientes/PacientesPage'
 import { ManualPage } from '../features/manual/ManualPage'
 import { UsuariosPage } from '../features/usuarios/UsuariosPage'
 import { ConfiguracionPage } from '../features/configuracion/ConfiguracionPage'
@@ -93,6 +94,15 @@ const pantallas: RouteObject[] = [
       { path: 'sillones', element: <SillonesTab /> },
       { path: 'prestaciones', element: <PrestacionesTab /> },
     ],
+  },
+  {
+    // C-27: pacientes del consultorio para los tres roles internos; el profesional solo ve los suyos (backend).
+    path: '/panel/pacientes',
+    element: (
+      <RutaProtegida>
+        <PacientesPage />
+      </RutaProtegida>
+    ),
   },
   {
     path: '/panel/lista-espera',

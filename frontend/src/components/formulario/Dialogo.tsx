@@ -6,6 +6,8 @@ interface DialogoProps {
   children: ReactNode
   /** C-25: panel translúcido con desenfoque (efecto cristal) y más ancho, para el buscador de pacientes. */
   cristal?: boolean
+  /** C-27: panel lateral derecho a todo el alto (ficha del paciente); en el celular ocupa todo el ancho. */
+  lateral?: boolean
 }
 
 /**
@@ -13,7 +15,7 @@ interface DialogoProps {
  * para cerrar y foco devuelto al elemento que lo abrió. Si el navegador no implementa `showModal` (p. ej.
  * jsdom), lo muestra como diálogo abierto no modal. Se monta solo mientras está abierto.
  */
-export function Dialogo({ titulo, alCerrar, children, cristal = false }: DialogoProps) {
+export function Dialogo({ titulo, alCerrar, children, cristal = false, lateral = false }: DialogoProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const idTitulo = useId()
   // Quién abrió el diálogo, leído una sola vez al montar. En StrictMode el efecto se repite con el modal ya
@@ -48,8 +50,12 @@ export function Dialogo({ titulo, alCerrar, children, cristal = false }: Dialogo
           alCerrar()
         }
       }}
-      className={`m-auto w-[calc(100%-2rem)] rounded-2xl border border-borde p-0 text-texto shadow-2xl backdrop:bg-medianoche/60 backdrop:backdrop-blur-sm ${
-        cristal ? 'max-w-lg bg-tarjeta/85 backdrop-blur-xl' : 'max-w-md bg-tarjeta'
+      className={`border border-borde p-0 text-texto shadow-2xl backdrop:bg-medianoche/60 backdrop:backdrop-blur-sm ${
+        lateral
+          ? 'my-0 mr-0 ml-auto h-dvh max-h-dvh w-full max-w-xl overflow-y-auto rounded-none bg-tarjeta sm:rounded-l-2xl'
+          : cristal
+            ? 'm-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-tarjeta/85 backdrop-blur-xl'
+            : 'm-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-tarjeta'
       }`}
     >
       <div className="flex flex-col gap-4 p-6">

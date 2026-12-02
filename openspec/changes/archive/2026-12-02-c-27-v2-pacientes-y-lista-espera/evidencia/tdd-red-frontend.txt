@@ -1,0 +1,8 @@
+=== C-27 rojo frontend (2026-12-02): src/features/pacientes/PacientesPage.test.tsx ===
+npx vitest run src/features/pacientes → Test Files 1 failed, Tests 9 failed (9): la ruta /panel/pacientes, la tabla, la ficha y el menú no existen.
+
+=== C-27 rojo frontend: lista de espera ===
+npx vitest run src/features/lista-espera → 2 archivos fallan: esquemaListaEspera.test.ts (no existe ./esquemaListaEspera) y ListaEsperaPageC27.test.tsx (8 fallas: el profesional ofrece a todos, horas como input libre, sin atajos, sin aviso plegable, sin WhatsApp en ofrecidas, sin precarga ?paciente=).
+
+=== C-27 rojo frontend: carga de turno ===
+npx vitest run src/features/agenda/CargaDeTurnoPage.test.tsx → 2 failed | 22 passed: ?paciente=<id> no precargaba ni avisaba del id inexistente.

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient, ErrorApi } from '../../lib/apiClient'
+import type { MensajeWhatsapp } from '../agenda/api'
 
 export type EstadoListaEspera = 'activa' | 'ofrecida' | 'atendida' | 'vencida'
 
@@ -81,6 +82,20 @@ export function useDarDeBajaListaEspera() {
 
 export async function buscarPacientePorDni(dni: string): Promise<PacienteEncontrado> {
   return apiClient.post<PacienteEncontrado>('/api/pacientes/busqueda', { dni })
+}
+
+/**
+ * C-27 (design D6): aviso por WhatsApp de una oferta en curso, sin token ni enlace de aceptación. Solo administrador y
+ * recepción; el teléfono viaja solo dentro del enlace y no se guarda más allá del diálogo (`gcTime: 0`).
+ */
+export function useMensajeWhatsappDeOferta(entradaId: number | null) {
+  return useQuery({
+    queryKey: ['lista-espera-whatsapp', entradaId],
+    queryFn: () => apiClient.get<MensajeWhatsapp>(`/api/lista-espera/${entradaId}/whatsapp`),
+    enabled: entradaId !== null,
+    gcTime: 0,
+    staleTime: 0,
+  })
 }
 
 export function useOfertaListaEspera(token: string) {

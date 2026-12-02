@@ -47,6 +47,12 @@ const SECCIONES: Seccion[] = [
     nombre: 'Agenda',
     icono: <Icono d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />,
   },
+  // C-27: pacientes e historial de atención, para los tres roles (el backend limita al profesional a los suyos).
+  {
+    ruta: '/panel/pacientes',
+    nombre: 'Pacientes',
+    icono: <Icono d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1m8-9a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7 2v6m3-3h-6" />,
+  },
   {
     ruta: '/panel/lista-espera',
     nombre: 'Lista de espera',

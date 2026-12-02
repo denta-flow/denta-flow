@@ -11,7 +11,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     vi.unstubAllGlobals()
   })
 
-  it('un administrador en usuarios ve Panel, Agenda, Ausentismo, Recursos, Horarios y bloqueos, Configuración (C-26), Usuarios y Manual, con Usuarios como página actual', async () => {
+  it('un administrador en usuarios ve Panel, Agenda, Pacientes, Ausentismo, Recursos, Horarios y bloqueos, Configuración (C-26), Usuarios y Manual, con Usuarios como página actual', async () => {
     simularApi(apiDeUsuarios())
     renderizarEn('/panel/usuarios', { ...sesionDe('administrador'), usuario: ADMIN })
 
@@ -19,6 +19,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     expect(within(menu).getAllByRole('link').map((enlace) => enlace.textContent)).toEqual([
       'Panel',
       'Agenda',
+      'Pacientes',
       'Lista de espera',
       'Ausentismo',
       'Recursos',
@@ -35,7 +36,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     expect(usuarios).toHaveAttribute('aria-current', 'page')
   })
 
-  it('recepción en el panel ve solo Panel, Agenda, Ausentismo, Recursos y Manual, con Panel como página actual', async () => {
+  it('recepción en el panel ve solo Panel, Agenda, Pacientes, Lista de espera, Ausentismo, Recursos y Manual, con Panel como página actual', async () => {
     simularApi({ 'GET /api/auth/yo': { status: 200, cuerpo: sesionDe('recepcion').usuario } })
     renderizarEn('/panel', sesionDe('recepcion'))
 
@@ -43,6 +44,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     expect(within(menu).getAllByRole('link').map((enlace) => enlace.textContent)).toEqual([
       'Panel',
       'Agenda',
+      'Pacientes',
       'Lista de espera',
       'Ausentismo',
       'Recursos',
@@ -60,6 +62,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     expect(within(menu).getAllByRole('link').map((enlace) => enlace.textContent)).toEqual([
       'Panel',
       'Agenda',
+      'Pacientes',
       'Ausentismo',
       'Recursos',
       'Manual',
@@ -76,6 +79,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     expect(within(menu).getAllByRole('link').map((enlace) => enlace.textContent)).toEqual([
       'Panel',
       'Agenda',
+      'Pacientes',
       'Ausentismo',
       'Recursos',
       'Manual',
@@ -94,6 +98,7 @@ describe('BarraDelPanel (spec "Menú del panel según el rol")', () => {
     expect(within(menu).getAllByRole('link').map((enlace) => enlace.textContent)).toEqual([
       'Panel',
       'Agenda',
+      'Pacientes',
       'Ausentismo',
       'Recursos',
       'Manual',
