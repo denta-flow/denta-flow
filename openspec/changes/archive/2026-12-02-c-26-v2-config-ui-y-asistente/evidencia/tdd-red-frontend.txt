@@ -1,0 +1,18 @@
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  14 failed (14)
+   Start at  03:54:01
+   Duration  14.67s (tests 58%, environment 19%, transform 10%, import 9%, setup 5%)
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:58:43
+   Duration  2.77s (environment 82%, setup 16%, transform 2%)
+
+ Test Files  2 failed (2)
+      Tests  16 failed | 3 passed (19)
+   Start at  04:06:08
+   Duration  20.83s (tests 63%, environment 25%, setup 5%, import 4%, transform 3%)
+

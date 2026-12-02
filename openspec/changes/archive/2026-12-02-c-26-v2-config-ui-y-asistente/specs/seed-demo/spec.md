@@ -1,0 +1,48 @@
+## ADDED Requirements
+
+### Requirement: Limpieza de residuos de pruebas en la base de desarrollo
+Al arrancar con los datos de demostración habilitados (perfil `dev`), el sistema SHALL borrar los registros que dejaron las pruebas contra MySQL en la base local y sus dependencias, identificados solo por patrones exclusivos de las pruebas. MUST NOT tocar otros registros.
+
+#### Scenario: Base con residuos
+- **WHEN** la aplicación arranca en `dev` y existen una prestación `Limpieza MySQL a1b2c3` con un turno, un sillón `Sillon MySQL a1b2c3`, una prestación `Prestacion-…` y un usuario `mysql-le-…@example.com`
+- **THEN** se borran esos registros con sus turnos, historial, notificaciones, lista de espera, horarios, bloqueos y pacientes de prueba, y los recursos del consultorio quedan intactos
+
+#### Scenario: Residuo todavía referenciado
+- **WHEN** un usuario de prueba vinculado a un profesional de prueba firmó un parámetro del consultorio
+- **THEN** ese usuario y su profesional quedan inactivos en vez de borrarse, y la aplicación arranca igual
+
+### Requirement: Seed solo en desarrollo
+La limpieza y el escenario de demostración MUST correr solo con los datos de demostración habilitados y nunca en los perfiles `test` ni `it-mysql`.
+
+#### Scenario: Perfil de pruebas
+- **WHEN** corren las pruebas en el perfil `test` o `it-mysql`
+- **THEN** no se ejecuta ni la limpieza ni el seed
+
+### Requirement: Recursos odontológicos de demostración
+El seed SHALL asegurar 6 prestaciones activas (Consulta y Diagnóstico 30 min, Limpieza Dental y Profilaxis 30 min, Restauración con Resina 45 min, Endodoncia / Conducto 60 min, Blanqueamiento Dental 60 min y Control de Ortodoncia 30 min), los profesionales Laura Méndez, Martín Pereyra y Sofía Quiroga y dos sillones activos.
+
+#### Scenario: Recursos presentes
+- **WHEN** la aplicación arranca en `dev`
+- **THEN** existen las 6 prestaciones activas con su duración, los 3 profesionales con prestaciones asignadas y los 2 sillones
+
+#### Scenario: Horario de los profesionales
+- **WHEN** un profesional de demostración no tiene horario cargado
+- **THEN** recibe lunes a viernes de 09:00 a 13:00 y de 14:00 a 18:00
+
+### Requirement: Pacientes, turnos y lista de espera de demostración
+El seed SHALL registrar al menos 8 pacientes ficticios con turnos entre hoy y los próximos días hábiles, en estados `confirmado`, `pendiente` y `asistio`, y 2 entradas activas en la lista de espera. Los turnos MUST crearse por el servicio transaccional de turnos y los datos MUST ser ficticios (emails `example.com`, DNI 30.000.xxx, teléfonos 5555).
+
+#### Scenario: Primer arranque
+- **WHEN** la aplicación arranca en `dev` sobre una base sin el escenario
+- **THEN** quedan 8 pacientes con turnos en los tres estados y 2 entradas activas en la lista de espera
+
+#### Scenario: Fin de semana
+- **WHEN** el seed corre un sábado o un domingo
+- **THEN** los turnos "de hoy" se ubican en el lunes siguiente, dentro del horario de atención
+
+### Requirement: Idempotencia del seed
+Correr el seed varias veces MUST NOT duplicar prestaciones, profesionales, sillones, horarios, pacientes, turnos ni entradas de la lista de espera.
+
+#### Scenario: Arranques siguientes
+- **WHEN** la aplicación vuelve a arrancar en `dev`
+- **THEN** la cantidad de cada registro de demostración no cambia

@@ -96,7 +96,7 @@ C-25 v2-identidad-ui-profesional ← C-11 + C-16 + C-24
 | C-21 | whatsapp-prellenado [DIF] | C-11 | 8 | Jessica | Florencia | BAJO | S | no | `[x]` |
 | C-24 | manual-publico [DIF] | C-19 | 9 | Jessica | Florencia | BAJO | S | no | `[x]` |
 | C-25 | v2-identidad-ui-profesional [v2] | C-11, C-16, C-24 | 10 | Florencia | Bruno | BAJO | L | no | `[x]` |
-| C-26 | v2-config-ui-y-asistente [v2] | C-06, C-07, C-25 | 11 | Florencia | Bruno | MEDIO | L | no | `[ ]` |
+| C-26 | v2-config-ui-y-asistente [v2] | C-06, C-07, C-25 | 11 | Florencia | Bruno | MEDIO | L | no | `[x]` |
 | C-27 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 11 | Florencia | Bruno | ALTO | M | no | `[ ]` |
 | C-28 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 12 | Florencia | Bruno | MEDIO | M | no | `[ ]` |
 
@@ -116,7 +116,7 @@ Oleada | Arranca cuando            | Florencia        | Bruno            | Jessi
   8    | C-17 ✓ (+12,13,18)        | revisión final   | C-19             | C-21 [DIF]       | C-20 [DIF]
   9    | C-19 ✓                    | —                | —                | C-24 [DIF]       | —
  10    | C-24 ✓ (fase 6, v2)       | C-25 [v2]        | revisa C-25      | —                | —
- 11    | C-25 ✓                    | C-26 → C-27 [v2] | revisa           | —                | —
+ 11    | C-25 ✓                    | C-26 ✓ → C-27 [v2] | revisa           | —                | —
  12    | C-25 ✓ (+ C-19 abierto)   | C-28 [v2]        | revisa C-28      | —                | —
 ```
 
@@ -707,7 +707,7 @@ Criterios del reparto:
   - `design-system/README.md`
 
 ### [C-26] `v2-config-ui-y-asistente`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-12-02, rama `feat/v2-config-ui-simulador-y-asistente`; archivado en `openspec/changes/archive/2026-12-02-c-26-v2-config-ui-y-asistente/`). Pantallas del administrador `/panel/horarios` (franjas semanales por profesional, bloqueos con aviso de turnos afectados) y `/panel/configuracion` (parámetros con explicación y horizonte de solo lectura); `/manual` pasa a ser una guía interactiva por rol con progreso, capturas reales con puntos de atención y estado en la URL; asistente `AsistenteDentaFlow` por reglas (sin LLM, sin guardar ni enviar lo que se escribe) para el paciente en `/`, `/reservar` y `/manual` y operativo en `/panel/*`; endpoint público `GET /api/publico/reglas-reserva`; seed `dev` realista (6 prestaciones, 3 profesionales, 2 sillones, 8 pacientes, 14 turnos, 2 entradas de lista de espera) con limpieza de los residuos de `it-mysql`. Backend 1314 tests (H2) y 244 (MySQL 8), frontend 519/519, lint y build en verde
 - **Scope**:
   - Pantallas de administración en el panel para horarios semanales y bloqueos (API de C-06), con el aviso de turnos afectados, y para los parámetros del consultorio (API de C-07). Hoy solo se configuran por API (Swagger).
   - Asistente virtual / chatbot contextual para pacientes (cómo reservar, confirmar, cancelar, privacidad) y para el personal del consultorio (cómo usar cada pantalla), con respuestas basadas en el manual de C-24.
@@ -719,7 +719,7 @@ Criterios del reparto:
 - **Revisor (aprueba el PR)**: Bruno
 - **Tamaño estimado**: L
 - **Zona**: `frontend/src/features/`, `backend/src/main/java/ar/dentaflow/presentacion/` (solo si el asistente necesita API)
-- **Bloqueado por**: definir el motor del asistente (preguntas frecuentes por reglas o un modelo de lenguaje: costo, privacidad Ley 25.326 y uso sin conexión); sin PA asignada
+- **Bloqueado por**: — (resuelto en el design: motor por reglas, sin modelo de lenguaje, por costo, privacidad Ley 25.326 y uso sin conexión)
 - **Leer antes**:
   - `openspec/specs/horarios-atencion/spec.md`, `openspec/specs/bloqueos-agenda/spec.md`, `openspec/specs/parametros-consultorio/spec.md`
   - `openspec/specs/manual-publico/spec.md`
@@ -782,4 +782,4 @@ Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes a
 | 5 — Diferenciadores | C-20 a C-24 | MEDIO |
 | 6 — Evolución v2 | C-25 a C-28 | ALTO |
 
-**Estado del roadmap (2026-12-01)**: C-01 a C-18, C-20 a C-24 y C-25 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-26, C-27 y C-28. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.
+**Estado del roadmap (2026-12-02)**: C-01 a C-18, C-20 a C-24, C-25 y C-26 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-27 y C-28. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.

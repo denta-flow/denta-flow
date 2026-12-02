@@ -1,0 +1,41 @@
+# Tasks — C-26 `v2-config-ui-y-asistente`
+
+## 1. Backend: reglas públicas de la reserva
+
+- [x] 1.1 Test que falla (`@WebMvcTest`): `GET /api/publico/reglas-reserva` sin sesión devuelve 200 con `anticipacionMinimaHoras` y `diasMaximosConsulta` y `Cache-Control: no-store`
+- [x] 1.2 `ReglasReservaPublicoController` y `ReglasReservaRespuesta`, y ruta pública en la seguridad si hace falta
+
+## 2. Backend: seed `dev` realista
+
+- [x] 2.1 Tests que fallan: días hábiles del escenario (fin de semana → lunes) y `@SpringBootTest` en H2 con `app.seed.demo=true` (limpieza de residuos, escenario completo, idempotencia)
+- [x] 2.2 `LimpiezaDeResiduosDePrueba` (JDBC, orden de dependencias, solo patrones de prueba)
+- [x] 2.3 `SeedRecursosDemo`: prestaciones, profesionales, sillones y horarios con upsert y desactivación de las prestaciones de demo viejas
+- [x] 2.4 `SeedEscenarioDemo`: 8 pacientes, turnos por `ServicioDeTurnos` con reloj del escenario (`asistio`, `confirmado`, `pendiente`) y 2 entradas de la lista de espera
+
+## 3. Frontend: configuración clínica
+
+- [x] 3.1 Tests que fallan: menú y rutas solo para el administrador; horario agrupado y ordenado; validación de franjas; 409 visible; edición
+- [x] 3.2 `features/configuracion/api.ts`, `HorariosPage` con franjas y diálogo de alta y edición
+- [x] 3.3 Tests que fallan: bloqueo con y sin turnos afectados, validación de ámbito y franja, instantes con `-03:00`
+- [x] 3.4 Formulario de bloqueos y `AlertaTurnosAfectados`
+- [x] 3.5 Tests que fallan: parámetros con explicación, provisorio, rango, guardado y horizonte de solo lectura
+- [x] 3.6 `ConfiguracionPage`, entradas del menú y rutas protegidas
+
+## 4. Frontend: guía interactiva
+
+- [x] 4.1 Tests que fallan: selector de 4 roles, progreso "Paso N de M", anterior y siguiente, puntos de atención, cambio de rol, URL, accesibilidad y datos ficticios
+- [x] 4.2 `guias.ts` (contenido por rol con capturas y puntos), `SimuladorDeRol` y nueva `ManualPage`; borrar los `Manual*.tsx` de texto
+
+## 5. Frontend: asistente virtual
+
+- [x] 5.1 Tests que fallan: modo por ruta, chips con datos reales (prestaciones, anticipación, horario y contacto), intención por texto libre sin pedidos HTTP, Escape devuelve el foco, oculto en `/turno/*` e `/ingresar`, encima de WhatsApp
+- [x] 5.2 `intenciones.ts` (motor por reglas), `AsistenteDentaFlow`, ruta raíz con `<Outlet/>` y pila de flotantes en `BotonVolverArriba`
+- [x] 5.3 Tests que fallan: asistente operativo con resumen del día y accesos por rol
+- [x] 5.4 Modo operativo del asistente
+
+## 6. Verificación y cierre
+
+- [x] 6.1 `./mvnw verify` (H2) y `./mvnw verify -Pit-mysql` (MySQL 8) en verde
+- [x] 6.2 `npm run lint`, `npm test` y `npm run build` en verde
+- [x] 6.3 Revisión visual de `/panel/horarios`, `/panel/configuracion`, `/manual` y el asistente a 390×844 y 1440×900, en modo claro y oscuro (detalle de las combinaciones revisadas en `evidencia/verificacion-final.txt`)
+- [x] 6.4 `openspec validate --all --strict`, C-26 `[x]` en `CHANGES.md` y archivo del change

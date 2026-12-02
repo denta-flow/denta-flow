@@ -1,0 +1,29 @@
+C-26 v2-config-ui-y-asistente — verificación final (2026-12-02)
+
+Backend
+- ./mvnw verify (perfil test, H2 MODE=MySQL): Tests run: 1314, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS
+- ./mvnw verify -Pit-mysql (MySQL 8 nativo): Tests run: 244, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS
+- UnicaViaDeEscrituraDeTurnosTest en verde: el borrado de turnos de prueba vive en
+  infraestructura/persistencia/turnos/PurgaDeTurnosDeResiduos (la guarda no se modificó).
+
+Seed dev contra MySQL 8 real (spring-boot:run -Dspring-boot.run.profiles=dev, programador de recordatorios apagado)
+- 1.er arranque: "Limpieza de residuos de pruebas: 72 filas retiradas de la base de desarrollo"
+                 "Seed de recursos listo: 3 profesionales, 2 sillones y 6 prestaciones de demostración"
+                 "Escenario de demostración: 8 pacientes y 14 turnos"
+                 "Lista de espera de demostración: 2 entradas activas"
+- 2.º arranque: sin limpieza (no quedan residuos), sin escenario nuevo (idempotente); solo el upsert de recursos.
+- La primera corrida real falló por usuarios de prueba vinculados a profesionales de prueba (fk_usuario_profesional):
+  se agregó el caso al test (rojo en tdd-red-backend.txt), la desactivación como alternativa al borrado y el
+  arranque nunca se frena por la limpieza.
+
+Frontend
+- npm run lint (oxlint --deny-warnings): sin avisos
+- npm test (vitest): Test Files 68 passed (68) — Tests 519 passed (519)
+- npm run build: built (aviso de Vite por un chunk > 500 kB, no es error)
+- npm run capturas-manual: 16 capturas WebP regeneradas con la UI actual (14 + horarios-bloqueos y configuracion)
+
+Revisión visual (Chrome, API simulada con datos ficticios)
+- /panel/horarios y /panel/configuracion a 1280 px (capturas del manual)
+- /manual con recorrido: 1440×900 claro (recepción, paso 3), 1440×900 oscuro (administrador, paso 2), 390×844 claro (paciente)
+- Asistente: 390×844 claro (paciente, conversación con prestaciones y cancelación), 1440×900 oscuro (panel de recepción
+  con resumen y accesos), portada 1440×900 con "Volver arriba" apilado encima del asistente.

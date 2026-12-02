@@ -18,23 +18,31 @@ El sistema SHALL exponer una página de manual en la ruta `/manual` del frontend
 - **THEN** el contenido se visualiza adaptado fluidamente sin provocar desplazamiento horizontal en la ventana
 
 ### Requirement: Estructura por actor del sistema
-El manual SHALL organizar sus contenidos en secciones modulares claramente diferenciadas para los cuatro actores del sistema: paciente, recepción, profesional y administrador. Cada sección debe describir sus flujos principales mediante pasos ordenados en texto y capturas ilustrativas.
+El manual SHALL presentarse como una guía interactiva por rol (Paciente, Área de Recepción, Profesional y Administrador del Sistema). Cada recorrido muestra pasos con barra de progreso, la captura real de la pantalla con puntos de atención numerados y la acción a realizar. El usuario MUST poder avanzar, retroceder y cambiar de rol en cualquier momento, con el rol y el paso reflejados en la URL.
+
+#### Scenario: Selector de rol
+- **WHEN** un usuario abre `/manual`
+- **THEN** ve las cuatro tarjetas de rol y todavía ningún recorrido
 
 #### Scenario: Sección del paciente
-- **WHEN** se visualiza la sección orientada al paciente
-- **THEN** se detallan el flujo de reserva online paso a paso, la confirmación de un toque desde el correo de recordatorio, la cancelación o reprogramación con token dentro de la anticipación mínima y el aviso de consentimiento de datos (Ley 25.326)
+- **WHEN** elige "Paciente"
+- **THEN** recorre la reserva online paso a paso, la confirmación desde el email, la cancelación o reprogramación dentro de la anticipación mínima y el aviso de privacidad (Ley 25.326)
 
 #### Scenario: Sección de recepción
-- **WHEN** se visualiza la sección orientada a recepción
-- **THEN** se detallan la visualización de la agenda (vistas diaria y semanal con filtros), la carga manual de turnos sin solapamientos, la carga de sobreturnos explícitos, el registro de asistencia (`asistio`, `ausente`, `ausente_con_aviso`) y el recordatorio de turnos mediante enlace prellenado de WhatsApp (`wa.me`)
+- **WHEN** elige "Área de Recepción"
+- **THEN** recorre la agenda (vistas diaria y semanal con filtros), la carga manual de turnos y sobreturnos, el registro de asistencia, la lista de espera y el recordatorio por WhatsApp
 
 #### Scenario: Sección del profesional
-- **WHEN** se visualiza la sección orientada al profesional
-- **THEN** se detallan la consulta de la agenda diaria personal del profesional y la marcación de asistencia de sus pacientes atendidos
+- **WHEN** elige "Profesional"
+- **THEN** recorre su agenda personal y la marcación de asistencia de sus pacientes
 
 #### Scenario: Sección del administrador
-- **WHEN** se visualiza la sección orientada al administrador
-- **THEN** se detallan la administración de recursos (profesionales, sillones y prestaciones con duración), configuración de horarios y bloqueos, gestión de usuarios con roles RBAC, consulta del historial inmutable de auditoría y configuración de parámetros operativos
+- **WHEN** elige "Administrador del Sistema"
+- **THEN** recorre los recursos, los horarios y bloqueos, los usuarios con su rol, la auditoría y la configuración de parámetros
+
+#### Scenario: Progreso y cambio de rol
+- **WHEN** el usuario está en el paso 2 de 5 y elige otra tarjeta de rol
+- **THEN** la barra indica el paso 1 del nuevo rol y la URL refleja el rol y el paso
 
 ### Requirement: Enlaces de acceso al manual
 La aplicación SHALL incluir accesos directos visibles hacia la ruta `/manual` tanto en la portada pública para pacientes como en la barra de navegación del panel interno para el personal autenticado.
@@ -55,12 +63,19 @@ Todo el contenido gráfico y textual del manual MUST utilizar datos estrictament
 - **THEN** todos los pacientes exhiben nombres y documentos simulados (ej. Juan Pérez, DNI 20.000.001) y no existen referencias a datos clínicos ni personales auténticos
 
 ### Requirement: Accesibilidad y navegación responsive
-La página del manual MUST cumplir las pautas de accesibilidad WCAG 2.1 nivel AA: jerarquía semántica de encabezados (`<h1>` a `<h3>`), contraste mínimo de 4.5:1, etiquetas `alt` descriptivas en todas las capturas, índice de navegación rápida con anclas de salto accesibles y operatividad íntegra mediante teclado.
+La guía MUST cumplir las pautas WCAG 2.1 nivel AA:
+- un único `<h1>` y una jerarquía de encabezados sin saltos;
+- contraste mínimo de 4.5:1 en modo claro y oscuro;
+- texto alternativo descriptivo en cada captura;
+- tarjetas de rol como botones con estado seleccionado;
+- barra de progreso con valor accesible;
+- puntos de atención con una lista equivalente en texto;
+- operación completa por teclado con foco visible.
 
 #### Scenario: Navegación completa por teclado
-- **WHEN** un usuario navega el manual exclusivamente mediante las teclas Tab, Shift+Tab y Enter
-- **THEN** el foco visible recorre ordenadamente los enlaces del índice, los botones y los enlaces de retorno, permitiendo saltar a las secciones deseadas
+- **WHEN** un usuario recorre la guía solo con Tab, Shift+Tab, Enter y Espacio
+- **THEN** puede elegir el rol, avanzar y retroceder pasos y activar cada punto de atención, y siempre ve el foco
 
 #### Scenario: Soporte para lectores de pantalla
-- **WHEN** un software lector de pantalla procesa la página del manual
-- **THEN** los encabezados proporcionan una estructura semántica clara y las imágenes presentan textos alternativos explicativos de las pantallas mostradas
+- **WHEN** un lector de pantalla procesa la guía
+- **THEN** anuncia el rol elegido, "Paso N de M", el título del paso, la captura con su texto alternativo y la lista de puntos de atención
