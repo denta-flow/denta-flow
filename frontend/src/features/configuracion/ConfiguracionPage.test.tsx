@@ -34,13 +34,25 @@ describe('ConfiguracionPage (C-26)', () => {
     expect(within(contacto).getByLabelText('Texto')).toHaveValue('Llamanos al 011 5555-0000')
   })
 
-  it('muestra el horizonte de días de la reserva en solo lectura', async () => {
+  it('explica la ventana de reserva online en lenguaje del consultorio y en solo lectura', async () => {
     await abrir()
 
-    const horizonte = await screen.findByRole('region', { name: 'Horizonte de la reserva online' })
-    expect(horizonte).toHaveTextContent('14 días')
-    expect(horizonte).toHaveTextContent(/entorno del servidor/i)
-    expect(within(horizonte).queryByRole('textbox')).not.toBeInTheDocument()
+    const ventana = await screen.findByRole('region', { name: 'Ventana de reserva online' })
+    expect(ventana).toHaveTextContent('14 días corridos')
+    expect(ventana).toHaveTextContent(/próximos 14 días corridos/)
+    expect(ventana).toHaveTextContent(/soporte del sistema/)
+    expect(within(ventana).queryByRole('textbox')).not.toBeInTheDocument()
+  })
+
+  it('no muestra claves internas, propiedades ni detalles del servidor (C-26)', async () => {
+    const desconocido = { ...PARAMETROS[0], clave: 'parametro-nuevo-interno', descripcion: 'Un ajuste nuevo del consultorio' }
+    await abrir({ 'GET /api/parametros': { status: 200, cuerpo: [...PARAMETROS, desconocido] } })
+    await screen.findByRole('region', { name: 'Ventana de reserva online' })
+    await screen.findByRole('region', { name: 'Un ajuste nuevo del consultorio' })
+
+    const texto = document.body.textContent ?? ''
+    expect(texto).not.toMatch(/app\.|dias-maximos|entorno del servidor|application\.ya?ml|\.properties|Spring/i)
+    PARAMETROS.concat(desconocido).forEach((parametro) => expect(texto).not.toContain(parametro.clave))
   })
 
   it('rechaza un entero fuera de rango sin enviar nada', async () => {

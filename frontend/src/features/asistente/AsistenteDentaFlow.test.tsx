@@ -192,6 +192,8 @@ describe('AsistenteDentaFlow — panel del consultorio', () => {
     const { panel } = await abrir()
 
     expect(within(panel).getByRole('heading', { name: 'Asistente del consultorio' })).toBeInTheDocument()
+    expect(within(panel).getByText(/¡Hola! Soy el asistente de DentaFlow/)).toBeInTheDocument()
+    expect(within(panel).getByText(/Área de Recepción/)).toBeInTheDocument()
     const resumen = within(panel).getByRole('region', { name: 'Turnos de hoy' })
     expect(await within(resumen).findByText('4 turnos')).toBeInTheDocument()
     expect(within(resumen).getByText('Confirmado').parentElement).toHaveTextContent('2')

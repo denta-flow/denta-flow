@@ -56,7 +56,7 @@ const AYUDA: Record<string, { titulo: string; explicacion: string; femenino?: bo
 
 /**
  * Configuración clínica (C-26, spec configuracion-clinica-ui, design D5): los parámetros del consultorio con una
- * explicación de cada uno y el horizonte de la reserva en solo lectura. Solo para el administrador.
+ * explicación de cada uno y la ventana de reserva online en solo lectura. Solo para el administrador.
  */
 export function ConfiguracionPage() {
   const parametros = useParametros()
@@ -72,7 +72,7 @@ export function ConfiguracionPage() {
         {parametros.isPending && <p className="text-texto-suave">Cargando los parámetros…</p>}
         <div className="grid gap-4 md:grid-cols-2">
           {parametros.data?.map((parametro) => <TarjetaDeParametro key={parametro.clave} parametro={parametro} />)}
-          <Horizonte />
+          <VentanaDeReserva />
         </div>
       </main>
     </PanelLayout>
@@ -81,7 +81,9 @@ export function ConfiguracionPage() {
 
 function TarjetaDeParametro({ parametro }: { parametro: Parametro }) {
   const id = useId()
-  const ayuda = AYUDA[parametro.clave] ?? { titulo: parametro.clave, explicacion: '' }
+  // Un parámetro que la pantalla no conoce se titula con su descripción: nunca se muestra la clave interna.
+  const conocido = AYUDA[parametro.clave] !== undefined
+  const ayuda = AYUDA[parametro.clave] ?? { titulo: parametro.descripcion, explicacion: '' }
   const actualizar = useActualizarParametro()
   const [valor, setValor] = useState(parametro.valor)
   const [error, setError] = useState<string | undefined>(undefined)
@@ -119,7 +121,7 @@ function TarjetaDeParametro({ parametro }: { parametro: Parametro }) {
           </EstadoBadge>
         )}
       </div>
-      <p className="text-sm text-texto-suave">{parametro.descripcion}</p>
+      {conocido && <p className="text-sm text-texto-suave">{parametro.descripcion}</p>}
       {ayuda.explicacion !== '' && <p className="text-sm text-texto">{ayuda.explicacion}</p>}
       <form onSubmit={guardar} noValidate className="flex flex-col gap-2">
         <label htmlFor={idControl} className="text-sm font-medium text-texto">
@@ -167,22 +169,25 @@ function TarjetaDeParametro({ parametro }: { parametro: Parametro }) {
   )
 }
 
-function Horizonte() {
+function VentanaDeReserva() {
   const reglas = useReglasReserva()
+  const dias = reglas.data?.diasMaximosConsulta
   return (
-    <section aria-labelledby="titulo-horizonte" className={`${CLASES_TARJETA_MARCA} flex flex-col gap-3 p-5`}>
+    <section aria-labelledby="titulo-ventana" className={`${CLASES_TARJETA_MARCA} flex flex-col gap-3 p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="titulo-horizonte" className="text-lg font-bold text-texto">
-          Horizonte de la reserva online
+        <h2 id="titulo-ventana" className="text-lg font-bold text-texto">
+          Ventana de reserva online
         </h2>
         <EstadoBadge tono="gris">Solo lectura</EstadoBadge>
       </div>
-      <p className="text-3xl font-extrabold text-acento">
-        {reglas.data === undefined ? '—' : `${reglas.data.diasMaximosConsulta} días`}
-      </p>
+      <p className="text-3xl font-extrabold text-acento">{dias === undefined ? '—' : `${dias} días corridos`}</p>
       <p className="text-sm text-texto">
-        Cantidad máxima de días que abarca una consulta de horarios disponibles. Se configura en el entorno del servidor
-        (<code className="font-mono text-xs">app.disponibilidad.dias-maximos</code>), no desde el panel.
+        {dias === undefined
+          ? 'Cuántos días hacia adelante puede ver y reservar un paciente desde la web.'
+          : `Desde la web, el paciente ve y reserva los horarios libres de los próximos ${dias} días corridos, contando desde hoy.`}
+      </p>
+      <p className="text-sm text-texto-suave">
+        Este rango no se cambia desde el panel. Si necesitás ampliarlo o achicarlo, pedíselo al soporte del sistema.
       </p>
     </section>
   )

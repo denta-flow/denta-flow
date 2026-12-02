@@ -11,6 +11,13 @@ import { RespuestaDelPaciente } from './RespuestasDelPaciente'
 /** Rutas públicas con el asistente del paciente (spec asistente-virtual). */
 const RUTAS_DEL_PACIENTE = ['/', '/reservar', '/manual']
 
+/** Cómo se nombra cada rol en el saludo (los mismos nombres que la guía interactiva). */
+const NOMBRE_DEL_ROL: Record<Rol, string> = {
+  administrador: 'Administrador del Sistema',
+  recepcion: 'Área de Recepción',
+  profesional: 'Profesional',
+}
+
 type Modo = { tipo: 'paciente' } | { tipo: 'panel'; rol: Rol }
 
 const FOCO = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2'
@@ -180,6 +187,12 @@ function PanelDelAsistente({ id, modo, alCerrar }: PanelDelAsistenteProps) {
       <div ref={registro} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4 text-sm">
         {modo.tipo === 'panel' ? (
           <>
+            <Burbuja autor="asistente">
+              <p>
+                ¡Hola! Soy el asistente de DentaFlow. Te acompaño como {NOMBRE_DEL_ROL[modo.rol]}: mirá cómo viene el día,
+                entrá directo a tus pantallas o escribime qué necesitás hacer.
+              </p>
+            </Burbuja>
             <ResumenDeHoy />
             <AccesosDirectos rol={modo.rol} alNavegar={() => alCerrar(false)} />
           </>

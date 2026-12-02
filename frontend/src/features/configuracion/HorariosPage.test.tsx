@@ -46,6 +46,19 @@ describe('HorariosPage (C-26)', () => {
     expect(within(dias[2]).getByText('09:00–13:00')).toBeInTheDocument()
   })
 
+  it('muestra un resumen semanal compacto de lunes a sábado con los bloques activos y las horas totales', async () => {
+    await abrir()
+
+    const resumen = await screen.findByRole('region', { name: 'Resumen semanal de Laura Ejemplo' })
+    const dias = within(resumen).getAllByRole('listitem')
+    expect(dias.map((dia) => dia.querySelector('[data-dia]')?.textContent)).toEqual(['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'])
+    expect(dias[0]).toHaveAccessibleName('Lunes: 09:00–13:00 y 14:00–18:00')
+    expect(dias[1]).toHaveAccessibleName('Martes: sin atención')
+    expect(dias[2]).toHaveAccessibleName('Miércoles: 09:00–13:00')
+    expect(resumen).toHaveTextContent('12 h por semana')
+    expect(resumen).toHaveTextContent('2 días con atención')
+  })
+
   it('valida la franja antes de enviar: formato HH:mm e inicio anterior al fin', async () => {
     const usuario = userEvent.setup()
     const fetchSimulado = await abrir()

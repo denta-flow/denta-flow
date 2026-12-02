@@ -27,6 +27,7 @@ import {
 import { FormularioBloqueo } from './FormularioBloqueo'
 import { FormularioFranja } from './FormularioFranja'
 import { horarioPorDia } from './esquemas'
+import { ResumenSemanal } from './ResumenSemanal'
 
 type Edicion = { franja?: Horario } | null
 
@@ -137,6 +138,7 @@ function HorarioSemanal({ profesional, alGuardar }: { profesional: Profesional; 
 
   return (
     <>
+      <ResumenSemanal horarios={horarios.data} nombre={nombre} />
       <ul aria-label={`Horario semanal de ${nombre}`} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {DIAS_SEMANA.map((dia) => (
           <li key={dia} className="flex flex-col gap-2 rounded-xl border border-borde bg-tarjeta-suave p-3">
