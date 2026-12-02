@@ -1,4 +1,5 @@
 import { useContext, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CLASES_ACCION } from '../../components/formulario/estilos'
 import { ContextoSesion } from '../auth/contextoSesion'
 import { AccionesDeAsistencia } from './AccionesDeAsistencia'
@@ -23,6 +24,8 @@ export function TarjetaDeTurno({ turno, compacta = false }: TarjetaDeTurnoProps)
   // C-21 (US-032): recordar o pedir confirmación por WhatsApp solo tiene sentido en turnos vigentes.
   const puedeEnviarWhatsapp =
     (rol === 'administrador' || rol === 'recepcion') && (turno.estado === 'pendiente' || turno.estado === 'confirmado')
+  // C-28: el profesional abre la historia clínica del paciente que ya atendió (el backend vuelve a autorizar).
+  const verHistoriaClinica = rol === 'profesional' && turno.estado === 'asistio'
   const [viendoHistorial, setViendoHistorial] = useState(false)
   const [viendoWhatsapp, setViendoWhatsapp] = useState(false)
   const cancelado = turno.estado === 'cancelado'
@@ -62,12 +65,21 @@ export function TarjetaDeTurno({ turno, compacta = false }: TarjetaDeTurnoProps)
         <dd>{turno.sillon.nombre}</dd>
       </dl>
       <AccionesDeAsistencia turno={turno} />
-      {(puedeEnviarWhatsapp || esAdministrador) && (
+      {(puedeEnviarWhatsapp || esAdministrador || verHistoriaClinica) && (
         <div className="flex flex-wrap gap-2 border-t border-borde pt-2">
           {puedeEnviarWhatsapp && (
             <button type="button" onClick={() => setViendoWhatsapp(true)} className={CLASES_ACCION}>
               WhatsApp
             </button>
+          )}
+          {verHistoriaClinica && (
+            <Link
+              to={`/panel/pacientes?paciente=${turno.paciente.id}&vista=historia-clinica`}
+              aria-label={`Historia clínica de ${turno.paciente.nombre} ${turno.paciente.apellido}`}
+              className={CLASES_ACCION}
+            >
+              Historia clínica
+            </Link>
           )}
           {esAdministrador && (
             <button type="button" onClick={() => setViendoHistorial(true)} className={CLASES_ACCION}>

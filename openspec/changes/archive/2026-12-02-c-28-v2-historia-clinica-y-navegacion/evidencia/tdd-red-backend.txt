@@ -1,0 +1,31 @@
+=== C-28 rojo 1 (2026-12-02): dominio de historia clÃ­nica inexistente ===
+./mvnw test -Dtest=HistoriaClinicaDominioTest,HistoriaClinicaControllerTest,AgendaControllerTest
+[ERROR] COMPILATION ERROR : 
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integraciósrc/test/java/ar/dentaflow/dominio/historiaclinica/HistoriaClinicaDominioTest.java:[22,20] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integraciósrc/test/java/ar/dentaflow/dominio/historiaclinica/HistoriaClinicaDominioTest.java:[23,20] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integraciósrc/test/java/ar/dentaflow/dominio/historiaclinica/HistoriaClinicaDominioTest.java:[34,24] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integraciósrc/test/java/ar/dentaflow/dominio/historiaclinica/HistoriaClinicaDominioTest.java:[40,24] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integraciósrc/test/java/ar/dentaflow/dominio/historiaclinica/HistoriaClinicaDominioTest.java:[45,24] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integraciósrc/test/java/ar/dentaflow/dominio/historiaclinica/HistoriaClinicaDominioTest.java:[55,13] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integraciósrc/test/java/ar/dentaflow/dominio/historiaclinica/HistoriaClinicaDominioTest.java:[55,50] cannot find symbol
+(...) BUILD FAILURE
+
+=== C-28 rojo 2 (2026-12-02): dominio en verde, API de historia clÃ­nica y paciente.id de la agenda inexistentes ===
+./mvnw test -Dtest=HistoriaClinicaControllerTest,AgendaControllerTest
+[ERROR]   AgendaControllerTest.devuelve_el_contrato_de_la_agenda_con_instantes_en_utc:117 No value at JSON path "$[0].paciente.id"
+[ERROR]   HistoriaClinicaControllerTest.administradorSoloLectura:202->registrarComoLaura:154 Status expected:<201> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.antecedentesConVersion:244 Status expected:<200> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.antecedentesDemasiadoLargos:266 Status expected:<400> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.contenidoFueraDeLosLogs:381 Status expected:<200> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.editaConVersiones:319->registrarComoLaura:154 Status expected:<201> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.evolucionDeOtroPaciente:354->registrarComoLaura:154 Status expected:<201> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.historiaVacia:170 Status expected:<200> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.openApi:394 No value at JSON path "$.paths['/api/pacientes/{id}/historia-clinica'].get"
+[ERROR]   HistoriaClinicaControllerTest.pacienteAnonimizado:366->registrarComoLaura:154 Status expected:<201> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.piezaYFechaInvalidas:295 Status expected:<400> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.recepcionSinAcceso:183 Status expected:<403> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.registraEvolucion:276 Status expected:<201> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.sinTurnoAtendidoNoEscribe:228 Status expected:<200> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.soloElAutorEdita:339->registrarComoLaura:154 Status expected:<201> but was:<404>
+[ERROR]   HistoriaClinicaControllerTest.turnoInvalido:308 Status expected:<400> but was:<404>
+[ERROR] Tests run: 31, Failures: 16, Errors: 0, Skipped: 0

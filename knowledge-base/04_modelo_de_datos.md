@@ -7,6 +7,7 @@
 - **Configuración del consultorio**: profesionales, sillones/boxes, prestaciones, horarios, bloqueos, parámetros.
 - **Agenda**: turnos, estados, sobreturnos, lista de espera.
 - **Pacientes**: datos mínimos de contacto (sin ficha clínica en el MVP).
+- **Historia clínica (v2, C-28)**: antecedentes y evoluciones odontológicas por paciente, versionadas (Ley 26.529).
 - **Seguridad y auditoría**: usuarios, roles, registro de cambios, consentimiento de privacidad.
 - **Notificaciones**: recordatorios y confirmaciones.
 
@@ -73,6 +74,12 @@ Usuario     N---1 Rol ; Usuario 0..1---1 Profesional
 
 ### ListaEspera (diferenciador)
 - id, paciente_id, prestacion_id, profesional_id (opcional), rango deseado, estado (activa | ofrecida | atendida | vencida).
+
+### FichaClinica (v2, C-28)
+- paciente_id (PK y FK), alergias, medicacion_actual, antecedentes_medicos, observaciones_generales (todos opcionales), actualizado_por (profesional), actualizado_en. Cada cambio guarda la versión anterior en `fichas_clinicas_versiones`.
+
+### EvolucionClinica (v2, C-28)
+- id, paciente_id, profesional_id (autor), turno_id (opcional, un turno `asistio` del mismo paciente y profesional), fecha_atencion, pieza_dental (FDI 11–48 o `general`), diagnostico, tratamiento_realizado, indicaciones_postoperatorias, observaciones, creado_en, actualizado_en. No se borra: cada edición guarda la versión anterior en `evoluciones_clinicas_versiones`.
 
 ### Usuario / Rol
 - Usuario: id, email, credencial (hash), rol, profesional_id (opcional), activo.

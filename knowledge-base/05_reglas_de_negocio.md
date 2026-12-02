@@ -46,7 +46,7 @@ Cada regla tiene un código único `RN-{DOMINIO}-{NN}`. Las reglas RN-TU, RN-DI,
 ## Dominio: Privacidad (RN-PR)
 
 - **RN-PR-01**: El sistema debe cumplir la Ley 25.326 de protección de datos personales desde el MVP, incluido un aviso de privacidad visible en la reserva.
-- **RN-PR-02**: Como el MVP no incluye ficha clínica, la Ley 26.529 aplica recién en etapas posteriores.
+- **RN-PR-02**: El MVP no incluye ficha clínica. Desde la v2 (C-28) la historia clínica odontológica cumple la Ley 26.529: confidencial (recepción no accede; el administrador solo la lee), escrita solo por el profesional que atendió al paciente, inalterable (las ediciones guardan la versión anterior y no hay borrado) y conservada aunque el paciente pida la anonimización (queda bloqueada en el panel). Los textos clínicos nunca van a los logs.
 - **RN-PR-03**: Los datos recolectados se limitan a lo necesario para la gestión de turnos (principio de minimización; supuesto SU-07).
 
 ## Dominio: Excepciones globales

@@ -114,6 +114,7 @@ class AgendaControllerTest {
                 .andExpect(jsonPath("$[0].origen").value("recepcion"))
                 .andExpect(jsonPath("$[0].esSobreturno").value(true))
                 .andExpect(jsonPath("$[0].sinConfirmar").value(false))
+                .andExpect(jsonPath("$[0].paciente.id").value(paciente))
                 .andExpect(jsonPath("$[0].paciente.nombre").value("Ana"))
                 .andExpect(jsonPath("$[0].paciente.apellido").value("Ejemplo"))
                 .andExpect(jsonPath("$[0].prestacion.id").value(prestacion))

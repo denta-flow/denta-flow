@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mapeo JPA de la historia clínica (C-28, design D1). Las clases de dominio no llevan anotaciones de frameworks y
+  Hibernate valida el mapeo contra V028_1 (ddl-auto=validate). Las versiones son solo-inserción (updatable="false").
+-->
+<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence/orm https://jakarta.ee/xml/ns/persistence/orm/orm_3_0.xsd"
+                 version="3.0">
+    <access>FIELD</access>
+
+    <entity class="ar.dentaflow.dominio.historiaclinica.FichaClinica" name="FichaClinica">
+        <table name="fichas_clinicas"/>
+        <attributes>
+            <id name="pacienteId">
+                <column name="paciente_id"/>
+            </id>
+            <basic name="alergias">
+                <column name="alergias" length="1000"/>
+            </basic>
+            <basic name="medicacionActual">
+                <column name="medicacion_actual" length="1000"/>
+            </basic>
+            <basic name="antecedentesMedicos">
+                <column name="antecedentes_medicos" length="2000"/>
+            </basic>
+            <basic name="observacionesGenerales">
+                <column name="observaciones_generales" length="2000"/>
+            </basic>
+            <basic name="actualizadoPorProfesionalId">
+                <column name="actualizado_por_profesional_id" nullable="false"/>
+            </basic>
+            <basic name="actualizadoEn">
+                <column name="actualizado_en" nullable="false"/>
+            </basic>
+        </attributes>
+    </entity>
+
+    <entity class="ar.dentaflow.dominio.historiaclinica.VersionDeFichaClinica" name="VersionDeFichaClinica">
+        <table name="fichas_clinicas_versiones"/>
+        <attributes>
+            <id name="id">
+                <generated-value strategy="IDENTITY"/>
+            </id>
+            <basic name="pacienteId">
+                <column name="paciente_id" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="alergias">
+                <column name="alergias" length="1000" updatable="false"/>
+            </basic>
+            <basic name="medicacionActual">
+                <column name="medicacion_actual" length="1000" updatable="false"/>
+            </basic>
+            <basic name="antecedentesMedicos">
+                <column name="antecedentes_medicos" length="2000" updatable="false"/>
+            </basic>
+            <basic name="observacionesGenerales">
+                <column name="observaciones_generales" length="2000" updatable="false"/>
+            </basic>
+            <basic name="escritoPorProfesionalId">
+                <column name="escrito_por_profesional_id" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="escritoEn">
+                <column name="escrito_en" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="reemplazadoEn">
+                <column name="reemplazado_en" nullable="false" updatable="false"/>
+            </basic>
+        </attributes>
+    </entity>
+
+    <entity class="ar.dentaflow.dominio.historiaclinica.EvolucionClinica" name="EvolucionClinica">
+        <table name="evoluciones_clinicas"/>
+        <attributes>
+            <id name="id">
+                <generated-value strategy="IDENTITY"/>
+            </id>
+            <basic name="pacienteId">
+                <column name="paciente_id" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="profesionalId">
+                <column name="profesional_id" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="turnoId">
+                <column name="turno_id"/>
+            </basic>
+            <basic name="fechaAtencion">
+                <column name="fecha_atencion" nullable="false"/>
+            </basic>
+            <basic name="piezaDental">
+                <column name="pieza_dental" nullable="false" length="10"/>
+            </basic>
+            <basic name="diagnostico">
+                <column name="diagnostico" nullable="false" length="2000"/>
+            </basic>
+            <basic name="tratamientoRealizado">
+                <column name="tratamiento_realizado" nullable="false" length="2000"/>
+            </basic>
+            <basic name="indicacionesPostoperatorias">
+                <column name="indicaciones_postoperatorias" length="2000"/>
+            </basic>
+            <basic name="observaciones">
+                <column name="observaciones" length="2000"/>
+            </basic>
+            <basic name="creadoEn">
+                <column name="creado_en" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="actualizadoEn">
+                <column name="actualizado_en" nullable="false"/>
+            </basic>
+        </attributes>
+    </entity>
+
+    <entity class="ar.dentaflow.dominio.historiaclinica.VersionDeEvolucion" name="VersionDeEvolucion">
+        <table name="evoluciones_clinicas_versiones"/>
+        <attributes>
+            <id name="id">
+                <generated-value strategy="IDENTITY"/>
+            </id>
+            <basic name="evolucionId">
+                <column name="evolucion_id" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="turnoId">
+                <column name="turno_id" updatable="false"/>
+            </basic>
+            <basic name="fechaAtencion">
+                <column name="fecha_atencion" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="piezaDental">
+                <column name="pieza_dental" nullable="false" length="10" updatable="false"/>
+            </basic>
+            <basic name="diagnostico">
+                <column name="diagnostico" nullable="false" length="2000" updatable="false"/>
+            </basic>
+            <basic name="tratamientoRealizado">
+                <column name="tratamiento_realizado" nullable="false" length="2000" updatable="false"/>
+            </basic>
+            <basic name="indicacionesPostoperatorias">
+                <column name="indicaciones_postoperatorias" length="2000" updatable="false"/>
+            </basic>
+            <basic name="observaciones">
+                <column name="observaciones" length="2000" updatable="false"/>
+            </basic>
+            <basic name="escritoEn">
+                <column name="escrito_en" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="reemplazadoEn">
+                <column name="reemplazado_en" nullable="false" updatable="false"/>
+            </basic>
+        </attributes>
+    </entity>
+</entity-mappings>

@@ -1,0 +1,28 @@
+=== C-28 rojo frontend (2026-12-02): historia clínica, menú agrupado y acceso desde la agenda inexistentes ===
+npx vitest run src/features/historia-clinica src/features/auth/BarraDelPanel.test.tsx src/features/agenda/TarjetaDeTurno.test.tsx
+      Tests  21 failed | 9 passed (30)
+ FAIL  src/features/agenda/TarjetaDeTurno.test.tsx > acceso a la historia clínica desde la agenda (C-28) > el profesional ve "Historia clínica" solo en los turnos asistidos, con el id del paciente en la URL
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > el rol administrador ve el enlace Guía interactiva hacia la ruta pública /manual, sin marcarlo como actual (C-24, C-28)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > el rol administrador ve el menú agrupado con subtítulos y un nombre accesible por grupo (C-28)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > el rol profesional ve el enlace Guía interactiva hacia la ruta pública /manual, sin marcarlo como actual (C-24, C-28)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > el rol profesional ve el menú agrupado con subtítulos y un nombre accesible por grupo (C-28)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > el rol recepcion ve el enlace Guía interactiva hacia la ruta pública /manual, sin marcarlo como actual (C-24, C-28)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > el rol recepcion ve el menú agrupado con subtítulos y un nombre accesible por grupo (C-28)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > recepción en el panel ve solo Panel, Agenda, Pacientes, Lista de espera, Ausentismo, Recursos y Guía interactiva, con Panel como página actual
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > un administrador en usuarios ve Panel, Agenda, Pacientes, Ausentismo, Recursos, Horarios y bloqueos, Usuarios, Configuración y Guía interactiva (C-28), con Usuarios como página actual
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > un profesional en el panel de ausentismo tiene Ausentismo como página actual y ve Guía interactiva (C-23, C-24, C-28)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > un profesional en la agenda con filtros en la URL tiene Agenda como página actual (C-11)
+ FAIL  src/features/auth/BarraDelPanel.test.tsx > BarraDelPanel (spec "Menú del panel según el rol") > un profesional en la pestaña Sillones tiene Recursos como página actual (C-05)
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > edita los antecedentes y manda los campos vacíos como null
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > edita una evolución propia con sus datos precargados
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > el administrador la ve en modo auditoría, sin botones para escribir
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > el profesional abre la pestaña con la alerta de alergias, los antecedentes y las evoluciones
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > el selector de pieza ofrece las 32 piezas FDI agrupadas por cuadrante y General
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > muestra las versiones anteriores de una evolución editada
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > registra una evolución con pieza FDI y turno atendido, y la fecha sale del turno
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > se abre directo desde la agenda con ?paciente=<id>&vista=historia-clinica
+ FAIL  src/features/historia-clinica/HistoriaClinica.test.tsx > Historia clínica en la sección Pacientes (C-28) > si el paciente de la URL no es visible, avisa y no abre el panel
+ FAIL  src/features/historia-clinica/esquemasHistoriaClinica.test.ts [ src/features/historia-clinica/esquemasHistoriaClinica.test.ts ]
+ Test Files  4 failed (4)
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+Nota: 'recepción no ve el botón ni la pestaña' pasa en rojo porque hoy no existe ninguno de los dos (prueba de ausencia).

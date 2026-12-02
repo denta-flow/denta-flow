@@ -28,6 +28,7 @@ Matriz propuesta a partir de los casos de uso (supuesto SU-05; el detalle fino d
 | Panel de ausentismo | — | R (supuesto) | R (propio) | R |
 | Usuarios y roles | — | — | — | C, R, U, D |
 | Registro de auditoría | — | — | — | R |
+| Historia clínica (v2, C-28) | — | — | R (sus pacientes); C, U si atendió al paciente; U solo sus evoluciones | R (auditoría) |
 | Configuración (anticipación mínima, textos) | — | — | — | C, R, U |
 
 Notas:

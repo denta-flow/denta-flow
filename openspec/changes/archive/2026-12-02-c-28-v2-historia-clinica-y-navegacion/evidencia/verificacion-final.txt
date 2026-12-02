@@ -1,0 +1,42 @@
+=== C-28 v2-historia-clinica-y-navegacion — verificación final (2026-12-02) ===
+
+Backend (Java 21, sin Docker ni Testcontainers):
+- ./mvnw verify            → exit 0 (perfil test, H2 MODE=MySQL).
+- ./mvnw verify -Pit-mysql → exit 0 contra MySQL 8 nativo. Reportes de surefire de esa corrida: 1634 tests, 0 fallas,
+  0 errores, 0 omitidos. Incluye la migración V028_1 aplicada sobre MySQL 8 real.
+- Tests nuevos o ampliados: HistoriaClinicaDominioTest, HistoriaClinicaControllerTest (17), SeedProfesionalDemoTest (5),
+  SeedEscenarioDemoTest (historia clínica sembrada e idempotencia) y AgendaControllerTest (paciente.id).
+
+Frontend:
+- npm run lint  → exit 0 (oxlint --deny-warnings).
+- npm test      → 75 archivos, 635 tests, todos en verde.
+  Nota honesta: dos corridas anteriores, hechas mientras Maven corría en paralelo, tuvieron fallas solo por
+  "Test timed out in 5000ms" en tests ya existentes (asistente, agenda, reserva). Con la máquina libre la suite pasó completa;
+  filtroRapido.test.tsx tuvo un timeout aislado una vez y pasó 3 de 3 al repetirlo solo.
+- npm run build → exit 0.
+
+OpenSpec:
+- openspec validate --all --strict → 33 passed, 0 failed.
+
+TDD: rojo registrado en tdd-red-backend.txt y tdd-red-frontend.txt. El seed (SeedProfesionalDemo y SeedHistoriaClinicaDemo)
+se escribió junto con su test: no hay salida en rojo de esa parte.
+
+Revisión visual (Playwright, Vite en el puerto 5199, API simulada con datos ficticios; las credenciales reales están en .env
+y no se leyeron):
+- Rol profesional, a 1440×900 y 390×844, en modo claro y oscuro (capturas en evidencia/capturas/):
+  - c28-historia-*: pestaña "Historia clínica" abierta por ?paciente=44&vista=historia-clinica, alerta de alergias,
+    antecedentes, evoluciones con pieza FDI, "Editada", "Editar" solo en la propia y versiones;
+  - c28-evolucion-*: "+ Nueva evolución" con pieza 36 y turno atendido; la fecha se completa desde el turno;
+  - c28-agenda-*: enlace "Historia clínica" solo en el turno "Asistió";
+  - c28-agenda-menu-*-1440 y c28-menu-*-390: menú agrupado (Gestión diaria, Clínica y equipo, Ayuda) con
+    "Guía interactiva", en escritorio y en el menú desplegable del celular.
+- Sin errores ni advertencias de consola.
+- Encontrado y corregido en esta revisión:
+  1. A 390 px los selectores del formulario de evolución desbordaban el panel (la opción larga del turno estiraba la
+     grilla). Se agregó min-w-0 y w-full; se verificó scrollWidth = clientWidth en las 4 combinaciones.
+  2. Al abrir directo en "Historia clínica", el foco inicial del diálogo caía en la pestaña inactiva ("Ficha e historial",
+     tabindex -1) y su anillo de foco la hacía parecer la seleccionada. Dialogo ahora saltea tabindex -1; el test de
+     apertura directa verifica que la pestaña activa tiene el foco.
+- No se automatizó la verificación con el backend real ni con los roles administrador y recepción en el navegador. Esos
+  roles se cubren con los tests de componentes (solo lectura del administrador; recepción sin botón, sin pestaña y sin
+  pedido a la API) y con HistoriaClinicaControllerTest (403 y 404 en el backend).

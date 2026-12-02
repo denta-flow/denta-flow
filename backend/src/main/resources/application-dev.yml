@@ -16,6 +16,9 @@ spring:
 app:
   seed:
     demo: true
+    # C-28 (design D10): usuario profesional@dentaflow.local vinculado a Laura Méndez, solo si la variable existe.
+    # La contraseña llega siempre del entorno (.env); nunca se escribe en el repositorio.
+    profesional-password: ${APP_SEED_PROFESIONAL_PASSWORD:}
   # Recordatorios cada 15 minutos dentro del proceso (C-18, design D8). En despliegue lo dispara el cron externo.
   recordatorios:
     programador-habilitado: true

@@ -21,7 +21,7 @@ function turno(datos: Partial<TurnoDeAgenda> & Pick<TurnoDeAgenda, 'id' | 'inici
     origen: 'online',
     esSobreturno: false,
     sinConfirmar: false,
-    paciente: { nombre: 'Paciente', apellido: `Ficticio ${datos.id}` },
+    paciente: { id: 100 + datos.id, nombre: 'Paciente', apellido: `Ficticio ${datos.id}` },
     prestacion: CONSULTA,
     profesional: LAURA,
     sillon: SILLON_1,
@@ -36,7 +36,7 @@ export const TURNOS_DEL_1_12: TurnoDeAgenda[] = [
     inicio: '2026-12-01T12:00:00Z', // 09:00
     fin: '2026-12-01T12:30:00Z',
     estado: 'confirmado',
-    paciente: { nombre: 'Ana', apellido: 'Ejemplar' },
+    paciente: { id: 101, nombre: 'Ana', apellido: 'Ejemplar' },
   }),
   turno({
     id: 2,
@@ -48,7 +48,7 @@ export const TURNOS_DEL_1_12: TurnoDeAgenda[] = [
     prestacion: LIMPIEZA,
     profesional: MARTIN,
     sillon: SILLON_2,
-    paciente: { nombre: 'Bruno', apellido: 'Muestra' },
+    paciente: { id: 102, nombre: 'Bruno', apellido: 'Muestra' },
   }),
   turno({
     id: 3,
@@ -57,7 +57,7 @@ export const TURNOS_DEL_1_12: TurnoDeAgenda[] = [
     estado: 'asistio',
     esSobreturno: true,
     origen: 'recepcion',
-    paciente: { nombre: 'Carla', apellido: 'Modelo' },
+    paciente: { id: 103, nombre: 'Carla', apellido: 'Modelo' },
   }),
   turno({ id: 4, inicio: '2026-12-01T17:00:00Z', fin: '2026-12-01T17:30:00Z', estado: 'ausente' }),
   turno({ id: 5, inicio: '2026-12-01T18:00:00Z', fin: '2026-12-01T18:30:00Z', estado: 'ausente_con_aviso' }),

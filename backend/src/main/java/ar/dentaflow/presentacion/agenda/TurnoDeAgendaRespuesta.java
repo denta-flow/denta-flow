@@ -21,7 +21,8 @@ public record TurnoDeAgendaRespuesta(
         ProfesionalDeAgenda profesional,
         Referencia sillon) {
 
-    public record PacienteDeAgenda(String nombre, String apellido) {
+    /** {@code id} se suma en C-28 (design D8) para abrir la historia clínica; nombre y apellido no cambian. */
+    public record PacienteDeAgenda(Long id, String nombre, String apellido) {
     }
 
     public record ProfesionalDeAgenda(Long id, String nombre, String apellido) {
@@ -39,7 +40,7 @@ public record TurnoDeAgendaRespuesta(
                 fila.origen().codigo(),
                 fila.esSobreturno(),
                 fila.sinConfirmar(),
-                new PacienteDeAgenda(fila.pacienteNombre(), fila.pacienteApellido()),
+                new PacienteDeAgenda(fila.pacienteId(), fila.pacienteNombre(), fila.pacienteApellido()),
                 new Referencia(fila.prestacionId(), fila.prestacionNombre()),
                 new ProfesionalDeAgenda(fila.profesionalId(), fila.profesionalNombre(), fila.profesionalApellido()),
                 new Referencia(fila.sillonId(), fila.sillonNombre()));

@@ -31,7 +31,7 @@ export function Dialogo({ titulo, alCerrar, children, cristal = false, lateral =
         dialogo.setAttribute('open', '')
       }
     }
-    dialogo?.querySelector<HTMLElement>('input, select, button')?.focus()
+    dialogo?.querySelector<HTMLElement>('input:not([tabindex="-1"]), select:not([tabindex="-1"]), button:not([tabindex="-1"])')?.focus()
     return () => {
       anterior?.focus()
     }
