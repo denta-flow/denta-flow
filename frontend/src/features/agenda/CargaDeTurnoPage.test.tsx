@@ -435,3 +435,35 @@ describe('pantalla Nuevo turno (C-12)', () => {
     })
   })
 })
+
+describe('pantalla Nuevo turno con el paciente precargado (C-27, "Paciente precargado en la carga de turno")', () => {
+  afterEach(() => {
+    sessionStorage.clear()
+    vi.unstubAllGlobals()
+  })
+
+  it('?paciente=<id> completa el contacto con la ficha, sin el DNI en la URL', async () => {
+    api({
+      'GET /api/pacientes/5': {
+        status: 200,
+        cuerpo: { ...PACIENTE, resumen: { asistidos: 0, pendientes: 0, cancelados: 0, ausencias: 0, total: 0 } },
+      },
+    })
+    renderizarEn(`${RUTA}?paciente=5`, sesionRecepcion)
+
+    expect(await screen.findByText('Paciente encontrado: revisá sus datos y corregilos si hace falta')).toBeInTheDocument()
+    expect(screen.getByLabelText('DNI')).toHaveValue('30123456')
+    expect(screen.getByLabelText('Nombre')).toHaveValue('Ana')
+    expect(screen.getByLabelText('Apellido')).toHaveValue('Ejemplo')
+    expect(screen.getByLabelText('Email')).toHaveValue('ana@example.com')
+  })
+
+  it('con un id inexistente avisa y deja el formulario vacío', async () => {
+    api({ 'GET /api/pacientes/77': { status: 404, cuerpo: { detail: 'No hay un paciente con ese id' } } })
+    renderizarEn(`${RUTA}?paciente=77`, sesionRecepcion)
+
+    expect(await screen.findByText('No encontramos al paciente elegido. Buscalo por DNI.')).toBeInTheDocument()
+    expect(screen.getByLabelText('DNI')).toHaveValue('')
+  })
+})
+

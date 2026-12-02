@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Campo } from '../../components/formulario/Campo'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { CLASES_ACCION_PILL, CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CONTROL, CLASES_ENCABEZADO_FIJO, ariaDeError } from '../../components/formulario/estilos'
@@ -9,6 +9,7 @@ import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { ErrorApi } from '../../lib/apiClient'
 import { leerErrorDeApi } from '../../lib/erroresApi'
 import { PanelLayout } from '../auth/PanelLayout'
+import { idDePacienteDe, obtenerFichaDePaciente } from '../pacientes/api'
 import { usePrestaciones, useProfesionales, useSillones } from '../recursos/api'
 import {
   alternativasDeError,
@@ -103,6 +104,33 @@ export function CargaDeTurnoPage() {
     resolver: zodResolver(esquemaCargaDeTurno),
     defaultValues: valoresIniciales(),
   })
+
+  // C-27 (design D2): `?paciente=<id>` desde la sección Pacientes completa el contacto con la ficha, sin DNI en la URL.
+  const [parametros] = useSearchParams()
+  const idPrecargado = idDePacienteDe(parametros.get('paciente'))
+  useEffect(() => {
+    if (idPrecargado === null) {
+      return
+    }
+    let vigente = true
+    obtenerFichaDePaciente(idPrecargado)
+      .then((ficha) => {
+        if (!vigente) return
+        setValue('paciente.dni', ficha.dni)
+        setValue('paciente.nombre', ficha.nombre)
+        setValue('paciente.apellido', ficha.apellido)
+        setValue('paciente.telefono', ficha.telefono)
+        setValue('paciente.email', ficha.email)
+        clearErrors('paciente')
+        setAvisoDePaciente('Paciente encontrado: revisá sus datos y corregilos si hace falta')
+      })
+      .catch(() => {
+        if (vigente) setAvisoDePaciente('No encontramos al paciente elegido. Buscalo por DNI.')
+      })
+    return () => {
+      vigente = false
+    }
+  }, [idPrecargado, setValue, clearErrors])
 
   const prestacionElegida = Number(useWatch({ control, name: 'prestacionId' }))
   const prestacionesActivas = (prestaciones.data ?? []).filter((prestacion) => prestacion.activa)
