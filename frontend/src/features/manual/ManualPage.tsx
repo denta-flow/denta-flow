@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { CLASES_ACCION_PILL } from '../../components/formulario/estilos'
+import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { BotonVolverArriba } from '../../components/marca/BotonVolverArriba'
 import { LogoDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
@@ -27,14 +29,16 @@ export function ManualPage() {
     <div className="min-h-screen bg-tarjeta text-slate-900">
       <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <LogoDentaFlow claseIsotipo="h-9 w-9" />
+          <LogoDentaFlow claseTexto="text-xl font-extrabold" claseIsotipo="h-9 w-9" />
           <div className="flex items-center gap-3">
           {usuario === null ? (
-            <Link to="/" className={CLASES_ENLACE}>
+            <Link to="/" className={CLASES_ACCION_PILL}>
+              <IconoDeAccion tipo="volver" />
               Volver al inicio
             </Link>
           ) : (
-            <Link to="/panel" className={CLASES_ENLACE}>
+            <Link to="/panel" className={CLASES_ACCION_PILL}>
+              <IconoDeAccion tipo="volver" />
               Volver al panel
             </Link>
           )}

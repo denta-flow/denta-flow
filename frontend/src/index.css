@@ -32,12 +32,24 @@
   --color-whatsapp: #15803d;
   --color-whatsapp-hover: #166534;
 
-  /* Tokens semánticos del modo claro (estilo dashboard): fondo gris hielo, tarjetas blancas, bordes definidos. */
-  --color-superficie: #f1f5f9;
+  /*
+   * Tokens semánticos del modo claro (estilo dashboard, revisión 5): fondo gris azulado para que las tarjetas blancas
+   * se despeguen, bordes bien definidos y campos con fondo propio para ver de un vistazo qué hay que completar.
+   */
+  --color-superficie: #e8eef5;
   --color-superficie-marca: #f0fdfa;
   --color-tarjeta: #ffffff;
   --color-tarjeta-suave: #f8fafc;
-  --color-borde: #e2e8f0;
+  --color-tarjeta-hover: #e2e8f0;
+  --color-borde: #cbd5e1;
+  /* Campos editables. El borde es el tono más cercano a #94A3B8 que llega a 3:1 sobre el fondo del campo (WCAG 1.4.11). */
+  --color-campo: #f8fafc;
+  --color-borde-campo: #8291a7;
+  --color-placeholder: #64748b;
+  --color-anillo-campo: rgb(13 148 136 / 0.2);
+
+  /* Sombra de tarjetas, paneles y botones (`shadow-sm`): sutil pero visible sobre el fondo gris azulado. */
+  --shadow-sm: 0 4px 14px -2px rgb(15 23 42 / 0.08);
   --color-texto: #0f172a;
   --color-texto-suave: #475569;
   --color-acento: #0f766e;
@@ -63,7 +75,13 @@
   --color-superficie-marca: #0f2a3a;
   --color-tarjeta: #111c35;
   --color-tarjeta-suave: #16223e;
-  --color-borde: #1e2e52;
+  --color-tarjeta-hover: #1e2e52;
+  --color-borde: #2a3b5c;
+  --color-campo: #0d1730;
+  --color-borde-campo: #5b6f96;
+  --color-placeholder: #94a3b8;
+  --color-anillo-campo: rgb(45 212 191 / 0.25);
+  --shadow-sm: 0 4px 14px -2px rgb(0 0 0 / 0.45);
   --color-texto: #f8fafc;
   --color-texto-suave: #94a3b8;
   --color-acento: #2dd4bf;
@@ -150,6 +168,7 @@ body {
     position: relative;
     overflow: hidden;
     isolation: isolate;
+    box-shadow: var(--shadow-sm);
     transition:
       transform 150ms ease,
       box-shadow 150ms ease,
@@ -162,7 +181,7 @@ body {
     inset: 0 0 auto;
     z-index: 1;
     height: 3px;
-    background: linear-gradient(90deg, #0f766e, #14b8a6, #38bdf8);
+    background: linear-gradient(90deg, #0f766e, #0d9488, #0284c7);
     pointer-events: none;
   }
 
@@ -266,6 +285,49 @@ body {
 
     .tarjeta-marca-elevable:hover {
       transform: none;
+    }
+  }
+}
+
+/*
+ * Campos editables (revisión 5). Van en la capa de utilidades y con un selector de elemento, así le ganan a los
+ * `bg-tarjeta` / `border-slate-*` sueltos de cada pantalla sin editar campo por campo, pero pierden contra los
+ * estados más específicos como `aria-[invalid=true]:border-red-700`. Casillas, radios y otros controles nativos no cambian.
+ */
+@layer utilities {
+  :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="hidden"]),
+      select,
+      textarea
+    ) {
+    background-color: var(--color-campo);
+    border-color: var(--color-borde-campo);
+    color: var(--color-texto);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  :is(input, textarea)::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+
+  :is(
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="hidden"]),
+      select,
+      textarea
+    ):focus {
+    background-color: var(--color-tarjeta);
+    border-color: var(--color-acento);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-anillo-campo);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(input, select, textarea) {
+      transition: none;
     }
   }
 }

@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
+import { CLASES_ACCION_PILL } from '../../components/formulario/estilos'
+import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { IsotipoDentaFlow, LogoDentaFlow, NombreDentaFlow } from '../../components/marca/LogoDentaFlow'
 import { ThemeToggle } from '../../components/marca/ThemeToggle'
 import { ErrorApi } from '../../lib/apiClient'
@@ -87,7 +89,11 @@ export function IngresarPage() {
       </div>
 
     <main className="relative mx-auto flex w-full max-w-md flex-col justify-center gap-6 p-6 sm:p-10">
-      <div className="absolute top-4 right-4">
+      <div className="absolute top-4 right-4 flex items-center gap-2">
+        <Link to="/" className={CLASES_ACCION_PILL}>
+          <IconoDeAccion tipo="volver" />
+          Volver al inicio
+        </Link>
         <ThemeToggle />
       </div>
       <div className="flex flex-col gap-5">

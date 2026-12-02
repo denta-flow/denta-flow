@@ -170,7 +170,7 @@ export function BarraDelPanel() {
           <p className="text-xs text-niebla">Turnos online para tu consultorio</p>
         </div>
       </aside>
-      <header className="border-b border-borde bg-tarjeta/80 backdrop-blur-md">
+      <header className="border-b border-borde bg-tarjeta/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-3 px-4 py-3 text-sm sm:px-6">
           <span className="min-w-0 truncate font-medium text-texto">{usuario.email}</span>
           <span className="rounded-full bg-marca-50 px-2.5 py-0.5 text-xs font-semibold text-acento-fuerte ring-1 ring-marca-200">
@@ -180,7 +180,7 @@ export function BarraDelPanel() {
           <button
             type="button"
             onClick={cerrarSesion}
-            className="inline-flex h-10 items-center rounded-lg border border-borde bg-tarjeta px-3 font-medium text-texto shadow-sm hover:bg-tarjeta-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            className="inline-flex h-10 items-center rounded-lg border border-borde bg-tarjeta px-3 font-medium text-texto shadow-sm hover:bg-tarjeta-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
           >
             Cerrar sesión
           </button>

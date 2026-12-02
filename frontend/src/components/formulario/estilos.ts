@@ -8,10 +8,10 @@ export const CLASES_BOTON_PRIMARIO =
 
 /** Botón chico de acción dentro de una fila de tabla. */
 export const CLASES_ACCION =
-  'rounded-lg border border-slate-400 bg-tarjeta px-2.5 py-1 text-sm font-medium text-texto transition-colors hover:border-acento hover:bg-tarjeta-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
+  'rounded-lg border border-borde bg-tarjeta px-2.5 py-1 text-sm font-medium text-texto transition-colors hover:border-acento hover:bg-tarjeta-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
 
 export const CLASES_BOTON_SECUNDARIO =
-  'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-400 bg-tarjeta px-4 py-2 font-medium text-texto shadow-sm transition-colors hover:border-acento hover:bg-tarjeta-suave focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
+  'inline-flex items-center justify-center gap-2 rounded-lg border border-borde bg-tarjeta px-4 py-2 font-medium text-texto shadow-sm transition-colors hover:border-acento hover:bg-tarjeta-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco'
 
 /**
  * Encabezado de acción de las pantallas del panel (C-25, D11): título y botones principales, o la barra de filtros de

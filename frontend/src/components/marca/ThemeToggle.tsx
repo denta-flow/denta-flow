@@ -16,7 +16,7 @@ export function ThemeToggle({ sobreOscuro = false }: ThemeToggleProps) {
   const nombre = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
   const colores = sobreOscuro
     ? 'border-white/20 text-hielo hover:bg-white/10'
-    : 'border-borde bg-tarjeta text-texto-suave hover:bg-tarjeta-suave hover:text-texto'
+    : 'border-borde bg-tarjeta text-texto-suave hover:bg-tarjeta-hover hover:text-texto'
 
   return (
     <button
