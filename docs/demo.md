@@ -55,6 +55,10 @@ Cada paso indica el change que lo habilita. Antes del ensayo, tachar los que no 
 | 11 | Parámetros: anticipación mínima y texto del aviso de privacidad | Cambio visible al instante en la reserva | C-07 |
 | 12 | Diferencial: dos reservas al mismo hueco | Solo una gana: no hay solapamiento de profesional ni de sillón | C-09, C-16 |
 
+| 13 | Historia clínica: ingresar como `profesional@dentaflow.local`, abrir Pacientes → "Historia clínica" de Valentina Romero | Alerta de alergias, evoluciones con pieza FDI de dos profesionales, "+ Nueva evolución" y edición con versiones; recepción no la ve y el administrador la lee en modo auditoría | C-28 |
+
+Para el paso 13, el seed de `dev` crea `profesional@dentaflow.local` (vinculado a Laura Méndez) solo si en el `.env` está definida `APP_SEED_PROFESIONAL_PASSWORD`, con la contraseña que el equipo elija. No se escribe en este documento. Si la variable falta, el log del backend lo avisa y el paso se hace con un usuario profesional creado desde `/panel/usuarios`.
+
 Para el paso 12 alcanza con abrir la reserva en dos ventanas y confirmar el mismo hueco casi a la vez; la segunda recibe el aviso de que el horario ya no está disponible.
 
 ## 4. Checklist 10 minutos antes

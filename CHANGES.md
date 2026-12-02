@@ -60,8 +60,9 @@ Evolución v2 (fase 6, post-presentación):
 C-25 v2-identidad-ui-profesional ← C-11 + C-16 + C-24
   ├── C-26 v2-config-ui-y-asistente   ← + C-06 + C-07
   ├── C-27 v2-pacientes-y-lista-espera ← + C-12 + C-20
-  ├── C-28 v2-email-real-y-whatsapp   ← + C-14 + C-21
-  └── C-29 v2-org-y-despliegue-nube   ← + C-19 (toma su despliegue pendiente)
+  ├── C-28 v2-historia-clinica-y-navegacion ← + C-10 + C-15 + C-27
+  ├── C-29 v2-email-real-y-whatsapp   ← + C-14 + C-21
+  └── C-30 v2-org-y-despliegue-nube   ← + C-19 (toma su despliegue pendiente)
 ```
 
 ### Tabla de changes (responsable, oleada y dependencias)
@@ -99,8 +100,9 @@ C-25 v2-identidad-ui-profesional ← C-11 + C-16 + C-24
 | C-25 | v2-identidad-ui-profesional [v2] | C-11, C-16, C-24 | 10 | Florencia | Bruno | BAJO | L | no | `[x]` |
 | C-26 | v2-config-ui-y-asistente [v2] | C-06, C-07, C-25 | 11 | Florencia | Bruno | MEDIO | L | no | `[x]` |
 | C-27 | v2-pacientes-y-lista-espera [v2] | C-12, C-15, C-20, C-25 | 11 | Florencia | Bruno | ALTO | L | no | `[x]` |
-| C-28 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 12 | Florencia | Bruno | ALTO | M | no | `[ ]` |
-| C-29 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 13 | Florencia | Bruno | MEDIO | M | no | `[ ]` |
+| C-28 | v2-historia-clinica-y-navegacion [v2] | C-10, C-11, C-15, C-27 | 12 | Florencia | Bruno | CRÍTICO | L | no | `[x]` |
+| C-29 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 13 | Florencia | Bruno | ALTO | M | no | `[ ]` |
+| C-30 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 14 | Florencia | Bruno | MEDIO | M | no | `[ ]` |
 
 ### Paralelismo por oleada (1 change activo por persona)
 
@@ -119,8 +121,9 @@ Oleada | Arranca cuando            | Florencia        | Bruno            | Jessi
   9    | C-19 ✓                    | —                | —                | C-24 [DIF]       | —
  10    | C-24 ✓ (fase 6, v2)       | C-25 [v2]        | revisa C-25      | —                | —
  11    | C-25 ✓                    | C-26 ✓ → C-27 ✓  | revisa           | —                | —
- 12    | C-27 ✓                    | C-28 [v2]        | revisa C-28      | —                | —
- 13    | C-25 ✓ (+ C-19 abierto)   | C-29 [v2]        | revisa C-29      | —                | —
+ 12    | C-27 ✓                    | C-28 ✓ [v2]      | revisa C-28      | —                | —
+ 13    | C-25 ✓                    | C-29 [v2]        | revisa C-29      | —                | —
+ 14    | C-25 ✓ (+ C-19 abierto)   | C-30 [v2]        | revisa C-30      | —                | —
 ```
 
 - Las oleadas 0, 1, 2 y 4 tienen **un solo change** porque el bloqueo es real (C-01 → C-02 → C-03 → C-04 y C-08 → C-09). Quien no tiene change activo hace preparación sin código de producción (ver `docs/plan-trabajo-equipo.md`).
@@ -142,7 +145,7 @@ Flor   Flor   Renzo  Bruno  Bruno  Renzo  Renzo  Jess.  Jess.  Bruno
 
 | Integrante | Área | Changes propios | Puntos | Aprueba PR de |
 |------------|------|-----------------|--------|---------------|
-| **Florencia** (líder) | Base del proyecto y frontend de paneles internos | C-01, C-02, C-05, C-11, C-13, C-23; fase 6: C-25 a C-29 | 12 (+ 13 en la fase 6) | Todos los changes de Bruno, Jessica y Renzo |
+| **Florencia** (líder) | Base del proyecto y frontend de paneles internos | C-01, C-02, C-05, C-11, C-13, C-23; fase 6: C-25 a C-30 | 12 (+ 14 en la fase 6) | Todos los changes de Bruno, Jessica y Renzo |
 | **Bruno** | Plataforma, seguridad, auditoría y tareas programadas | C-04, C-08, C-15, C-18, C-22, C-19 | 12 | Los changes de Florencia |
 | **Jessica** | Configuración de agenda, notificaciones y paciente (reserva pública) | C-06, C-14, C-16, C-17, C-21, C-24 | 11 | — (revisión de apoyo opcional) |
 | **Renzo** | Núcleo de turnos (backend) | C-03, C-07, C-09, C-10, C-12, C-20 | 13 | — (revisión de apoyo opcional) |
@@ -747,7 +750,27 @@ Criterios del reparto:
   - `knowledge-base/05_reglas_de_negocio.md` §RN-PR, §RN-NO
   - `knowledge-base/03_actores_y_roles.md` §RBAC
 
-### [C-28] `v2-email-real-y-whatsapp`
+### [C-28] `v2-historia-clinica-y-navegacion`
+- **Estado**: `[x]` completo (2026-12-02, rama `feat/v2-historia-clinica-y-navegacion`; archivado en `openspec/changes/archive/2026-12-02-c-28-v2-historia-clinica-y-navegacion/`). Historia clínica odontológica por paciente (migración `V028_1`: fichas y evoluciones con sus tablas de versiones) con `GET /api/pacientes/{id}/historia-clinica`, `PUT .../antecedentes`, `POST .../evoluciones`, `PUT .../evoluciones/{evolucionId}` y `GET .../evoluciones/{evolucionId}/versiones`: recepción 403; administrador solo lectura (auditoría); el profesional lee a sus pacientes, escribe si atendió al paciente (turno `asistio`) y edita solo sus evoluciones, guardando la versión anterior. Pestaña "Historia clínica" en el panel del paciente (alerta de alergias, antecedentes, evoluciones con pieza FDI), acceso desde los turnos `Asistió` de la agenda y menú lateral agrupado (Gestión diaria, Clínica y equipo, Ayuda; "Guía interactiva"). Seed de demostración con historia clínica y usuario `profesional@dentaflow.local` solo si `APP_SEED_PROFESIONAL_PASSWORD` está definida. Verificación en `evidencia/verificacion-final.txt`
+- **Scope**:
+  - Historia clínica odontológica (Ley 26.529): antecedentes y alertas médicas, evoluciones por pieza dental FDI, edición versionada y sin borrado; paciente anonimizado conservado y bloqueado (404).
+  - Autorización por rol en el backend y textos clínicos fuera de los logs (Ley 25.326).
+  - Pantalla de historia clínica en la sección Pacientes y acceso desde la agenda (`paciente.id` en la respuesta de la agenda, cambio aditivo).
+  - Menú del panel agrupado con subtítulos, ícono nuevo de Pacientes y "Guía interactiva".
+  - Seed de desarrollo idempotente con historia clínica y profesional de demostración.
+- **Dependencias**: `C-10, C-11, C-15, C-27`
+- **Governance**: CRÍTICO (datos de salud y autorización)
+- **Responsable**: Florencia
+- **Oleada**: 12
+- **Revisor (aprueba el PR)**: Bruno
+- **Tamaño estimado**: L
+- **Zona**: `backend/src/main/java/ar/dentaflow/{dominio,aplicacion,infraestructura/persistencia,presentacion}/historiaclinica/`, `infraestructura/seed/`, `db/migration/V028_1__historia_clinica_odontologica.sql`, `frontend/src/features/historia-clinica/`, `frontend/src/features/pacientes/`, `frontend/src/features/auth/BarraDelPanel.tsx`, `frontend/src/features/agenda/`
+- **Leer antes**:
+  - `openspec/specs/historia-clinica/spec.md`, `openspec/specs/panel-pacientes/spec.md`, `openspec/specs/autorizacion-por-rol/spec.md`
+  - `knowledge-base/04_modelo_de_datos.md`, `knowledge-base/05_reglas_de_negocio.md` §RN-PR-02
+  - `knowledge-base/03_actores_y_roles.md` §RBAC
+
+### [C-29] `v2-email-real-y-whatsapp`
 - **Estado**: `[ ]` pendiente
 - **Scope**:
   - Configurar y verificar el envío real de los correos transaccionales por Brevo SMTP (`APP_MAIL_MODO=smtp`, variables `SPRING_MAIL_*` solo en el entorno, nunca en el repo): confirmación, recordatorio, reintento y lista de espera.
@@ -756,7 +779,7 @@ Criterios del reparto:
 - **Dependencias**: `C-14, C-21, C-25`
 - **Governance**: ALTO
 - **Responsable**: Florencia
-- **Oleada**: 12
+- **Oleada**: 13
 - **Revisor (aprueba el PR)**: Bruno
 - **Tamaño estimado**: M
 - **Zona**: `backend/src/main/java/ar/dentaflow/infraestructura/email/`, `frontend/src/features/agenda/`, `frontend/src/features/reserva/`
@@ -766,7 +789,7 @@ Criterios del reparto:
   - `knowledge-base/05_reglas_de_negocio.md` §RN-NO
   - `knowledge-base/08_arquitectura_propuesta.md` §Variables de entorno
 
-### [C-29] `v2-org-y-despliegue-nube`
+### [C-30] `v2-org-y-despliegue-nube`
 - **Estado**: `[ ]` pendiente
 - **Scope**:
   - Portada de la organización de GitHub (`.github/profile/README.md`): qué es DentaFlow, equipo, stack y enlaces a la demo y al manual.
@@ -775,7 +798,7 @@ Criterios del reparto:
 - **Dependencias**: `C-19, C-25`
 - **Governance**: MEDIO
 - **Responsable**: Florencia
-- **Oleada**: 13
+- **Oleada**: 14
 - **Revisor (aprueba el PR)**: Bruno
 - **Tamaño estimado**: M
 - **Zona**: `.github/`, `backend/Dockerfile`, `frontend/vercel.json`, `docs/`
@@ -788,7 +811,7 @@ Criterios del reparto:
 
 ## Fuera de este roadmap (post-MVP, sin ID)
 
-Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes anteriores: ficha clínica y Ley 26.529, odontograma, imágenes, presupuestos, cobros y Mercado Pago, obras sociales, ARCA, WhatsApp Business API, Google Calendar, multisede, campañas y app nativa. Al decidirse su incorporación, agregar changes con IDs nuevos (C-30 en adelante, porque C-25 a C-29 ya son la fase 6), sin renumerar los existentes (la única renumeración fue la del 2026-12-02: al sumar C-27, los pendientes C-27 y C-28 pasaron a C-28 y C-29 antes de empezarse).
+Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes anteriores: odontograma gráfico, imágenes, presupuestos, cobros y Mercado Pago, obras sociales, ARCA, WhatsApp Business API, Google Calendar, multisede, campañas y app nativa. Al decidirse su incorporación, agregar changes con IDs nuevos (C-31 en adelante, porque C-25 a C-30 ya son la fase 6), sin renumerar los existentes. Las renumeraciones fueron dos, ambas el 2026-12-02 y sobre changes todavía no empezados: al sumar C-27, los pendientes C-27 y C-28 pasaron a C-28 y C-29; al sumar C-28 (historia clínica, que sale de esta lista por decisión del equipo), pasaron a C-29 y C-30.
 
 ---
 
@@ -802,6 +825,6 @@ Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes a
 | 3 — Paciente | C-14 a C-18 | ALTO |
 | 4 — Cierre MVP | C-19 | MEDIO |
 | 5 — Diferenciadores | C-20 a C-24 | MEDIO |
-| 6 — Evolución v2 | C-25 a C-29 | ALTO |
+| 6 — Evolución v2 | C-25 a C-30 | CRITICO |
 
-**Estado del roadmap (2026-12-02)**: C-01 a C-18, C-20 a C-24 y C-25 a C-27 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-28 y C-29. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.
+**Estado del roadmap (2026-12-02)**: C-01 a C-18, C-20 a C-24 y C-25 a C-28 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-29 y C-30. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.

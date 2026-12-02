@@ -43,7 +43,7 @@ El alcance es **solo turnos y agenda**:
 
 ## Fuera de alcance (etapas posteriores)
 
-- Ficha clínica, anamnesis y evolución (exigiría cumplir la Ley 26.529).
+- Ficha clínica completa (anamnesis estructurada, consentimientos firmados). La v2 (C-28) suma una historia clínica odontológica básica: antecedentes y alertas médicas, y evoluciones por pieza dental, bajo la Ley 26.529.
 - Odontograma y periodontograma.
 - Imágenes y radiografías.
 - Presupuestos y planes de tratamiento.
