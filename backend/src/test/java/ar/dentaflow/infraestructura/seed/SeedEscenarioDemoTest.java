@@ -143,6 +143,10 @@ class SeedEscenarioDemoTest {
         assertThat(contar("SELECT COUNT(*) FROM sillon WHERE nombre = 'Sillón prestado' AND activo = FALSE"))
                 .isEqualTo(1);
         assertThat(contar("SELECT COUNT(*) FROM prestacion WHERE activa")).isEqualTo(6);
+        assertThat(contar("SELECT COUNT(*) FROM profesional WHERE nombre = 'Maria' AND apellido = 'Lopez'")).isZero();
+        assertThat(contar("SELECT COUNT(*) FROM paciente WHERE email LIKE 'paciente%@example.com' "
+                + "OR email LIKE 'ana-%@example.com' OR email LIKE '%simultaneo%@example.com'")).isZero();
+        assertThat(contar("SELECT COUNT(*) FROM paciente")).isEqualTo(8);
     }
 
     @Test
@@ -225,6 +229,22 @@ class SeedEscenarioDemoTest {
                 + "('simultaneo-uno-1a2b3c4d@example.com', '$2a$10$hashDePrueba', 'administrador')");
         jdbc.update("INSERT INTO usuario (email, credencial_hash, rol) VALUES "
                 + "('mysql-xy-1a2b3c@example.com', '$2a$10$hashDePrueba', 'recepcion')");
+        // Una profesional "Maria Lopez" de las pruebas sin matrícula ni email reconocibles.
+        jdbc.update("INSERT INTO profesional (nombre, apellido, email) VALUES ('Maria', 'Lopez', 'ml@example.com')");
+        // Pacientes de las pruebas de concurrencia que quedan si su propia limpieza falla a mitad de camino.
+        String[][] pacientes = {
+            {"42000001", "pacienteA@example.com"},
+            {"42000002", "pacienteB@example.com"},
+            {"42000003", "pacienteConcurrente@example.com"},
+            {"42000004", "simultaneo@example.com"},
+            {"42000005", "ana-42000005@example.com"},
+            {"42000006", "luis-simultaneo-1a2b3c4d@example.com"},
+        };
+        for (String[] paciente : pacientes) {
+            jdbc.update("INSERT INTO paciente (dni, nombre, apellido, telefono, email, creado_en) "
+                    + "VALUES (?, 'Prueba', 'Concurrencia', '1122334455', ?, ?)",
+                    paciente[0], paciente[1], Timestamp.from(Instant.parse("2026-11-01T12:00:00Z")));
+        }
     }
 
     private long id(String sql) {
