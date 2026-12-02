@@ -243,6 +243,11 @@ La pantalla "Nuevo turno" SHALL ofrecer "Buscar paciente existente", que abre un
 
 Los enlaces de acción ("Manual de uso", "Ver horarios disponibles", "Ir a la agenda", "Volver al inicio", "Volver al panel") SHALL mostrarse como botones tipo pill, sin subrayado: fondo translúcido de marca, borde suave, ícono decorativo y transición al pasar el cursor, con al menos 44 px de alto. Los enlaces dentro de un párrafo de texto (por ejemplo, en el manual) siguen subrayados. El texto del enlace MUST seguir siendo su nombre accesible.
 
+#### Scenario: Volver al portal desde las pantallas públicas
+
+- **WHEN** alguien abre `/reservar`, `/manual`, `/turno/:token/*` o `/lista-espera/aceptar`
+- **THEN** la cabecera muestra el logo "DentaFlow" como enlace a `/` y la pill "Volver al inicio" junto al selector de tema
+
 #### Scenario: Volver al portal desde el ingreso
 
 - **WHEN** alguien abre `/ingresar` (por ejemplo, después de cerrar sesión)
@@ -295,3 +300,41 @@ En la vista diaria, `/panel/agenda` SHALL ofrecer un acceso rápido a los próxi
 
 - **WHEN** ni el día mostrado ni los 14 días siguientes tienen turnos
 - **THEN** la pantalla dice "No hay turnos agendados en los próximos 14 días." y consulta `GET /api/agenda/turnos` en dos rangos de 7 días
+
+### Requirement: Navegación del portal público
+
+La cabecera de la portada SHALL ofrecer accesos rápidos a "Prestaciones" y "Horarios" (anclas de la misma página), "Manual" e "Ingresar" (o "Panel" con sesión). Al terminar una reserva, la confirmación SHALL ofrecer "Volver al inicio" y "Reservar otro turno"; al terminar de confirmar, cancelar o reprogramar desde el email, la pantalla SHALL ofrecer "Volver al inicio".
+
+#### Scenario: Accesos rápidos de la portada
+
+- **WHEN** un visitante abre `/`
+- **THEN** la navegación "Accesos rápidos" lleva a `#prestaciones`, `#horarios`, `/manual` e `/ingresar`
+
+#### Scenario: Reservar otro turno
+
+- **WHEN** el paciente terminó una reserva y elige "Reservar otro turno"
+- **THEN** la reserva vuelve al primer paso con la prestación, el horario y los datos vacíos
+
+### Requirement: Horarios agrupados y resumen del paso 1
+
+En el paso 2 de `/reservar` la pantalla SHALL mostrar una pill con la prestación elegida y su duración, como el resumen del paso 3. Los horarios libres del día SHALL agruparse en Mañana (antes de las 13:00), Tarde (de 13:00 a 19:59) y Noche (desde las 20:00), mostrando solo los bloques con horarios y dentro del grupo "Horarios".
+
+#### Scenario: Día con horarios de mañana y tarde
+
+- **GIVEN** el paciente eligió "Limpieza" (30 min) y un día con horarios a las 09:00 y a las 14:00
+- **WHEN** ve el paso 2
+- **THEN** ve la pill "Limpieza · 30 min" y los bloques "Mañana" y "Tarde", sin "Noche"
+
+### Requirement: Badges y avisos unificados del panel
+
+Los estados y roles del panel SHALL mostrarse con el mismo badge tipo pill (`EstadoBadge`), con el texto siempre visible y colores claros y oscuros: Activo en esmeralda con punto, Inactivo en gris, y los roles Administrador en turquesa, Recepción en cian y Profesional en índigo. Los avisos de éxito y error de usuarios y recursos SHALL ser banners con ícono, borde y fondo translúcido, manteniendo `role="status"` y `role="alert"`.
+
+#### Scenario: Tabla de usuarios
+
+- **WHEN** el administrador abre `/panel/usuarios`
+- **THEN** cada fila muestra el estado y el rol como pills de color, "(vos)" como badge separado del email, y "Desactivar" y "Reactivar" con hover coral y esmeralda
+
+#### Scenario: Usuario desactivado
+
+- **WHEN** el administrador desactiva un usuario
+- **THEN** aparece un banner de éxito "Usuario desactivado" con ícono, anunciado por la región `role="status"`

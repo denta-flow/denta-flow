@@ -192,3 +192,29 @@ El borde pedido, `#94A3B8`, da 2.4:1 sobre `#F8FAFC` y no llega al 3:1 de WCAG 1
 - Preview: rendered (2026-12-02): `/ingresar` en claro (con el campo enfocado), `/reservar` en el paso "Tus datos" en claro y `/manual` en oscuro, revisados en el navegador. No se guardaron capturas en `evidencia/`.
 - Visual verify: manual (2026-12-02) para el panel: no hubo sesión en el navegador de verificación; queda cubierto por los tests.
 
+## Revisión 6 (2026-12-02)
+
+### D22. Cabecera pública compartida y navegación del portal
+
+`CabeceraPublica` (logo enlazado a `/`, pill "Volver al inicio" y selector de tema) se usa en `/reservar` (con el progreso debajo y `data-no-imprimir`), `/manual` (con sesión suma "Volver al panel"), `/turno/:token/*` (en `PantallaDelTurno`) y `/lista-espera/aceptar`. Como el logo pasó a ser el primer enlace, el test de orden de foco del manual lo incluye primero.
+
+En la portada, la navegación "Accesos rápidos" usa anclas a las secciones (`#prestaciones`, `#horarios`, con `scroll-mt` por la cabecera fija) y enlaces de ruta para "Manual" e "Ingresar" / "Panel". En el celular pasa a una segunda fila con desplazamiento horizontal.
+
+La confirmación de la reserva suma "Volver al inicio" y "Reservar otro turno" (vuelve al primer paso con el formulario limpio). Confirmar, cancelar y reprogramar terminan con `AccionesFinales`, que siempre incluye "Volver al inicio".
+
+### D23. Resumen del paso 1 y horarios por bloque
+
+`ResumenElegido` muestra "prestación · N min" en los sub-pasos profesional y horario, y el resumen del paso 3 usa la misma pill. `agruparPorBloque` (función pura) separa Mañana `< 13:00`, Tarde `< 20:00` y Noche, y `GrillaDeHorarios` dibuja un subgrupo con título por bloque dentro del grupo "Horarios". Así los tests y lectores de pantalla siguen encontrando cada horario por su hora. Reprogramar usa la misma grilla.
+
+### D24. `EstadoBadge` y banners
+
+`components/badge/EstadoBadge` + `tonos.ts` unifican los badges: usuarios (estado y rol), recursos (`Estado`), cabecera del panel (rol), agenda (estado, sobreturno, alerta de sin confirmar), lista de espera y el porcentaje de ausentismo (tono según el nivel). Cada tono usa variantes `dark:` explícitas. Los estados del turno siguen tomando sus colores de `CLASES_DE_ESTADO` (los comparte la tarjeta de la agenda).
+
+`AvisoDeExito` mantiene la región `role="status"` siempre montada y dibuja el banner solo con mensaje. `MensajeDeErrorBanner` lleva `role="alert"`. `CLASES_ACCION_DESACTIVAR` y `CLASES_ACCION_REACTIVAR` parten de una base sin hover, para que no compitan dos `hover:bg-*`.
+
+### UI Mockups (revisión 6)
+
+- Decision: no (project policy), sin cambios.
+- Preview: rendered (2026-12-02): portada a 1440×900 y paso 2 de `/reservar` a 390×844, en claro, revisados en el navegador.
+- Visual verify: manual (2026-12-02) para usuarios, recursos y agenda: no hubo sesión en el navegador de verificación; quedan cubiertos por los tests.
+
