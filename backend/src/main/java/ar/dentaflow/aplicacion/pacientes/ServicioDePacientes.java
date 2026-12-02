@@ -1,5 +1,7 @@
 package ar.dentaflow.aplicacion.pacientes;
 
+import ar.dentaflow.dominio.comun.ConflictoException;
+import ar.dentaflow.dominio.comun.RecursoNoEncontradoException;
 import ar.dentaflow.dominio.comun.ValidacionDeDominioException;
 import ar.dentaflow.dominio.pacientes.Dni;
 import ar.dentaflow.dominio.pacientes.Paciente;
@@ -11,6 +13,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
@@ -64,6 +67,21 @@ public class ServicioDePacientes {
     /** Busca por DNI (se normaliza antes de buscar). */
     public Optional<Paciente> buscarPorDni(String dni) {
         return pacientes.buscarPorDni(Dni.normalizar(dni));
+    }
+
+    /**
+     * Sección Pacientes (C-27, design D5): administrador o recepción reemplazan el contacto con las validaciones del
+     * alta, bloqueando la fila. El DNI no cambia. Un paciente anonimizado responde 409 y no cambia.
+     */
+    @Transactional
+    public Paciente actualizarContacto(long pacienteId, String nombre, String apellido, String telefono, String email) {
+        Paciente paciente = pacientes.buscarPorIdParaActualizar(pacienteId)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No hay un paciente con ese id"));
+        if (paciente.estaAnonimizado()) {
+            throw new ConflictoException("El paciente fue dado de baja y sus datos se anonimizaron");
+        }
+        paciente.actualizarContacto(nombre, apellido, telefono, email);
+        return pacientes.guardar(paciente);
     }
 
     private Paciente registrar(DatosPaciente datos, boolean reemplazaContacto) {
