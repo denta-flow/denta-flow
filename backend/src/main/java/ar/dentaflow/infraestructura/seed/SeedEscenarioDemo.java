@@ -92,6 +92,10 @@ public class SeedEscenarioDemo implements ApplicationRunner {
                     SeedRecursosDemo.LIMPIEZA, EstadoTurno.ASISTIO),
             new TurnoDemo(2, -1, "10:00", SeedRecursosDemo.EMAIL_SOFIA, SeedRecursosDemo.SILLON_1,
                     SeedRecursosDemo.ENDODONCIA, EstadoTurno.ASISTIO),
+            // C-28 (design D10): Valentina también se atendió con Laura, para que la profesional de demostración vea
+            // una historia clínica con evoluciones de dos profesionales.
+            new TurnoDemo(2, -1, "12:00", SeedRecursosDemo.EMAIL_LAURA, SeedRecursosDemo.SILLON_2,
+                    SeedRecursosDemo.CONSULTA, EstadoTurno.ASISTIO),
             new TurnoDemo(3, 0, "09:00", SeedRecursosDemo.EMAIL_LAURA, SeedRecursosDemo.SILLON_1,
                     SeedRecursosDemo.LIMPIEZA, EstadoTurno.CONFIRMADO),
             new TurnoDemo(4, 0, "09:30", SeedRecursosDemo.EMAIL_MARTIN, SeedRecursosDemo.SILLON_2,

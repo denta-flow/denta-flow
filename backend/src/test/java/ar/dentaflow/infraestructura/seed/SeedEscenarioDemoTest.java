@@ -45,6 +45,9 @@ class SeedEscenarioDemoTest {
     @Autowired
     private ServicioDeUsuarios usuarios;
 
+    @Autowired
+    private SeedHistoriaClinicaDemo historiaClinica;
+
     private int contar(String sql, Object... args) {
         return jdbc.queryForObject(sql, Integer.class, args);
     }
@@ -58,6 +61,21 @@ class SeedEscenarioDemoTest {
         assertThat(estados).contains("asistio", "confirmado", "pendiente");
         assertThat(contar("SELECT COUNT(*) FROM turno")).isGreaterThanOrEqualTo(8);
         assertThat(contar("SELECT COUNT(DISTINCT paciente_id) FROM turno")).isEqualTo(8);
+    }
+
+    @Test
+    @Order(2)
+    void losPacientesAtendidosTienenHistoriaClinicaDelProfesionalQueLosAtendio() {
+        // C-28 (spec seed-demo "Historia clínica de demostración"): Lucía, Tomás y Valentina se atendieron el día hábil
+        // anterior; Valentina, con dos profesionales.
+        assertThat(contar("SELECT COUNT(*) FROM fichas_clinicas")).isGreaterThanOrEqualTo(3);
+        assertThat(contar("SELECT COUNT(*) FROM evoluciones_clinicas")).isGreaterThanOrEqualTo(4);
+        assertThat(contar("SELECT COUNT(*) FROM fichas_clinicas WHERE alergias IS NOT NULL")).isGreaterThanOrEqualTo(1);
+        assertThat(contar("SELECT COUNT(*) FROM evoluciones_clinicas e WHERE NOT EXISTS (SELECT 1 FROM turno t "
+                + "WHERE t.paciente_id = e.paciente_id AND t.profesional_id = e.profesional_id "
+                + "AND t.estado = 'asistio')")).isZero();
+        assertThat(contar("SELECT COUNT(*) FROM evoluciones_clinicas e JOIN profesional p ON p.id = e.profesional_id "
+                + "WHERE p.email = 'laura.mendez@example.com'")).isGreaterThanOrEqualTo(2);
     }
 
     @Test
@@ -153,10 +171,13 @@ class SeedEscenarioDemoTest {
     @Order(7)
     void volverACorrerTodoNoDuplicaNada() throws Exception {
         int turnos = contar("SELECT COUNT(*) FROM turno");
+        int fichas = contar("SELECT COUNT(*) FROM fichas_clinicas");
+        int evoluciones = contar("SELECT COUNT(*) FROM evoluciones_clinicas");
 
         limpieza.run(null);
         recursos.run(null);
         escenario.run(null);
+        historiaClinica.run(null);
 
         assertThat(contar("SELECT COUNT(*) FROM prestacion")).isEqualTo(6);
         assertThat(contar("SELECT COUNT(*) FROM profesional WHERE activo")).isEqualTo(3);
@@ -165,6 +186,8 @@ class SeedEscenarioDemoTest {
         assertThat(contar("SELECT COUNT(*) FROM paciente")).isEqualTo(8);
         assertThat(contar("SELECT COUNT(*) FROM turno")).isEqualTo(turnos);
         assertThat(contar("SELECT COUNT(*) FROM lista_espera")).isEqualTo(2);
+        assertThat(contar("SELECT COUNT(*) FROM fichas_clinicas")).isEqualTo(fichas);
+        assertThat(contar("SELECT COUNT(*) FROM evoluciones_clinicas")).isEqualTo(evoluciones);
     }
 
     /** Lo que deja {@code AceptacionListaEsperaConcurrenciaMySqlTest} en una base compartida, más un turno. */

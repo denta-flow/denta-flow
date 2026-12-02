@@ -21,7 +21,7 @@ class LecturaDeAgendaJpa implements LecturaDeAgenda {
 
     private static final String PROYECCION = "select new ar.dentaflow.aplicacion.agenda.FilaDeAgenda("
             + "t.id, t.inicio, t.fin, t.estado, t.origen, t.esSobreturno, "
-            + "pa.nombre, pa.apellido, pe.id, pe.nombre, pr.id, pr.nombre, pr.apellido, s.id, s.nombre, nr.estado) "
+            + "pa.nombre, pa.apellido, pe.id, pe.nombre, pr.id, pr.nombre, pr.apellido, s.id, s.nombre, nr.estado, pa.id) "
             + "from Turno t "
             + "join Paciente pa on pa.id = t.pacienteId "
             + "join Profesional pr on pr.id = t.profesionalId "
