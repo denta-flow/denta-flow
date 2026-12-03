@@ -31,28 +31,15 @@ public class PlantillaRecordatorio {
                 Los enlaces son personales: no los compartas.
                 """.formatted(datos.nombrePaciente(), cuando, datos.prestacion(), datos.profesional(),
                 enlaces.confirmar(), enlaces.cancelar());
-        String html = """
-                <!DOCTYPE html>
-                <html lang="es">
-                <body style="font-family: Arial, sans-serif; color: #1f2937; line-height: 1.5;">
-                <p>Hola, %s:</p>
-                <p>Te recordamos tu turno en el consultorio.</p>
-                <ul>
-                <li><strong>Fecha y hora:</strong> %s (hora de Argentina)</li>
-                <li><strong>Prestación:</strong> %s</li>
-                <li><strong>Profesional:</strong> %s</li>
-                </ul>
-                <p><a href="%s">Confirmá tu asistencia</a></p>
-                <p>Si no podés venir, <a href="%s">cancelá el turno</a>.</p>
-                <p>Los enlaces son personales: no los compartas.</p>
-                </body>
-                </html>
-                """.formatted(escapar(datos.nombrePaciente()), escapar(cuando), escapar(datos.prestacion()),
-                escapar(datos.profesional()), escapar(enlaces.confirmar()), escapar(enlaces.cancelar()));
+        String html = DisenoDeEmail.documento(asunto, "Te recordamos tu turno del " + cuando + ".",
+                DisenoDeEmail.parrafo("Hola, " + datos.nombrePaciente() + ":")
+                        + DisenoDeEmail.parrafo("Te recordamos tu turno en el consultorio.")
+                        + DisenoDeEmail.datos("Fecha y hora", cuando + " (hora de Argentina)",
+                                "Prestación", datos.prestacion(), "Profesional", datos.profesional())
+                        + DisenoDeEmail.boton(enlaces.confirmar(), "Confirmá tu asistencia")
+                        + "<p style=\"margin:0 0 16px;\">Si no podés venir, "
+                        + DisenoDeEmail.enlace(enlaces.cancelar(), "cancelá el turno") + ".</p>"
+                        + DisenoDeEmail.parrafo("Los enlaces son personales: no los compartas."));
         return new MensajeEmail(datos.destinatario(), asunto, texto, html);
-    }
-
-    private static String escapar(String texto) {
-        return PlantillaConfirmacionReserva.escapar(texto);
     }
 }

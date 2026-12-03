@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Email con el enlace para restablecer la contraseña (C-29, spec recuperacion-contrasena). No incluye el rol ni datos
- * del consultorio que no hagan falta; el HTML va escapado.
+ * del consultorio que no hagan falta; el HTML va escapado y usa el diseño común (C-30, {@link DisenoDeEmail}).
  */
 @Component
 public class PlantillaRecuperacionDeContrasena {
@@ -23,13 +23,14 @@ public class PlantillaRecuperacionDeContrasena {
 
                 Si no lo pediste, ignorá este mensaje: tu contraseña actual sigue funcionando.
                 """.formatted(minutos, enlace);
-        String cuerpoHtml = """
-                <p>Hola,</p>
-                <p>Recibimos un pedido para restablecer la contraseña de tu cuenta del panel de DentaFlow.</p>
-                <p><a href="%s">Elegir una contraseña nueva</a></p>
-                <p>El enlace vale por %d minutos y sirve una sola vez.</p>
-                <p>Si no lo pediste, ignorá este mensaje: tu contraseña actual sigue funcionando.</p>
-                """.formatted(PlantillaConfirmacionReserva.escapar(enlace), minutos);
+        String cuerpoHtml = DisenoDeEmail.documento(asunto, "Elegí una contraseña nueva para tu cuenta del panel.",
+                DisenoDeEmail.parrafo("Hola,")
+                        + DisenoDeEmail.parrafo("Recibimos un pedido para restablecer la contraseña de tu cuenta del "
+                                + "panel de DentaFlow.")
+                        + DisenoDeEmail.boton(enlace, "Elegir una contraseña nueva")
+                        + DisenoDeEmail.parrafo("El enlace vale por " + minutos + " minutos y sirve una sola vez.")
+                        + DisenoDeEmail.parrafo("Si no lo pediste, ignorá este mensaje: tu contraseña actual sigue "
+                                + "funcionando."));
         return new MensajeEmail(destinatario, asunto, cuerpoTexto, cuerpoHtml);
     }
 }

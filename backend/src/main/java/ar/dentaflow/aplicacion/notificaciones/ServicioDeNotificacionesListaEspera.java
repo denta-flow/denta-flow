@@ -31,7 +31,7 @@ public class ServicioDeNotificacionesListaEspera {
 
     public void enviarOferta(long listaEsperaId, String emailDestino, String nombrePaciente, String prestacion,
             String profesional, Instant inicioHueco, Instant ofrecidaHasta, String tokenAceptacion) {
-        String enlace = enlaces.baseUrl() + "/lista-espera/aceptar?token=" + tokenAceptacion;
+        String enlace = enlaces.aceptarOferta(tokenAceptacion);
         MensajeEmail mensaje = plantilla.armar(emailDestino, nombrePaciente, prestacion, profesional,
                 inicioHueco, ofrecidaHasta, enlace);
         Runnable tarea = () -> entregar(listaEsperaId, mensaje);

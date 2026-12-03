@@ -79,7 +79,7 @@ public class ServicioDeRecuperacionDeContrasena {
         });
         String token = generador.nuevoToken();
         tokens.guardar(TokenDeRecuperacion.nuevo(destinatario.getId(), TokenDeRecuperacion.hashDe(token), ahora));
-        String enlace = enlaces.baseUrl() + "/restablecer-contrasena?token=" + token;
+        String enlace = enlaces.restablecerContrasena(token);
         enviarDespuesDelCommit(destinatario.getId(), plantilla.armar(destinatario.getEmail(), enlace));
     }
 

@@ -1,19 +1,36 @@
 package ar.dentaflow.aplicacion.notificaciones;
 
 import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * URL pública del frontend con la que se arman los enlaces del paciente ({@code app.enlaces.base-url}, que toma
  * {@code APP_BASE_URL}; design D6 y D7). Debe ser absoluta {@code http} o {@code https}: si no, la aplicación no
- * arranca. Se guarda sin barras finales.
+ * arranca. Se guarda sin barras finales. C-30 (design D4): arma también los enlaces de recuperación de contraseña y
+ * de aceptación de ofertas, con el token codificado como componente de URL.
  */
 @ConfigurationProperties("app.enlaces")
 public record PropiedadesEnlaces(String baseUrl) {
 
     public PropiedadesEnlaces {
         baseUrl = validar(baseUrl);
+    }
+
+    /** {@code <APP_BASE_URL>/restablecer-contrasena?token=<token>} (C-29). */
+    public String restablecerContrasena(String token) {
+        return baseUrl + "/restablecer-contrasena?token=" + codificar(token);
+    }
+
+    /** {@code <APP_BASE_URL>/lista-espera/aceptar?token=<token>} (C-20). */
+    public String aceptarOferta(String token) {
+        return baseUrl + "/lista-espera/aceptar?token=" + codificar(token);
+    }
+
+    private static String codificar(String token) {
+        return URLEncoder.encode(token, StandardCharsets.UTF_8);
     }
 
     private static String validar(String valor) {

@@ -8,6 +8,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import org.springframework.stereotype.Component;
 
+/**
+ * Email de oferta de un turno liberado a quien está en la lista de espera (C-20/C-27): prestación, profesional,
+ * horario y vencimiento en la zona del consultorio, con el enlace de aceptación. HTML escapado con el diseño común
+ * (C-30, {@link DisenoDeEmail}).
+ */
 @Component
 public class PlantillaOfertaListaEspera {
 
@@ -38,24 +43,15 @@ public class PlantillaOfertaListaEspera {
                 El primer paciente en confirmar obtiene el turno.
                 """.formatted(nombrePaciente, prestacion, profesional, fecha, hora, fechaVence, enlaceAceptacion);
 
-        String cuerpoHtml = """
-                <p>Hola %s,</p>
-                <p>Se liberó un turno compatible con tu búsqueda en la lista de espera:</p>
-                <ul>
-                  <li><strong>Prestación:</strong> %s</li>
-                  <li><strong>Profesional:</strong> %s</li>
-                  <li><strong>Fecha y hora:</strong> %s a las %s hs (hora de Argentina)</li>
-                </ul>
-                <p><a href="%s">Confirmar y tomar este turno</a></p>
-                <p>Oferta vigente hasta el %s. El primer paciente en confirmar obtiene el turno.</p>
-                """.formatted(
-                PlantillaConfirmacionReserva.escapar(nombrePaciente),
-                PlantillaConfirmacionReserva.escapar(prestacion),
-                PlantillaConfirmacionReserva.escapar(profesional),
-                PlantillaConfirmacionReserva.escapar(fecha),
-                PlantillaConfirmacionReserva.escapar(hora),
-                PlantillaConfirmacionReserva.escapar(enlaceAceptacion),
-                PlantillaConfirmacionReserva.escapar(fechaVence));
+        String cuerpoHtml = DisenoDeEmail.documento(asunto, "Se liberó un turno de " + prestacion + " el " + fecha
+                + " a las " + hora + " hs.",
+                DisenoDeEmail.parrafo("Hola " + nombrePaciente + ",")
+                        + DisenoDeEmail.parrafo("Se liberó un turno compatible con tu búsqueda en la lista de espera:")
+                        + DisenoDeEmail.datos("Prestación", prestacion, "Profesional", profesional,
+                                "Fecha y hora", fecha + " a las " + hora + " hs (hora de Argentina)")
+                        + DisenoDeEmail.boton(enlaceAceptacion, "Confirmar y tomar este turno")
+                        + DisenoDeEmail.parrafo("Oferta vigente hasta el " + fechaVence
+                                + ". El primer paciente en confirmar obtiene el turno."));
 
         return new MensajeEmail(destinatario, asunto, cuerpoTexto, cuerpoHtml);
     }

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 /**
  * Email de confirmación de reserva (spec "Email de confirmación de reserva", design D4): fecha y hora en la zona
  * del consultorio, prestación, profesional y los tres enlaces, en texto plano y en HTML escapado. Sin motor de
- * plantillas. C-18 arma la de recordatorio con el mismo criterio.
+ * plantillas. C-18 arma la de recordatorio con el mismo criterio. C-30: HTML con el diseño común ({@link DisenoDeEmail}).
  */
 @Component
 public class PlantillaConfirmacionReserva {
@@ -36,41 +36,22 @@ public class PlantillaConfirmacionReserva {
                 Los enlaces son personales: no los compartas.
                 """.formatted(datos.nombrePaciente(), cuando, datos.prestacion(), datos.profesional(),
                 enlaces.confirmar(), enlaces.cancelar(), enlaces.reprogramar());
-        String html = """
-                <!DOCTYPE html>
-                <html lang="es">
-                <body style="font-family: Arial, sans-serif; color: #1f2937; line-height: 1.5;">
-                <p>Hola, %s:</p>
-                <p>Reservaste un turno en el consultorio.</p>
-                <ul>
-                <li><strong>Fecha y hora:</strong> %s (hora de Argentina)</li>
-                <li><strong>Prestación:</strong> %s</li>
-                <li><strong>Profesional:</strong> %s</li>
-                </ul>
-                <p><a href="%s">Confirmá tu asistencia</a></p>
-                <p><a href="%s">Cancelar el turno</a> · <a href="%s">Reprogramar el turno</a></p>
-                <p>Si no podés venir, cancelá o reprogramá con anticipación para liberar el horario.<br>
-                Los enlaces son personales: no los compartas.</p>
-                </body>
-                </html>
-                """.formatted(escapar(datos.nombrePaciente()), escapar(cuando), escapar(datos.prestacion()),
-                escapar(datos.profesional()), escapar(enlaces.confirmar()), escapar(enlaces.cancelar()),
-                escapar(enlaces.reprogramar()));
+        String html = DisenoDeEmail.documento(asunto, "Reservaste un turno para el " + cuando + ".",
+                DisenoDeEmail.parrafo("Hola, " + datos.nombrePaciente() + ":")
+                        + DisenoDeEmail.parrafo("Reservaste un turno en el consultorio.")
+                        + DisenoDeEmail.datos("Fecha y hora", cuando + " (hora de Argentina)",
+                                "Prestación", datos.prestacion(), "Profesional", datos.profesional())
+                        + DisenoDeEmail.boton(enlaces.confirmar(), "Confirmá tu asistencia")
+                        + "<p style=\"margin:0 0 16px;\">" + DisenoDeEmail.enlace(enlaces.cancelar(), "Cancelar el turno")
+                        + " · " + DisenoDeEmail.enlace(enlaces.reprogramar(), "Reprogramar el turno") + "</p>"
+                        + DisenoDeEmail.parrafo("Si no podés venir, cancelá o reprogramá con anticipación para liberar "
+                                + "el horario.")
+                        + DisenoDeEmail.parrafo("Los enlaces son personales: no los compartas."));
         return new MensajeEmail(datos.destinatario(), asunto, texto, html);
     }
 
+    /** Escapa texto para HTML (se mantiene por compatibilidad; ver {@link DisenoDeEmail#escapar}). */
     static String escapar(String texto) {
-        StringBuilder salida = new StringBuilder(texto.length());
-        for (char c : texto.toCharArray()) {
-            switch (c) {
-                case '&' -> salida.append("&amp;");
-                case '<' -> salida.append("&lt;");
-                case '>' -> salida.append("&gt;");
-                case '"' -> salida.append("&quot;");
-                case '\'' -> salida.append("&#39;");
-                default -> salida.append(c);
-            }
-        }
-        return salida.toString();
+        return DisenoDeEmail.escapar(texto);
     }
 }
