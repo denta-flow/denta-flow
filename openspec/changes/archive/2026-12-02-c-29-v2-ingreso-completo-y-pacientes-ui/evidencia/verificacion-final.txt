@@ -1,0 +1,29 @@
+C-29 v2-ingreso-completo-y-pacientes-ui — verificación final (2026-12-02)
+
+Cada comando se corrió solo, uno por vez, para no saturar la memoria del equipo.
+
+Backend
+- ./mvnw verify (H2, perfil test): exit 0. 1670 tests, 0 fallos, 0 errores, 0 omitidos.
+  (Una corrida anterior dio 1 fallo en GuardasEnControladoresTest: los 3 endpoints públicos de cuenta faltaban en la
+  lista PUBLICOS. Se agregaron y la corrida final pasó completa.)
+- ./mvnw verify -Pit-mysql (MySQL 8 real, solo @Tag("mysql")): exit 0. 28 clases, 244 tests, 0 fallos, 0 errores.
+
+Frontend
+- npm run lint: OK (oxlint --deny-warnings).
+- npm test: 77 archivos, 660/660.
+- npm run build: OK (aviso de chunk > 500 kB, preexistente).
+
+OpenSpec
+- openspec validate --all --strict: 34 passed, 0 failed.
+
+Navegador (Playwright MCP, Vite local, API simulada en el navegador con datos ficticios)
+- /ingresar, /recuperar-contrasena, /restablecer-contrasena, /solicitar-acceso, /panel/usuarios y /panel/pacientes,
+  a 1440x900 y 390x844, en claro y en oscuro: sin errores de página y sin desborde horizontal.
+- Tabla de /panel/pacientes corregida (capturas en evidencia/capturas/pacientes-{1440,390}-{claro,oscuro}.png):
+  - a 1440 px las cuatro acciones del administrador entran en una sola fila; la tabla mide 1103 px en un contenedor
+    de 1103 px y las 4 filas tienen 58-59 px de alto;
+  - contacto sin break-all: "camila.acosta@example.com" se lee completo en una línea; un email y un nombre
+    excepcionalmente largos se recortan con "…" y el valor completo queda en title;
+  - a 390 px la tabla es block: las tarjetas respetan el ancho (358/358 px) y las acciones ocupan dos filas;
+  - "Ficha" en oscuro: texto rgb(248,250,252) sobre rgb(22,34,62), contraste ≈ 15:1 (antes casi ilegible porque el
+    tema remapea slate-200 a #1e2e52). En claro: slate-700 sobre slate-100.

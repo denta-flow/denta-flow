@@ -82,8 +82,14 @@ Usuario     N---1 Rol ; Usuario 0..1---1 Profesional
 - id, paciente_id, profesional_id (autor), turno_id (opcional, un turno `asistio` del mismo paciente y profesional), fecha_atencion, pieza_dental (FDI 11–48 o `general`), diagnostico, tratamiento_realizado, indicaciones_postoperatorias, observaciones, creado_en, actualizado_en. No se borra: cada edición guarda la versión anterior en `evoluciones_clinicas_versiones`.
 
 ### Usuario / Rol
-- Usuario: id, email, credencial (hash), rol, profesional_id (opcional), activo.
+- Usuario: id, email, credencial (hash), rol, profesional_id (opcional), activo, credencial_cambiada_en (v2, C-29: los tokens de sesión emitidos antes dejan de valer).
 - Rol: `administrador`, `recepcion`, `profesional`.
+
+### TokenRecuperacionContrasena (v2, C-29)
+- id, usuario_id, token_hash (SHA-256 del token del enlace, único; el token nunca se guarda), expira_en (60 minutos), usado_en (un solo uso; un pedido nuevo invalida los anteriores), creado_en.
+
+### SolicitudDeAcceso (v2, C-29)
+- id, nombre, email, credencial_hash (hash de la contraseña elegida), rol_solicitado (`recepcion` o `profesional`), estado (`pendiente`, `aprobada`, `rechazada`), creada_en, resuelta_en, resuelta_por (administrador). No es un usuario: al aprobarla se crea el usuario con las reglas del alta.
 
 ## Seed data inicial
 

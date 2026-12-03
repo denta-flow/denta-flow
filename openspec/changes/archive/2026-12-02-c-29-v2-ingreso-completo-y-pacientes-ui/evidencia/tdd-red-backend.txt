@@ -1,0 +1,45 @@
+=== C-29 rojo backend 1 (2026-12-02): el dominio y los endpoints de cuenta no existen ===
+./mvnw -q test -Dtest='CuentaDelPersonalDominioTest,RecuperacionDeContrasenaControllerTest,SolicitudDeAccesoControllerTest,PacientePanelControllerTest'
+[ERROR] 
+[ERROR]   found:    java.lang.String,java.time.Instant
+[ERROR]   location: class ar.dentaflow.dominio.usuarios.CuentaDelPersonalDominioTest.SolicitudDeAccesoTest
+[ERROR]   location: class ar.dentaflow.dominio.usuarios.CuentaDelPersonalDominioTest.TokenDeRecuperacionTest
+[ERROR]   location: class ar.dentaflow.presentacion.auth.RecuperacionDeContrasenaControllerTest
+[ERROR]   location: package ar.dentaflow.dominio.usuarios
+[ERROR]   location: variable usuario of type ar.dentaflow.dominio.usuarios.Usuario
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: java.lang.String
+[ERROR]   symbol:   class SolicitudDeAcceso
+[ERROR]   symbol:   class TokenDeRecuperacion
+[ERROR]   symbol:   method aceptaTokenEmitidoEn(<nulltype>)
+[ERROR]   symbol:   method aceptaTokenEmitidoEn(java.time.Instant)
+[ERROR]   symbol:   method getCredencialCambiadaEn()
+[ERROR]   symbol:   variable EstadoSolicitudDeAcceso
+[ERROR]   symbol:   variable SolicitudDeAcceso
+[ERROR]   symbol:   variable TokenDeRecuperacion
+[ERROR] -> [Help 1]
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[102,38] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[104,38] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[106,38] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[112,13] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[115,56] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[120,33] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[122,13] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[124,57] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[140,31] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[142,20] method cambiarCredencial in class ar.dentaflow.dominio.usuarios.Usuario cannot be applied to given types;
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[145,31] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[151,31] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[153,20] method cambiarCredencial in class ar.dentaflow.dominio.usuarios.Usuario cannot be applied to given types;
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[155,31] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[156,31] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[157,31] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[26,27] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[27,13] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[27,41] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[37,24] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[37,67] cannot find symbol
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integracióar/dentaflow/dominio/usuarios/CuentaDelPersonalDominioTest.java:[38,35] cannot find symbol
+
+=== C-29 verde backend parcial (2026-12-02) ===
+./mvnw verify: Tests run: 1426, Failures: 1 (GuardasEnControladoresTest: los 3 endpoints pÃºblicos de cuenta faltaban en la lista PUBLICOS; se agregaron y pasa)

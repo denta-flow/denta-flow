@@ -1,0 +1,34 @@
+=== C-29 rojo frontend (2026-12-02): sin las rutas nuevas, sin la integración en /ingresar y /panel/usuarios y sin la renovación de /panel/pacientes ===
+npx vitest run src/features/auth/CuentaDelPersonal.test.tsx src/features/usuarios/SolicitudesDeAcceso.test.tsx src/features/pacientes/PacientesPage.test.tsx
+     × lista las pendientes con nombre, email y rol pedido, y aprueba como recepción 1119ms
+     × aprobar como profesional pide elegir el profesional a vincular 1028ms
+     × rechaza una solicitud con un diálogo de confirmación 1032ms
+       × muestra las tarjetas de indicadores con el alcance del rol 1031ms
+       × los chips filtran en el backend, marcan el seleccionado y vuelven a la primera página 1069ms
+       × cada fila tiene avatar decorativo con iniciales y contacto con íconos 1092ms
+       × las acciones tienen color propio, en una fila que no se apila, y el administrador ve las cuatro 852ms
+       × recepción no ve Historia clínica y el profesional no ve "Nuevo paciente" 299ms
+       × "Nuevo paciente" valida, da de alta con POST y refresca la lista 170ms
+       × un DNI ya registrado muestra el 409 junto al DNI 176ms
+     × el botón del ojo muestra y oculta la contraseña con nombre accesible y aria-pressed 347ms
+     × "Recordar mi email" guarda solo el email tras un ingreso correcto y lo precarga la próxima vez 809ms
+     × con un email recordado lo precarga y deja la casilla marcada; desmarcarla y entrar lo olvida 47ms
+     × avisa con discreción cuando Bloq Mayús está activado 1073ms
+     × ofrece recuperar la contraseña y registrarse o solicitar acceso 1041ms
+     × pide el enlace y muestra siempre el mensaje genérico 1046ms
+     × un email inválido no llama a la API y un 429 avisa que espere 1009ms
+     × restablece con el token del enlace, exige que coincidan y lleva a ingresar 1049ms
+     × un enlace vencido muestra el error y ofrece pedir uno nuevo 1392ms
+     × sin token avisa que el enlace no es válido y no muestra el formulario 1015ms
+     × destaca que el paciente no necesita cuenta y lleva a reservar 1016ms
+     × envía la solicitud del personal y avisa que queda pendiente de activación 1017ms
+     × valida los campos antes de enviar 1015ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  3 failed (3)
+      Tests  23 failed | 11 passed (34)
+
+=== C-29 rojo frontend 2 (2026-12-02): tabla compacta de /panel/pacientes (contacto sin break-all, acciones en una fila) ===
+       × cada fila tiene avatar decorativo con iniciales y contacto con íconos 168ms
+       × las acciones son compactas, con color propio, en una sola fila en escritorio, y el administrador ve las cuatro 116ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 15 passed (17)
