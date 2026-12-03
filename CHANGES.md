@@ -104,7 +104,7 @@ C-25 v2-identidad-ui-profesional ← C-11 + C-16 + C-24
 | C-28 | v2-historia-clinica-y-navegacion [v2] | C-10, C-11, C-15, C-27 | 12 | Florencia | Bruno | CRÍTICO | L | no | `[x]` |
 | C-29 | v2-ingreso-completo-y-pacientes-ui [v2] | C-04, C-25, C-27 | 13 | Florencia | Bruno | CRÍTICO | L | no | `[x]` |
 | C-30 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 14 | Florencia | Bruno | ALTO | M | no | `[x]` |
-| C-31 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 15 | Florencia | Bruno | MEDIO | M | no | `[ ]` |
+| C-31 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 15 | Florencia | Bruno | MEDIO | M | no | `[x]` |
 
 ### Paralelismo por oleada (1 change activo por persona)
 
@@ -811,7 +811,7 @@ Criterios del reparto:
   - `knowledge-base/08_arquitectura_propuesta.md` §Variables de entorno
 
 ### [C-31] `v2-org-y-despliegue-nube`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-12-03, rama `feat/v2-org-y-despliegue-nube`; archivado en `openspec/changes/archive/2026-12-03-c-31-v2-org-y-despliegue-nube/`). Deja listos `render.yaml`, la configuración de `prod`, la portada de la organización (`docs/github-org-profile-README.md`) y la guía `docs/despliegue-nube-paso-a-paso.md`. **La publicación todavía no se hizo**: crear las cuentas, cargar los secretos y la verificación de humo en la nube quedan a cargo del equipo y siguen abiertas en C-19. Aiven retiró su MySQL gratuito (DD-14)
 - **Scope**:
   - Portada de la organización de GitHub (`.github/profile/README.md`): qué es DentaFlow, equipo, stack y enlaces a la demo y al manual.
   - Despliegue gratuito productivo: MySQL en Aiven, API en Render (`backend/Dockerfile`, DD-13), frontend en Vercel y cron externo de recordatorios. Toma el despliegue que sigue abierto en C-19.
@@ -848,4 +848,4 @@ Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes a
 | 5 — Diferenciadores | C-20 a C-24 | MEDIO |
 | 6 — Evolución v2 | C-25 a C-31 | CRITICO |
 
-**Estado del roadmap (2026-12-03)**: C-01 a C-18, C-20 a C-24 y C-25 a C-30 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-31. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.
+**Estado del roadmap (2026-12-03)**: C-01 a C-18, C-20 a C-24 y C-25 a C-31 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) está completa. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan publicar en Aiven, Render y Vercel con la guía de C-31, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.

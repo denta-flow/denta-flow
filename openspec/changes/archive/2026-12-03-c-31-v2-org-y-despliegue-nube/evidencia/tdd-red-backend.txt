@@ -1,0 +1,6 @@
+Comando: ./mvnw -q test -Dtest='PerfilProdTest,PerfilItMysqlTest,BlueprintDeRenderTest' (antes de implementar)
+[ERROR] PerfilItMysqlTest.fuerzaElCorreoSimuladoYSincrono:21
+[ERROR] PerfilProdTest.conTodasLasVariablesDeLaNubeQuedaListaParaRecibirPedidos:135 [https://vista-previa.example]
+[ERROR] BlueprintDeRenderTest.leer:25 NoSuchFile ..\render.yaml
+[ERROR] Tests run: 8, Failures: 2, Errors: 1, Skipped: 0
+Los casos nuevos de vercel.test.ts pasaron desde el principio: vercel.json ya cubría esas rutas.
