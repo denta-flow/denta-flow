@@ -14,7 +14,8 @@ import org.springframework.stereotype.Component;
 /**
  * Convierte un JWT ya validado en la autenticación del request, releyendo el usuario por {@code sub}
  * (design D3): si no existe o está desactivado, el request se rechaza con 401 aunque el token no haya
- * vencido; el rol se toma de la base, así un cambio de rol se aplica en el request siguiente.
+ * vencido; el rol se toma de la base, así un cambio de rol se aplica en el request siguiente. Desde C-29 también
+ * rechaza los tokens emitidos antes del último cambio de contraseña (restablecimiento o blanqueo).
  */
 @Component
 public class ConversorDeJwtAUsuario implements Converter<Jwt, AbstractAuthenticationToken> {
@@ -31,6 +32,10 @@ public class ConversorDeJwtAUsuario implements Converter<Jwt, AbstractAuthentica
                 .flatMap(usuarios::buscarPorId)
                 .filter(Usuario::isActivo)
                 .orElseThrow(() -> new InvalidBearerTokenException("El usuario del token no existe o está desactivado"));
+        // C-29 (design D3): un cambio de contraseña cierra las sesiones abiertas antes.
+        if (!usuario.aceptaTokenEmitidoEn(jwt.getIssuedAt())) {
+            throw new InvalidBearerTokenException("El token es anterior al último cambio de contraseña");
+        }
         UsuarioAutenticado principal = new UsuarioAutenticado(usuario.getId(), usuario.getEmail(), usuario.getRol(),
                 usuario.getProfesionalId());
         return UsernamePasswordAuthenticationToken.authenticated(principal, null,

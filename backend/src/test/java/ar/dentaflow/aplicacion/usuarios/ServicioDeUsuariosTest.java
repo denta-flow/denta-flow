@@ -39,7 +39,7 @@ class ServicioDeUsuariosTest {
     private final CodificadorDeCredenciales codificador = mock(CodificadorDeCredenciales.class);
     private final CatalogoDeRoles catalogo = mock(CatalogoDeRoles.class);
     private final ServicioDeUsuarios servicio =
-            new ServicioDeUsuarios(usuarios, profesionales, codificador, catalogo);
+            new ServicioDeUsuarios(usuarios, profesionales, codificador, catalogo, java.time.Clock.systemUTC());
 
     private Profesional laura;
     private Usuario recepcion;

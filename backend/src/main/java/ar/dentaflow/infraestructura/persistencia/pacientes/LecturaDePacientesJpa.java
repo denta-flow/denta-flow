@@ -2,6 +2,8 @@ package ar.dentaflow.infraestructura.persistencia.pacientes;
 
 import ar.dentaflow.aplicacion.pacientes.CriterioDePacientes;
 import ar.dentaflow.aplicacion.pacientes.FilaDePaciente;
+import ar.dentaflow.aplicacion.pacientes.FiltroDePacientes;
+import ar.dentaflow.aplicacion.pacientes.IndicadoresDePacientes;
 import ar.dentaflow.aplicacion.pacientes.LecturaDePacientes;
 import ar.dentaflow.aplicacion.pacientes.TurnoDelHistorial;
 import ar.dentaflow.dominio.turnos.EstadoTurno;
@@ -53,6 +55,14 @@ class LecturaDePacientesJpa implements LecturaDePacientes {
                 Long.class);
         parametros(consulta, criterio);
         return consulta.getSingleResult();
+    }
+
+    @Override
+    public IndicadoresDePacientes indicadores(Long profesionalId) {
+        return new IndicadoresDePacientes(
+                contar(new CriterioDePacientes(null, null, profesionalId, 0, 1, FiltroDePacientes.TODOS)),
+                contar(new CriterioDePacientes(null, null, profesionalId, 0, 1, FiltroDePacientes.CON_TURNOS)),
+                contar(new CriterioDePacientes(null, null, profesionalId, 0, 1, FiltroDePacientes.CON_AUSENCIAS)));
     }
 
     @Override
@@ -119,6 +129,15 @@ class LecturaDePacientesJpa implements LecturaDePacientes {
             where.append(" and exists (select 1 from Turno tp where tp.pacienteId = p.id")
                     .append(" and tp.profesionalId = :profesionalId)");
         }
+        // C-29 (design D7): con el rol profesional, el turno o la ausencia también tienen que ser suyos.
+        String delProfesional = criterio.profesionalId() == null ? "" : " and tf.profesionalId = :profesionalId";
+        if (criterio.filtro() == FiltroDePacientes.CON_TURNOS) {
+            where.append(" and exists (select 1 from Turno tf where tf.pacienteId = p.id").append(delProfesional)
+                    .append(')');
+        } else if (criterio.filtro() == FiltroDePacientes.CON_AUSENCIAS) {
+            where.append(" and exists (select 1 from Turno tf where tf.pacienteId = p.id")
+                    .append(" and tf.estado in :ausencias").append(delProfesional).append(')');
+        }
         return where.toString();
     }
 
@@ -131,6 +150,9 @@ class LecturaDePacientesJpa implements LecturaDePacientes {
         }
         if (criterio.profesionalId() != null) {
             consulta.setParameter("profesionalId", criterio.profesionalId());
+        }
+        if (criterio.filtro() == FiltroDePacientes.CON_AUSENCIAS) {
+            consulta.setParameter("ausencias", AUSENCIAS);
         }
     }
 }

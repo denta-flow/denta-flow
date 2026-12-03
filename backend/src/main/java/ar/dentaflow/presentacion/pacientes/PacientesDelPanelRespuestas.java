@@ -2,6 +2,7 @@ package ar.dentaflow.presentacion.pacientes;
 
 import ar.dentaflow.aplicacion.pacientes.FichaDePaciente;
 import ar.dentaflow.aplicacion.pacientes.FilaDePaciente;
+import ar.dentaflow.aplicacion.pacientes.IndicadoresDePacientes;
 import ar.dentaflow.aplicacion.pacientes.PaginaDePacientes;
 import ar.dentaflow.aplicacion.pacientes.ResumenDeAsistencia;
 import ar.dentaflow.aplicacion.pacientes.TurnoDelHistorial;
@@ -15,16 +16,31 @@ public final class PacientesDelPanelRespuestas {
     private PacientesDelPanelRespuestas() {
     }
 
-    public record PaginaRespuesta(List<FilaRespuesta> pacientes, long total, int pagina, int tamano) {
+    public record PaginaRespuesta(List<FilaRespuesta> pacientes, long total, int pagina, int tamano,
+            IndicadoresRespuesta indicadores) {
 
         static PaginaRespuesta de(PaginaDePacientes pagina) {
             return new PaginaRespuesta(pagina.pacientes().stream().map(FilaRespuesta::de).toList(), pagina.total(),
-                    pagina.pagina(), pagina.tamano());
+                    pagina.pagina(), pagina.tamano(), IndicadoresRespuesta.de(pagina.indicadores()));
+        }
+    }
+
+    /** C-29 (design D7): totales de la sección con el alcance del rol; no dependen del texto ni del filtro. */
+    public record IndicadoresRespuesta(long total, long conTurnos, long conAusencias) {
+
+        static IndicadoresRespuesta de(IndicadoresDePacientes indicadores) {
+            return new IndicadoresRespuesta(indicadores.total(), indicadores.conTurnos(), indicadores.conAusencias());
         }
     }
 
     public record FilaRespuesta(Long id, String dni, String nombre, String apellido, String telefono, String email,
             long turnos, long ausencias) {
+
+        /** C-29: fila de un paciente recién dado de alta, todavía sin turnos. */
+        static FilaRespuesta nueva(Paciente paciente) {
+            return new FilaRespuesta(paciente.getId(), paciente.getDni(), paciente.getNombre(), paciente.getApellido(),
+                    paciente.getTelefono(), paciente.getEmail(), 0, 0);
+        }
 
         static FilaRespuesta de(FilaDePaciente fila) {
             return new FilaRespuesta(fila.id(), fila.dni(), fila.nombre(), fila.apellido(), fila.telefono(),
