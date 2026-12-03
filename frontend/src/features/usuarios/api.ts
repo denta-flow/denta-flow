@@ -32,6 +32,16 @@ const CLAVES = {
   usuarios: ['usuarios'] as const,
   roles: ['usuarios', 'roles'] as const,
   profesionalesDisponibles: ['usuarios', 'profesionales-disponibles'] as const,
+  solicitudes: ['usuarios', 'solicitudes'] as const,
+}
+
+/** C-29: solicitud de acceso pendiente, sin datos de la credencial. */
+export interface SolicitudDeAcceso {
+  id: number
+  nombre: string
+  email: string
+  rolSolicitado: 'recepcion' | 'profesional'
+  creadaEn: string
 }
 
 export function useUsuarios() {
@@ -89,4 +99,38 @@ export function useBlanquearContrasena() {
   return useMutacionDeUsuarios(({ id, contrasena }: { id: number; contrasena: string }) =>
     apiClient.put<void>(`/api/usuarios/${id}/contrasena`, { contrasena }),
   )
+}
+
+/** C-29: solicitudes de acceso pendientes, de la más antigua a la más nueva. */
+export function useSolicitudesDeAcceso() {
+  return useQuery({
+    queryKey: CLAVES.solicitudes,
+    queryFn: () => apiClient.get<SolicitudDeAcceso[]>('/api/usuarios/solicitudes'),
+    retry: false,
+  })
+}
+
+/** Resolver una solicitud cambia las pendientes y, al aprobar, los usuarios y los profesionales disponibles. */
+function useMutacionDeSolicitudes<T>(accion: (datos: T) => Promise<unknown>) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: accion,
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: CLAVES.solicitudes }),
+        queryClient.invalidateQueries({ queryKey: CLAVES.usuarios, exact: true }),
+        queryClient.invalidateQueries({ queryKey: CLAVES.profesionalesDisponibles }),
+      ])
+    },
+  })
+}
+
+export function useAprobarSolicitud() {
+  return useMutacionDeSolicitudes(({ id, ...datos }: DatosCambioRol & { id: number }) =>
+    apiClient.post<UsuarioGestionado>(`/api/usuarios/solicitudes/${id}/aprobar`, datos),
+  )
+}
+
+export function useRechazarSolicitud() {
+  return useMutacionDeSolicitudes((id: number) => apiClient.post<void>(`/api/usuarios/solicitudes/${id}/rechazar`, {}))
 }

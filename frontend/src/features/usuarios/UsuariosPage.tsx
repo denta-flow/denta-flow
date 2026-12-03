@@ -19,6 +19,7 @@ import { Dialogo } from '../../components/formulario/Dialogo'
 import { FormularioBlanqueo } from './FormularioBlanqueo'
 import { FormularioCambioRol } from './FormularioCambioRol'
 import { FormularioUsuario } from './FormularioUsuario'
+import { SolicitudesDeAcceso } from './SolicitudesDeAcceso'
 
 type DialogoAbierto =
   | { tipo: 'alta' }
@@ -28,7 +29,8 @@ type DialogoAbierto =
 
 /**
  * ABM simple de usuarios para el administrador (US-003, design D13). Una sola tabla semántica que en el
- * celular se apila como tarjetas por CSS, así lectores de pantalla y tests ven una sola estructura.
+ * celular se apila como tarjetas por CSS, así lectores de pantalla y tests ven una sola estructura. C-29: arriba, las
+ * solicitudes de acceso pendientes (si hay).
  */
 export function UsuariosPage() {
   const { usuario: actual } = useSesion()
@@ -81,6 +83,8 @@ export function UsuariosPage() {
 
         <AvisoDeExito mensaje={aviso} />
         {errorAccion !== null && <MensajeDeErrorBanner>{errorAccion}</MensajeDeErrorBanner>}
+
+        <SolicitudesDeAcceso alResolver={setAviso} />
 
         {usuarios.isPending && <p className="text-slate-700">Cargando usuarios…</p>}
         {usuarios.isError && (

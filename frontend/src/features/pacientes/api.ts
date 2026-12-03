@@ -20,11 +20,31 @@ export interface PacienteDelPanel {
   ausencias: number
 }
 
+/** C-29 (design D7): totales de la sección con el alcance del rol; no dependen del texto ni del filtro. */
+export interface IndicadoresDePacientes {
+  total: number
+  conTurnos: number
+  conAusencias: number
+}
+
+/** C-29: filtro rápido de la sección. */
+export type FiltroDePacientes = 'todos' | 'con_turnos' | 'con_ausencias'
+
 export interface PaginaDePacientes {
   pacientes: PacienteDelPanel[]
   total: number
   pagina: number
   tamano: number
+  indicadores?: IndicadoresDePacientes
+}
+
+/** C-29 (design D8): alta de paciente desde la sección; el email es opcional como en la recepción. */
+export interface DatosAltaDePaciente {
+  dni: string
+  nombre: string
+  apellido: string
+  telefono: string
+  email: string
 }
 
 export interface ResumenDeAsistencia {
@@ -70,12 +90,28 @@ export interface PacienteActualizado extends ContactoDePaciente {
 
 export const CLAVE_PACIENTES = ['pacientes'] as const
 
-export function usePacientes(texto: string, pagina: number) {
+export function usePacientes(texto: string, pagina: number, filtro: FiltroDePacientes = 'todos') {
   return useQuery({
-    queryKey: [...CLAVE_PACIENTES, 'consulta', texto, pagina],
+    queryKey: [...CLAVE_PACIENTES, 'consulta', texto, pagina, filtro],
     queryFn: () =>
-      apiClient.post<PaginaDePacientes>('/api/pacientes/consulta', { texto, pagina, tamano: TAMANO_DE_PAGINA }),
+      apiClient.post<PaginaDePacientes>('/api/pacientes/consulta', {
+        texto,
+        pagina,
+        tamano: TAMANO_DE_PAGINA,
+        filtro,
+      }),
     placeholderData: keepPreviousData,
+  })
+}
+
+/** C-29: alta de paciente (administrador y recepción). Refresca la búsqueda y los indicadores. */
+export function useAltaDePaciente() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (datos: DatosAltaDePaciente) => apiClient.post<PacienteDelPanel>('/api/pacientes', datos),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: CLAVE_PACIENTES })
+    },
   })
 }
 
