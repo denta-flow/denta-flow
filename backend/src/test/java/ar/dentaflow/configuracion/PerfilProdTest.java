@@ -4,7 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import ar.dentaflow.DentaFlowApplication;
+import ar.dentaflow.dominio.notificaciones.EnviadorDeEmail;
+import ar.dentaflow.infraestructura.email.EnviadorDeEmailSmtp;
 import ar.dentaflow.infraestructura.seed.SeedRecursosDemo;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -91,6 +97,71 @@ class PerfilProdTest {
         assertThatThrownBy(() -> arrancar(variables).close())
                 .hasStackTraceContaining("AUTH_SECRET")
                 .satisfies(error -> assertThat(stackTrace(error)).doesNotContain("SPRING_DATASOURCE_PASSWORD="));
+    }
+
+    /** Spec configuracion-entorno (C-31), "Arranque con las variables de la nube": las mismas que pide render.yaml. */
+    @Test
+    void conTodasLasVariablesDeLaNubeQuedaListaParaRecibirPedidos() throws Exception {
+        List<String> variables = variablesBase();
+        variables.remove("app.seed.admin=false");
+        variables.addAll(List.of(
+                "APP_ADMIN_EMAIL=admin@consultorio-sonrisas.com.ar",
+                "APP_ADMIN_PASSWORD=contrasena-solo-de-prueba",
+                "APP_BASE_URL=https://turnos.example",
+                "APP_CORS_ORIGINS=https://vista-previa.example, https://otra.example",
+                "APP_SEED_DEMO=false",
+                "APP_MAIL_MODO=smtp",
+                "SPRING_MAIL_HOST=smtp-relay.brevo.com",
+                "SPRING_MAIL_PORT=2525",
+                "SPRING_MAIL_USERNAME=cuenta123@smtp-brevo.com",
+                "SPRING_MAIL_PASSWORD=clave-solo-de-prueba",
+                "APP_MAIL_FROM=turnos@consultorio-sonrisas.com.ar",
+                "APP_TAREAS_TOKEN=token-solo-para-pruebas-0123456789-abcdef"));
+
+        try (ConfigurableApplicationContext contexto = arrancar(variables)) {
+            String api = "http://localhost:" + contexto.getEnvironment().getProperty("local.server.port");
+
+            HttpResponse<String> salud = pedir(HttpRequest.newBuilder(URI.create(api + "/actuator/health")));
+            assertThat(salud.statusCode()).isEqualTo(200);
+            assertThat(salud.body()).isEqualTo("{\"status\":\"UP\"}");
+
+            assertThat(contexto.getBean(JdbcTemplate.class).queryForObject(
+                    "SELECT COUNT(*) FROM usuario WHERE rol = 'administrador'", Integer.class)).isEqualTo(1);
+            assertThat(contexto.getBean(EnviadorDeEmail.class)).isInstanceOf(EnviadorDeEmailSmtp.class);
+
+            for (String origen : List.of("https://turnos.example", "https://vista-previa.example",
+                    "https://otra.example")) {
+                assertThat(consultaPrevia(api, origen).headers().firstValue("Access-Control-Allow-Origin"))
+                        .as(origen).contains(origen);
+            }
+            assertThat(consultaPrevia(api, "https://malicioso.example").statusCode()).isEqualTo(403);
+        }
+    }
+
+    /** Render deja definida y vacía una variable sin valor: el frontend de APP_BASE_URL tiene que seguir entrando. */
+    @Test
+    void conAppCorsOriginsVaciaSigueEntrandoElFrontend() throws Exception {
+        List<String> variables = variablesBase();
+        variables.addAll(List.of("APP_BASE_URL=https://turnos.example", "APP_CORS_ORIGINS="));
+
+        try (ConfigurableApplicationContext contexto = arrancar(variables)) {
+            String api = "http://localhost:" + contexto.getEnvironment().getProperty("local.server.port");
+
+            assertThat(consultaPrevia(api, "https://turnos.example").headers()
+                    .firstValue("Access-Control-Allow-Origin")).contains("https://turnos.example");
+        }
+    }
+
+    private static HttpResponse<String> consultaPrevia(String api, String origen) throws Exception {
+        return pedir(HttpRequest.newBuilder(URI.create(api + "/api/auth/yo"))
+                .method("OPTIONS", HttpRequest.BodyPublishers.noBody())
+                .header("Origin", origen)
+                .header("Access-Control-Request-Method", "GET")
+                .header("Access-Control-Request-Headers", "Authorization"));
+    }
+
+    private static HttpResponse<String> pedir(HttpRequest.Builder pedido) throws Exception {
+        return HttpClient.newHttpClient().send(pedido.build(), HttpResponse.BodyHandlers.ofString());
     }
 
     private static String stackTrace(Throwable error) {

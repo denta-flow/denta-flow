@@ -18,3 +18,9 @@ app:
   # Los tests no crean el administrador inicial en la base local.
   seed:
     admin: false
+  # El .env local puede tener APP_MAIL_MODO=smtp: las pruebas nunca envían correos reales (C-31, design D6).
+  mail:
+    modo: simulado
+  notificaciones:
+    asincronico: false
+    espera-entre-intentos: PT0S

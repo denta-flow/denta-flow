@@ -22,4 +22,4 @@ USER dentaflow
 ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 8080
 # El plan gratuito tiene poca memoria: el heap usa hasta el 75% de lo que da el contenedor.
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]

@@ -85,8 +85,9 @@ app:
     email: ${APP_ADMIN_EMAIL:}
     password: ${APP_ADMIN_PASSWORD:}
   # Orígenes del frontend que pueden llamar a la API desde el navegador (CORS). Lista separada por comas.
+  # APP_CORS_ORIGINS (opcional, C-31) suma orígenes al de APP_BASE_URL; vacía no cambia nada.
   cors:
-    origenes-permitidos: ${APP_BASE_URL:http://localhost:5173}
+    origenes-permitidos: ${APP_BASE_URL:http://localhost:5173},${APP_CORS_ORIGINS:}
   # Enlaces del paciente (C-14, design D6): <APP_BASE_URL>/turno/<token>/confirmar|cancelar|reprogramar.
   # Debe ser una URL absoluta http o https; si no, la aplicación no arranca.
   enlaces:
