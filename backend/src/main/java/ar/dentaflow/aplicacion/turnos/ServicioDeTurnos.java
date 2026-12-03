@@ -160,6 +160,9 @@ public class ServicioDeTurnos {
             eventos.publishEvent(new TurnoCanceladoEvent(
                     guardado.getId(), guardado.getPrestacionId(), guardado.getProfesionalId(), guardado.getInicio()));
         }
+        if (nuevo == EstadoTurno.CONFIRMADO && actor.tipo() == TipoDeActor.PACIENTE) {
+            eventos.publishEvent(new TurnoConfirmadoPorPacienteEvent(turnoId));
+        }
         return guardado;
     }
 

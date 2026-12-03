@@ -125,6 +125,7 @@ class SegundoAvisoEnLaAgendaTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath(jsonPathDelTurno()).value(false));
         enviarReintentos.ejecutar();
-        assertThat(enviador.mensajesPara(email)).as("no se repite").hasSize(1);
+        assertThat(enviador.mensajesPara(email)).filteredOn(m -> m.asunto().contains("sigue sin confirmar"))
+                .as("no se repite").hasSize(1);
     }
 }
