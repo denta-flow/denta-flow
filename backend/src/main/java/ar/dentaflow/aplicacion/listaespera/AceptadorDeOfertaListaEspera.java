@@ -3,6 +3,7 @@ package ar.dentaflow.aplicacion.listaespera;
 import ar.dentaflow.aplicacion.agenda.ServicioDeReservaDeHuecos;
 import ar.dentaflow.aplicacion.agenda.SolicitudDeReservaDeHueco;
 import ar.dentaflow.aplicacion.turnos.TurnoCreado;
+import ar.dentaflow.aplicacion.notificaciones.ServicioDeNotificaciones;
 import ar.dentaflow.dominio.auditoria.Actor;
 import ar.dentaflow.dominio.comun.ConflictoException;
 import ar.dentaflow.dominio.comun.RecursoNoEncontradoException;
@@ -32,16 +33,18 @@ public class AceptadorDeOfertaListaEspera {
     private final PrestacionRepositorio prestaciones;
     private final ProfesionalRepositorio profesionales;
     private final ServicioDeReservaDeHuecos reservaDeHuecos;
+    private final ServicioDeNotificaciones notificaciones;
     private final TransactionTemplate transaccion;
     private final Clock reloj;
 
     public AceptadorDeOfertaListaEspera(ListaEsperaRepositorio listaEspera, PrestacionRepositorio prestaciones,
             ProfesionalRepositorio profesionales, ServicioDeReservaDeHuecos reservaDeHuecos,
-            TransactionTemplate transaccion, Clock reloj) {
+            ServicioDeNotificaciones notificaciones, TransactionTemplate transaccion, Clock reloj) {
         this.listaEspera = listaEspera;
         this.prestaciones = prestaciones;
         this.profesionales = profesionales;
         this.reservaDeHuecos = reservaDeHuecos;
+        this.notificaciones = notificaciones;
         this.transaccion = transaccion;
         this.reloj = reloj;
     }
@@ -108,6 +111,8 @@ public class AceptadorDeOfertaListaEspera {
             }));
             throw new ConflictoException("El horario ofrecido ya fue tomado por otro paciente");
         }
+
+        notificaciones.enviarConfirmacion(creado.turno().getId());
 
         return transaccion.execute(status -> {
             ListaEspera entrada = listaEspera.buscarPorTokenParaActualizar(token)

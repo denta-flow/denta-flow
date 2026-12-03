@@ -81,4 +81,25 @@ describe('portada pública (C-25, spec identidad-visual "Portada pública con pr
     expect(enlace).toHaveAttribute('target', '_blank')
     expect(enlace).toHaveAttribute('rel', 'noopener noreferrer')
   })
+
+  it('C-30: normaliza un número en formato nacional para wa.me', async () => {
+    vi.stubEnv('VITE_WHATSAPP_CONSULTORIO', '011 15 5555-0000')
+    simularApi({})
+    renderizarEn('/')
+
+    const enlace = await screen.findByRole('link', { name: 'Escribinos por WhatsApp' })
+    expect(enlace.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/5491155550000\?text=/)
+  })
+
+  it('C-30: con un número inválido no muestra el botón flotante ni errores', async () => {
+    vi.stubEnv('VITE_WHATSAPP_CONSULTORIO', 'consultar')
+    const errores = vi.spyOn(console, 'error')
+    simularApi({})
+    renderizarEn('/')
+
+    await screen.findByRole('heading', { level: 1, name: 'DentaFlow' })
+    expect(screen.queryByRole('link', { name: 'Escribinos por WhatsApp' })).not.toBeInTheDocument()
+    expect(errores).not.toHaveBeenCalled()
+    errores.mockRestore()
+  })
 })

@@ -1,6 +1,7 @@
 import type { UseQueryResult } from '@tanstack/react-query'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { esEnlaceWhatsapp } from '../../lib/consultorio'
 import { leerErrorDeApi } from '../../lib/erroresApi'
 import { useMensajeWhatsapp, type MensajeWhatsapp, type TurnoDeAgenda } from './api'
 import { horaEnConsultorio } from './fechas'
@@ -35,7 +36,8 @@ interface DialogoDeWhatsappProps {
 
 /**
  * Vista previa del mensaje y enlace `wa.me` (C-21), compartida por el turno de la agenda y la oferta de la lista de
- * espera (C-27, design D6). No envía nada.
+ * espera (C-27, design D6). No envía nada. C-30: solo abre enlaces `https://wa.me/`; cualquier otro se trata como
+ * si no hubiera teléfono.
  */
 export function DialogoDeWhatsapp({ titulo, consulta, alCerrar }: DialogoDeWhatsappProps) {
   return (
@@ -57,7 +59,7 @@ export function DialogoDeWhatsapp({ titulo, consulta, alCerrar }: DialogoDeWhats
               {consulta.data.mensaje}
             </p>
           </figure>
-          {consulta.data.enlace !== null ? (
+          {esEnlaceWhatsapp(consulta.data.enlace) ? (
             <a
               href={consulta.data.enlace}
               target="_blank"

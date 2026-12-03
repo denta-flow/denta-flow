@@ -174,7 +174,8 @@ public class ServicioDeGestionTurnoPaciente {
 
     private void exigirAnticipacionMinima(Instant inicio) {
         if (!estaDentroDeAnticipacion(inicio)) {
-            throw CancelacionFueraDeTerminoException.conContacto(parametros.contactoConsultorio());
+            throw CancelacionFueraDeTerminoException.con(parametros.anticipacionMinima(),
+                    parametros.contactoConsultorio());
         }
     }
 }

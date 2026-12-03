@@ -213,6 +213,7 @@ class ServicioDeGestionTurnoPacienteTest {
                 .isInstanceOf(CancelacionFueraDeTerminoException.class)
                 .hasMessageContaining("vencido")
                 .hasMessageContaining("consultorio")
+                .hasMessageContaining("hasta 24 horas antes del horario del turno")
                 .hasMessageContaining("0261 555-1234");
 
         verify(turnos, never()).cancelar(any(Long.class), any(Actor.class));

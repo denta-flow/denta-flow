@@ -1,0 +1,15 @@
+# C-30 — Rojo TDD frontend (2026-12-03)
+Comando: npx vitest run src/lib/consultorio.test.ts src/routes/PortadaRediseno.test.tsx src/features/agenda/WhatsappDialogo.test.tsx src/features/reserva/ProgresoDeReserva.test.tsx
+Fallan: normalizarNumeroWhatsapp y esEnlaceWhatsapp no existen (TypeError: no es una función), la portada no convierte '011 15 5555-0000' y el diálogo muestra 'Abrir WhatsApp' con un enlace que no es wa.me.
+ Test Files  3 failed | 1 passed (4)
+      Tests  31 failed | 22 passed (53)
+
+=== Ampliación: aviso de plazo y WhatsApp (2026-12-03), antes de implementar ===
+      Tests  5 failed | 24 passed (29)
+ FAIL  src/features/turno-paciente/CancelarTurnoPage.test.tsx > pantalla /turno/:token/cancelar (US-012, RN-CA-01..03) > explica hasta cuándo se gestiona online y ofrece WhatsApp con un mensaje sin token ni prestación
+ FAIL  src/features/turno-paciente/CancelarTurnoPage.test.tsx > pantalla /turno/:token/cancelar (US-012, RN-CA-01..03) > si el plazo vence con la pantalla abierta, el rechazo lleva al aviso con el plazo
+ FAIL  src/features/turno-paciente/CancelarTurnoPage.test.tsx > pantalla /turno/:token/cancelar (US-012, RN-CA-01..03) > sin WhatsApp configurado no muestra el botón, y sin reglas igual explica el plazo
+ FAIL  src/features/turno-paciente/ReprogramarTurnoPage.test.tsx > pantalla /turno/:token/reprogramar (US-012, design D4) > fuera de término explica el plazo configurado y ofrece WhatsApp para reprogramar
+ FAIL  src/features/turno-paciente/ReprogramarTurnoPage.test.tsx > pantalla /turno/:token/reprogramar (US-012, design D4) > si el plazo vence con la pantalla abierta, el rechazo lleva al aviso
+ Test Files  2 failed | 2 passed (4)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯

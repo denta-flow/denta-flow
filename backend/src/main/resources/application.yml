@@ -91,6 +91,9 @@ app:
   # Debe ser una URL absoluta http o https; si no, la aplicación no arranca.
   enlaces:
     base-url: ${APP_BASE_URL:http://localhost:5173}
+  # WhatsApp del consultorio para el pie de los correos (C-30). Vacío o inválido: sin enlace.
+  consultorio:
+    whatsapp: ${APP_WHATSAPP_CONSULTORIO:${VITE_WHATSAPP_CONSULTORIO:}}
   # Email transaccional (C-14, design D1, D4 y D7). Por defecto, canal simulado en memoria (sin conexión).
   # Con APP_MAIL_MODO=smtp hace falta SPRING_MAIL_HOST (Brevo: smtp-relay.brevo.com; Gmail: smtp.gmail.com).
   mail:

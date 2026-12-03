@@ -20,20 +20,22 @@ public class ServicioDeNotificacionesListaEspera {
     private final PlantillaOfertaListaEspera plantilla;
     private final EjecutorDeEmails ejecutor;
     private final PropiedadesEnlaces enlaces;
+    private final LectorDeDatosDelEmail lector;
 
     public ServicioDeNotificacionesListaEspera(EnviadorDeEmail enviador, PlantillaOfertaListaEspera plantilla,
-            EjecutorDeEmails ejecutor, PropiedadesEnlaces enlaces) {
+            EjecutorDeEmails ejecutor, PropiedadesEnlaces enlaces, LectorDeDatosDelEmail lector) {
         this.enviador = enviador;
         this.plantilla = plantilla;
         this.ejecutor = ejecutor;
         this.enlaces = enlaces;
+        this.lector = lector;
     }
 
     public void enviarOferta(long listaEsperaId, String emailDestino, String nombrePaciente, String prestacion,
-            String profesional, Instant inicioHueco, Instant ofrecidaHasta, String tokenAceptacion) {
-        String enlace = enlaces.baseUrl() + "/lista-espera/aceptar?token=" + tokenAceptacion;
-        MensajeEmail mensaje = plantilla.armar(emailDestino, nombrePaciente, prestacion, profesional,
-                inicioHueco, ofrecidaHasta, enlace);
+            int duracionMinutos, String profesional, Instant inicioHueco, Instant ofrecidaHasta, String tokenAceptacion) {
+        String enlace = enlaces.aceptarOferta(tokenAceptacion);
+        MensajeEmail mensaje = plantilla.armar(new DatosDelEmail(emailDestino, nombrePaciente, inicioHueco,
+                duracionMinutos, prestacion, profesional, null, lector.delConsultorio()), ofrecidaHasta, enlace);
         Runnable tarea = () -> entregar(listaEsperaId, mensaje);
 
         if (TransactionSynchronizationManager.isSynchronizationActive()) {

@@ -1,0 +1,44 @@
+# C-30 — Verificación final (2026-12-03, rama feat/v2-email-real-y-whatsapp)
+
+Backend (de a uno, para cuidar memoria):
+- ./mvnw verify (H2, perfil test): exit 0. 1474 tests, 0 fallos, 0 errores, 0 omitidos.
+  Incluye ValidadorDeConfiguracionSmtpTest (22), PropiedadesEmailTest (11), EnvioSmtpRealTest (1, GreenMail en memoria),
+  DisenoDeEmailTest, PropiedadesEnlacesTest y ServicioDeWhatsappDeOfertasTest.
+- ./mvnw verify -Pit-mysql (MySQL 8 real, solo @Tag("mysql")): exit 0. 27 clases, 244 tests, 0 fallos, 0 errores.
+
+Frontend:
+- npm run lint (oxlint --deny-warnings): OK, sin avisos.
+- npm test (Vitest): 78 archivos, 695 tests, 0 fallos.
+- npm run build: OK.
+
+OpenSpec:
+- openspec validate --all --strict: 36/36 válidos.
+
+Revisión visual del HTML de los correos (Chromium vía Playwright, sin Gmail real):
+- capturas/correo-confirmacion-700.png: diseño común, datos del turno, botón "Confirmá tu asistencia" y enlaces de cancelar y reprogramar.
+- capturas/correo-recuperacion-390.png: legible en celular, botón "Elegir una contraseña nueva".
+- Única entrada de consola: 404 de favicon.ico del servidor local de vista previa (no forma parte del correo).
+
+Pendiente operativo (fuera del repo):
+- Envío real con la cuenta de Brevo del equipo: pasos en docs/correo-y-whatsapp.md §2 y §3.
+- .env.example de la raíz: la configuración de permisos impide leerlo o editarlo al agente; por decisión de quien pidió el change,
+  el bloque de referencia queda en docs/correo-y-whatsapp.md para pegarlo a mano.
+
+=== Ampliación (2026-12-03): comprobante de asistencia y aviso de plazo vencido ===
+- ./mvnw verify (H2): exit 0. 1481 tests, 0 fallos, 0 errores, 0 omitidos.
+  Suma PlantillaConfirmacionDeAsistenciaTest (4) y ComprobanteDeAsistenciaPorEmailTest (3, GreenMail en memoria).
+- ./mvnw verify -Pit-mysql (MySQL 8 real): exit 0. 244 tests, 0 fallos, 0 errores.
+- npm run lint: OK. npm test: 78 archivos, 700 tests, 0 fallos. npm run build: OK.
+- openspec validate --all --strict: 36/36 válidos.
+- Aviso de plazo vencido a 390 px con la API simulada: capturas/plazo-vencido-390-claro.png y -oscuro.png.
+- El correo nuevo no se abrió en Gmail ni se envió por Brevo.
+
+=== Ampliación (2026-12-03): un correo por cada acción sobre el turno y plantillas completas ===
+- ./mvnw verify (H2): exit 0. 1514 tests, 0 fallos, 0 errores, 0 omitidos.
+  Suma CorreosDelCicloDelTurnoTest (5, GreenMail en memoria): reservar, confirmar, reprogramar dos veces y cancelar = 5 correos.
+- ./mvnw verify -Pit-mysql (MySQL 8 real): exit 0. 244 tests, 0 fallos, 0 errores.
+- npm run lint: OK. npm test: 78 archivos, 700 tests, 0 fallos. npm run build: OK.
+- openspec validate --all --strict: 36/36 válidos.
+- Revisión visual en Chromium con datos ficticios: capturas/correo-reprogramacion-390.png (la barra de scroll recorta el borde
+  derecho de la captura) y capturas/correo-cancelacion-700-oscuro.png (preferencia de modo oscuro activa).
+- Los correos nuevos no se abrieron en Gmail ni se enviaron por Brevo.

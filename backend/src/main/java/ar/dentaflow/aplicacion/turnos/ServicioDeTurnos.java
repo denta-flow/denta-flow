@@ -160,6 +160,9 @@ public class ServicioDeTurnos {
             eventos.publishEvent(new TurnoCanceladoEvent(
                     guardado.getId(), guardado.getPrestacionId(), guardado.getProfesionalId(), guardado.getInicio()));
         }
+        if (nuevo == EstadoTurno.CONFIRMADO && actor.tipo() == TipoDeActor.PACIENTE) {
+            eventos.publishEvent(new TurnoConfirmadoPorPacienteEvent(turnoId));
+        }
         return guardado;
     }
 
@@ -186,6 +189,8 @@ public class ServicioDeTurnos {
                 turno.getPrestacionId(), solicitud.inicio(), nuevoFin, turno.isEsSobreturno());
         verificarAgenda(propuesto, turnoId);
 
+        Instant inicioAnterior = turno.getInicio();
+        Long profesionalAnterior = turno.getProfesionalId();
         CambioDeReprogramacion cambio = turno.reprogramar(solicitud.inicio(), prestacion.getDuracionMinutos(),
                 solicitud.profesionalId(), solicitud.sillonId());
         if (!cambio.hayCambios()) {
@@ -193,6 +198,10 @@ public class ServicioDeTurnos {
         }
         Turno guardado = turnos.guardar(turno);
         auditoria.registrarCambio(turnoId, AccionDeTurno.REPROGRAMACION, actor, cambio.anterior(), cambio.nuevo());
+        if (!guardado.getInicio().equals(inicioAnterior) || !guardado.getProfesionalId().equals(profesionalAnterior)) {
+            eventos.publishEvent(new TurnoReprogramadoEvent(turnoId, inicioAnterior, guardado.getInicio(),
+                    guardado.getFin(), guardado.getProfesionalId(), guardado.getEstado()));
+        }
         return guardado;
     }
 

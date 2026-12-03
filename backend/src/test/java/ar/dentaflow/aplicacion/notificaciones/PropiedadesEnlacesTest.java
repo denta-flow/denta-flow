@@ -53,4 +53,22 @@ class PropiedadesEnlacesTest {
                 .run(ctx -> assertThat(ctx.getBean(PropiedadesEnlaces.class).baseUrl())
                         .isEqualTo("http://localhost:5173/app"));
     }
+
+    // C-30 (design D4; spec correo-transaccional "Enlaces armados con APP_BASE_URL").
+
+    @Test
+    void elEnlaceDeRecuperacionUsaLaBaseSinBarraFinal() {
+        PropiedadesEnlaces enlaces = new PropiedadesEnlaces("https://turnos.consultorio.com.ar/");
+
+        assertThat(enlaces.restablecerContrasena("abc_123-XYZ"))
+                .isEqualTo("https://turnos.consultorio.com.ar/restablecer-contrasena?token=abc_123-XYZ");
+    }
+
+    @Test
+    void elEnlaceDeAceptacionCodificaElToken() {
+        PropiedadesEnlaces enlaces = new PropiedadesEnlaces("http://localhost:5173/app");
+
+        assertThat(enlaces.aceptarOferta("a+b/c="))
+                .isEqualTo("http://localhost:5173/app/lista-espera/aceptar?token=a%2Bb%2Fc%3D");
+    }
 }

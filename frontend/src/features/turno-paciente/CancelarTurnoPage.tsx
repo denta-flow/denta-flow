@@ -63,7 +63,7 @@ export function CancelarTurnoPage() {
           <section className="flex flex-col gap-3">
             <TituloDePaso>No podés cancelar online</TituloDePaso>
             <ResumenDelTurno {...turno} />
-            <AvisoFueraDeTermino accion="cancelar" />
+            <AvisoFueraDeTermino accion="cancelar" inicio={turno.inicio} />
           </section>
         )
       }

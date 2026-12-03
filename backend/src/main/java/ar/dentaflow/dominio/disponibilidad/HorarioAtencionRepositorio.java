@@ -17,5 +17,8 @@ public interface HorarioAtencionRepositorio {
     /** Rangos del profesional en un día, ordenados por hora de inicio. */
     List<HorarioAtencion> listarDelProfesionalYDia(Long profesionalId, DayOfWeek dia);
 
+    /** Rangos de todos los profesionales activos: juntos forman el horario del consultorio. */
+    List<HorarioAtencion> listarDeProfesionalesActivos();
+
     void eliminar(HorarioAtencion horario);
 }

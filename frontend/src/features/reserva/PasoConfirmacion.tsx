@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { CLASES_ACCION_PILL, CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { CLASES_ACCION_PILL, CLASES_BOTON_SECUNDARIO, CLASES_BOTON_WHATSAPP } from '../../components/formulario/estilos'
 import { IconoDeAccion } from '../../components/marca/IconoDeAccion'
 import { enlaceWhatsapp } from '../../lib/consultorio'
 import { fechaYHoraDe } from './fechasDelConsultorio'
@@ -49,7 +49,7 @@ export function PasoConfirmacion({ reserva, alReservarOtro }: { reserva: Reserva
           href={enlaceWhatsapp(null, textoDelComprobante(reserva))}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-whatsapp px-4 py-2 font-semibold text-white hover:bg-whatsapp-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
+          className={CLASES_BOTON_WHATSAPP}
         >
           Guardar en WhatsApp
         </a>
