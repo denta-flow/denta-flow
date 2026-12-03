@@ -27,6 +27,7 @@ Matriz propuesta a partir de los casos de uso (supuesto SU-05; el detalle fino d
 | Lista de espera | C (anotarse, diferenciador) | R, U | — | R, U |
 | Panel de ausentismo | — | R (supuesto) | R (propio) | R |
 | Usuarios y roles | — | — | — | C, R, U, D |
+| Solicitudes de acceso del personal (v2, C-29) | — | C (pública, para sí) | C (pública, para sí) | R, aprobar, rechazar |
 | Registro de auditoría | — | — | — | R |
 | Historia clínica (v2, C-28) | — | — | R (sus pacientes); C, U si atendió al paciente; U solo sus evoluciones | R (auditoría) |
 | Configuración (anticipación mínima, textos) | — | — | — | C, R, U |
@@ -46,5 +47,7 @@ Accesibles sin autenticación (nombres conceptuales; las rutas reales dependen d
 - Cancelación / reprogramación de un turno (enlace con token).
 - Aviso de privacidad (Ley 25.326).
 - Manual público breve (diferenciador).
+- Recuperación de contraseña del personal: pedir el enlace y restablecer con el token (v2, C-29; respuesta genérica, enlace de un solo uso por 60 minutos).
+- Solicitud de acceso del personal como recepción o profesional, pendiente de aprobación del administrador (v2, C-29). El paciente no necesita cuenta.
 
 Todo lo demás (agenda, configuración, usuarios, auditoría) requiere autenticación y rol.

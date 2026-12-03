@@ -31,6 +31,70 @@
             <basic name="activo">
                 <column name="activo" nullable="false"/>
             </basic>
+            <basic name="credencialCambiadaEn">
+                <column name="credencial_cambiada_en" nullable="true"/>
+            </basic>
+        </attributes>
+    </entity>
+
+    <!-- C-29 (design D1): token de recuperación; solo el hash SHA-256 del token del enlace. -->
+    <entity class="ar.dentaflow.dominio.usuarios.TokenDeRecuperacion" name="TokenDeRecuperacion">
+        <table name="tokens_recuperacion_contrasena"/>
+        <attributes>
+            <id name="id">
+                <generated-value strategy="IDENTITY"/>
+            </id>
+            <basic name="usuarioId">
+                <column name="usuario_id" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="tokenHash">
+                <column name="token_hash" nullable="false" length="64" updatable="false"/>
+            </basic>
+            <basic name="expiraEn">
+                <column name="expira_en" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="usadoEn">
+                <column name="usado_en" nullable="true"/>
+            </basic>
+            <basic name="creadoEn">
+                <column name="creado_en" nullable="false" updatable="false"/>
+            </basic>
+        </attributes>
+    </entity>
+
+    <!-- C-29 (design D4): solicitud de acceso del personal; el rol y el estado se guardan como su código. -->
+    <entity class="ar.dentaflow.dominio.usuarios.SolicitudDeAcceso" name="SolicitudDeAcceso">
+        <table name="solicitudes_de_acceso"/>
+        <attributes>
+            <id name="id">
+                <generated-value strategy="IDENTITY"/>
+            </id>
+            <basic name="nombre">
+                <column name="nombre" nullable="false" length="120" updatable="false"/>
+            </basic>
+            <basic name="email">
+                <column name="email" nullable="false" length="254" updatable="false"/>
+            </basic>
+            <basic name="credencialHash">
+                <column name="credencial_hash" nullable="false" length="100" updatable="false"/>
+            </basic>
+            <basic name="rolSolicitado">
+                <column name="rol_solicitado" nullable="false" length="20" updatable="false"/>
+                <convert converter="ar.dentaflow.infraestructura.persistencia.usuarios.ConversorRol"/>
+            </basic>
+            <basic name="estado">
+                <column name="estado" nullable="false" length="20"/>
+                <convert converter="ar.dentaflow.infraestructura.persistencia.usuarios.ConversorEstadoSolicitud"/>
+            </basic>
+            <basic name="creadaEn">
+                <column name="creada_en" nullable="false" updatable="false"/>
+            </basic>
+            <basic name="resueltaEn">
+                <column name="resuelta_en" nullable="true"/>
+            </basic>
+            <basic name="resueltaPor">
+                <column name="resuelta_por" nullable="true"/>
+            </basic>
         </attributes>
     </entity>
 </entity-mappings>

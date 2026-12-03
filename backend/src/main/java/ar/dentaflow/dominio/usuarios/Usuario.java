@@ -2,6 +2,8 @@ package ar.dentaflow.dominio.usuarios;
 
 import ar.dentaflow.dominio.comun.ValidacionDeDominioException;
 import ar.dentaflow.dominio.comun.ValidacionesDeTexto;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -22,6 +24,8 @@ public class Usuario {
     private Rol rol;
     private Long profesionalId;
     private boolean activo;
+    /** C-29 (design D3): último cambio de credencial, en segundos; los tokens anteriores dejan de valer. */
+    private Instant credencialCambiadaEn;
 
     protected Usuario() {
     }
@@ -59,9 +63,21 @@ public class Usuario {
         this.profesionalId = profesionalId;
     }
 
-    /** Reemplaza el hash de la credencial (blanqueo de contraseña); si falla no cambia nada. */
-    public void cambiarCredencial(String credencialHash) {
+    /**
+     * Reemplaza el hash de la credencial (blanqueo o restablecimiento) y registra el instante, truncado a segundos
+     * como el {@code iat} del JWT, para invalidar las sesiones abiertas antes (C-29, design D3). Si falla no cambia nada.
+     */
+    public void cambiarCredencial(String credencialHash, Instant ahora) {
         this.credencialHash = validarHash(credencialHash);
+        this.credencialCambiadaEn = ahora.truncatedTo(ChronoUnit.SECONDS);
+    }
+
+    /** Un token de acceso vale si se emitió en el mismo segundo del último cambio de credencial o después. */
+    public boolean aceptaTokenEmitidoEn(Instant emitidoEn) {
+        if (emitidoEn == null) {
+            return false;
+        }
+        return credencialCambiadaEn == null || !emitidoEn.isBefore(credencialCambiadaEn);
     }
 
     public void desactivar() {
@@ -113,6 +129,10 @@ public class Usuario {
 
     public boolean isActivo() {
         return activo;
+    }
+
+    public Instant getCredencialCambiadaEn() {
+        return credencialCambiadaEn;
     }
 
     @Override

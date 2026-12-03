@@ -122,11 +122,11 @@ class UsuarioTest {
     void cambiarCredencialReemplazaElHashYRechazaUnoEnBlanco() {
         Usuario usuario = Usuario.nuevo("r@example.com", HASH, Rol.RECEPCION, null);
 
-        assertThatThrownBy(() -> usuario.cambiarCredencial(" "))
+        assertThatThrownBy(() -> usuario.cambiarCredencial(" ", java.time.Instant.EPOCH))
                 .isInstanceOf(ValidacionDeDominioException.class);
         assertThat(usuario.getCredencialHash()).isEqualTo(HASH);
 
-        usuario.cambiarCredencial("$2a$10$otroHash");
+        usuario.cambiarCredencial("$2a$10$otroHash", java.time.Instant.EPOCH);
         assertThat(usuario.getCredencialHash()).isEqualTo("$2a$10$otroHash");
     }
 

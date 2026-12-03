@@ -27,7 +27,10 @@ import org.springframework.web.bind.annotation.RestController;
 class GuardasEnControladoresTest {
 
     /** Endpoints públicos a propósito: {@code Clase#metodo}. */
-    private static final Set<String> PUBLICOS = Set.of("AuthController#ingresar");
+    private static final Set<String> PUBLICOS = Set.of("AuthController#ingresar",
+            // C-29: recuperación de contraseña y solicitud de acceso, con respuesta genérica y límite por origen.
+            "CuentaPublicaController#recuperar", "CuentaPublicaController#restablecer",
+            "CuentaPublicaController#solicitarAcceso");
 
     @Test
     void todoEndpointDeclaraUnaGuardaDeRol() throws ClassNotFoundException {

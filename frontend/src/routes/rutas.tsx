@@ -4,6 +4,9 @@ import { CargaDeTurnoPage } from '../features/agenda/CargaDeTurnoPage'
 import { AusentismoPage } from '../features/ausentismo/AusentismoPage'
 import { IngresarPage } from '../features/auth/IngresarPage'
 import { PanelPage } from '../features/auth/PanelPage'
+import { RecuperarContrasenaPage } from '../features/auth/RecuperarContrasenaPage'
+import { RestablecerContrasenaPage } from '../features/auth/RestablecerContrasenaPage'
+import { SolicitarAccesoPage } from '../features/auth/SolicitarAccesoPage'
 import { RutaProtegida } from '../features/auth/RutaProtegida'
 import { PrestacionesTab } from '../features/recursos/PrestacionesTab'
 import { ProfesionalesTab } from '../features/recursos/ProfesionalesTab'
@@ -45,6 +48,10 @@ const pantallas: RouteObject[] = [
     path: '/ingresar',
     element: <IngresarPage />,
   },
+  // C-29: recuperación de contraseña y solicitud de acceso del personal, públicas y sin sesión.
+  { path: '/recuperar-contrasena', element: <RecuperarContrasenaPage /> },
+  { path: '/restablecer-contrasena', element: <RestablecerContrasenaPage /> },
+  { path: '/solicitar-acceso', element: <SolicitarAccesoPage /> },
   {
     path: '/panel',
     element: (

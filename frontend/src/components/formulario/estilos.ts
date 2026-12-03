@@ -62,3 +62,7 @@ export const CLASES_ACCION_DESACTIVAR = `${BASE_ACCION} hover:border-rose-400 ho
 
 /** Acción que reactiva: hover en esmeralda suave (C-25). */
 export const CLASES_ACCION_REACTIVAR = `${BASE_ACCION} hover:border-emerald-500 hover:bg-emerald-500/10 hover:text-emerald-800 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-400/15 dark:hover:text-emerald-200`
+
+/** C-29: tarjeta del formulario de las pantallas públicas de cuenta (ingreso, recuperación, solicitud). */
+export const CLASES_TARJETA_DE_CUENTA =
+  'tarjeta-marca flex flex-col gap-4 rounded-2xl border border-borde bg-tarjeta p-6 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.25)] dark:shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)]'

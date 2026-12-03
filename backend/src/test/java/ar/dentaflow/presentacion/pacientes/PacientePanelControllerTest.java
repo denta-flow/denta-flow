@@ -417,4 +417,109 @@ class PacientePanelControllerTest {
                 .andExpect(jsonPath("$.paths['/api/pacientes/{id}'].put").exists())
                 .andExpect(jsonPath("$.paths['/api/pacientes/{id}/turnos'].get").exists());
     }
+
+    // ---- C-29: filtro rápido, indicadores y alta ----
+
+    private long indicador(String campo, String bearer) throws Exception {
+        String cuerpo = consultar("{}", bearer).andExpect(status().isOk()).andReturn().getResponse()
+                .getContentAsString();
+        return ((Number) com.jayway.jsonpath.JsonPath.read(cuerpo, "$.indicadores." + campo)).longValue();
+    }
+
+    @Test
+    @DisplayName("C-29: el filtro con_ausencias y con_turnos limita la búsqueda y el total")
+    void filtroRapido() throws Exception {
+        String apellido = "Filtroc" + sufijo;
+        long conAusencia = paciente("Ana", apellido);
+        long conTurno = paciente("Beto", apellido);
+        paciente("Carla", apellido);
+        turno(conAusencia, profesionalPropio, "2026-11-10T12:00:00Z", "ausente");
+        turno(conTurno, profesionalPropio, "2026-11-11T12:00:00Z", "asistio");
+
+        consultar("{\"texto\":\"" + apellido + "\",\"filtro\":\"con_ausencias\"}", recepcion)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(1))
+                .andExpect(jsonPath("$.pacientes[0].id").value(conAusencia));
+        consultar("{\"texto\":\"" + apellido + "\",\"filtro\":\"con_turnos\"}", recepcion)
+                .andExpect(jsonPath("$.total").value(2));
+        consultar("{\"texto\":\"" + apellido + "\",\"filtro\":\"todos\"}", recepcion)
+                .andExpect(jsonPath("$.total").value(3));
+        consultar("{\"texto\":\"" + apellido + "\"}", recepcion).andExpect(jsonPath("$.total").value(3));
+    }
+
+    @Test
+    @DisplayName("C-29: un filtro desconocido da 400")
+    void filtroInvalido() throws Exception {
+        consultar("{\"filtro\":\"todos_los_dni\"}", recepcion).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("C-29: los indicadores cuentan con el alcance del rol, sin el texto ni el filtro")
+    void indicadores() throws Exception {
+        long totalAntes = indicador("total", admin);
+        long conTurnosAntes = indicador("conTurnos", admin);
+        long conAusenciasAntes = indicador("conAusencias", admin);
+        String apellido = "Indicac" + sufijo;
+        long a = paciente("Ana", apellido);
+        long b = paciente("Beto", apellido);
+        paciente("Carla", apellido);
+        turno(a, profesionalPropio, "2026-11-10T12:00:00Z", "ausente_con_aviso");
+        turno(b, otroProfesional, "2026-11-11T12:00:00Z", "confirmado");
+
+        consultar("{\"texto\":\"" + apellido + "\",\"filtro\":\"con_ausencias\"}", admin)
+                .andExpect(jsonPath("$.indicadores.total").value(totalAntes + 3))
+                .andExpect(jsonPath("$.indicadores.conTurnos").value(conTurnosAntes + 2))
+                .andExpect(jsonPath("$.indicadores.conAusencias").value(conAusenciasAntes + 1));
+        consultar("{}", profesional)
+                .andExpect(jsonPath("$.indicadores.total").value(1))
+                .andExpect(jsonPath("$.indicadores.conTurnos").value(1))
+                .andExpect(jsonPath("$.indicadores.conAusencias").value(1));
+    }
+
+    private ResultActions alta(String cuerpo, String bearer) throws Exception {
+        return mockMvc.perform(post("/api/pacientes").contentType(MediaType.APPLICATION_JSON).content(cuerpo)
+                .header(HttpHeaders.AUTHORIZATION, bearer));
+    }
+
+    @Test
+    @DisplayName("C-29: recepción da de alta un paciente nuevo y lo encuentra en la búsqueda")
+    void altaDePaciente() throws Exception {
+        String dni = escenario.dniNuevo();
+        String apellido = "Altac" + sufijo;
+        alta("{\"dni\":\"" + dni + "\",\"nombre\":\"Lía\",\"apellido\":\"" + apellido
+                + "\",\"telefono\":\"1155550199\",\"email\":\"lia-" + sufijo + "@example.com\"}", recepcion)
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").isNumber())
+                .andExpect(jsonPath("$.dni").value(dni))
+                .andExpect(jsonPath("$.apellido").value(apellido))
+                .andExpect(jsonPath("$.turnos").value(0))
+                .andExpect(jsonPath("$.ausencias").value(0));
+
+        buscarTexto(apellido, admin).andExpect(jsonPath("$.total").value(1));
+        assertThat(logs.list).extracting(ILoggingEvent::getFormattedMessage)
+                .noneMatch(linea -> linea.contains(dni) || linea.contains(apellido));
+    }
+
+    @Test
+    @DisplayName("C-29: un DNI ya registrado da 409 y no cambia al paciente")
+    void altaConDniExistente() throws Exception {
+        long existente = paciente("Ana", "Existec" + sufijo);
+        String dni = dniDe(existente);
+
+        alta("{\"dni\":\"" + dni + "\",\"nombre\":\"Otra\",\"apellido\":\"Persona\",\"telefono\":\"1155550100\"}",
+                admin).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("Ya hay un paciente con ese DNI"));
+
+        assertThat(jdbc.queryForObject("SELECT nombre FROM paciente WHERE id = ?", String.class, existente))
+                .isEqualTo("Ana");
+    }
+
+    @Test
+    @DisplayName("C-29: el profesional no da de alta pacientes y los datos inválidos dan 400")
+    void altaProhibidaEInvalida() throws Exception {
+        alta("{\"dni\":\"" + escenario.dniNuevo() + "\",\"nombre\":\"Lía\",\"apellido\":\"Paz\","
+                + "\"telefono\":\"1155550199\"}", profesional).andExpect(status().isForbidden());
+        alta("{\"dni\":\"12\",\"nombre\":\"\",\"apellido\":\"Paz\",\"telefono\":\"1155550199\"}", recepcion)
+                .andExpect(status().isBadRequest());
+    }
 }

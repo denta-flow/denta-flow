@@ -4,6 +4,7 @@ import ar.dentaflow.aplicacion.reservas.DemasiadasReservasException;
 import ar.dentaflow.aplicacion.turnos.ConflictoConAlternativasException;
 import ar.dentaflow.aplicacion.usuarios.CredencialesInvalidasException;
 import ar.dentaflow.aplicacion.usuarios.DemasiadosIntentosException;
+import ar.dentaflow.aplicacion.usuarios.DemasiadosPedidosDeCuentaException;
 import ar.dentaflow.dominio.comun.ConflictoException;
 import ar.dentaflow.dominio.comun.OperacionNoPermitidaException;
 import ar.dentaflow.dominio.comun.RecursoNoEncontradoException;
@@ -84,6 +85,14 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
                 .header(HttpHeaders.RETRY_AFTER, Long.toString(e.reintentarEn().toSeconds()))
                 .body(problema(HttpStatus.TOO_MANY_REQUESTS, "Demasiados intentos", e.getMessage()));
+    }
+
+    /** C-29 design D5: límite de pedidos públicos de cuenta (recuperar contraseña, solicitar acceso) por origen. */
+    @ExceptionHandler(DemasiadosPedidosDeCuentaException.class)
+    ResponseEntity<ProblemDetail> demasiadosPedidosDeCuenta(DemasiadosPedidosDeCuentaException e) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .header(HttpHeaders.RETRY_AFTER, Long.toString(e.reintentarEn().toSeconds()))
+                .body(problema(HttpStatus.TOO_MANY_REQUESTS, "Demasiados pedidos", e.getMessage()));
     }
 
     /** C-16 design D5: límite de reservas públicas por origen. */

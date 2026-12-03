@@ -56,6 +56,9 @@ Cada paso indica el change que lo habilita. Antes del ensayo, tachar los que no 
 | 12 | Diferencial: dos reservas al mismo hueco | Solo una gana: no hay solapamiento de profesional ni de sillón | C-09, C-16 |
 
 | 13 | Historia clínica: ingresar como `profesional@dentaflow.local`, abrir Pacientes → "Historia clínica" de Valentina Romero | Alerta de alergias, evoluciones con pieza FDI de dos profesionales, "+ Nueva evolución" y edición con versiones; recepción no la ve y el administrador la lee en modo auditoría | C-28 |
+| 14 | Ingreso completo: en `/ingresar` mostrar la contraseña, "Recordar mi email" y "¿No tenés cuenta?" → pedir acceso como recepción; con el administrador, aprobarla en `/panel/usuarios` y entrar con la cuenta nueva | El paciente no necesita cuenta (lleva a `/reservar`); la solicitud queda pendiente hasta la aprobación | C-29 |
+| 15 | Recuperar contraseña: "¿Olvidaste tu contraseña?" con un email del equipo | Mensaje genérico igual exista o no el email. Abrir el enlace requiere `APP_MAIL_MODO=smtp` con un buzón real (C-30): el canal simulado no muestra el contenido de los emails | C-29 |
+| 16 | Pacientes renovado: indicadores, chips "Con ausencias" y "+ Nuevo paciente" desde recepción | Acciones con color propio; un DNI repetido avisa sin cambiar al paciente | C-29 |
 
 Para el paso 13, el seed de `dev` crea `profesional@dentaflow.local` (vinculado a Laura Méndez) solo si en el `.env` está definida `APP_SEED_PROFESIONAL_PASSWORD`, con la contraseña que el equipo elija. No se escribe en este documento. Si la variable falta, el log del backend lo avisa y el paso se hace con un usuario profesional creado desde `/panel/usuarios`.
 

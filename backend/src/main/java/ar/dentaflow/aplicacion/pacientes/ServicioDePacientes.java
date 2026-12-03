@@ -32,6 +32,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 public class ServicioDePacientes {
 
+    static final String DNI_EXISTENTE = "Ya hay un paciente con ese DNI";
+
     /** La reserva online exige aceptar el aviso de privacidad (C-15, US-040, RN-PR-01). */
     public static final String AVISO_NO_ACEPTADO = "Tenés que aceptar el aviso de privacidad para reservar";
 
@@ -62,6 +64,26 @@ public class ServicioDePacientes {
     /** Recepción: crea al paciente si el DNI es nuevo; si existe reemplaza su contacto con los datos recibidos. */
     public Paciente registrarDesdeRecepcion(DatosPaciente datos) {
         return registrar(datos, true);
+    }
+
+    /**
+     * Sección Pacientes (C-29, design D8): alta explícita de administrador o recepción, con las validaciones del alta de
+     * siempre ({@link Paciente#nuevo}). A diferencia de {@link #registrarDesdeRecepcion}, un DNI ya registrado no
+     * reemplaza el contacto: responde 409 y el paciente existente no cambia.
+     */
+    @Transactional
+    public Paciente darDeAlta(DatosPaciente datos) {
+        String dni = Dni.normalizar(datos.dni());
+        if (pacientes.buscarPorDni(dni).isPresent()) {
+            throw new ConflictoException(DNI_EXISTENTE);
+        }
+        Paciente nuevo = Paciente.nuevo(dni, datos.nombre(), datos.apellido(), datos.telefono(), datos.email(),
+                reloj.instant());
+        try {
+            return pacientes.guardar(nuevo);
+        } catch (DataIntegrityViolationException carrera) {
+            throw new ConflictoException(DNI_EXISTENTE);
+        }
     }
 
     /** Busca por DNI (se normaliza antes de buscar). */

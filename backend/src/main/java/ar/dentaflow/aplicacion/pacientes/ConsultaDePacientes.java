@@ -40,10 +40,21 @@ public class ConsultaDePacientes {
 
     @Transactional(readOnly = true)
     public PaginaDePacientes buscar(String texto, Integer pagina, Integer tamano, Rol rol, Long profesionalDelUsuario) {
+        return buscar(texto, FiltroDePacientes.TODOS, pagina, tamano, rol, profesionalDelUsuario);
+    }
+
+    /** Búsqueda con el filtro rápido de C-29 y los indicadores de la sección, con el alcance del rol. */
+    @Transactional(readOnly = true)
+    public PaginaDePacientes buscar(String texto, FiltroDePacientes filtro, Integer pagina, Integer tamano, Rol rol,
+            Long profesionalDelUsuario) {
         int paginaPedida = pagina == null ? 0 : pagina;
         int tamanoPedido = tamano == null ? TAMANO_POR_DEFECTO : tamano;
-        CriterioDePacientes criterio = criterio(texto, alcance(rol, profesionalDelUsuario), paginaPedida, tamanoPedido);
-        return new PaginaDePacientes(lectura.buscar(criterio), lectura.contar(criterio), paginaPedida, tamanoPedido);
+        Long profesional = alcance(rol, profesionalDelUsuario);
+        CriterioDePacientes base = criterio(texto, profesional, paginaPedida, tamanoPedido);
+        CriterioDePacientes criterio = new CriterioDePacientes(base.patron(), base.prefijoDni(), profesional,
+                paginaPedida, tamanoPedido, filtro);
+        return new PaginaDePacientes(lectura.buscar(criterio), lectura.contar(criterio), paginaPedida, tamanoPedido,
+                lectura.indicadores(profesional));
     }
 
     @Transactional(readOnly = true)

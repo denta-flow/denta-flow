@@ -1,11 +1,15 @@
 package ar.dentaflow.presentacion.pacientes;
 
 import ar.dentaflow.aplicacion.pacientes.ConsultaDePacientes;
+import ar.dentaflow.aplicacion.pacientes.DatosPaciente;
+import ar.dentaflow.aplicacion.pacientes.FiltroDePacientes;
 import ar.dentaflow.aplicacion.pacientes.ServicioDePacientes;
+import ar.dentaflow.dominio.pacientes.Paciente;
 import ar.dentaflow.infraestructura.seguridad.UsuarioAutenticado;
 import ar.dentaflow.infraestructura.seguridad.guardas.AdministradorORecepcion;
 import ar.dentaflow.infraestructura.seguridad.guardas.PersonalInterno;
 import ar.dentaflow.presentacion.pacientes.PacientesDelPanelRespuestas.FichaRespuesta;
+import ar.dentaflow.presentacion.pacientes.PacientesDelPanelRespuestas.FilaRespuesta;
 import ar.dentaflow.presentacion.pacientes.PacientesDelPanelRespuestas.PaginaRespuesta;
 import ar.dentaflow.presentacion.pacientes.PacientesDelPanelRespuestas.TurnoRespuesta;
 import io.swagger.v3.oas.annotations.Operation;
@@ -13,6 +17,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.net.URI;
 import java.util.List;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
@@ -55,9 +60,27 @@ public class PacientePanelController {
     @ApiResponse(responseCode = "403", description = "Profesional sin profesional vinculado")
     public ResponseEntity<PaginaRespuesta> buscar(@Valid @RequestBody SolicitudDeConsultaDePacientes solicitud,
             @AuthenticationPrincipal UsuarioAutenticado usuario) {
-        PaginaRespuesta pagina = PaginaRespuesta.de(consulta.buscar(solicitud.texto(), solicitud.pagina(),
-                solicitud.tamano(), usuario.rol(), usuario.profesionalId()));
+        PaginaRespuesta pagina = PaginaRespuesta.de(consulta.buscar(solicitud.texto(),
+                FiltroDePacientes.desdeCodigo(solicitud.filtro()), solicitud.pagina(), solicitud.tamano(),
+                usuario.rol(), usuario.profesionalId()));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(pagina);
+    }
+
+    @AdministradorORecepcion
+    @PostMapping
+    @Operation(summary = "Dar de alta un paciente",
+            description = "DNI, nombre, apellido, teléfono y email opcional, con las validaciones de la recepción. "
+                    + "Un DNI ya registrado no se modifica.")
+    @ApiResponse(responseCode = "201", description = "Paciente creado, como fila de la sección")
+    @ApiResponse(responseCode = "400", description = "Datos faltantes o con formato inválido")
+    @ApiResponse(responseCode = "401", description = "Sin sesión")
+    @ApiResponse(responseCode = "403", description = "El rol no es administrador ni recepción")
+    @ApiResponse(responseCode = "409", description = "Ya hay un paciente con ese DNI")
+    public ResponseEntity<FilaRespuesta> darDeAlta(@Valid @RequestBody SolicitudDeAltaDePaciente solicitud) {
+        Paciente paciente = pacientes.darDeAlta(new DatosPaciente(solicitud.dni(), solicitud.nombre(),
+                solicitud.apellido(), solicitud.telefono(), solicitud.email(), null));
+        return ResponseEntity.created(URI.create("/api/pacientes/" + paciente.getId()))
+                .cacheControl(CacheControl.noStore()).body(FilaRespuesta.nueva(paciente));
     }
 
     @PersonalInterno

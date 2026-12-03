@@ -13,6 +13,7 @@ import ar.dentaflow.dominio.usuarios.RolDisponible;
 import ar.dentaflow.dominio.usuarios.Usuario;
 import ar.dentaflow.dominio.usuarios.UsuarioRepositorio;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -44,23 +45,33 @@ public class ServicioDeUsuarios {
     private final ProfesionalRepositorio profesionales;
     private final CodificadorDeCredenciales codificador;
     private final CatalogoDeRoles catalogo;
+    private final Clock reloj;
 
     public ServicioDeUsuarios(UsuarioRepositorio usuarios, ProfesionalRepositorio profesionales,
-            CodificadorDeCredenciales codificador, CatalogoDeRoles catalogo) {
+            CodificadorDeCredenciales codificador, CatalogoDeRoles catalogo, Clock reloj) {
         this.usuarios = usuarios;
         this.profesionales = profesionales;
         this.codificador = codificador;
         this.catalogo = catalogo;
+        this.reloj = reloj;
     }
 
     public UsuarioDetalle crear(String email, String contrasena, Rol rol, Long profesionalId) {
         validarContrasena(contrasena);
+        return crearConCredencial(email, codificador.codificar(contrasena), rol, profesionalId);
+    }
+
+    /**
+     * Alta con una credencial ya codificada (C-29: al aprobar una solicitud de acceso, con la contraseña que eligió
+     * quien la pidió). Mismas reglas que {@link #crear}: email único y vínculo con el profesional.
+     */
+    public UsuarioDetalle crearConCredencial(String email, String credencialHash, Rol rol, Long profesionalId) {
         String normalizado = Usuario.normalizarEmail(email);
         if (usuarios.buscarPorEmail(normalizado).isPresent()) {
             throw new ConflictoException(EMAIL_EN_USO);
         }
         Profesional profesional = profesionalParaVincular(rol, profesionalId, null);
-        Usuario usuario = Usuario.nuevo(normalizado, codificador.codificar(contrasena), rol, profesionalId);
+        Usuario usuario = Usuario.nuevo(normalizado, credencialHash, rol, profesionalId);
         return detalle(guardar(usuario), profesional);
     }
 
@@ -104,7 +115,7 @@ public class ServicioDeUsuarios {
         Usuario usuario = buscar(id);
         rechazarSobreSiMismo(actorId, id, "No podés blanquear tu propia contraseña desde la gestión de usuarios");
         validarContrasena(contrasena);
-        usuario.cambiarCredencial(codificador.codificar(contrasena));
+        usuario.cambiarCredencial(codificador.codificar(contrasena), reloj.instant());
         guardar(usuario);
     }
 

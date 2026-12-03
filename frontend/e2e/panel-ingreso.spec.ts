@@ -8,6 +8,17 @@ const email = process.env.E2E_ADMIN_EMAIL
 const contrasena = process.env.E2E_ADMIN_PASSWORD
 
 /**
+ * Campos de /ingresar por su etiqueta exacta (C-29): sin `exact`, getByLabel busca por subcadena y también encuentra
+ * el checkbox "Recordar mi email" y el botón "Mostrar contraseña", y Playwright falla por strict mode.
+ */
+async function ingresar(page: Page, emailDelUsuario: string, contrasenaDelUsuario: string) {
+  await page.goto('/ingresar')
+  await page.getByLabel('Email', { exact: true }).fill(emailDelUsuario)
+  await page.getByLabel('Contraseña', { exact: true }).fill(contrasenaDelUsuario)
+  await page.getByRole('button', { name: 'Ingresar', exact: true }).click()
+}
+
+/**
  * Menú del panel (C-25): en escritorio la barra lateral siempre está a la vista; en el celular (proyecto `movil`) está
  * colapsado detrás del botón "Menú" (`aria-expanded` / `aria-controls`). Lo abre si hace falta y devuelve la navegación.
  */
@@ -28,10 +39,7 @@ test.describe('Panel del administrador', () => {
   test.skip(email === undefined || contrasena === undefined, 'Definí E2E_ADMIN_EMAIL y E2E_ADMIN_PASSWORD')
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('/ingresar')
-    await page.getByLabel('Email').fill(email ?? '')
-    await page.getByLabel('Contraseña').fill(contrasena ?? '')
-    await page.getByRole('button', { name: 'Ingresar' }).click()
+    await ingresar(page, email ?? '', contrasena ?? '')
     await expect(page).toHaveURL(/\/panel$/)
   })
 
@@ -56,10 +64,7 @@ test.describe('Panel del administrador', () => {
 })
 
 test('credenciales inválidas muestran un error sin entrar al panel', async ({ page }) => {
-  await page.goto('/ingresar')
-  await page.getByLabel('Email').fill('nadie@example.com')
-  await page.getByLabel('Contraseña').fill('contrasena-incorrecta')
-  await page.getByRole('button', { name: 'Ingresar' }).click()
+  await ingresar(page, 'nadie@example.com', 'contrasena-incorrecta')
   await expect(page.getByRole('alert')).toBeVisible()
   await expect(page).toHaveURL(/\/ingresar$/)
 })

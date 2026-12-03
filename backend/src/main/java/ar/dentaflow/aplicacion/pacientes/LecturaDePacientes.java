@@ -17,6 +17,9 @@ public interface LecturaDePacientes {
     /** Total de pacientes que coinciden con el criterio. */
     long contar(CriterioDePacientes criterio);
 
+    /** Indicadores de la sección (C-29) con el alcance del profesional, si se indica. */
+    IndicadoresDePacientes indicadores(Long profesionalId);
+
     /** El paciente existe, no está anonimizado y, si se indica, tiene al menos un turno con ese profesional. */
     boolean esVisible(long pacienteId, Long profesionalId);
 
