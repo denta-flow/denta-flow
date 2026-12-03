@@ -2,6 +2,7 @@ package ar.dentaflow.aplicacion.notificaciones;
 
 import ar.dentaflow.dominio.notificaciones.MensajeEmail;
 import ar.dentaflow.dominio.usuarios.TokenDeRecuperacion;
+import java.util.List;
 import org.springframework.stereotype.Component;
 
 /**
@@ -11,26 +12,35 @@ import org.springframework.stereotype.Component;
 @Component
 public class PlantillaRecuperacionDeContrasena {
 
+    private static final List<String> CONSEJOS = List.of(
+            "Elegí una contraseña que no uses en otros sitios.",
+            "Nadie del consultorio ni de DentaFlow te va a pedir la contraseña ni este enlace.",
+            "Si no lo pediste, ignorá este mensaje: tu contraseña actual sigue funcionando.");
+
     public MensajeEmail armar(String destinatario, String enlace) {
-        long minutos = TokenDeRecuperacion.VIGENCIA.toMinutes();
+        String vigencia = TokenDeRecuperacion.VIGENCIA.toMinutes() + " minutos";
         String asunto = "Restablecé tu contraseña de DentaFlow";
+        String pedido = "Recibimos un pedido para restablecer la contraseña de tu cuenta del panel de DentaFlow.";
         String cuerpoTexto = """
+                DentaFlow · %s
+
                 Hola,
 
-                Recibimos un pedido para restablecer la contraseña de tu cuenta del panel de DentaFlow.
-                Para elegir una contraseña nueva, abrí este enlace (vale por %d minutos y sirve una sola vez):
+                %s
+                Para elegir una contraseña nueva, abrí este enlace (vale por %s y sirve una sola vez):
                 %s
 
-                Si no lo pediste, ignorá este mensaje: tu contraseña actual sigue funcionando.
-                """.formatted(minutos, enlace);
+                - %s
+
+                %s
+                """.formatted(EtiquetaDeEmail.CUENTA.texto(), pedido, vigencia, enlace, String.join("\n- ", CONSEJOS),
+                DisenoDeEmail.PIE);
         String cuerpoHtml = DisenoDeEmail.documento(asunto, "Elegí una contraseña nueva para tu cuenta del panel.",
-                DisenoDeEmail.parrafo("Hola,")
-                        + DisenoDeEmail.parrafo("Recibimos un pedido para restablecer la contraseña de tu cuenta del "
-                                + "panel de DentaFlow.")
+                EtiquetaDeEmail.CUENTA,
+                DisenoDeEmail.parrafo("Hola,") + DisenoDeEmail.parrafo(pedido)
+                        + DisenoDeEmail.datos("Vigencia del enlace", vigencia, "Usos", "Una sola vez")
                         + DisenoDeEmail.boton(enlace, "Elegir una contraseña nueva")
-                        + DisenoDeEmail.parrafo("El enlace vale por " + minutos + " minutos y sirve una sola vez.")
-                        + DisenoDeEmail.parrafo("Si no lo pediste, ignorá este mensaje: tu contraseña actual sigue "
-                                + "funcionando."));
+                        + DisenoDeEmail.lista("Cuidá tu cuenta", CONSEJOS), "");
         return new MensajeEmail(destinatario, asunto, cuerpoTexto, cuerpoHtml);
     }
 }

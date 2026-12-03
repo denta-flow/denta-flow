@@ -1,24 +1,16 @@
 package ar.dentaflow.aplicacion.notificaciones;
 
 import ar.dentaflow.dominio.comun.RecursoNoEncontradoException;
-import ar.dentaflow.dominio.notificaciones.EnviadorDeEmail;
-import ar.dentaflow.dominio.notificaciones.FallaDeEnvio;
 import ar.dentaflow.dominio.notificaciones.MensajeEmail;
-import ar.dentaflow.dominio.notificaciones.MotivoFallo;
 import ar.dentaflow.dominio.notificaciones.Notificacion;
 import ar.dentaflow.dominio.notificaciones.NotificacionRepositorio;
 import ar.dentaflow.dominio.notificaciones.PoliticaDeReintento;
 import ar.dentaflow.dominio.notificaciones.TipoNotificacion;
 import ar.dentaflow.dominio.pacientes.Paciente;
 import ar.dentaflow.dominio.pacientes.PacienteRepositorio;
-import ar.dentaflow.dominio.recursos.Prestacion;
-import ar.dentaflow.dominio.recursos.PrestacionRepositorio;
-import ar.dentaflow.dominio.recursos.Profesional;
-import ar.dentaflow.dominio.recursos.ProfesionalRepositorio;
 import ar.dentaflow.aplicacion.turnos.ServicioDeTurnos;
 import ar.dentaflow.dominio.turnos.Turno;
 import java.time.Clock;
-import java.time.Duration;
 import java.util.Optional;
 import java.util.concurrent.RejectedExecutionException;
 import org.slf4j.Logger;
@@ -51,31 +43,24 @@ public class ServicioDeNotificaciones {
     private final NotificacionRepositorio notificaciones;
     private final ServicioDeTurnos turnos;
     private final PacienteRepositorio pacientes;
-    private final PrestacionRepositorio prestaciones;
-    private final ProfesionalRepositorio profesionales;
-    private final EnviadorDeEmail enviador;
-    private final EnlacesDeTurno enlaces;
+    private final LectorDeDatosDelEmail lector;
+    private final EntregaConReintentos entrega;
     private final PlantillaConfirmacionReserva plantilla;
     private final EjecutorDeEmails ejecutor;
-    private final PropiedadesEnvio propiedades;
     private final TransactionTemplate transaccion;
     private final Clock reloj;
-    private final PoliticaDeReintento politica = new PoliticaDeReintento();
 
     public ServicioDeNotificaciones(NotificacionRepositorio notificaciones, ServicioDeTurnos turnos,
-            PacienteRepositorio pacientes, PrestacionRepositorio prestaciones, ProfesionalRepositorio profesionales,
-            EnviadorDeEmail enviador, EnlacesDeTurno enlaces, PlantillaConfirmacionReserva plantilla,
-            EjecutorDeEmails ejecutor, PropiedadesEnvio propiedades, TransactionTemplate transaccion, Clock reloj) {
+            PacienteRepositorio pacientes, LectorDeDatosDelEmail lector,
+            EntregaConReintentos entrega, PlantillaConfirmacionReserva plantilla,
+            EjecutorDeEmails ejecutor, TransactionTemplate transaccion, Clock reloj) {
         this.notificaciones = notificaciones;
         this.turnos = turnos;
         this.pacientes = pacientes;
-        this.prestaciones = prestaciones;
-        this.profesionales = profesionales;
-        this.enviador = enviador;
-        this.enlaces = enlaces;
+        this.lector = lector;
+        this.entrega = entrega;
         this.plantilla = plantilla;
         this.ejecutor = ejecutor;
-        this.propiedades = propiedades;
         this.transaccion = transaccion;
         this.reloj = reloj;
     }
@@ -138,58 +123,17 @@ public class ServicioDeNotificaciones {
             registrarEnLog(notificaciones.guardar(notificacion));
             return null;
         }
-        Prestacion prestacion = prestaciones.buscarPorId(turno.getPrestacionId())
-                .orElseThrow(() -> new RecursoNoEncontradoException("La prestación del turno no existe"));
-        Profesional profesional = profesionales.buscarPorId(turno.getProfesionalId())
-                .orElseThrow(() -> new RecursoNoEncontradoException("El profesional del turno no existe"));
         Notificacion guardada = notificaciones.guardar(notificacion);
-        MensajeEmail mensaje = plantilla.armar(new DatosDelEmail(paciente.getEmail(), paciente.getNombre(),
-                turno.getInicio(), prestacion.getNombre(), NombresParaElPaciente.de(profesional),
-                enlaces.todos(turno)));
+        MensajeEmail mensaje = plantilla.armar(lector.delTurno(turno, paciente));
         return new Preparado(guardada, mensaje);
     }
 
     private void entregar(Preparado preparado) {
         Notificacion notificacion = preparado.notificacion();
-        MotivoFallo motivo;
-        while (true) {
-            notificacion.registrarIntento(reloj.instant());
-            motivo = intentar(preparado.mensaje());
-            if (motivo == null || !politica.debeReintentar(notificacion.getIntentos(), motivo)) {
-                break;
-            }
-            esperarAntesDelIntento(notificacion.getIntentos() + 1);
-        }
-        if (motivo == null) {
-            notificacion.marcarEnviada(reloj.instant());
-        } else {
-            notificacion.marcarFallida(motivo, reloj.instant());
-        }
+        entrega.entregar(preparado.mensaje(), () -> notificacion.registrarIntento(reloj.instant())).ifPresentOrElse(
+                motivo -> notificacion.marcarFallida(motivo, reloj.instant()),
+                () -> notificacion.marcarEnviada(reloj.instant()));
         registrarEnLog(transaccion.execute(estado -> notificaciones.guardar(notificacion)));
-    }
-
-    /** Un intento de envío: {@code null} si salió, o el motivo de la falla. */
-    private MotivoFallo intentar(MensajeEmail mensaje) {
-        try {
-            enviador.enviar(mensaje);
-            return null;
-        } catch (FallaDeEnvio falla) {
-            return falla.motivo();
-        } catch (RuntimeException e) {
-            return MotivoFallo.DESCONOCIDO;
-        }
-    }
-
-    private void esperarAntesDelIntento(int intento) {
-        Duration espera = propiedades.esperaEntreIntentos().multipliedBy(1L << (intento - 2));
-        if (espera.isZero()) {
-            return;
-        }
-        try {
-            Thread.sleep(espera.toMillis());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
     }
 
     private static void registrarEnLog(Notificacion n) {

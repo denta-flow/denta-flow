@@ -16,6 +16,7 @@ import ar.dentaflow.dominio.listaespera.EstadoListaEspera;
 import ar.dentaflow.dominio.listaespera.ListaEspera;
 import ar.dentaflow.dominio.listaespera.ListaEsperaRepositorio;
 import ar.dentaflow.dominio.pacientes.Paciente;
+import ar.dentaflow.dominio.notificaciones.MensajeEmail;
 import ar.dentaflow.dominio.pacientes.PacienteRepositorio;
 import ar.dentaflow.dominio.recursos.Prestacion;
 import ar.dentaflow.dominio.recursos.PrestacionRepositorio;
@@ -31,6 +32,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.UUID;
+import ar.dentaflow.infraestructura.email.EnviadorDeEmailSimulado;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -74,6 +76,8 @@ class OferenteYAceptadorListaEsperaIntegracionTest {
     private ServicioDeUsuarios usuarios;
     @Autowired
     private JdbcTemplate jdbc;
+    @Autowired
+    private EnviadorDeEmailSimulado enviador;
 
     private long usuarioId;
     private long prestacionId;
@@ -127,6 +131,8 @@ class OferenteYAceptadorListaEsperaIntegracionTest {
         jdbc.update("DELETE FROM lista_espera WHERE paciente_id IN (?, ?, ?)", paciente1Id, paciente2Id, paciente3Id);
         jdbc.update("DELETE FROM turno_historial WHERE turno_id IN (SELECT id FROM turno WHERE paciente_id IN (?, ?, ?))",
                 paciente1Id, paciente2Id, paciente3Id);
+        jdbc.update("DELETE FROM notificacion WHERE turno_id IN (SELECT id FROM turno WHERE paciente_id IN (?, ?, ?))",
+                paciente1Id, paciente2Id, paciente3Id);
         jdbc.update("DELETE FROM turno WHERE paciente_id IN (?, ?, ?)", paciente1Id, paciente2Id, paciente3Id);
         jdbc.update("DELETE FROM horario_atencion WHERE profesional_id IN (?, ?)", profesionalId, otroProfesionalId);
         jdbc.update("DELETE FROM profesional_prestacion WHERE profesional_id IN (?, ?)", profesionalId, otroProfesionalId);
@@ -175,6 +181,10 @@ class OferenteYAceptadorListaEsperaIntegracionTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.estado").value("atendida"))
                 .andExpect(jsonPath("$.turnoCreadoId").isNumber());
+
+        // Quien aceptó reservó un turno: recibe el correo de la reserva con sus enlaces (C-30)
+        assertThat(enviador.mensajesPara(pacientes.buscarPorId(paciente2Id).orElseThrow().getEmail()))
+                .extracting(MensajeEmail::asunto).contains("Reservaste tu turno · DentaFlow");
 
         // La segunda oferta quedó vencida automáticamente y no puede aceptarse
         assertThat(listaEspera.buscarPorId(ofertada2.getId()).orElseThrow().getEstado())

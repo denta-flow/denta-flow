@@ -108,6 +108,7 @@ public class OferenteDeListaDeEspera {
                     paciente.getEmail(),
                     paciente.getNombre(),
                     prestacion.getNombre(),
+                    prestacion.getDuracionMinutos(),
                     nombreProfesional,
                     evento.inicio(),
                     vence,

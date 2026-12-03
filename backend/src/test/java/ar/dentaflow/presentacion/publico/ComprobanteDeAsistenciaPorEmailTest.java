@@ -1,5 +1,6 @@
 package ar.dentaflow.presentacion.publico;
 
+import static ar.dentaflow.presentacion.publico.CorreosDePrueba.textoDe;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -12,8 +13,6 @@ import com.icegreen.greenmail.configuration.GreenMailConfiguration;
 import com.icegreen.greenmail.junit5.GreenMailExtension;
 import com.icegreen.greenmail.util.ServerSetupTest;
 import jakarta.mail.Message;
-import jakarta.mail.Multipart;
-import jakarta.mail.Part;
 import jakarta.mail.internet.MimeMessage;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -126,18 +125,5 @@ class ComprobanteDeAsistenciaPorEmailTest {
         assertThat(estadoEnBase()).isEqualTo("confirmado");
         assertThat(salida.getAll()).contains("turno=" + turnoId + ": no se pudo enviar el comprobante de asistencia")
                 .doesNotContain(EMAIL, NOMBRE, token);
-    }
-
-    /** Texto de todas las partes del mensaje, ya decodificado. */
-    private static String textoDe(Part parte) throws Exception {
-        Object contenido = parte.getContent();
-        if (contenido instanceof Multipart partes) {
-            StringBuilder texto = new StringBuilder();
-            for (int i = 0; i < partes.getCount(); i++) {
-                texto.append(textoDe(partes.getBodyPart(i)));
-            }
-            return texto.toString();
-        }
-        return contenido.toString();
     }
 }

@@ -1,23 +1,18 @@
 package ar.dentaflow.aplicacion.notificaciones;
 
+import static ar.dentaflow.aplicacion.notificaciones.DatosDeEmailDePrueba.BASE;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import ar.dentaflow.dominio.notificaciones.MensajeEmail;
-import java.time.Instant;
 import org.junit.jupiter.api.Test;
 
 /** Spec recordatorios-turnos — "Contenido del recordatorio" (design D6), con el criterio de la plantilla de C-14. */
 class PlantillaRecordatorioTest {
 
-    private static final String BASE = "https://turnos.example/turno/TOKEN43/";
-    private static final EnlacesDelTurno ENLACES =
-            new EnlacesDelTurno(BASE + "confirmar", BASE + "cancelar", BASE + "reprogramar");
-
     private final PlantillaRecordatorio plantilla = new PlantillaRecordatorio();
 
     private MensajeEmail armar(String nombre) {
-        return plantilla.armar(new DatosDelEmail("paciente@example.com", nombre,
-                Instant.parse("2026-12-02T13:00:00Z"), "Limpieza", "Ana Pérez", ENLACES));
+        return plantilla.armar(DatosDeEmailDePrueba.para(nombre));
     }
 
     @Test

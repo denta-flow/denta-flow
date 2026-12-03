@@ -1,8 +1,10 @@
 package ar.dentaflow.aplicacion.notificaciones;
 
+import static ar.dentaflow.aplicacion.notificaciones.DatosDeEmailDePrueba.BASE;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import ar.dentaflow.dominio.notificaciones.MensajeEmail;
+import ar.dentaflow.dominio.turnos.EstadoTurno;
 import java.time.Instant;
 import java.util.List;
 import java.util.function.Supplier;
@@ -11,28 +13,26 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Spec correo-transaccional (C-30) — "Diseño común legible en clientes web" (design D3): las cinco plantillas usan el
+ * Spec correo-transaccional (C-30) — "Diseño común legible en clientes web" (design D3): todas las plantillas usan el
  * mismo documento HTML compatible con Gmail, sin scripts ni recursos externos.
  */
 class DisenoDeEmailTest {
 
-    private static final String BASE = "https://turnos.example/turno/TOKEN43/";
-    private static final EnlacesDelTurno ENLACES =
-            new EnlacesDelTurno(BASE + "confirmar", BASE + "cancelar", BASE + "reprogramar");
-    private static final DatosDelEmail DATOS = new DatosDelEmail("paciente@example.com", "Carla",
-            Instant.parse("2026-12-02T13:00:00Z"), "Limpieza", "Ana Pérez", ENLACES);
+    private static final DatosDelEmail DATOS = DatosDeEmailDePrueba.para("Carla");
+    private static final Instant ANTES = Instant.parse("2026-12-01T13:00:00Z");
     private static final String ENLACE_RECUPERACION = "https://turnos.example/restablecer-contrasena?token=REC43";
     private static final String ENLACE_OFERTA = "https://turnos.example/lista-espera/aceptar?token=OFE43";
 
     static List<Supplier<MensajeEmail>> plantillas() {
         return List.of(
                 () -> new PlantillaConfirmacionReserva().armar(DATOS),
+                () -> new PlantillaConfirmacionDeAsistencia().armar(DATOS),
+                () -> new PlantillaReprogramacion().armar(DATOS, ANTES, EstadoTurno.PENDIENTE),
+                () -> new PlantillaCancelacion().armar(DATOS),
                 () -> new PlantillaRecordatorio().armar(DATOS),
                 () -> new PlantillaReintentoConfirmacion().armar(DATOS),
                 () -> new PlantillaRecuperacionDeContrasena().armar("personal@example.com", ENLACE_RECUPERACION),
-                () -> new PlantillaOfertaListaEspera().armar("paciente@example.com", "Carla", "Limpieza",
-                        "Ana Pérez", Instant.parse("2026-12-02T13:00:00Z"), Instant.parse("2026-12-01T13:00:00Z"),
-                        ENLACE_OFERTA));
+                () -> new PlantillaOfertaListaEspera().armar(DATOS, ANTES, ENLACE_OFERTA));
     }
 
     @ParameterizedTest
@@ -66,18 +66,17 @@ class DisenoDeEmailTest {
     }
 
     @Test
-    void laConfirmacionTieneBotonDeConfirmarYEnlacesDeCancelarYReprogramar() {
+    void laReservaTieneBotonesDeConfirmarReprogramarYCancelar() {
         String html = new PlantillaConfirmacionReserva().armar(DATOS).html();
 
-        assertThat(html).contains(DisenoDeEmail.boton(BASE + "confirmar", "Confirmá tu asistencia"))
+        assertThat(html).contains(DisenoDeEmail.boton(BASE + "confirmar", "Confirmar turno"))
                 .contains("href=\"" + BASE + "cancelar\"")
                 .contains("href=\"" + BASE + "reprogramar\"");
     }
 
     @Test
     void laOfertaEscapaElNombreDentroDelDiseno() {
-        String html = new PlantillaOfertaListaEspera().armar("paciente@example.com", "<b>Ana</b>", "Limpieza",
-                "Ana Pérez", Instant.parse("2026-12-02T13:00:00Z"), Instant.parse("2026-12-01T13:00:00Z"),
+        String html = new PlantillaOfertaListaEspera().armar(DatosDeEmailDePrueba.para("<b>Ana</b>"), ANTES,
                 ENLACE_OFERTA).html();
 
         assertThat(html).contains("&lt;b&gt;Ana&lt;/b&gt;").doesNotContain("<b>Ana</b>")
@@ -92,7 +91,7 @@ class DisenoDeEmailTest {
 
     @Test
     void elResumenOcultoVaEscapado() {
-        assertThat(DisenoDeEmail.documento("Título", "<Resumen>", "<p>cuerpo</p>"))
+        assertThat(DisenoDeEmail.documento("Título", "<Resumen>", EtiquetaDeEmail.CUENTA, "<p>cuerpo</p>", ""))
                 .contains("&lt;Resumen&gt;")
                 .contains("<title>Título</title>");
     }

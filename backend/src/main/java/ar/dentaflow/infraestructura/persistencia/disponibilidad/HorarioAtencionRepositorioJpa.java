@@ -27,6 +27,11 @@ public interface HorarioAtencionRepositorioJpa extends Repository<HorarioAtencio
             @Param("dia") DayOfWeek dia);
 
     @Override
+    @Query("select h from HorarioAtencion h where h.profesionalId in "
+            + "(select p.id from Profesional p where p.activo = true) order by h.dia, h.inicio, h.id")
+    List<HorarioAtencion> listarDeProfesionalesActivos();
+
+    @Override
     default HorarioAtencion guardar(HorarioAtencion horario) {
         return save(horario);
     }

@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 
 /** Propiedades de enlaces y de envío, y los hilos del envío de emails (design D5 y D7). */
 @Configuration(proxyBeanMethods = false)
-@EnableConfigurationProperties({PropiedadesEnlaces.class, PropiedadesEnvio.class})
+@EnableConfigurationProperties({PropiedadesEnlaces.class, PropiedadesEnvio.class, PropiedadesConsultorio.class})
 public class ConfiguracionNotificaciones {
 
     private static final int HILOS = 2;

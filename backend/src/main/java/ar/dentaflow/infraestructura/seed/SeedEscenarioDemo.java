@@ -43,7 +43,6 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
@@ -131,7 +130,6 @@ public class SeedEscenarioDemo implements ApplicationRunner {
     private final GeneradorDeTokens generadorDeTokens;
     private final ObjectProvider<RestriccionDeAgenda> restricciones;
     private final ServicioDeAuditoria auditoria;
-    private final ApplicationEventPublisher eventos;
     private final PlatformTransactionManager transacciones;
     private final JdbcTemplate jdbc;
     private final Clock reloj;
@@ -141,7 +139,7 @@ public class SeedEscenarioDemo implements ApplicationRunner {
             SillonRepositorio sillones, ListaEsperaRepositorio listaEspera, TurnoRepositorio turnos,
             CerrojoDeRecursos cerrojo, GeneradorDeTokens generadorDeTokens,
             ObjectProvider<RestriccionDeAgenda> restricciones, ServicioDeAuditoria auditoria,
-            ApplicationEventPublisher eventos, PlatformTransactionManager transacciones, JdbcTemplate jdbc,
+            PlatformTransactionManager transacciones, JdbcTemplate jdbc,
             Clock reloj) {
         this.servicioDePacientes = servicioDePacientes;
         this.servicioDeListaDeEspera = servicioDeListaDeEspera;
@@ -155,7 +153,6 @@ public class SeedEscenarioDemo implements ApplicationRunner {
         this.generadorDeTokens = generadorDeTokens;
         this.restricciones = restricciones;
         this.auditoria = auditoria;
-        this.eventos = eventos;
         this.transacciones = transacciones;
         this.jdbc = jdbc;
         this.reloj = reloj;
@@ -193,8 +190,9 @@ public class SeedEscenarioDemo implements ApplicationRunner {
     private int sembrarTurnos(Recursos recursos, List<Paciente> registrados, CalendarioDelEscenario calendario,
             Optional<Long> personal) {
         Instant inicioDelEscenario = calendario.anterior().atStartOfDay(ZonaHorariaConsultorio.ZONA).toInstant();
+        // Sin publicar eventos: los pacientes son ficticios y no deben recibir correos (C-30).
         ServicioDeTurnos servicio = new ServicioDeTurnos(turnos, pacientes, prestaciones, profesionales, sillones,
-                cerrojo, generadorDeTokens, restricciones, auditoria, eventos,
+                cerrojo, generadorDeTokens, restricciones, auditoria,
                 Clock.fixed(inicioDelEscenario, ZonaHorariaConsultorio.ZONA));
         TransactionTemplate transaccion = new TransactionTemplate(transacciones);
         transaccion.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);

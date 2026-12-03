@@ -14,10 +14,6 @@ import ar.dentaflow.dominio.notificaciones.ResumenDeEjecucion;
 import ar.dentaflow.dominio.notificaciones.TipoNotificacion;
 import ar.dentaflow.dominio.pacientes.Paciente;
 import ar.dentaflow.dominio.pacientes.PacienteRepositorio;
-import ar.dentaflow.dominio.recursos.Prestacion;
-import ar.dentaflow.dominio.recursos.PrestacionRepositorio;
-import ar.dentaflow.dominio.recursos.Profesional;
-import ar.dentaflow.dominio.recursos.ProfesionalRepositorio;
 import ar.dentaflow.dominio.turnos.EstadoTurno;
 import ar.dentaflow.dominio.turnos.Turno;
 import java.time.Clock;
@@ -60,24 +56,20 @@ public class ProcesadorDeAvisosProgramados {
     private final NotificacionRepositorio notificaciones;
     private final ServicioDeTurnos turnos;
     private final PacienteRepositorio pacientes;
-    private final PrestacionRepositorio prestaciones;
-    private final ProfesionalRepositorio profesionales;
+    private final LectorDeDatosDelEmail lector;
     private final EnviadorDeEmail enviador;
-    private final EnlacesDeTurno enlaces;
     private final TransactionTemplate transaccion;
     private final Clock reloj;
     private final PoliticaDeRecordatorio politica = new PoliticaDeRecordatorio();
 
     public ProcesadorDeAvisosProgramados(NotificacionRepositorio notificaciones, ServicioDeTurnos turnos,
-            PacienteRepositorio pacientes, PrestacionRepositorio prestaciones, ProfesionalRepositorio profesionales,
-            EnviadorDeEmail enviador, EnlacesDeTurno enlaces, TransactionTemplate transaccion, Clock reloj) {
+            PacienteRepositorio pacientes, LectorDeDatosDelEmail lector,
+            EnviadorDeEmail enviador, TransactionTemplate transaccion, Clock reloj) {
         this.notificaciones = notificaciones;
         this.turnos = turnos;
         this.pacientes = pacientes;
-        this.prestaciones = prestaciones;
-        this.profesionales = profesionales;
+        this.lector = lector;
         this.enviador = enviador;
-        this.enlaces = enlaces;
         this.transaccion = transaccion;
         this.reloj = reloj;
     }
@@ -175,22 +167,13 @@ public class ProcesadorDeAvisosProgramados {
             notificacion.registrarIntento(ahora);
         }
         Notificacion reclamada = notificaciones.guardar(notificacion);
-        return new Reclamo(reclamada, armar(aviso, turno, paciente));
+        return new Reclamo(reclamada, aviso.plantilla().apply(lector.delTurno(turno, paciente)));
     }
 
     private static boolean sigueComoSeLeyo(Notificacion notificacion, CandidatoARecordatorio candidato) {
         return notificacion.getEstado() == candidato.estado()
                 && notificacion.getIntentos() == candidato.intentos()
                 && Objects.equals(notificacion.getActualizadaEn(), candidato.actualizadaEn());
-    }
-
-    private MensajeEmail armar(Aviso aviso, Turno turno, Paciente paciente) {
-        Prestacion prestacion = prestaciones.buscarPorId(turno.getPrestacionId())
-                .orElseThrow(() -> new IllegalStateException("La prestación del turno no existe"));
-        Profesional profesional = profesionales.buscarPorId(turno.getProfesionalId())
-                .orElseThrow(() -> new IllegalStateException("El profesional del turno no existe"));
-        return aviso.plantilla().apply(new DatosDelEmail(paciente.getEmail(), paciente.getNombre(), turno.getInicio(),
-                prestacion.getNombre(), NombresParaElPaciente.de(profesional), enlaces.todos(turno)));
     }
 
     /** Paso (2): un intento. {@code null} si salió, o el motivo de la falla. */

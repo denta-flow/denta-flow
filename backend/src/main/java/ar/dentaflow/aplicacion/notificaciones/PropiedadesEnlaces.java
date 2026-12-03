@@ -29,6 +29,11 @@ public record PropiedadesEnlaces(String baseUrl) {
         return baseUrl + "/lista-espera/aceptar?token=" + codificar(token);
     }
 
+    /** {@code <APP_BASE_URL>/reservar}: la reserva pública (C-16). */
+    public String reservar() {
+        return baseUrl + "/reservar";
+    }
+
     private static String codificar(String token) {
         return URLEncoder.encode(token, StandardCharsets.UTF_8);
     }
