@@ -79,6 +79,14 @@ describe('comprobante compartible (C-25, spec identidad-visual "Comprobante de r
     expect(enlace).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
+  it('C-30: el texto del comprobante no lleva enlaces, tokens ni datos de contacto', () => {
+    renderizarConfirmacion()
+
+    const href = screen.getByRole('link', { name: 'Guardar en WhatsApp' }).getAttribute('href') ?? ''
+    const texto = decodeURIComponent(href.split('text=')[1])
+    expect(texto).not.toMatch(/https?:|token|turno\/|@|DNI/i)
+  })
+
   it('ofrece imprimir el comprobante', () => {
     renderizarConfirmacion()
 

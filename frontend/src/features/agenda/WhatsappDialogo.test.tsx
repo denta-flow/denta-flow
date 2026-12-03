@@ -55,6 +55,14 @@ describe('mensaje de WhatsApp de un turno (C-21, spec mensajes-whatsapp)', () =>
     expect(screen.queryByRole('link', { name: 'Abrir WhatsApp' })).not.toBeInTheDocument()
   })
 
+  it('C-30: un enlace que no es de wa.me se trata como si no hubiera teléfono', async () => {
+    simularApi({ [RUTA]: { status: 200, cuerpo: { mensaje: MENSAJE, enlace: 'https://otro-sitio.example/wa' } } })
+    render(<WhatsappDialogo turno={TURNO} alCerrar={() => {}} />, { wrapper: envoltorio })
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('no tiene un teléfono válido para WhatsApp')
+    expect(screen.queryByRole('link', { name: 'Abrir WhatsApp' })).not.toBeInTheDocument()
+  })
+
   it('si la API falla muestra el motivo y permite reintentar', async () => {
     let intentos = 0
     simularApi({
