@@ -39,6 +39,7 @@ async function elegirPrimerHorario(user: ReturnType<typeof userEvent.setup>) {
 describe('pantalla /turno/:token/reprogramar (US-012, design D4)', () => {
   afterEach(() => {
     sessionStorage.clear()
+    vi.unstubAllEnvs()
     vi.unstubAllGlobals()
   })
 
@@ -94,6 +95,42 @@ describe('pantalla /turno/:token/reprogramar (US-012, design D4)', () => {
     await user.click(await screen.findByRole('button', { name: 'Elegir otro horario' }))
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Elegí un nuevo día y horario' })).toBeInTheDocument()
+  })
+
+  it('fuera de término explica el plazo configurado y ofrece WhatsApp para reprogramar', async () => {
+    vi.stubEnv('VITE_WHATSAPP_CONSULTORIO', '5491155550000')
+    simularApi({
+      'GET /api/publico/turnos/tok-1': { status: 200, cuerpo: { ...TURNO, puedeModificar: false } },
+      'GET /api/publico/reglas-reserva': { status: 200, cuerpo: { anticipacionMinimaHoras: 1, diasMaximosConsulta: 14 } },
+      ...CONTACTO,
+    })
+    renderizarEn('/turno/tok-1/reprogramar')
+
+    expect(
+      await screen.findByText('La gestión online está habilitada hasta 1 hora antes del horario del turno.'),
+    ).toBeInTheDocument()
+    const enlace = screen.getByRole('link', { name: 'Contactar al consultorio por WhatsApp' })
+    expect(new URL(enlace.getAttribute('href') ?? '').searchParams.get('text')).toContain('necesito reprogramar mi turno')
+  })
+
+  it('si el plazo vence con la pantalla abierta, el rechazo lleva al aviso', async () => {
+    let vencido = false
+    simularApi({
+      'GET /api/publico/turnos/tok-1': () => ({ status: 200, cuerpo: { ...TURNO, puedeModificar: !vencido } }),
+      'GET /api/publico/turnos/tok-1/huecos': { status: 200, cuerpo: HUECOS },
+      'POST /api/publico/turnos/tok-1/reprogramar': () => {
+        vencido = true
+        return { status: 409, cuerpo: { detail: 'El plazo de cancelación o reprogramación online ha vencido.' } }
+      },
+      ...CONTACTO,
+    })
+    const user = userEvent.setup()
+    renderizarEn('/turno/tok-1/reprogramar')
+
+    await elegirPrimerHorario(user)
+    await user.click(await screen.findByRole('button', { name: 'Confirmar nuevo horario' }))
+
+    expect(await screen.findByRole('heading', { level: 2, name: 'No podés reprogramar online' })).toBeInTheDocument()
   })
 
   it('fuera de término muestra la alerta con el contacto y no ofrece horarios', async () => {

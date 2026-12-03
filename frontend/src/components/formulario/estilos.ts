@@ -42,6 +42,10 @@ export const CLASES_CELDA_DE_ENCABEZADO =
 export const CLASES_FILA_DE_TABLA =
   'flex flex-col rounded-xl border border-borde bg-tarjeta p-3 shadow-sm transition-colors md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-0 md:shadow-none md:last:border-b-0 md:hover:bg-tarjeta-suave'
 
+/** Enlace que abre WhatsApp, con forma de botón (comprobante de la reserva, aviso de plazo vencido). */
+export const CLASES_BOTON_WHATSAPP =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-whatsapp px-4 py-2 font-semibold text-white hover:bg-whatsapp-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2'
+
 /** Atributos ARIA de un control según tenga o no error. */
 export function ariaDeError(id: string, error: string | undefined) {
   return {

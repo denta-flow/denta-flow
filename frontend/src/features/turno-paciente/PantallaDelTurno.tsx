@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CLASES_BOTON_SECUNDARIO } from '../../components/formulario/estilos'
+import { CLASES_BOTON_SECUNDARIO, CLASES_BOTON_WHATSAPP } from '../../components/formulario/estilos'
 import { CabeceraPublica, PillVolverAlInicio } from '../../components/marca/CabeceraPublica'
+import { enlaceWhatsapp, whatsappDelConsultorio } from '../../lib/consultorio'
+import { useReglasReserva } from '../configuracion/api'
 import { ContactoDelConsultorio } from '../reserva/ContactoDelConsultorio'
 import { CLASES_ALERTA } from '../reserva/estilosReserva'
+import { fechaYHoraDe } from '../reserva/fechasDelConsultorio'
 import { TituloDePaso } from '../reserva/TituloDePaso'
 import { motivoDelError, useTurnoPublico, type TurnoPublico } from './accionesTurnoApi'
 import { ResumenDelTurno } from './ResumenDelTurno'
@@ -95,12 +98,44 @@ export function AccionesFinales({ children }: { children?: ReactNode }) {
   )
 }
 
-/** Aviso de plazo vencido para cancelar o reprogramar online (RN-CA-03, design Q3) con el contacto del consultorio. */
-export function AvisoFueraDeTermino({ accion }: { accion: 'cancelar' | 'reprogramar' }) {
+function plazoOnline(horas: number | undefined): string {
+  if (horas === undefined) {
+    return 'hasta unas horas antes del horario del turno'
+  }
+  return horas === 0
+    ? 'hasta el horario del turno'
+    : `hasta ${horas} ${horas === 1 ? 'hora' : 'horas'} antes del horario del turno`
+}
+
+/**
+ * Aviso de plazo vencido para cancelar o reprogramar online (RN-CA-03, design Q3; C-30 D9): explica el plazo configurado
+ * y ofrece el contacto del consultorio y, si hay número, WhatsApp. El mensaje lleva solo la acción y el horario del turno.
+ */
+export function AvisoFueraDeTermino({ accion, inicio }: { accion: 'cancelar' | 'reprogramar'; inicio: string }) {
+  const reglas = useReglasReserva()
+  const whatsapp = whatsappDelConsultorio()
+
   return (
-    <div role="alert" className={`${CLASES_ALERTA} flex flex-col gap-1`}>
-      <p>El plazo para {accion} online ya venció. Comunicate directamente con el consultorio:</p>
+    <div role="alert" className={`${CLASES_ALERTA} flex flex-col gap-2`}>
+      <p className="font-semibold">El plazo para {accion} online ya venció.</p>
+      {!reglas.isPending && (
+        <p>La gestión online está habilitada {plazoOnline(reglas.data?.anticipacionMinimaHoras)}.</p>
+      )}
+      <p>Comunicate directamente con el consultorio:</p>
       <ContactoDelConsultorio />
+      {whatsapp !== null && (
+        <a
+          href={enlaceWhatsapp(
+            whatsapp,
+            `Hola, necesito ${accion} mi turno del ${fechaYHoraDe(inicio)} y ya venció el plazo para hacerlo online. ¿Me pueden ayudar? ¡Gracias!`,
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${CLASES_BOTON_WHATSAPP} sm:self-start`}
+        >
+          Contactar al consultorio por WhatsApp
+        </a>
+      )}
     </div>
   )
 }

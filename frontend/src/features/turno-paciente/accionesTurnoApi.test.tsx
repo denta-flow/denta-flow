@@ -109,7 +109,7 @@ describe('cliente de API de la gestión del turno por el paciente (C-17 design D
     expect(api).not.toHaveBeenCalled()
   })
 
-  it('reprogramar manda el nuevo inicio y ante 409 vuelve a pedir los huecos', async () => {
+  it('reprogramar manda el nuevo inicio y ante 409 vuelve a pedir el turno y sus huecos', async () => {
     const api = simularApi({
       'POST /api/publico/turnos/tok-1/reprogramar': {
         status: 409,
@@ -133,7 +133,7 @@ describe('cliente de API de la gestión del turno por el paciente (C-17 design D
       mensaje: 'El horario elegido ya no está disponible; elegí otro',
     })
     expect(llamadas(api)[0].cuerpo).toEqual({ inicio: '2026-12-07T10:00:00-03:00' })
-    expect(invalidar).toHaveBeenCalledWith({ queryKey: CLAVES_TURNO.huecos('tok-1') })
+    expect(invalidar).toHaveBeenCalledWith({ queryKey: CLAVES_TURNO.turno('tok-1') })
   })
 
   it('traduce 429 y errores de red', () => {

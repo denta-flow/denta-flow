@@ -38,7 +38,7 @@ export function ReprogramarTurnoPage() {
           <section className="flex flex-col gap-3">
             <TituloDePaso>No podés reprogramar online</TituloDePaso>
             <ResumenDelTurno {...turno} />
-            <AvisoFueraDeTermino accion="reprogramar" />
+            <AvisoFueraDeTermino accion="reprogramar" inicio={turno.inicio} />
           </section>
         )
       }

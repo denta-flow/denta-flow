@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { ErrorApi, apiClient } from '../../lib/apiClient'
 import { leerErrorDeApi } from '../../lib/erroresApi'
 import type { HuecoPublico } from '../reserva/reservaApi'
@@ -50,11 +50,22 @@ export function useConfirmarTurno(token: string) {
   })
 }
 
+/**
+ * Un 409 indica que el turno o sus horarios cambiaron: vuelve a pedir ambos (la clave del turno es prefijo de la de los
+ * huecos). Si venció el plazo, la pantalla pasa al aviso de fuera de término.
+ */
+function actualizarTrasConflicto(queryClient: QueryClient, token: string, error: unknown) {
+  if (error instanceof ErrorApi && error.status === 409) {
+    void queryClient.invalidateQueries({ queryKey: CLAVES_TURNO.turno(token) })
+  }
+}
+
 export function useCancelarTurno(token: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: () => apiClient.post<TurnoPublico>(`${rutaDelTurno(token)}/cancelar`, undefined, SIN_TOKEN),
     onSuccess: (turno) => queryClient.setQueryData(CLAVES_TURNO.turno(token), turno),
+    onError: (error) => actualizarTrasConflicto(queryClient, token, error),
   })
 }
 
@@ -71,17 +82,13 @@ export function useHuecosReprogramacion(token: string, fecha: string | null) {
   })
 }
 
-/** Reprograma al nuevo inicio. Ante un 409 (horario tomado o fuera de término) vuelve a pedir los huecos. */
+/** Reprograma al nuevo inicio. Ante un 409 vuelve a pedir el turno y los huecos. */
 export function useReprogramarTurno(token: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (inicio: string) => apiClient.post<TurnoPublico>(`${rutaDelTurno(token)}/reprogramar`, { inicio }, SIN_TOKEN),
     onSuccess: (turno) => queryClient.setQueryData(CLAVES_TURNO.turno(token), turno),
-    onError: (error) => {
-      if (error instanceof ErrorApi && error.status === 409) {
-        void queryClient.invalidateQueries({ queryKey: CLAVES_TURNO.huecos(token) })
-      }
-    },
+    onError: (error) => actualizarTrasConflicto(queryClient, token, error),
   })
 }
 
