@@ -1,0 +1,25 @@
+# C-30 — Verificación final (2026-12-03, rama feat/v2-email-real-y-whatsapp)
+
+Backend (de a uno, para cuidar memoria):
+- ./mvnw verify (H2, perfil test): exit 0. 1474 tests, 0 fallos, 0 errores, 0 omitidos.
+  Incluye ValidadorDeConfiguracionSmtpTest (22), PropiedadesEmailTest (11), EnvioSmtpRealTest (1, GreenMail en memoria),
+  DisenoDeEmailTest, PropiedadesEnlacesTest y ServicioDeWhatsappDeOfertasTest.
+- ./mvnw verify -Pit-mysql (MySQL 8 real, solo @Tag("mysql")): exit 0. 27 clases, 244 tests, 0 fallos, 0 errores.
+
+Frontend:
+- npm run lint (oxlint --deny-warnings): OK, sin avisos.
+- npm test (Vitest): 78 archivos, 695 tests, 0 fallos.
+- npm run build: OK.
+
+OpenSpec:
+- openspec validate --all --strict: 36/36 válidos.
+
+Revisión visual del HTML de los correos (Chromium vía Playwright, sin Gmail real):
+- capturas/correo-confirmacion-700.png: diseño común, datos del turno, botón "Confirmá tu asistencia" y enlaces de cancelar y reprogramar.
+- capturas/correo-recuperacion-390.png: legible en celular, botón "Elegir una contraseña nueva".
+- Única entrada de consola: 404 de favicon.ico del servidor local de vista previa (no forma parte del correo).
+
+Pendiente operativo (fuera del repo):
+- Envío real con la cuenta de Brevo del equipo: pasos en docs/correo-y-whatsapp.md §2 y §3.
+- .env.example de la raíz: la configuración de permisos impide leerlo o editarlo al agente; por decisión de quien pidió el change,
+  el bloque de referencia queda en docs/correo-y-whatsapp.md para pegarlo a mano.

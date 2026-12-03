@@ -1,0 +1,10 @@
+# C-30 — Rojo TDD backend, bloque 1 (2026-12-03)
+Comando: ./mvnw -q test -Dtest='ValidadorDeConfiguracionSmtpTest,PropiedadesEmailTest,EnvioSmtpRealTest'
+Resultado: falla de compilación de los tests (todavía no existen ValidadorDeConfiguracionSmtp ni ModoEnvio.CONSOLA):
+[ERROR] symbol: variable CONSOLA — location: class ar.dentaflow.infraestructura.email.ModoEnvio
+[ERROR] symbol: variable ValidadorDeConfiguracionSmtp — location: class ValidadorDeConfiguracionSmtpTest
+
+# C-30 — Rojo TDD backend, bloque 2 (2026-12-03)
+Comando: ./mvnw -q test -Dtest='DisenoDeEmailTest,PropiedadesEnlacesTest,ServicioDeWhatsappDeOfertasTest'
+Resultado: falla de compilación (todavía no existen DisenoDeEmail ni PropiedadesEnlaces.restablecerContrasena/aceptarOferta):
+[ERROR] symbol: variable DisenoDeEmail — location: class ar.dentaflow.aplicacion.notificaciones.DisenoDeEmailTest

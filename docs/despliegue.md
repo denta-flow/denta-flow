@@ -36,7 +36,7 @@ Límites vistos: _(completar)_
    | `APP_ADMIN_EMAIL` / `APP_ADMIN_PASSWORD` | administrador de la demo |
    | `APP_BASE_URL` | URL de Vercel del paso 3 (se completa después) |
    | `APP_SEED_DEMO` | `true` para la demo (datos ficticios, no se duplican al reiniciar) |
-   | `SPRING_MAIL_*`, `APP_MAIL_FROM` | los que defina C-14 |
+   | `APP_MAIL_MODO`, `SPRING_MAIL_*`, `APP_MAIL_FROM` | Brevo SMTP, según [`docs/correo-y-whatsapp.md`](correo-y-whatsapp.md) (C-30) |
    | `APP_TAREAS_TOKEN` | credencial del cron de recordatorios (C-18): 32 caracteres o más, `openssl rand -base64 48` |
 
    `SPRING_PROFILES_ACTIVE=prod` ya lo fija la imagen.

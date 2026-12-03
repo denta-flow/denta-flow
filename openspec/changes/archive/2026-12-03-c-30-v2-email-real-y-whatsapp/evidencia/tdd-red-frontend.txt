@@ -1,0 +1,5 @@
+# C-30 — Rojo TDD frontend (2026-12-03)
+Comando: npx vitest run src/lib/consultorio.test.ts src/routes/PortadaRediseno.test.tsx src/features/agenda/WhatsappDialogo.test.tsx src/features/reserva/ProgresoDeReserva.test.tsx
+Fallan: normalizarNumeroWhatsapp y esEnlaceWhatsapp no existen (TypeError: no es una función), la portada no convierte '011 15 5555-0000' y el diálogo muestra 'Abrir WhatsApp' con un enlace que no es wa.me.
+ Test Files  3 failed | 1 passed (4)
+      Tests  31 failed | 22 passed (53)

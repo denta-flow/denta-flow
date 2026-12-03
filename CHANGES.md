@@ -103,7 +103,7 @@ C-25 v2-identidad-ui-profesional ← C-11 + C-16 + C-24
 | C-27 | v2-pacientes-y-lista-espera [v2] | C-12, C-15, C-20, C-25 | 11 | Florencia | Bruno | ALTO | L | no | `[x]` |
 | C-28 | v2-historia-clinica-y-navegacion [v2] | C-10, C-11, C-15, C-27 | 12 | Florencia | Bruno | CRÍTICO | L | no | `[x]` |
 | C-29 | v2-ingreso-completo-y-pacientes-ui [v2] | C-04, C-25, C-27 | 13 | Florencia | Bruno | CRÍTICO | L | no | `[x]` |
-| C-30 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 14 | Florencia | Bruno | ALTO | M | no | `[ ]` |
+| C-30 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 14 | Florencia | Bruno | ALTO | M | no | `[x]` |
 | C-31 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 15 | Florencia | Bruno | MEDIO | M | no | `[ ]` |
 
 ### Paralelismo por oleada (1 change activo por persona)
@@ -125,7 +125,7 @@ Oleada | Arranca cuando            | Florencia        | Bruno            | Jessi
  11    | C-25 ✓                    | C-26 ✓ → C-27 ✓  | revisa           | —                | —
  12    | C-27 ✓                    | C-28 ✓ [v2]      | revisa C-28      | —                | —
  13    | C-28 ✓                    | C-29 ✓ [v2]      | revisa C-29      | —                | —
- 14    | C-25 ✓                    | C-30 [v2]        | revisa C-30      | —                | —
+ 14    | C-25 ✓                    | C-30 ✓ [v2]      | revisa C-30      | —                | —
  15    | C-25 ✓ (+ C-19 abierto)   | C-31 [v2]        | revisa C-31      | —                | —
 ```
 
@@ -792,7 +792,7 @@ Criterios del reparto:
   - `knowledge-base/03_actores_y_roles.md` §RBAC, `knowledge-base/04_modelo_de_datos.md`
 
 ### [C-30] `v2-email-real-y-whatsapp`
-- **Estado**: `[ ]` pendiente
+- **Estado**: `[x]` completo (2026-12-03, rama `feat/v2-email-real-y-whatsapp`; archivado en `openspec/changes/archive/2026-12-03-c-30-v2-email-real-y-whatsapp/`). Con `APP_MAIL_MODO=smtp` la API valida al arrancar `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` y `APP_MAIL_FROM` (rechaza valores de ejemplo, nombra las variables sin mostrar valores y loguea el usuario enmascarado); `APP_MAIL_MODO=consola` es sinónimo de `simulado`. Los cinco correos usan un diseño HTML común compatible con Gmail y salen como `DentaFlow <APP_MAIL_FROM>`; los enlaces de recuperación y de oferta se arman en `PropiedadesEnlaces`. Envío probado contra un SMTP en memoria (GreenMail, solo test). WhatsApp: el número del consultorio se normaliza igual que en el backend (formato nacional incluido) y el panel solo abre enlaces `https://wa.me/`. Guía de Brevo: `docs/correo-y-whatsapp.md`. El envío real con la cuenta de Brevo del equipo queda como paso operativo de esa guía. Verificación en `evidencia/verificacion-final.txt`
 - **Scope**:
   - Configurar y verificar el envío real de los correos transaccionales por Brevo SMTP (`APP_MAIL_MODO=smtp`, variables `SPRING_MAIL_*` solo en el entorno, nunca en el repo): confirmación, recordatorio, reintento y lista de espera.
   - Flujo mejorado de WhatsApp: número del consultorio configurable, plantillas por tipo de mensaje y enlaces `wa.me` desde el comprobante y la agenda (sin WhatsApp Business API, RN-NO-04).
@@ -848,4 +848,4 @@ Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes a
 | 5 — Diferenciadores | C-20 a C-24 | MEDIO |
 | 6 — Evolución v2 | C-25 a C-31 | CRITICO |
 
-**Estado del roadmap (2026-12-02)**: C-01 a C-18, C-20 a C-24 y C-25 a C-29 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-30 y C-31. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.
+**Estado del roadmap (2026-12-03)**: C-01 a C-18, C-20 a C-24 y C-25 a C-30 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) sigue con C-31. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan el despliegue en Aiven, Render y Vercel, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.
