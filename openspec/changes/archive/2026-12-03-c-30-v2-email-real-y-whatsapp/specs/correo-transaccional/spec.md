@@ -57,7 +57,7 @@ Cada correo SHALL salir con el remitente `DentaFlow <APP_MAIL_FROM>`, dirigido s
 - **THEN** el servidor recibe un mensaje de `DentaFlow <turnos@…>` para el destinatario, con el asunto y las dos versiones del cuerpo
 
 ### Requirement: Diseño común legible en clientes web
-Las plantillas de confirmación de reserva (con cancelar y reprogramar), recordatorio, segundo aviso, oferta de lista de espera y recuperación de contraseña SHALL usar un diseño HTML común compatible con Gmail. Ese diseño tiene documento completo en español, tabla centrada de hasta 600 px, estilos en línea, enlaces como botones, el nombre de la marca y un pie de privacidad. MUST NOT usar scripts, imágenes ni hojas de estilo externas. Todo dato variable MUST ir escapado.
+Todas las plantillas de correo SHALL usar un diseño HTML común compatible con Gmail. Ese diseño tiene documento completo en español, tabla centrada de hasta 600 px, estilos en línea, enlaces como botones, el nombre de la marca, una etiqueta de estado y un pie de privacidad. MUST NOT usar scripts, imágenes ni hojas de estilo externas. Todo dato variable MUST ir escapado.
 
 #### Scenario: Recuperación de contraseña
 - **WHEN** se arma el correo de recuperación
@@ -99,3 +99,65 @@ Repetir la confirmación MUST NOT enviar otro comprobante. Una falla del envío 
 - **GIVEN** un servidor SMTP que no responde
 - **WHEN** el paciente confirma su asistencia
 - **THEN** el turno queda `confirmado` y el log informa la falla con el id del turno, sin email, nombre ni token
+
+### Requirement: Un correo por cada acción sobre el turno
+El sistema SHALL enviar al paciente un correo por cada reserva online, aceptación de una oferta de lista de espera, reprogramación o cancelación de su turno. La reserva y la aceptación usan el asunto `Reservaste tu turno · DentaFlow`; la reprogramación, `Turno reprogramado · DentaFlow`; la cancelación, `Turno cancelado · DentaFlow`. Los avisos de reprogramación y cancelación SHALL salir sin importar quién hizo el cambio. Los enlaces MUST seguir funcionando después de varias reprogramaciones.
+
+#### Scenario: Ciclo completo de un turno
+- **WHEN** el paciente reserva, confirma, reprograma dos veces y cancela, siempre desde los enlaces del último correo
+- **THEN** recibe cinco correos, y cada reprogramación muestra el horario nuevo y el anterior
+
+#### Scenario: Reprogramación de un turno pendiente
+- **WHEN** el paciente reprograma un turno `pendiente`
+- **THEN** el correo ofrece "Confirmar turno", "Reprogramar nuevamente" y "Cancelar turno"
+
+#### Scenario: Reprogramación de un turno confirmado
+- **WHEN** el paciente reprograma un turno `confirmado`
+- **THEN** el turno sigue `confirmado` y el correo no pide confirmarlo de nuevo
+
+#### Scenario: Cancelación
+- **WHEN** se cancela un turno
+- **THEN** el correo muestra sus datos y el botón "Reservar un nuevo turno" hacia `<APP_BASE_URL>/reservar`, sin el token del turno
+
+### Requirement: Avisos del turno sin duplicados y sin efecto sobre el cambio
+Los correos de reprogramación y cancelación MUST salir después del commit, solo si cambió el horario, el profesional o el estado. Repetir el mismo pedido MUST NOT enviar otro correo. Una falla transitoria SHALL reintentarse hasta tres intentos. Si el envío falla, el cambio MUST quedar guardado y el log MUST llevar solo el id del turno. MUST NOT enviarse a pacientes anonimizados.
+
+#### Scenario: Pedido repetido
+- **WHEN** el paciente envía dos veces la misma reprogramación
+- **THEN** recibe un solo correo
+
+#### Scenario: Solo cambia el sillón
+- **WHEN** el turno pasa a otro sillón en el mismo horario y con el mismo profesional
+- **THEN** no sale ningún correo
+
+#### Scenario: Proveedor caído
+- **GIVEN** un servidor SMTP que no responde
+- **WHEN** el paciente reprograma y después cancela
+- **THEN** el turno queda `cancelado` y el log informa las fallas con el id del turno, sin email, nombre ni token
+
+### Requirement: Contenido completo de los correos del turno
+Cada correo de un turno SHALL traer, en texto plano y en HTML, una etiqueta de estado y una ficha con el nombre de pila del paciente, la prestación, la duración en minutos, el profesional, la fecha y hora de Argentina y el estado. MUST NOT incluir DNI, apellido ni teléfono del paciente.
+
+#### Scenario: Ficha del turno
+- **WHEN** Carla reserva "Limpieza" con Ana Pérez para el 2 de diciembre de 2026 a las 10:00
+- **THEN** el correo dice "Pendiente de confirmación", "30 minutos" y "miércoles 02/12/2026 10:00 (hora de Argentina)"
+
+### Requirement: Colores legibles en modo claro y oscuro
+Cada bloque con texto del HTML MUST definir su fondo y su color, para mantener el contraste si el cliente de correo está en modo oscuro.
+
+#### Scenario: Cliente en modo oscuro
+- **WHEN** se abre el correo de cancelación con el modo oscuro activo
+- **THEN** los textos y los botones se leen sobre el fondo de su bloque
+
+### Requirement: Información útil y contacto en los correos del turno
+Cada correo de un turno SHALL traer el horario de atención del consultorio, si hay horarios cargados, el contacto y el aviso de la Ley 25.326. Salvo en la cancelación, SHALL recomendar llegar 10 minutos antes y explicar hasta cuándo se gestiona online según `anticipacion-minima-horas`. El enlace de WhatsApp SHALL aparecer solo si hay un número argentino válido configurado.
+
+#### Scenario: WhatsApp configurado
+- **GIVEN** `APP_WHATSAPP_CONSULTORIO=5491155550000`
+- **WHEN** se envía un correo del turno
+- **THEN** el pie enlaza a `https://wa.me/5491155550000`
+
+#### Scenario: Sin WhatsApp
+- **GIVEN** `APP_WHATSAPP_CONSULTORIO` y `VITE_WHATSAPP_CONSULTORIO` vacías
+- **WHEN** se envía un correo del turno
+- **THEN** el pie muestra el contacto del consultorio, sin enlace de WhatsApp

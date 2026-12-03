@@ -87,8 +87,11 @@ VITE_WHATSAPP_CONSULTORIO=
 
    Si en cambio el arranque falla con `Con APP_MAIL_MODO=smtp la configuración del correo está incompleta: …`, corregir las variables que nombra el mensaje.
 4. Levantar el frontend (`cd frontend; npm run dev`) y probar cada correo con **una casilla propia de prueba**, nunca con datos de pacientes reales:
-   - **Confirmación:** reservar en `/reservar` con tu email. Llega "Tu turno del …: confirmá tu asistencia", con el botón "Confirmá tu asistencia" y los enlaces "Cancelar el turno" y "Reprogramar el turno".
+   - **Confirmación:** reservar en `/reservar` con tu email. Llega "Reservaste tu turno · DentaFlow", con los botones "Confirmar turno", "Reprogramar turno" y "Cancelar turno".
    - **Comprobante de asistencia:** confirmar ese turno desde el enlace. Llega "Confirmación de asistencia · DentaFlow", con "Reprogramar turno", "Cancelar turno" y el plazo para usarlos. Confirmar otra vez no manda otro correo.
+   - **Reprogramación:** cambiar el horario desde el enlace, más de una vez. Cada cambio manda "Turno reprogramado · DentaFlow", con el horario nuevo y el anterior.
+   - **Cancelación:** cancelar desde el enlace. Llega "Turno cancelado · DentaFlow", con "Reservar un nuevo turno".
+   - **Límite:** desde una misma conexión se admiten 5 acciones (reservar, confirmar, reprogramar o cancelar) cada 10 minutos. La sexta responde que hay que esperar.
    - **Recuperación de contraseña:** en `/recuperar-contrasena`, pedir el enlace para un usuario del panel cuyo email sea tuyo. El botón "Elegir una contraseña nueva" abre `/restablecer-contrasena?token=…` y vale 60 minutos.
    - **Oferta de lista de espera:** anotar un paciente con tu email en `/panel/lista-espera` y cancelar un turno compatible. Llega "Se liberó un turno de …", con el botón "Confirmar y tomar este turno".
    - **Recordatorio:** lo dispara el programador local cada 15 minutos en `dev` (C-18) para los turnos pendientes dentro de la ventana configurada.
@@ -101,7 +104,7 @@ VITE_WHATSAPP_CONSULTORIO=
 
 ### Si algo falla
 
-El estado de los avisos de turno queda registrado con un motivo, sin datos del destinatario. El comprobante de asistencia no se registra ni se reintenta: si falla, el log dice `turno=<id>: no se pudo enviar el comprobante de asistencia` y el turno sigue confirmado.
+El estado de los avisos de turno queda registrado con un motivo, sin datos del destinatario. El comprobante de asistencia y los avisos de reprogramación y cancelación se reintentan hasta tres veces, pero no se registran: si fallan, el log dice, por ejemplo, `turno=<id>: no se pudo enviar el aviso de cancelación`, y el cambio queda guardado.
 
 | Motivo | Causa probable | Qué hacer |
 |---|---|---|
@@ -124,12 +127,14 @@ DentaFlow no usa la API de WhatsApp Business (RN-NO-04): arma enlaces `https://w
 | Dónde | Qué abre | Texto |
 |---|---|---|
 | Portada `/` (botón flotante) y asistente Aura | El chat con el consultorio | "Hola, quiero hacer una consulta sobre un turno." |
+| Pie de los correos del turno | El chat con el consultorio | "Hola, quiero hacer una consulta sobre un turno." |
 | Comprobante de `/reservar` ("Guardar en WhatsApp") | Elegir un contacto, sin número | Fecha, hora, prestación y profesional del turno |
 | `/turno/:token/cancelar` y `/reprogramar` con el plazo vencido | El chat con el consultorio | La acción pedida y la fecha y hora del turno, sin token ni prestación |
 | `/panel/agenda` (botón "WhatsApp" de un turno) | El chat con el paciente | La plantilla de *Configuración*, con nombre, fecha, hora, prestación, profesional y el enlace personal de confirmación del turno |
 | `/panel/lista-espera` (oferta en curso) | El chat con el paciente | Prestación, horario y vencimiento; avisa que el enlace para aceptar llegó por email |
 
 - **Número del consultorio:** `VITE_WHATSAPP_CONSULTORIO`, en el `.env` del frontend o en las variables de Vercel. Es público: queda en el bundle. Se acepta con `+`, `00`, espacios, guiones, puntos o paréntesis. También en formato nacional argentino: `011 15 5555-0000` se convierte en `5491155550000`. Si está vacío o no es un número válido, la portada oculta el botón sin errores.
+- **Número en los correos:** `APP_WHATSAPP_CONSULTORIO`, en las variables de la API (en Render, en *Environment*). Solo números argentinos.
 - **Vercel:** las variables `VITE_*` se leen al construir. Después de cambiarla, hay que redesplegar.
 - **Teléfono del paciente:** el backend lo normaliza al formato `549` + área + número. Si no es un celular argentino utilizable, el panel muestra el mensaje para copiarlo y avisa que no hay teléfono válido. El panel solo abre enlaces que empiezan con `https://wa.me/`.
 - **Privacidad:**

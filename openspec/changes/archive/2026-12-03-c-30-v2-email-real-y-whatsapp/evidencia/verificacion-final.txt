@@ -32,3 +32,13 @@ Pendiente operativo (fuera del repo):
 - openspec validate --all --strict: 36/36 válidos.
 - Aviso de plazo vencido a 390 px con la API simulada: capturas/plazo-vencido-390-claro.png y -oscuro.png.
 - El correo nuevo no se abrió en Gmail ni se envió por Brevo.
+
+=== Ampliación (2026-12-03): un correo por cada acción sobre el turno y plantillas completas ===
+- ./mvnw verify (H2): exit 0. 1514 tests, 0 fallos, 0 errores, 0 omitidos.
+  Suma CorreosDelCicloDelTurnoTest (5, GreenMail en memoria): reservar, confirmar, reprogramar dos veces y cancelar = 5 correos.
+- ./mvnw verify -Pit-mysql (MySQL 8 real): exit 0. 244 tests, 0 fallos, 0 errores.
+- npm run lint: OK. npm test: 78 archivos, 700 tests, 0 fallos. npm run build: OK.
+- openspec validate --all --strict: 36/36 válidos.
+- Revisión visual en Chromium con datos ficticios: capturas/correo-reprogramacion-390.png (la barra de scroll recorta el borde
+  derecho de la captura) y capturas/correo-cancelacion-700-oscuro.png (preferencia de modo oscuro activa).
+- Los correos nuevos no se abrieron en Gmail ni se enviaron por Brevo.

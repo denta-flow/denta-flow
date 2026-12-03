@@ -17,3 +17,10 @@ Resultado: falla de compilación (todavía no existen DisenoDeEmail ni Propiedad
 [ERROR]   ComprobanteDeAsistenciaPorEmailTest.siElProveedorFallaLaConfirmacionQuedaGuardadaYElLogSoloLlevaElTurno:127 
 [ERROR] Tests run: 17, Failures: 3, Errors: 0, Skipped: 0
 PlantillaConfirmacionDeAsistenciaTest: no compilaba (la clase no existía); se corrió aparte.
+
+=== Ampliación: un correo por cada acción (2026-12-03), antes de implementar ===
+Comando: ./mvnw -q test -Dtest=CorreosDelCicloDelTurnoTest
+[ERROR] Tests run: 5, Failures: 4, Errors: 0, Skipped: 0
+Dos fallas son del comportamiento faltante: el asunto de la reserva y "Expected size: 2 but was: 1" al reprogramar.
+Las otras dos eran respuestas 429 por usar una sola IP en el test (límite de 5 acciones cada 10 minutos); se corrigió el test.
+Los tests de plantillas se escribieron junto con la implementación.

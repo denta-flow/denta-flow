@@ -99,6 +99,7 @@ Nombres según convenciones de Spring Boot (binding relajado) y Vite:
 | `APP_TAREAS_TOKEN` | Credencial del cron externo que dispara `POST /api/tareas/recordatorios` (recordatorios de C-18 y segundos avisos de C-22) en el header `X-Tarea-Token`. De al menos 32 caracteres; sin ella el endpoint rechaza todo y la API arranca igual. Generar con `openssl rand -base64 48` | (generada) | Sí |
 | `TZ` | Zona horaria del consultorio | `America/Argentina/Buenos_Aires` | No |
 | `VITE_API_BASE_URL` | URL base de la API que consume el frontend (pública, se incluye en el bundle) | `https://api.turnos.example` | No |
+| `APP_WHATSAPP_CONSULTORIO` | Número de WhatsApp del consultorio para el pie de los correos. Si no está, se usa `VITE_WHATSAPP_CONSULTORIO`; vacío o inválido, los correos no muestran el enlace (C-30) | `5491100000000` | No |
 | `VITE_WHATSAPP_CONSULTORIO` | Número de WhatsApp del consultorio para el botón de la portada (público, se incluye en el bundle). Se normaliza para `wa.me`; vacío o inválido oculta el botón (C-25, C-30) | `5491100000000` | No |
 
 La zona horaria es crítica: todos los horarios de agenda se interpretan en la zona del consultorio (supuesto SU-09). En la base, los tiempos se guardan en UTC (`DATETIME(6)`, `hibernate.jdbc.time_zone=UTC`) y se mapean a `Instant`.

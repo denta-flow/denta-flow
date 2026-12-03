@@ -29,6 +29,7 @@ DentaFlow ya arma sus correos (C-14, C-18, C-22, C-27 y C-29) y sus enlaces de W
 Sin cambios que rompan contratos: no cambian los endpoints, el esquema ni las respuestas de la API.
 - **Ampliación (2026-12-03):**
   - Al confirmar la asistencia desde el enlace, el paciente recibe un comprobante por correo.
+  - El paciente recibe un correo por cada reserva, reprogramación y cancelación, con una ficha completa del turno.
   - Fuera de plazo, las pantallas de cancelar y reprogramar explican hasta cuándo se gestiona online y ofrecen WhatsApp (spec `gestion-turnos-paciente`).
 
 ## Capabilities

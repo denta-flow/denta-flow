@@ -31,3 +31,9 @@
 - [x] 6.1 Rojo y verde: comprobante por correo al confirmar la asistencia (`PlantillaConfirmacionDeAsistenciaTest` y `ComprobanteDeAsistenciaPorEmailTest` con GreenMail: un solo correo, falla del proveedor y confirmación del personal).
 - [x] 6.2 Rojo y verde: aviso de plazo vencido con las horas configuradas y botón de WhatsApp en `/turno/:token/cancelar` y `/turno/:token/reprogramar`.
 - [x] 6.3 Specs (`correo-transaccional`, `gestion-turnos-paciente`), guía, evidencia y verificación completa.
+
+## 7. Un correo por cada acción sobre el turno (2026-12-03)
+
+- [x] 7.1 Rojo y verde: `CorreosDelCicloDelTurnoTest` con GreenMail (reservar, confirmar, reprogramar dos veces y cancelar; pedidos repetidos, cambios del personal y proveedor caído).
+- [x] 7.2 Plantillas con ficha completa, información útil y contacto (`CorreosDelTurnoTest`, `ResumenDeHorariosTest`, `PropiedadesConsultorioTest`).
+- [x] 7.3 Specs, guía, evidencia y verificación completa.

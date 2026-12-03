@@ -34,7 +34,7 @@
 
 **Non-Goals:**
 - WhatsApp Business API ni envío automático (RN-NO-04);
-- nuevos tipos de correo, como un aviso de cancelación;
+- nuevos tipos de correo (la ampliación del 2026-12-03 suma los de D8 y D10);
 - probar contra Brevo en CI: no hay credenciales en el repo, y la prueba real queda documentada como paso manual;
 - un motor de plantillas (Thymeleaf o similar).
 
@@ -92,12 +92,26 @@
 - **Envío:** `ServicioDeComprobanteDeAsistencia` escucha después del commit y envía en `EjecutorDeEmails`. Una falla no toca el turno y deja en el log solo su id.
 - **Sin registro en `notificacion`:** no hay migración ni reintentos. Si el envío falla, el turno igual figura confirmado en la pantalla. Alternativa descartada: un tipo nuevo de notificación, que exige cambiar el `CHECK` de la tabla para un correo informativo.
 - **Enlaces:** si el paciente confirma con el plazo ya vencido, los enlaces llevan al aviso de D9.
-- **Non-Goal actualizado:** este es el único tipo de correo que suma C-30.
+- **Reemplazado en D10:** el servicio pasó a llamarse `ServicioDeCorreosDelTurno` y reintenta las fallas transitorias.
 
 ### D9. Aviso de plazo vencido (ampliación, 2026-12-03)
 - **Plazo:** sale de `GET /api/publico/reglas-reserva` (C-26). El contrato de `/api/publico/turnos` no cambia; solo el texto del 409 suma el plazo.
 - **WhatsApp:** el mensaje lleva la acción y la fecha y hora del turno, para que el consultorio lo ubique. Sin token, prestación ni profesional.
 - **Plazo que vence con la pantalla abierta:** ante un 409 el frontend vuelve a pedir el turno y, con `puedeModificar: false`, muestra el aviso.
+
+### D10. Un correo por cada acción sobre el turno (ampliación, 2026-12-03)
+- **Disparador:** `ServicioDeTurnos` publica `TurnoReprogramadoEvent` cuando cambia el horario o el profesional. La cancelación usa `TurnoCanceladoEvent`, que ya existía. Al salir de la única vía de escritura de turnos, cubren al paciente y a cualquier pantalla futura del panel, que hoy no tiene cancelar ni reprogramar.
+- **Foto del cambio:** el evento lleva el horario nuevo y el anterior. Así, dos reprogramaciones seguidas informan cada una lo suyo aunque el correo se arme después.
+- **Entrega:** `EntregaConReintentos` concentra los reintentos de C-14 y la usan la reserva y estos avisos. No hay registro en `notificacion`, porque su clave única admite un solo correo por turno y tipo, y acá hay varias reprogramaciones. Si la API se cae antes de enviar, ese correo se pierde.
+- **Lista de espera:** aceptar una oferta crea un turno, así que ahora también manda el correo de la reserva.
+- **Carga manual:** se mantiene la decisión P1 de C-12. Un turno cargado por recepción no manda el correo de reserva.
+- **Seed de demo:** ya no publica eventos, para no escribirles a pacientes ficticios con SMTP activo.
+
+### D11. Contenido común de los correos del turno (ampliación, 2026-12-03)
+- **Estructura:** `CorreoDeTurno` arma la ficha, las acciones, la información útil y el contacto en texto y HTML. Cada plantilla aporta solo lo propio.
+- **Horario del consultorio:** `ResumenDeHorarios` une los horarios de los profesionales activos. No hay otro dato que mantener.
+- **WhatsApp:** `APP_WHATSAPP_CONSULTORIO`, o `VITE_WHATSAPP_CONSULTORIO` si el backend la recibe.
+- **Modo oscuro:** colores explícitos por bloque, sin `<style>`, que Gmail puede descartar.
 
 ## UI Mockups
 
