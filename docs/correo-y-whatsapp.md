@@ -88,6 +88,7 @@ VITE_WHATSAPP_CONSULTORIO=
    Si en cambio el arranque falla con `Con APP_MAIL_MODO=smtp la configuración del correo está incompleta: …`, corregir las variables que nombra el mensaje.
 4. Levantar el frontend (`cd frontend; npm run dev`) y probar cada correo con **una casilla propia de prueba**, nunca con datos de pacientes reales:
    - **Confirmación:** reservar en `/reservar` con tu email. Llega "Tu turno del …: confirmá tu asistencia", con el botón "Confirmá tu asistencia" y los enlaces "Cancelar el turno" y "Reprogramar el turno".
+   - **Comprobante de asistencia:** confirmar ese turno desde el enlace. Llega "Confirmación de asistencia · DentaFlow", con "Reprogramar turno", "Cancelar turno" y el plazo para usarlos. Confirmar otra vez no manda otro correo.
    - **Recuperación de contraseña:** en `/recuperar-contrasena`, pedir el enlace para un usuario del panel cuyo email sea tuyo. El botón "Elegir una contraseña nueva" abre `/restablecer-contrasena?token=…` y vale 60 minutos.
    - **Oferta de lista de espera:** anotar un paciente con tu email en `/panel/lista-espera` y cancelar un turno compatible. Llega "Se liberó un turno de …", con el botón "Confirmar y tomar este turno".
    - **Recordatorio:** lo dispara el programador local cada 15 minutos en `dev` (C-18) para los turnos pendientes dentro de la ventana configurada.
@@ -100,7 +101,7 @@ VITE_WHATSAPP_CONSULTORIO=
 
 ### Si algo falla
 
-El estado de cada envío queda registrado con un motivo, sin datos del destinatario:
+El estado de los avisos de turno queda registrado con un motivo, sin datos del destinatario. El comprobante de asistencia no se registra ni se reintenta: si falla, el log dice `turno=<id>: no se pudo enviar el comprobante de asistencia` y el turno sigue confirmado.
 
 | Motivo | Causa probable | Qué hacer |
 |---|---|---|
@@ -124,6 +125,7 @@ DentaFlow no usa la API de WhatsApp Business (RN-NO-04): arma enlaces `https://w
 |---|---|---|
 | Portada `/` (botón flotante) y asistente Aura | El chat con el consultorio | "Hola, quiero hacer una consulta sobre un turno." |
 | Comprobante de `/reservar` ("Guardar en WhatsApp") | Elegir un contacto, sin número | Fecha, hora, prestación y profesional del turno |
+| `/turno/:token/cancelar` y `/reprogramar` con el plazo vencido | El chat con el consultorio | La acción pedida y la fecha y hora del turno, sin token ni prestación |
 | `/panel/agenda` (botón "WhatsApp" de un turno) | El chat con el paciente | La plantilla de *Configuración*, con nombre, fecha, hora, prestación, profesional y el enlace personal de confirmación del turno |
 | `/panel/lista-espera` (oferta en curso) | El chat con el paciente | Prestación, horario y vencimiento; avisa que el enlace para aceptar llegó por email |
 

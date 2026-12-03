@@ -25,3 +25,9 @@
 - [x] 5.2 `npm run lint`, `npm test` y `npm run build`.
 - [x] 5.3 `openspec validate --all --strict`.
 - [x] 5.4 Evidencia en `evidencia/` (rojo de TDD y verificación final), `CHANGES.md` con C-30 en `[x]` y `CLAUDE.md` actualizado.
+
+## 6. Ampliación antes del PR (2026-12-03)
+
+- [x] 6.1 Rojo y verde: comprobante por correo al confirmar la asistencia (`PlantillaConfirmacionDeAsistenciaTest` y `ComprobanteDeAsistenciaPorEmailTest` con GreenMail: un solo correo, falla del proveedor y confirmación del personal).
+- [x] 6.2 Rojo y verde: aviso de plazo vencido con las horas configuradas y botón de WhatsApp en `/turno/:token/cancelar` y `/turno/:token/reprogramar`.
+- [x] 6.3 Specs (`correo-transaccional`, `gestion-turnos-paciente`), guía, evidencia y verificación completa.

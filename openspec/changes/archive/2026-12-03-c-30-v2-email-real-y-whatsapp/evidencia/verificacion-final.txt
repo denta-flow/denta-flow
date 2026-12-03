@@ -23,3 +23,12 @@ Pendiente operativo (fuera del repo):
 - Envío real con la cuenta de Brevo del equipo: pasos en docs/correo-y-whatsapp.md §2 y §3.
 - .env.example de la raíz: la configuración de permisos impide leerlo o editarlo al agente; por decisión de quien pidió el change,
   el bloque de referencia queda en docs/correo-y-whatsapp.md para pegarlo a mano.
+
+=== Ampliación (2026-12-03): comprobante de asistencia y aviso de plazo vencido ===
+- ./mvnw verify (H2): exit 0. 1481 tests, 0 fallos, 0 errores, 0 omitidos.
+  Suma PlantillaConfirmacionDeAsistenciaTest (4) y ComprobanteDeAsistenciaPorEmailTest (3, GreenMail en memoria).
+- ./mvnw verify -Pit-mysql (MySQL 8 real): exit 0. 244 tests, 0 fallos, 0 errores.
+- npm run lint: OK. npm test: 78 archivos, 700 tests, 0 fallos. npm run build: OK.
+- openspec validate --all --strict: 36/36 válidos.
+- Aviso de plazo vencido a 390 px con la API simulada: capturas/plazo-vencido-390-claro.png y -oscuro.png.
+- El correo nuevo no se abrió en Gmail ni se envió por Brevo.

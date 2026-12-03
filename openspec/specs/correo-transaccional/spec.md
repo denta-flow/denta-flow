@@ -80,3 +80,24 @@ Los enlaces de los correos SHALL armarse sobre `APP_BASE_URL` sin barras finales
 #### Scenario: Token con caracteres reservados
 - **WHEN** se arma el enlace de aceptación de una oferta con el token `a+b/c=`
 - **THEN** el enlace termina en `/lista-espera/aceptar?token=a%2Bb%2Fc%3D`
+
+### Requirement: Comprobante al confirmar la asistencia
+Cuando el paciente confirma su asistencia desde el enlace y el turno pasa de `pendiente` a `confirmado`, el sistema SHALL enviarle un correo con el asunto `Confirmación de asistencia · DentaFlow` y el diseño común. El correo informa la fecha y la hora de Argentina, la prestación, el profesional, los enlaces para reprogramar y cancelar, y el plazo para usarlos.
+
+#### Scenario: Confirmación desde el enlace
+- **GIVEN** un turno `pendiente` y la anticipación mínima en 24 horas
+- **WHEN** el paciente confirma su asistencia
+- **THEN** recibe un correo con los datos del turno, los enlaces `/turno/<token>/reprogramar` y `/turno/<token>/cancelar`, y el aviso "hasta 24 horas antes del horario del turno"
+
+### Requirement: Comprobante único que no afecta la confirmación
+Repetir la confirmación MUST NOT enviar otro comprobante. Una falla del envío MUST NOT revertir la confirmación, y el log MUST llevar solo el id del turno. El comprobante MUST NOT enviarse a pacientes anonimizados ni cuando confirma el personal.
+
+#### Scenario: Confirmación repetida
+- **GIVEN** un turno que el paciente ya confirmó
+- **WHEN** vuelve a confirmarlo
+- **THEN** recibe 200 y no sale otro correo
+
+#### Scenario: Falla del proveedor
+- **GIVEN** un servidor SMTP que no responde
+- **WHEN** el paciente confirma su asistencia
+- **THEN** el turno queda `confirmado` y el log informa la falla con el id del turno, sin email, nombre ni token

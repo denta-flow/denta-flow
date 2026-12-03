@@ -8,3 +8,12 @@ Resultado: falla de compilación de los tests (todavía no existen ValidadorDeCo
 Comando: ./mvnw -q test -Dtest='DisenoDeEmailTest,PropiedadesEnlacesTest,ServicioDeWhatsappDeOfertasTest'
 Resultado: falla de compilación (todavía no existen DisenoDeEmail ni PropiedadesEnlaces.restablecerContrasena/aceptarOferta):
 [ERROR] symbol: variable DisenoDeEmail — location: class ar.dentaflow.aplicacion.notificaciones.DisenoDeEmailTest
+
+=== Ampliación: comprobante de asistencia (2026-12-03), antes de implementar ===
+[ERROR] Tests run: 14, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.278 s <<< FAILURE! -- in ar.dentaflow.aplicacion.turnos.ServicioDeGestionTurnoPacienteTest
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 24.25 s <<< FAILURE! -- in ar.dentaflow.presentacion.publico.ComprobanteDeAsistenciaPorEmailTest
+[ERROR]   ServicioDeGestionTurnoPacienteTest.cancelarFueraDeTerminoLanzaCancelacionFueraDeTerminoExceptionConMensajeDeContacto:216 
+[ERROR]   ComprobanteDeAsistenciaPorEmailTest.confirmarMandaUnSoloComprobanteAunqueSeRepita:104 
+[ERROR]   ComprobanteDeAsistenciaPorEmailTest.siElProveedorFallaLaConfirmacionQuedaGuardadaYElLogSoloLlevaElTurno:127 
+[ERROR] Tests run: 17, Failures: 3, Errors: 0, Skipped: 0
+PlantillaConfirmacionDeAsistenciaTest: no compilaba (la clase no existía); se corrió aparte.

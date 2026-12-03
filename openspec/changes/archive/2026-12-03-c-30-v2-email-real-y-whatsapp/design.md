@@ -87,6 +87,18 @@
 - **Dependencia:** `com.icegreen:greenmail-junit5`, solo en el scope de test. Es un servidor SMTP en memoria dentro de la JVM, sin Docker ni red externa.
 - **El test:** levanta `ConfiguracionEmail` y `MailSenderAutoConfiguration` en modo `smtp` contra GreenMail, con STARTTLS apagado solo en el test. Envía un `MensajeEmail` y verifica el remitente `DentaFlow <…>`, el destinatario, el asunto, el UTF-8 y las dos partes del cuerpo.
 
+### D8. Comprobante al confirmar la asistencia (ampliación, 2026-12-03)
+- **Disparador:** `ServicioDeTurnos` publica `TurnoConfirmadoPorPacienteEvent` solo cuando el estado cambia a `confirmado` y el actor es el paciente. El cambio se decide con la fila del turno bloqueada, así que dos confirmaciones simultáneas mandan un solo correo.
+- **Envío:** `ServicioDeComprobanteDeAsistencia` escucha después del commit y envía en `EjecutorDeEmails`. Una falla no toca el turno y deja en el log solo su id.
+- **Sin registro en `notificacion`:** no hay migración ni reintentos. Si el envío falla, el turno igual figura confirmado en la pantalla. Alternativa descartada: un tipo nuevo de notificación, que exige cambiar el `CHECK` de la tabla para un correo informativo.
+- **Enlaces:** si el paciente confirma con el plazo ya vencido, los enlaces llevan al aviso de D9.
+- **Non-Goal actualizado:** este es el único tipo de correo que suma C-30.
+
+### D9. Aviso de plazo vencido (ampliación, 2026-12-03)
+- **Plazo:** sale de `GET /api/publico/reglas-reserva` (C-26). El contrato de `/api/publico/turnos` no cambia; solo el texto del 409 suma el plazo.
+- **WhatsApp:** el mensaje lleva la acción y la fecha y hora del turno, para que el consultorio lo ubique. Sin token, prestación ni profesional.
+- **Plazo que vence con la pantalla abierta:** ante un 409 el frontend vuelve a pedir el turno y, con `puedeModificar: false`, muestra el aviso.
+
 ## UI Mockups
 
 - Design system revision: — (política del proyecto)
