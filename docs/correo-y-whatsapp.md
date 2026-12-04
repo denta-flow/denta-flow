@@ -115,7 +115,7 @@ El estado de los avisos de turno queda registrado con un motivo, sin datos del d
 
 ## 3. Producción (Render y Vercel, C-31)
 
-1. En Render, en *Environment* del servicio de la API, cargar `APP_MAIL_MODO=smtp`, las cuatro `SPRING_MAIL_*`, `APP_MAIL_FROM` y `APP_BASE_URL` con la URL de Vercel. Guardar y redesplegar.
+1. En Render, en *Environment* del servicio de la API, cargar `APP_MAIL_MODO=smtp`, las cuatro `SPRING_MAIL_*` (con `SPRING_MAIL_PORT=2525`, porque el plan gratuito de Render bloquea el 587), `APP_MAIL_FROM` y `APP_BASE_URL` con la URL de Vercel. Guardar y redesplegar.
 2. En los *Logs* de Render, buscar la línea `Email por SMTP: servidor=…`. Si el servicio no arranca, el mensaje nombra las variables que faltan.
 3. Hacer una reserva de humo con una casilla del equipo y verificar que llegue la confirmación.
 4. Para apagar el envío real sin tocar código, volver a `APP_MAIL_MODO=simulado`.

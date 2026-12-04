@@ -1,0 +1,52 @@
+# Blueprint de Render para la API (C-31). Guía: docs/despliegue-nube-paso-a-paso.md
+# Sin secretos: los valores "sync: false" se cargan en el panel de Render y los "generateValue" los genera Render.
+services:
+  - type: web
+    name: dentaflow-api
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    rootDir: backend
+    healthCheckPath: /actuator/health
+    envVars:
+      # Base MySQL 8 (Aiven)
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      # Acceso del personal
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: APP_ADMIN_EMAIL
+        sync: false
+      - key: APP_ADMIN_PASSWORD
+        sync: false
+      # Frontend (Vercel). APP_CORS_ORIGINS es opcional: suma orígenes al de APP_BASE_URL.
+      - key: APP_BASE_URL
+        sync: false
+      - key: APP_CORS_ORIGINS
+        sync: false
+      # "true" solo para el primer arranque de una demo: en cada reinicio desactiva lo que no es de la demo.
+      - key: APP_SEED_DEMO
+        sync: false
+      # Correo (Brevo). El plan gratuito de Render bloquea los puertos 25, 465 y 587.
+      - key: APP_MAIL_MODO
+        value: smtp
+      - key: SPRING_MAIL_HOST
+        value: smtp-relay.brevo.com
+      - key: SPRING_MAIL_PORT
+        value: "2525"
+      - key: SPRING_MAIL_USERNAME
+        sync: false
+      - key: SPRING_MAIL_PASSWORD
+        sync: false
+      - key: APP_MAIL_FROM
+        sync: false
+      - key: APP_WHATSAPP_CONSULTORIO
+        sync: false
+      # Cron de recordatorios
+      - key: APP_TAREAS_TOKEN
+        generateValue: true

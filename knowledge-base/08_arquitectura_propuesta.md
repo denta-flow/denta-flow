@@ -87,12 +87,13 @@ Nombres según convenciones de Spring Boot (binding relajado) y Vite:
 | `SPRING_DATASOURCE_USERNAME` | Usuario de la base | `dentaflow` | Sí |
 | `SPRING_DATASOURCE_PASSWORD` | Contraseña de la base | (generada) | Sí |
 | `SPRING_MAIL_HOST` | Servidor SMTP | `smtp-relay.brevo.com` | No |
-| `SPRING_MAIL_PORT` | Puerto SMTP | `587` | No |
+| `SPRING_MAIL_PORT` | Puerto SMTP. En Render gratuito, `2525`: el 587 está bloqueado | `587` | No |
 | `SPRING_MAIL_USERNAME` | Usuario SMTP | (del proveedor) | Sí |
 | `SPRING_MAIL_PASSWORD` | Contraseña / clave SMTP | (del proveedor) | Sí |
 | `APP_MAIL_MODO` | Canal de los correos: `simulado` (por defecto, en memoria), `consola` (sinónimo de `simulado`) o `smtp` (envío real). Con `smtp`, el backend no arranca si falta o es de ejemplo alguna de `SPRING_MAIL_*` o `APP_MAIL_FROM` (C-30). Guía: `docs/correo-y-whatsapp.md` | `smtp` | No |
 | `APP_MAIL_FROM` | Remitente de los correos, verificado en el proveedor. Sale como `DentaFlow <APP_MAIL_FROM>` | `turnos@consultorio.example` | No |
 | `APP_BASE_URL` | URL pública base del frontend para armar enlaces de confirmación/cancelación | `https://turnos.example` | No |
+| `APP_CORS_ORIGINS` | Orígenes adicionales del frontend, separados por comas, que se suman a `APP_BASE_URL` (C-31) | `https://vista-previa.example` | No |
 | `AUTH_SECRET` | Clave de firma de los tokens JWT (DD-11). Obligatoria, de al menos 32 bytes: el backend no arranca sin ella. Generar con `openssl rand -base64 48` | (generada) | Sí |
 | `APP_ADMIN_EMAIL` | Email del administrador inicial, que se crea al arrancar si no hay ningún administrador activo (C-04) | `admin@consultorio.example` | Sí |
 | `APP_ADMIN_PASSWORD` | Contraseña del administrador inicial (8 a 72 caracteres) | (elegida por el consultorio) | Sí |

@@ -122,6 +122,13 @@ Provienen de `docs/discovery/discovery.md` e `informe-discovery.md`.
 **Trade-offs aceptados**: el build de producción difiere del local (imagen vs. `mvnw` nativo); se mitiga con el mismo JDK 21 y el smoke test después de cada deploy.
 **Relacionado**: DD-08, DD-09, DD-12, C-19 (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/design.md` D1).
 
+### DD-14 — MySQL en Aiven sin plan gratuito (propuesto 2026-12-03, a confirmar por el equipo)
+**Decisión**: usar la prueba de 30 días de Aiven para la demo y, si el sitio sigue publicado, el plan Developer (5 USD por mes).
+**Contexto**: Aiven no permite crear MySQL gratuito desde el 2026-11-06 y borra los servicios gratuitos existentes el 2026-12-21. Actualiza PA-14 (DD-12).
+**Alternativas consideradas**: TiDB Cloud Starter, gratuito pero sin InnoDB (exige pasar `it-mysql` antes de usarlo); PostgreSQL gratuito de Aiven (cambia el motor).
+**Trade-offs aceptados**: el despliegue deja de ser gratuito después de la prueba.
+**Relacionado**: DD-09, DD-12, PA-14, C-19, C-31.
+
 ## Supuestos inferidos
 
 ### SU-01 — Los pacientes prefieren reservar online sobre WhatsApp

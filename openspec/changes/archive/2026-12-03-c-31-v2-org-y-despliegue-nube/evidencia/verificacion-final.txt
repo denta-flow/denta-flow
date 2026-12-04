@@ -1,0 +1,13 @@
+=== Verificación de C-31 (2026-12-03) ===
+- ./mvnw verify (H2): exit 0. 1520 tests, 0 fallos, 0 errores, 0 omitidos.
+- ./mvnw verify -Pit-mysql (MySQL 8 real): exit 0. 244 tests, 0 fallos. Ningún contexto usó el canal SMTP.
+- npm run lint: OK. npm test: 78 archivos, 707 tests, 0 fallos. npm run build: OK.
+- openspec validate --all --strict: sin errores.
+- URL JDBC con sslMode=REQUIRED y serverTimezone=America/Argentina/Buenos_Aires, JVM en UTC: 63 tests de MySQL en verde
+  (incluye la ida y vuelta en UTC y los horarios locales).
+- API empaquetada, perfil prod, MySQL local por TLS: /actuator/health responde {"status":"UP"} y CORS autoriza APP_BASE_URL.
+- Memoria con MaxRAM=512m, 1 procesador y MaxRAMPercentage=75.0, después de 300 pedidos: 363 MB comprometidos, 137 de heap.
+  El heap puede crecer hasta 384 MB y lo demás ocupa unos 226 MB: con carga sostenida podría pasar los 512 MB.
+- Brevo, smtp-relay.brevo.com:2525: STARTTLS con TLS 1.3 y certificado válido (sin autenticar ni enviar).
+
+No verificado: no se construyó la imagen de Docker (DD-13) ni se desplegó en Aiven, Render o Vercel.

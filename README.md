@@ -1,18 +1,57 @@
 # DentaFlow
 
-Sistema de turnos online para consultorios odontológicos chicos de Argentina, con una sola sede: reserva online, confirmación por email, agenda sin solapamientos por profesional y por sillón, asistencia y auditoría. Trabajo final de Desarrollo de Software (UTN).
+<img src="frontend/public/logo-dentaflow.png" alt="Logo de DentaFlow" width="120">
 
-- Dominio y decisiones: [knowledge-base/](knowledge-base/) (empezá por [08 — Arquitectura](knowledge-base/08_arquitectura_propuesta.md) y [09 — Decisiones](knowledge-base/09_decisiones_y_supuestos.md)).
-- Roadmap de changes: [CHANGES.md](CHANGES.md). Reparto y protocolo del equipo: [docs/plan-trabajo-equipo.md](docs/plan-trabajo-equipo.md).
-- Reglas para agentes y para el equipo: [CLAUDE.md](CLAUDE.md).
+Sistema de turnos online para consultorios odontológicos chicos de Argentina, con una sola sede. El paciente reserva desde el celular y el consultorio organiza su agenda sin superponer profesionales ni sillones. Trabajo final de Desarrollo de Software (UTN).
 
-## Estructura
+**Demo pública:** todavía sin publicar. Para levantarla, seguí la [guía de despliegue](docs/despliegue-nube-paso-a-paso.md).
+
+## Qué incluye
+
+- **Reserva online** sin cuenta, con confirmación, reprogramación y cancelación desde el correo.
+- **Agenda del consultorio** con sobreturnos, asistencia, lista de espera, ausentismo y auditoría.
+- **Historia clínica odontológica** con acceso por rol y versiones anteriores de cada corrección.
+- **Correos por SMTP** en cada paso del turno y recordatorios automáticos.
+- **WhatsApp** con mensajes prearmados, que la persona revisa y envía.
+- **Aura**, una asistente virtual por reglas, sin modelo de lenguaje. No guarda ni envía lo que se escribe.
+- **Guía interactiva** para cada rol en `/manual`.
+- **Identidad visual propia**, con modo claro y oscuro.
+
+| Rol | Qué hace |
+|---|---|
+| Paciente | Reserva y gestiona su turno, sin cuenta |
+| Recepción | Gestiona turnos, pacientes y lista de espera, sin acceso a la historia clínica |
+| Profesional | Ve su agenda y registra la historia clínica de los pacientes que atendió |
+| Administrador | Configura el consultorio y los usuarios, y consulta la auditoría |
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    N[Navegador] --> F[Frontend<br/>React + Vite]
+    F -->|REST + JWT| A[API<br/>Spring Boot 3]
+    A --> M[(MySQL 8)]
+    A --> S[Correo SMTP]
+    C[Cron externo] --> A
+```
 
 ```
-backend/    API Java 21 + Spring Boot 3 (Maven Wrapper), MySQL 8 + Flyway
-frontend/   SPA React + Vite + TypeScript, Tailwind, TanStack Query
-knowledge-base/, openspec/, CHANGES.md   documentación y specs
+backend/          API Java 21 + Spring Boot 3 (Maven Wrapper), MySQL 8 + Flyway
+frontend/         SPA React + Vite + TypeScript, Tailwind, TanStack Query
+docs/             guías de despliegue, correo, demo y trabajo en equipo
+knowledge-base/   dominio, reglas de negocio y decisiones
+openspec/         especificaciones y changes
 ```
+
+## Documentación
+
+| Tema | Documento |
+|---|---|
+| Desplegar en la nube | [docs/despliegue-nube-paso-a-paso.md](docs/despliegue-nube-paso-a-paso.md) |
+| Correo y WhatsApp | [docs/correo-y-whatsapp.md](docs/correo-y-whatsapp.md) |
+| Arquitectura y decisiones | [08 — Arquitectura](knowledge-base/08_arquitectura_propuesta.md) y [09 — Decisiones](knowledge-base/09_decisiones_y_supuestos.md) |
+| Roadmap y equipo | [CHANGES.md](CHANGES.md) y [docs/plan-trabajo-equipo.md](docs/plan-trabajo-equipo.md) |
+| Reglas del proyecto | [CLAUDE.md](CLAUDE.md) |
 
 ## Requisitos
 
@@ -68,7 +107,7 @@ En Windows (PowerShell o cmd) usá `.\mvnw.cmd` en lugar de `./mvnw`.
 curl.exe -X POST -H "X-Tarea-Token: <APP_TAREAS_TOKEN>" http://localhost:8080/api/tareas/recordatorios
 ```
 
-Responde `{"seleccionados":N,"enviados":N,"fallidos":N,"omitidos":N}`. Sin el header, con otro valor o sin la variable, `401`. Se puede llamar las veces que quieras: un turno recibe un solo recordatorio. En despliegue lo llama un cron externo ([docs/despliegue.md](docs/despliegue.md), paso 2 bis).
+Responde `{"seleccionados":N,"enviados":N,"fallidos":N,"omitidos":N}`. Sin el header, con otro valor o sin la variable, `401`. Se puede llamar las veces que quieras: un turno recibe un solo recordatorio. En despliegue lo llama un cron externo ([guía de despliegue](docs/despliegue-nube-paso-a-paso.md), paso 4).
 
 ## 4. Levantar el frontend
 
@@ -94,25 +133,15 @@ Un test de concurrencia solo cuenta como verificado con `-Pit-mysql` (DD-09). CI
 
 E2E con Playwright: `cd frontend && npm run e2e`, con backend y frontend levantados en local (C-19).
 
-## 6. Demo de la entrega (plan B local)
+## 6. Demo local
 
-La entrega del 2026-11-26 se presenta en local. A las 11:00 no había un entorno en la nube (ver `openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/evidencia/decision-1100.md`). Desde la raíz del repo:
+Desde la raíz del repo:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\demo-local.ps1
 ```
 
-El guion, el checklist y la solución de problemas están en [docs/demo.md](docs/demo.md). La demo es local: no hay URL pública.
-
-## 7. Despliegue (preparado, sin activar)
-
-El código para desplegar ya está en el repo y probado:
-- perfil `prod` (`application-prod.yml`);
-- `backend/Dockerfile`, que solo construye Render en sus servidores (DD-13);
-- `frontend/vercel.json`;
-- variables en `.env.example`.
-
-El destino previsto es API en Render, frontend en Vercel y MySQL en Aiven. Falta crear las cuentas y cargar los secretos: tareas 3.2 a 3.5 de C-19.
+El guion, el checklist y la solución de problemas están en [docs/demo.md](docs/demo.md).
 
 ## Flujo de trabajo
 

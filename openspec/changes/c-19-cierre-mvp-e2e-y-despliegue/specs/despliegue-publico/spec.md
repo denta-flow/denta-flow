@@ -26,7 +26,7 @@ Las credenciales de la base, la clave de firma de tokens, las credenciales SMTP,
 - **THEN** no aparece ninguno; solo está la URL pública de la API
 
 ### Requirement: Origen del frontend desplegado
-La API desplegada SHALL aceptar requests de navegador solo desde la URL pública del frontend configurada en `APP_BASE_URL`.
+La API desplegada SHALL aceptar requests de navegador solo desde la URL pública del frontend configurada en `APP_BASE_URL` y los orígenes adicionales de `APP_CORS_ORIGINS`.
 
 #### Scenario: Llamada desde el frontend desplegado
 - **WHEN** el frontend desplegado llama a la API con el token del personal
