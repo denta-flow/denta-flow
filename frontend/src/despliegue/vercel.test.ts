@@ -12,4 +12,19 @@ describe('vercel.json (spec despliegue-publico, "Rutas de la SPA en el hosting")
 
     expect(configuracion.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' })
   })
+
+  it.each([
+    '/reservar',
+    '/ingresar',
+    '/manual',
+    '/panel/agenda',
+    '/panel/recursos/profesionales',
+    '/turno/abc123/confirmar',
+    '/lista-espera/aceptar',
+  ])('recargar %s carga la app', (ruta) => {
+    const { rewrites = [] } = JSON.parse(contenido) as { rewrites?: Reescritura[] }
+    const reescritura = rewrites.find(({ source }) => new RegExp(`^${source}$`).test(ruta))
+
+    expect(reescritura?.destination).toBe('/index.html')
+  })
 })
