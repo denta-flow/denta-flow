@@ -2,7 +2,7 @@
 
 **Turnos online para consultorios odontológicos de Argentina.** El paciente reserva desde el celular y el consultorio organiza su agenda sin superponer profesionales ni sillones.
 
-### 🌐 Demo pública: Próximamente
+### 🌐 Demo pública: [dentaflow-sonrisa.vercel.app](https://dentaflow-sonrisa.vercel.app)
 
 [Código](https://github.com/denta-flow/denta-flow) · [Arquitectura](https://github.com/denta-flow/denta-flow/blob/main/knowledge-base/08_arquitectura_propuesta.md) · [Guía de despliegue](https://github.com/denta-flow/denta-flow/blob/main/docs/despliegue-nube-paso-a-paso.md)
 
