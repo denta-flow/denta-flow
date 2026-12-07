@@ -4,7 +4,7 @@
 
 Sistema de turnos online para consultorios odontológicos chicos de Argentina, con una sola sede. El paciente reserva desde el celular y el consultorio organiza su agenda sin superponer profesionales ni sillones. Trabajo final de Desarrollo de Software (UTN).
 
-**Demo pública:** todavía sin publicar. Para levantarla, seguí la [guía de despliegue](docs/despliegue-nube-paso-a-paso.md).
+**Demo pública:** [dentaflow-sonrisa.vercel.app](https://dentaflow-sonrisa.vercel.app) (desplegada en Vercel, Render y Aiven; para levantar tu propia instancia seguí la [guía de despliegue](docs/despliegue-nube-paso-a-paso.md)).
 
 ## Qué incluye
 

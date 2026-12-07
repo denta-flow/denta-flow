@@ -63,7 +63,7 @@ Las tablas las crea la API al arrancar.
    | `APP_WHATSAPP_CONSULTORIO` | Opcional: número para el pie de los correos |
    | `APP_TAREAS_TOKEN` | Otra clave de 32 caracteres o más (*Generate*) |
 
-   - **Puerto 2525:** el plan gratuito de Render [bloquea el 25, el 465 y el 587](https://render.com/docs/free).
+   - **Puerto 2525:** el plan gratuito de Render [bloquea el 25, el 465 y el 587](https://render.com/docs/free). Si el firewall bloquea las conexiones salientes al `587`, configurá `SPRING_MAIL_PORT=2525`: es el puerto alternativo oficial de Brevo y usa STARTTLS igual que el `587`.
    - **Datos de demostración:** después del primer arranque, pasá `APP_SEED_DEMO` a `false`. Con `true`, cada reinicio desactiva los profesionales, sillones y prestaciones que no son de la demo.
 4. Elegí **Deploy** y abrí `https://<api>.onrender.com/actuator/health`. Tiene que responder `{"status":"UP"}`.
 
@@ -97,7 +97,7 @@ Tiene que responder `200`. Si la API estaba dormida, la primera llamada puede fa
 
 1. En la organización `denta-flow`, creá un repositorio **público** llamado `.github`.
 2. Creá el archivo `profile/README.md` y pegá el contenido de [`github-org-profile-README.md`](github-org-profile-README.md).
-3. Reemplazá "Próximamente" por la URL de Vercel. La portada aparece en `github.com/denta-flow`.
+3. La plantilla ya enlaza la demo pública (`https://dentaflow-sonrisa.vercel.app`); si desplegás tu propia instancia, cambiá ese enlace por tu URL de Vercel. La portada aparece en `github.com/denta-flow`.
 
 Si `denta-flow/denta-flow` es privado, sus enlaces solo funcionan para los miembros.
 
