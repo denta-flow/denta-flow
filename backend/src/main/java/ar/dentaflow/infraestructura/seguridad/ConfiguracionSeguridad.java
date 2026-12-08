@@ -104,7 +104,8 @@ public class ConfiguracionSeguridad {
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         // C-29: recuperación de contraseña y solicitud de acceso, con límite por origen.
                         .requestMatchers(HttpMethod.POST, "/api/auth/recuperar-contrasena",
-                                "/api/auth/restablecer-contrasena", "/api/auth/solicitar-acceso").permitAll()
+                                "/api/auth/restablecer-contrasena", "/api/auth/solicitar-acceso",
+                                "/api/auth/verificar-email").permitAll()
                         .requestMatchers(DOCUMENTACION).permitAll()
                         .requestMatchers("/api/publico/**").permitAll()
                         .anyRequest().authenticated())

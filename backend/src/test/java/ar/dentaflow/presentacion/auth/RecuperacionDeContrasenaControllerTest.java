@@ -100,8 +100,11 @@ class RecuperacionDeContrasenaControllerTest {
         return (EnviadorDeEmailSimulado) enviador;
     }
 
+    /** Sin el correo de verificación del alta (C-32): cada test mira solo los correos de recuperación. */
     private long crearUsuario(String contrasena) {
-        return usuarios.crear(email, contrasena, Rol.RECEPCION, null).usuario().getId();
+        long id = usuarios.crear(email, contrasena, Rol.RECEPCION, null).usuario().getId();
+        simulado().limpiar();
+        return id;
     }
 
     private ResultActions pedir(String emailPedido) throws Exception {

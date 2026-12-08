@@ -46,14 +46,17 @@ public class ServicioDeUsuarios {
     private final CodificadorDeCredenciales codificador;
     private final CatalogoDeRoles catalogo;
     private final Clock reloj;
+    private final ServicioDeVerificacionDeEmail verificacion;
 
     public ServicioDeUsuarios(UsuarioRepositorio usuarios, ProfesionalRepositorio profesionales,
-            CodificadorDeCredenciales codificador, CatalogoDeRoles catalogo, Clock reloj) {
+            CodificadorDeCredenciales codificador, CatalogoDeRoles catalogo, Clock reloj,
+            ServicioDeVerificacionDeEmail verificacion) {
         this.usuarios = usuarios;
         this.profesionales = profesionales;
         this.codificador = codificador;
         this.catalogo = catalogo;
         this.reloj = reloj;
+        this.verificacion = verificacion;
     }
 
     public UsuarioDetalle crear(String email, String contrasena, Rol rol, Long profesionalId) {
@@ -63,16 +66,23 @@ public class ServicioDeUsuarios {
 
     /**
      * Alta con una credencial ya codificada (C-29: al aprobar una solicitud de acceso, con la contraseña que eligió
-     * quien la pidió). Mismas reglas que {@link #crear}: email único y vínculo con el profesional.
+     * quien la pidió). Mismas reglas que {@link #crear}: email único y vínculo con el profesional. El usuario queda
+     * pendiente de verificar su email y recibe el correo después del commit (C-32).
      */
     public UsuarioDetalle crearConCredencial(String email, String credencialHash, Rol rol, Long profesionalId) {
+        String normalizado = validarEmailLibre(email);
+        Profesional profesional = profesionalParaVincular(rol, profesionalId, null);
+        Usuario usuario = Usuario.nuevo(normalizado, credencialHash, rol, profesionalId);
+        verificacion.emitir(usuario);
+        return detalle(guardar(usuario), profesional);
+    }
+
+    private String validarEmailLibre(String email) {
         String normalizado = Usuario.normalizarEmail(email);
         if (usuarios.buscarPorEmail(normalizado).isPresent()) {
             throw new ConflictoException(EMAIL_EN_USO);
         }
-        Profesional profesional = profesionalParaVincular(rol, profesionalId, null);
-        Usuario usuario = Usuario.nuevo(normalizado, credencialHash, rol, profesionalId);
-        return detalle(guardar(usuario), profesional);
+        return normalizado;
     }
 
     @Transactional(readOnly = true)

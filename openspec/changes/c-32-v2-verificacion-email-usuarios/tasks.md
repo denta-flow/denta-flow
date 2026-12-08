@@ -15,7 +15,7 @@ TDD estricto: primero el test que falla (su salida va a `evidencia/tdd-red-*.txt
 
 ## 2. Backend — emisión, verificación y reenvío
 
-- [ ] 2.1 Rojo: `VerificacionDeEmailControllerTest` (MockMvc, H2, enviador simulado). Se verifica con su ejecución en rojo.
+- [x] 2.1 Rojo: `VerificacionDeEmailControllerTest` (MockMvc, H2, enviador simulado). Se verifica con su ejecución en rojo.
   - El alta deja al usuario pendiente, con `emailVerificado=false` en la respuesta, y envía un correo con HTML, texto y el enlace `/verificar-email?token=`.
   - En la base queda solo el hash.
   - `POST /api/auth/verificar-email` responde 200 con un token vigente y 400 con el mismo mensaje ante un token reutilizado, vencido (con reloj fijo) o inexistente; con el token vacío, 400.
@@ -23,8 +23,8 @@ TDD estricto: primero el test que falla (su salida va a `evidencia/tdd-red-*.txt
   - El reenvío responde 202 y el enlace anterior deja de servir; 409 si el usuario ya está verificado; 404 si no existe; 403 para recepción y profesional.
   - Límite por origen en el endpoint público (429).
   - Logs sin email ni token.
-- [ ] 2.2 Rojo: `CorreoDeVerificacionSmtpTest` con GreenMail: el correo llega por SMTP como multipart, con la parte HTML y la de texto, el remitente configurado y el enlace con `APP_BASE_URL`. Se verifica con su ejecución en rojo.
-- [ ] 2.3 Verde: `ServicioDeVerificacionDeEmail`, `PlantillaVerificacionDeEmail`, `PropiedadesEnlaces.verificarEmail`, la acción `VERIFICAR_EMAIL` del limitador, el endpoint público (con la ruta pública en `ConfiguracionSeguridad`), el endpoint de reenvío, el campo `emailVerificado` en `UsuarioRespuesta` y la documentación OpenAPI. Se verifica con 2.1 y 2.2 en verde.
+- [x] 2.2 Rojo: `CorreoDeVerificacionSmtpTest` con GreenMail: el correo llega por SMTP como multipart, con la parte HTML y la de texto, el remitente configurado y el enlace con `APP_BASE_URL`. Se verifica con su ejecución en rojo.
+- [x] 2.3 Verde: `ServicioDeVerificacionDeEmail`, `PlantillaVerificacionDeEmail`, `PropiedadesEnlaces.verificarEmail`, la acción `VERIFICAR_EMAIL` del limitador, el endpoint público (con la ruta pública en `ConfiguracionSeguridad`), el endpoint de reenvío, el campo `emailVerificado` en `UsuarioRespuesta` y la documentación OpenAPI. Se verifica con 2.1 y 2.2 en verde.
 
 ## 3. Backend — ingreso, cambio de email, solicitudes, recuperación y seeds
 

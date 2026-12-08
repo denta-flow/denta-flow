@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 /**
  * Límite anti-abuso de los pedidos públicos de cuenta (C-29, design D5): {@value #PEDIDOS_MAXIMOS} pedidos por acción y
  * por dirección IP en una ventana fija de 10 minutos que empieza con el primero, como la reserva pública (C-16).
- * Cada acción (recuperar contraseña, solicitar acceso) tiene su propio contador. En memoria y por instancia; nunca
+ * Cada acción (recuperar contraseña, solicitar acceso, verificar el email) tiene su propio contador. En memoria y por instancia; nunca
  * loguea la IP.
  */
 @Component
@@ -23,7 +23,9 @@ public class LimitadorDePedidosDeCuenta {
     /** Acciones públicas de cuenta con contador propio. */
     public enum Accion {
         RECUPERAR_CONTRASENA,
-        SOLICITAR_ACCESO
+        SOLICITAR_ACCESO,
+        /** C-32 (design D6): frena la fuerza bruta sobre el endpoint público de verificación. */
+        VERIFICAR_EMAIL
     }
 
     private record Ventana(Instant inicio, int pedidos) {
