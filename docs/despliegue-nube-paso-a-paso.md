@@ -86,12 +86,22 @@ Si después cambiás una variable `VITE_*`, volvé a desplegar el frontend para 
 
 ## 4. Recordatorios automáticos
 
-En [cron-job.org](https://cron-job.org), creá una tarea cada 15 minutos:
+La API no envía recordatorios sola en `prod`: los dispara un cron externo con `POST /api/tareas/recordatorios`. Cada llamada envía los recordatorios y los segundos avisos pendientes. Es idempotente: un turno recibe un solo recordatorio y un solo segundo aviso, aunque el cron llame varias veces o reintente.
 
-- **URL:** `https://<api>.onrender.com/api/tareas/recordatorios`, con método `POST`.
-- **Header:** `X-Tarea-Token`, con el valor de `APP_TAREAS_TOKEN`.
+1. En Render, confirmá que `APP_TAREAS_TOKEN` tenga 32 caracteres o más. Sin ese valor, la API arranca igual pero el endpoint responde `401` a todo.
+2. En [cron-job.org](https://cron-job.org), elegí **Create cronjob**:
 
-Tiene que responder `200`. Si la API estaba dormida, la primera llamada puede fallar; la siguiente procesa lo pendiente sin duplicar correos.
+   | Campo | Valor |
+   |---|---|
+   | URL | `https://<api>.onrender.com/api/tareas/recordatorios` |
+   | Execution schedule | Cada 15 minutos |
+   | Advanced → Request method | `POST` |
+   | Advanced → Headers | Clave `X-Tarea-Token`, con el valor de `APP_TAREAS_TOKEN` |
+
+3. Guardá y elegí **Test run**. Tiene que responder `200` con un resumen sin datos personales, por ejemplo `{"seleccionados":0,"enviados":0,"fallidos":0,"omitidos":0,"reintentos":{…}}`. Un `401` indica que el header falta o no coincide con `APP_TAREAS_TOKEN`.
+
+- **API dormida:** el plan gratuito de Render duerme la API sin uso y despertarla tarda más que el tiempo de espera de cron-job.org. La primera llamada puede fallar por tiempo; la siguiente procesa lo pendiente sin duplicar correos.
+- **Correos que fallan:** si el SMTP falla, el aviso queda como fallido y, si el error es transitorio, se reintenta en las llamadas siguientes hasta un máximo de intentos. Revisá el puerto (`2525`) y la clave de Brevo en el [paso 2](#2-api-en-render).
 
 ## 5. Portada de la organización en GitHub
 
