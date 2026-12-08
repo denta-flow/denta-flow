@@ -40,7 +40,7 @@ El paciente reserva desde el celular y el consultorio organiza su agenda sin sup
 | 💬 | **WhatsApp** | Mensajes prearmados que la persona revisa y envía. |
 | 🤖 | **Aura** | Asistente virtual por reglas, sin modelo de lenguaje. No guarda ni envía lo que se escribe. |
 | 📖 | **Guía interactiva** | Un recorrido por rol en [`/manual`](https://dentaflow-sonrisa.vercel.app/manual). |
-| 🔑 | **Acceso del personal** | Ingreso con JWT, recuperación de contraseña y solicitud de acceso. |
+| 🔑 | **Acceso del personal** | Ingreso con JWT, verificación del email, recuperación de contraseña y solicitud de acceso. |
 | 🎨 | **Identidad visual propia** | Modo claro y oscuro, mobile-first y WCAG 2.1 AA. |
 
 | Rol | Qué hace |
@@ -166,6 +166,28 @@ powershell -ExecutionPolicy Bypass -File scripts\demo-local.ps1
 ```
 
 El guion, el checklist y la solución de problemas están en [docs/demo.md](docs/demo.md).
+
+## ✉️ Verificación del email del personal
+
+Los usuarios del panel (administrador, recepción y profesional) tienen que confirmar su email antes de ingresar. Los pacientes siguen reservando sin cuenta.
+
+- **Cuándo se pide:** al crear un usuario desde `/panel/usuarios`, al aprobar una solicitud de acceso y al cambiar el email de un usuario. Llega un correo con el enlace `<APP_BASE_URL>/verificar-email?token=…`, que vence a las 24 horas y sirve una sola vez.
+- **Ingreso:** con la contraseña correcta y el email sin confirmar, `/ingresar` muestra "Tenés que confirmar tu email antes de ingresar" (la API responde `403`). Con una contraseña incorrecta sigue el mensaje genérico (`401`).
+- **Reenvío:** el administrador ve "Pendiente de verificación" en la gestión de usuarios y puede usar "Reenviar verificación". Restablecer la contraseña con "¿Olvidaste tu contraseña?" también confirma el email.
+- **Ya verificados:** los usuarios que existían antes de la migración `V032_1`, el administrador inicial (`APP_ADMIN_EMAIL`) y el profesional de demostración del seed.
+
+### Probar la verificación en local
+
+Con el correo en modo simulado (`APP_MAIL_MODO=simulado`, el valor por defecto), el correo queda en memoria y no sale, así que un usuario creado desde el panel queda **pendiente** y no puede ingresar. Hay tres formas de probarlo:
+
+1. **Con el correo real:** poné `APP_MAIL_MODO=smtp` y las variables `SPRING_MAIL_*` y `APP_MAIL_FROM` en el `.env` ([guía de correo](docs/correo-y-whatsapp.md#2-probar-el-envío-real-en-desarrollo)), creá el usuario con una casilla propia y abrí el enlace del correo.
+2. **Sin correo:** ingresá con los usuarios del seed (administrador inicial y profesional de demostración), que nacen verificados.
+3. **Solo en tu base local de desarrollo:** marcá el usuario como verificado a mano. Nunca lo hagas en producción.
+
+   ```sql
+   UPDATE usuario SET email_verificado = TRUE, token_verificacion_email = NULL, token_verificacion_expira_en = NULL
+   WHERE email = 'recepcion-de-prueba@example.com';
+   ```
 
 ## ⏰ Recordatorios automáticos
 

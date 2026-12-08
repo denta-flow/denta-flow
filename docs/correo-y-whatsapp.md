@@ -10,7 +10,7 @@ Guía operativa de C-30. Explica cómo activar el envío real de los correos tra
 
 ```mermaid
 flowchart LR
-    A[Reserva, recordatorio, oferta<br/>o recuperación] --> B[Plantilla con diseño común<br/>DisenoDeEmail]
+    A[Reserva, recordatorio, oferta,<br/>recuperación o verificación] --> B[Plantilla con diseño común<br/>DisenoDeEmail]
     B --> C{APP_MAIL_MODO}
     C -- simulado / consola<br/>por defecto --> D[Canal en memoria<br/>sin conexión]
     C -- smtp --> E[Validación al arrancar<br/>SPRING_MAIL_* y APP_MAIL_FROM]
@@ -20,7 +20,7 @@ flowchart LR
 
 | `APP_MAIL_MODO` | Qué hace | Cuándo usarlo |
 |---|---|---|
-| `simulado` (por defecto) | Guarda los correos en memoria, sin conectarse a nada ni escribirlos en el log | Desarrollo diario, tests y E2E |
+| `simulado` (por defecto) | Guarda los correos en memoria, sin conectarse a nada ni escribirlos en el log. Un usuario creado desde el panel queda pendiente de verificar su email (C-32): ver "Probar la verificación en local" en el README | Desarrollo diario, tests y E2E |
 | `consola` | Igual que `simulado` (sinónimo) | Si preferís ese nombre en `dev` |
 | `smtp` | Envía de verdad por `SPRING_MAIL_*` | Prueba real en desarrollo y producción |
 
@@ -93,6 +93,7 @@ VITE_WHATSAPP_CONSULTORIO=
    - **Cancelación:** cancelar desde el enlace. Llega "Turno cancelado · DentaFlow", con "Reservar un nuevo turno".
    - **Límite:** desde una misma conexión se admiten 5 acciones (reservar, confirmar, reprogramar o cancelar) cada 10 minutos. La sexta responde que hay que esperar.
    - **Recuperación de contraseña:** en `/recuperar-contrasena`, pedir el enlace para un usuario del panel cuyo email sea tuyo. El botón "Elegir una contraseña nueva" abre `/restablecer-contrasena?token=…` y vale 60 minutos.
+   - **Verificación del email (C-32):** crear en `/panel/usuarios` un usuario con una casilla propia. Llega "Verificá tu email en DentaFlow", con el botón "Verificar mi email", que abre `/verificar-email?token=…` y vale 24 horas. Antes de abrirlo, `/ingresar` responde "Tenés que confirmar tu email antes de ingresar"; después, el ingreso funciona. "Reenviar verificación" manda un enlace nuevo y el anterior deja de servir.
    - **Oferta de lista de espera:** anotar un paciente con tu email en `/panel/lista-espera` y cancelar un turno compatible. Llega "Se liberó un turno de …", con el botón "Confirmar y tomar este turno".
    - **Recordatorio:** lo dispara el programador local cada 15 minutos en `dev` (C-18) para los turnos pendientes dentro de la ventana configurada.
 5. Revisar en Gmail que:

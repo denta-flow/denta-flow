@@ -82,7 +82,7 @@ Usuario     N---1 Rol ; Usuario 0..1---1 Profesional
 - id, paciente_id, profesional_id (autor), turno_id (opcional, un turno `asistio` del mismo paciente y profesional), fecha_atencion, pieza_dental (FDI 11–48 o `general`), diagnostico, tratamiento_realizado, indicaciones_postoperatorias, observaciones, creado_en, actualizado_en. No se borra: cada edición guarda la versión anterior en `evoluciones_clinicas_versiones`.
 
 ### Usuario / Rol
-- Usuario: id, email, credencial (hash), rol, profesional_id (opcional), activo, credencial_cambiada_en (v2, C-29: los tokens de sesión emitidos antes dejan de valer).
+- Usuario: id, email, credencial (hash), rol, profesional_id (opcional), activo, credencial_cambiada_en (v2, C-29: los tokens de sesión emitidos antes dejan de valer), email_verificado (v2, C-32: sin verificar no ingresa), token_verificacion_email (SHA-256 del token del enlace de verificación pendiente, único; el token nunca se guarda) y token_verificacion_expira_en (24 horas). Un cambio de email lo deja pendiente y también actualiza credencial_cambiada_en.
 - Rol: `administrador`, `recepcion`, `profesional`.
 
 ### TokenRecuperacionContrasena (v2, C-29)
@@ -93,7 +93,7 @@ Usuario     N---1 Rol ; Usuario 0..1---1 Profesional
 
 ## Seed data inicial
 
-- Un usuario administrador inicial.
+- Un usuario administrador inicial, con el email ya verificado (C-32).
 - Roles: administrador, recepción, profesional.
 - Parámetros de configuración: anticipación mínima de cancelación/reprogramación (24 h por defecto, ajustable a 0 h para la demo; PA-04, DD-12), textos del aviso de privacidad.
 - Datos de ejemplo para desarrollo/demo: 2-3 profesionales, 2-3 sillones, 4-5 prestaciones con duraciones distintas, horarios de atención.
