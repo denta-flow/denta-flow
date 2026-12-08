@@ -85,6 +85,34 @@ public class ServicioDeUsuarios {
         return normalizado;
     }
 
+    /**
+     * Alta con el email ya verificado, sin correo de verificación. Solo para los seeds (C-32, design D7): sin esto un
+     * despliegue con la base vacía no tendría ningún usuario que pueda ingresar.
+     */
+    public UsuarioDetalle crearVerificado(String email, String contrasena, Rol rol, Long profesionalId) {
+        validarContrasena(contrasena);
+        String normalizado = validarEmailLibre(email);
+        Profesional profesional = profesionalParaVincular(rol, profesionalId, null);
+        Usuario usuario = Usuario.nuevoVerificado(normalizado, codificador.codificar(contrasena), rol, profesionalId);
+        return detalle(guardar(usuario), profesional);
+    }
+
+    /**
+     * Cambia el email de otro usuario (C-32): queda pendiente, recibe el correo en el email nuevo y sus sesiones abiertas
+     * dejan de valer. Con el mismo email no cambia nada; un email en uso o el propio usuario dan 409.
+     */
+    public UsuarioDetalle cambiarEmail(Long actorId, Long id, String email) {
+        Usuario usuario = buscar(id);
+        rechazarSobreSiMismo(actorId, id, "No podés cambiar tu propio email desde la gestión de usuarios");
+        String normalizado = Usuario.normalizarEmail(email);
+        if (normalizado.equals(usuario.getEmail())) {
+            return detalle(usuario);
+        }
+        validarEmailLibre(normalizado);
+        verificacion.cambiarEmail(usuario, normalizado);
+        return detalle(guardar(usuario));
+    }
+
     @Transactional(readOnly = true)
     public UsuarioDetalle obtener(Long id) {
         return detalle(buscar(id));

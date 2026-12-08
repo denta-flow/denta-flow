@@ -41,8 +41,12 @@ public class ServicioDeIngreso {
             limitador.registrarFallo(normalizado);
             throw new CredencialesInvalidasException();
         }
-        limitador.registrarExito(normalizado);
         Usuario usuario = encontrado.get();
+        if (!usuario.puedeIngresar()) {
+            // C-32 (design D5): solo quien sabe la contraseña ve el 403; no cuenta como fallo ni reinicia el contador.
+            throw new EmailNoVerificadoException();
+        }
+        limitador.registrarExito(normalizado);
         return new ResultadoIngreso(emisor.emitir(usuario.getId()), usuario);
     }
 }

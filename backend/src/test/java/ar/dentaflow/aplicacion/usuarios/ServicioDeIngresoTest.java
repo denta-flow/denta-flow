@@ -47,7 +47,7 @@ class ServicioDeIngresoTest {
         when(codificador.codificar(anyString())).thenReturn("$2a$10$hashFicticio");
         when(codificador.coincide("correcta", HASH)).thenReturn(true);
         servicio = new ServicioDeIngreso(usuarios, codificador, emisor, limitador);
-        recepcion = AyudanteDeIds.conId(Usuario.nuevo("recepcion@example.com", HASH, Rol.RECEPCION, null), 7L);
+        recepcion = AyudanteDeIds.conId(Usuario.nuevoVerificado("recepcion@example.com", HASH, Rol.RECEPCION, null), 7L);
         when(usuarios.buscarPorEmail("recepcion@example.com")).thenReturn(Optional.of(recepcion));
         when(emisor.emitir(7L)).thenReturn(new TokenEmitido("token-firmado", AHORA.plus(Duration.ofHours(8))));
     }

@@ -5,6 +5,7 @@ import ar.dentaflow.aplicacion.turnos.ConflictoConAlternativasException;
 import ar.dentaflow.aplicacion.usuarios.CredencialesInvalidasException;
 import ar.dentaflow.aplicacion.usuarios.DemasiadosIntentosException;
 import ar.dentaflow.aplicacion.usuarios.DemasiadosPedidosDeCuentaException;
+import ar.dentaflow.aplicacion.usuarios.EmailNoVerificadoException;
 import ar.dentaflow.dominio.comun.ConflictoException;
 import ar.dentaflow.dominio.comun.OperacionNoPermitidaException;
 import ar.dentaflow.dominio.comun.RecursoNoEncontradoException;
@@ -78,6 +79,12 @@ public class ManejadorDeErrores extends ResponseEntityExceptionHandler {
     @ExceptionHandler(CredencialesInvalidasException.class)
     ResponseEntity<ProblemDetail> credenciales(CredencialesInvalidasException e) {
         return responder(HttpStatus.UNAUTHORIZED, "Credenciales inválidas", e.getMessage());
+    }
+
+    /** C-32 design D5: contraseña correcta pero el email está pendiente de verificación. */
+    @ExceptionHandler(EmailNoVerificadoException.class)
+    ResponseEntity<ProblemDetail> emailNoVerificado(EmailNoVerificadoException e) {
+        return responder(HttpStatus.FORBIDDEN, "Email sin verificar", e.getMessage());
     }
 
     @ExceptionHandler(DemasiadosIntentosException.class)

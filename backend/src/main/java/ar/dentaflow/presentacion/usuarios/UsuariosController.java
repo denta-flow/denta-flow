@@ -97,6 +97,18 @@ public class UsuariosController {
     }
 
     @SoloAdministrador
+    @PutMapping("/{id}/email")
+    @Operation(summary = "Cambiar el email de otro usuario",
+            description = "C-32: el email nuevo queda pendiente de verificación, recibe el correo y las sesiones abiertas "
+                    + "del usuario dejan de valer; con el mismo email no cambia nada")
+    @ApiResponse(responseCode = "400", description = "Email vacío o con formato inválido")
+    @ApiResponse(responseCode = "409", description = "Email en uso o sobre uno mismo")
+    public UsuarioRespuesta cambiarEmail(@AuthenticationPrincipal UsuarioAutenticado actor, @PathVariable Long id,
+            @Valid @RequestBody CambiarEmailSolicitud solicitud) {
+        return UsuarioRespuesta.de(servicio.cambiarEmail(actor.id(), id, solicitud.email()));
+    }
+
+    @SoloAdministrador
     @PostMapping("/{id}/reenviar-verificacion")
     @Operation(summary = "Reenviar el correo de verificación del email",
             description = "C-32: emite un enlace nuevo que vence a las 24 horas; el anterior deja de servir")

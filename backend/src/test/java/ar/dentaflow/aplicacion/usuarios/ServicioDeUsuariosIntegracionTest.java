@@ -44,7 +44,7 @@ class ServicioDeUsuariosIntegracionTest {
 
     @Test
     void trasElBlanqueoIngresaConLaContrasenaNuevaYNoConLaAnterior() {
-        Long id = servicio.crear(base + "@example.com", "contrasena-anterior", Rol.RECEPCION, null).usuario().getId();
+        Long id = servicio.crearVerificado(base + "@example.com", "contrasena-anterior", Rol.RECEPCION, null).usuario().getId();
 
         servicio.blanquearContrasena(-1L, id, "contrasena-nueva");
 

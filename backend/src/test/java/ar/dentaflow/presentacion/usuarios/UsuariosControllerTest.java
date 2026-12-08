@@ -188,7 +188,7 @@ class UsuariosControllerTest {
 
     @Test
     void blanqueoDeContrasena() throws Exception {
-        Long id = servicio.crear(email("blanqueo"), "contrasena-anterior", Rol.RECEPCION, null).usuario().getId();
+        Long id = servicio.crearVerificado(email("blanqueo"), "contrasena-anterior", Rol.RECEPCION, null).usuario().getId();
 
         mockMvc.perform(json(put("/api/usuarios/" + id + "/contrasena"), "{\"contrasena\":\"1234567\"}")
                         .header("Authorization", admin))

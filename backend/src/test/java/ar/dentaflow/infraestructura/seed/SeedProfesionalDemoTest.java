@@ -51,7 +51,7 @@ class SeedProfesionalDemoTest {
     void conLaVariableCreaElUsuarioVinculadoALauraMendez() throws Exception {
         seed(CONTRASENA).run(null);
 
-        verify(servicio).crear("profesional@dentaflow.local", CONTRASENA, Rol.PROFESIONAL, LAURA);
+        verify(servicio).crearVerificado("profesional@dentaflow.local", CONTRASENA, Rol.PROFESIONAL, LAURA);
     }
 
     @Test
@@ -59,7 +59,7 @@ class SeedProfesionalDemoTest {
         seed("").run(null);
         seed(null).run(null);
 
-        verify(servicio, never()).crear(anyString(), anyString(), any(), any());
+        verify(servicio, never()).crearVerificado(anyString(), anyString(), any(), any());
         assertThat(salida.getOut()).contains("APP_SEED_PROFESIONAL_PASSWORD");
     }
 
@@ -69,7 +69,7 @@ class SeedProfesionalDemoTest {
 
         seed(CONTRASENA).run(null);
 
-        verify(servicio, never()).crear(anyString(), anyString(), any(), any());
+        verify(servicio, never()).crearVerificado(anyString(), anyString(), any(), any());
     }
 
     @Test
@@ -78,12 +78,12 @@ class SeedProfesionalDemoTest {
 
         seed(CONTRASENA).run(null);
 
-        verify(servicio, never()).crear(anyString(), anyString(), any(), any());
+        verify(servicio, never()).crearVerificado(anyString(), anyString(), any(), any());
     }
 
     @Test
     void conUnaContrasenaInvalidaAvisaSinMostrarla(CapturedOutput salida) throws Exception {
-        when(servicio.crear(SeedProfesionalDemo.EMAIL, "corta", Rol.PROFESIONAL, LAURA))
+        when(servicio.crearVerificado(SeedProfesionalDemo.EMAIL, "corta", Rol.PROFESIONAL, LAURA))
                 .thenThrow(new ValidacionDeDominioException("La contraseña debe tener al menos 8 caracteres"));
 
         seed("corta").run(null);

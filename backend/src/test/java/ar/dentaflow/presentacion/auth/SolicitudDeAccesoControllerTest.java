@@ -91,6 +91,13 @@ class SolicitudDeAccesoControllerTest {
         return jdbc.queryForObject("SELECT id FROM solicitudes_de_acceso WHERE email = ?", Long.class, email);
     }
 
+    /** C-32: la verificación por HTTP se prueba en VerificacionDeEmailControllerTest; acá alcanza con el estado. */
+    private void verificar() {
+        em.flush();
+        em.clear();
+        jdbc.update("UPDATE usuario SET email_verificado = TRUE, token_verificacion_email = NULL WHERE email = ?", email);
+    }
+
     private ResultActions login(String contrasena) throws Exception {
         return mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"" + email + "\",\"contrasena\":\"" + contrasena + "\"}"));
@@ -164,8 +171,14 @@ class SolicitudDeAccesoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.email").value(email))
                 .andExpect(jsonPath("$.rol").value("recepcion"))
-                .andExpect(jsonPath("$.activo").value(true));
+                .andExpect(jsonPath("$.activo").value(true))
+                .andExpect(jsonPath("$.emailVerificado").value(false));
 
+        // C-32: queda pendiente con un enlace emitido y no ingresa hasta verificar.
+        assertThat(jdbc.queryForObject("SELECT token_verificacion_email FROM usuario WHERE email = ?", String.class,
+                email)).hasSize(64);
+        login("contrasena-de-ana").andExpect(status().isForbidden());
+        verificar();
         login("contrasena-de-ana").andExpect(status().isOk());
         mockMvc.perform(get("/api/usuarios/solicitudes").header(HttpHeaders.AUTHORIZATION, admin))
                 .andExpect(jsonPath("$[?(@.id == " + id + ")]", hasSize(0)));
@@ -191,6 +204,7 @@ class SolicitudDeAccesoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.rol").value("profesional"))
                 .andExpect(jsonPath("$.profesionalId").value(profesional));
+        verificar();
         login("contrasena-de-bruno").andExpect(status().isOk());
     }
 

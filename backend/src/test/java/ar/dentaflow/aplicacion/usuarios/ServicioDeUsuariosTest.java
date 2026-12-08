@@ -65,6 +65,22 @@ class ServicioDeUsuariosTest {
     }
 
     @Test
+    void laAprobacionDeUnaSolicitudTambienEmiteLaVerificacion() {
+        UsuarioDetalle creado = servicio.crearConCredencial("aprobada@example.com", "hash", Rol.RECEPCION, null);
+
+        verify(verificacion).emitir(creado.usuario());
+        assertThat(creado.usuario().isEmailVerificado()).isFalse();
+    }
+
+    @Test
+    void crearVerificadoNoEmiteNadaYNaceVerificado() {
+        UsuarioDetalle creado = servicio.crearVerificado("seed@example.com", "contrasena-valida", Rol.ADMINISTRADOR, null);
+
+        assertThat(creado.usuario().isEmailVerificado()).isTrue();
+        verify(verificacion, never()).emitir(any());
+    }
+
+    @Test
     void crearCodificaLaContrasenaYDejaElUsuarioActivo() {
         UsuarioDetalle creado = servicio.crear("Nueva@Example.com", "contrasena-valida", Rol.RECEPCION, null);
 

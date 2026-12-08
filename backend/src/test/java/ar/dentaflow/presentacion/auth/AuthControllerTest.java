@@ -48,7 +48,7 @@ class AuthControllerTest {
 
     @Test
     void unIngresoCorrectoDevuelveTokenVencimientoYUsuarioSinCredencial() throws Exception {
-        servicio.crear(email, "contrasena-correcta", Rol.RECEPCION, null);
+        servicio.crearVerificado(email, "contrasena-correcta", Rol.RECEPCION, null);
 
         login("  " + email.toUpperCase() + " ", "contrasena-correcta")
                 .andExpect(status().isOk())
@@ -57,6 +57,7 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.usuario.email").value(email))
                 .andExpect(jsonPath("$.usuario.rol").value("recepcion"))
                 .andExpect(jsonPath("$.usuario.activo").value(true))
+                .andExpect(jsonPath("$.usuario.emailVerificado").value(true))
                 .andExpect(content().string(not(containsString("contrasena-correcta"))))
                 .andExpect(content().string(not(containsString("$2a$"))))
                 .andExpect(content().string(not(containsString("credencial"))));
@@ -73,7 +74,7 @@ class AuthControllerTest {
 
     @Test
     void credencialesInvalidasDan401ConElMensajeGenerico() throws Exception {
-        servicio.crear(email, "contrasena-correcta", Rol.RECEPCION, null);
+        servicio.crearVerificado(email, "contrasena-correcta", Rol.RECEPCION, null);
 
         login(email, "contrasena-incorrecta")
                 .andExpect(status().isUnauthorized())
@@ -86,7 +87,7 @@ class AuthControllerTest {
 
     @Test
     void elSextoIntentoDa429ConRetryAfter() throws Exception {
-        servicio.crear(email, "contrasena-correcta", Rol.RECEPCION, null);
+        servicio.crearVerificado(email, "contrasena-correcta", Rol.RECEPCION, null);
         for (int i = 0; i < 5; i++) {
             login(email, "contrasena-incorrecta").andExpect(status().isUnauthorized());
         }
@@ -99,7 +100,7 @@ class AuthControllerTest {
 
     @Test
     void yoDevuelveElUsuarioAutenticadoYSinTokenDa401() throws Exception {
-        Long id = servicio.crear(email, "contrasena-correcta", Rol.RECEPCION, null).usuario().getId();
+        Long id = servicio.crearVerificado(email, "contrasena-correcta", Rol.RECEPCION, null).usuario().getId();
         String token = JsonPath.read(login(email, "contrasena-correcta").andReturn().getResponse().getContentAsString(),
                 "$.token");
 
@@ -109,5 +110,57 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.email").value(email))
                 .andExpect(jsonPath("$.rol").value("recepcion"));
         mockMvc.perform(get("/api/auth/yo")).andExpect(status().isUnauthorized());
+    }
+
+    private static final String SIN_VERIFICAR =
+            "Tenés que confirmar tu email antes de ingresar. Buscá el correo de verificación que te enviamos.";
+
+    @Test
+    void unUsuarioPendienteConLaContrasenaCorrectaRecibe403SinToken() throws Exception {
+        servicio.crear(email, "contrasena-correcta", Rol.RECEPCION, null);
+
+        login(email, "contrasena-correcta")
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value(SIN_VERIFICAR))
+                .andExpect(jsonPath("$.token").doesNotExist());
+        login(email, "contrasena-incorrecta")
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.detail").value("Email o contraseña incorrectos"));
+    }
+
+    @Test
+    void el403NoSumaUnIntentoFallidoNiReiniciaElContador() throws Exception {
+        servicio.crear(email, "contrasena-correcta", Rol.RECEPCION, null);
+        for (int i = 0; i < 4; i++) {
+            login(email, "contrasena-incorrecta").andExpect(status().isUnauthorized());
+        }
+        login(email, "contrasena-correcta").andExpect(status().isForbidden());
+        login(email, "contrasena-incorrecta").andExpect(status().isUnauthorized());
+
+        login(email, "contrasena-correcta").andExpect(status().isTooManyRequests());
+    }
+
+    @Test
+    void despuesDeVerificarIngresaCon200() throws Exception {
+        servicio.crear(email, "contrasena-correcta", Rol.RECEPCION, null);
+        login(email, "contrasena-correcta").andExpect(status().isForbidden());
+
+        verificadoEnLaBase();
+
+        login(email, "contrasena-correcta").andExpect(status().isOk())
+                .andExpect(jsonPath("$.usuario.emailVerificado").value(true));
+    }
+
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate jdbc;
+
+    @Autowired
+    private jakarta.persistence.EntityManager em;
+
+    /** Comparte la transacción del test: se limpia el contexto de persistencia para releer el usuario. */
+    private void verificadoEnLaBase() {
+        em.flush();
+        em.clear();
+        jdbc.update("UPDATE usuario SET email_verificado = TRUE, token_verificacion_email = NULL WHERE email = ?", email);
     }
 }

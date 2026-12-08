@@ -1,0 +1,20 @@
+[ERROR] COMPILATION ERROR : 
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedAdministradorInicialTest.java:[37,25] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,ar.dentaflow.dominio.usuarios.Rol,<nulltype>)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedAdministradorInicialTest.java:[46,34] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,java.lang.Object,java.lang.Object)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedAdministradorInicialTest.java:[56,34] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,java.lang.Object,java.lang.Object)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedAdministradorInicialTest.java:[64,22] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,ar.dentaflow.dominio.usuarios.Rol,<nulltype>)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedProfesionalDemoTest.java:[54,25] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,ar.dentaflow.dominio.usuarios.Rol,long)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedProfesionalDemoTest.java:[62,34] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,java.lang.Object,java.lang.Object)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedProfesionalDemoTest.java:[72,34] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,java.lang.Object,java.lang.Object)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedProfesionalDemoTest.java:[81,34] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,java.lang.Object,java.lang.Object)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/infraestructura/seed/SeedProfesionalDemoTest.java:[86,22] cannot find symbol
+  symbol:   method crearVerificado(java.lang.String,java.lang.String,ar.dentaflow.dominio.usuarios.Rol,long)
+[ERROR] /C:/Flor/Desarrollo de Software/Trabajo de Integración/denta-flow/backend/src/test/java/ar/dentaflow/presentacion/auth/AuthControllerTest.java:[51,17] cannot find symbol

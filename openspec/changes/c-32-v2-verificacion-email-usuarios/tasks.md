@@ -28,16 +28,16 @@ TDD estricto: primero el test que falla (su salida va a `evidencia/tdd-red-*.txt
 
 ## 3. Backend — ingreso, cambio de email, solicitudes, recuperación y seeds
 
-- [ ] 3.1 Rojo: en `AuthControllerTest`, un usuario pendiente con la contraseña correcta recibe 403 con el mensaje de la spec y sin token; con una contraseña incorrecta, 401 genérico; el 403 no suma un intento fallido; después de verificar, 200. Se verifica con su ejecución en rojo.
-- [ ] 3.2 Rojo: `CambioDeEmailControllerTest`. Se verifica con su ejecución en rojo.
+- [x] 3.1 Rojo: en `AuthControllerTest`, un usuario pendiente con la contraseña correcta recibe 403 con el mensaje de la spec y sin token; con una contraseña incorrecta, 401 genérico; el 403 no suma un intento fallido; después de verificar, 200. Se verifica con su ejecución en rojo.
+- [x] 3.2 Rojo: `CambioDeEmailControllerTest`. Se verifica con su ejecución en rojo.
   - 200 con el email nuevo pendiente y el correo enviado al email nuevo.
   - El JWT anterior del usuario responde 401.
   - Con el mismo email, 200 sin correo y sin cambiar el estado.
   - 409 si el email está en uso o si es el propio usuario.
   - 400 si el email está mal formado.
   - 403 para los otros roles.
-- [ ] 3.3 Rojo: la aprobación de una solicitud crea al usuario pendiente y le envía el correo; el restablecimiento de contraseña de un usuario pendiente lo verifica e invalida su enlace, y uno rechazado no cambia el estado; el seed del administrador inicial y el del profesional de demostración crean usuarios verificados. Se verifica con los tests existentes de C-29 y de los seeds, ampliados y en rojo.
-- [ ] 3.4 Verde: `EmailNoVerificadoException` y su 403 en `ManejadorDeErrores`, el orden de `ServicioDeIngreso` (design D5), `ServicioDeUsuarios.cambiarEmail` y `crearVerificado`, el endpoint `PUT /api/usuarios/{id}/email`, `ServicioDeSolicitudesDeAcceso`, `ServicioDeRecuperacionDeContrasena` y los seeds. Se verifica con 3.1 a 3.3 en verde y con `./mvnw verify` completo en verde.
+- [x] 3.3 Rojo: la aprobación de una solicitud crea al usuario pendiente y le envía el correo; el restablecimiento de contraseña de un usuario pendiente lo verifica e invalida su enlace, y uno rechazado no cambia el estado; el seed del administrador inicial y el del profesional de demostración crean usuarios verificados. Se verifica con los tests existentes de C-29 y de los seeds, ampliados y en rojo.
+- [x] 3.4 Verde: `EmailNoVerificadoException` y su 403 en `ManejadorDeErrores`, el orden de `ServicioDeIngreso` (design D5), `ServicioDeUsuarios.cambiarEmail` y `crearVerificado`, el endpoint `PUT /api/usuarios/{id}/email`, `ServicioDeSolicitudesDeAcceso`, `ServicioDeRecuperacionDeContrasena` y los seeds. Se verifica con 3.1 a 3.3 en verde y con `./mvnw verify` completo en verde.
 
 ## 4. Frontend — verificación e ingreso
 
