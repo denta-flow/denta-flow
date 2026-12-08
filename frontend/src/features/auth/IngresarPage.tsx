@@ -5,6 +5,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 import { CampoContrasena } from '../../components/formulario/CampoContrasena'
 import { ErrorApi } from '../../lib/apiClient'
+import { leerErrorDeApi } from '../../lib/erroresApi'
 import { useSesion } from './contextoSesion'
 import { CLASES_TARJETA_DE_CUENTA } from '../../components/formulario/estilos'
 import { LayoutDeCuenta } from './LayoutDeCuenta'
@@ -47,6 +48,11 @@ function recordarEmail(recordar: boolean, email: string) {
 function mensajeDeError(error: unknown): string {
   if (error instanceof ErrorApi && error.status === 401) {
     return 'Email o contraseña incorrectos'
+  }
+  if (error instanceof ErrorApi && error.status === 403) {
+    // C-32: contraseña correcta pero el email está pendiente de verificación.
+    const detalle = leerErrorDeApi(error).general
+    return detalle !== '' ? detalle : 'Tenés que confirmar tu email antes de ingresar.'
   }
   if (error instanceof ErrorApi && error.status === 429) {
     return 'Hubo demasiados intentos de ingreso. Probá de nuevo en unos minutos.'

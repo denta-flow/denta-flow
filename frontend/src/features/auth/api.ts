@@ -46,6 +46,11 @@ export function restablecerContrasena(token: string, contrasena: string): Promis
   )
 }
 
+/** C-32: confirma el email del personal con el token del enlace de verificación. */
+export function verificarEmail(token: string): Promise<MensajeDeCuenta> {
+  return apiClient.post<MensajeDeCuenta>('/api/auth/verificar-email', { token }, { autenticar: false })
+}
+
 /** C-29: solicitud de acceso del personal; queda pendiente de aprobación del administrador. */
 export function solicitarAcceso(datos: DatosSolicitudDeAcceso): Promise<MensajeDeCuenta> {
   return apiClient.post<MensajeDeCuenta>('/api/auth/solicitar-acceso', datos, { autenticar: false })

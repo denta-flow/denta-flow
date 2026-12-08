@@ -68,6 +68,21 @@ describe('IngresarPage (spec "Pantalla de ingreso")', () => {
     expect(screen.getByLabelText('Email')).toHaveValue('recepcion@example.com')
   })
 
+  it('un 403 por email sin verificar muestra el mensaje de la API, lo anuncia y no entra (C-32)', async () => {
+    const mensaje =
+      'Tenés que confirmar tu email antes de ingresar. Buscá el correo de verificación que te enviamos.'
+    simularApi({ 'POST /api/auth/login': { status: 403, cuerpo: { title: 'Email sin verificar', detail: mensaje } } })
+    const { router } = renderizarEn('/ingresar')
+
+    await userEvent.type(await screen.findByLabelText('Email'), 'pendiente@example.com')
+    await userEvent.type(screen.getByLabelText('Contraseña'), 'contrasena-correcta')
+    await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(mensaje)
+    expect(screen.getByLabelText('Email')).toHaveValue('pendiente@example.com')
+    expect(router.state.location.pathname).toBe('/ingresar')
+  })
+
   it('un 429 avisa que hubo demasiados intentos', async () => {
     simularApi({ 'POST /api/auth/login': { status: 429, cuerpo: { detail: 'Demasiados intentos' } } })
     renderizarEn('/ingresar')

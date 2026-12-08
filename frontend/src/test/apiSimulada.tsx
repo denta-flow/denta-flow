@@ -50,7 +50,7 @@ export function sesionDe(rol: Rol, id = 1, email = `${rol}@example.com`): Sesion
   return {
     token: `token-${rol}`,
     venceEn: '2026-11-25T21:00:00Z',
-    usuario: { id, email, rol, profesionalId: rol === 'profesional' ? 10 : null, profesionalNombre: null, activo: true },
+    usuario: { id, email, rol, profesionalId: rol === 'profesional' ? 10 : null, profesionalNombre: null, activo: true, emailVerificado: true },
   }
 }
 

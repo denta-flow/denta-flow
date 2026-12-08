@@ -41,13 +41,13 @@ TDD estricto: primero el test que falla (su salida va a `evidencia/tdd-red-*.txt
 
 ## 4. Frontend — verificación e ingreso
 
-- [ ] 4.1 Rojo: `VerificarEmailPage.test.tsx` (Vitest y Testing Library, API simulada). Se verifica con `npm test` en rojo.
+- [x] 4.1 Rojo: `VerificarEmailPage.test.tsx` (Vitest y Testing Library, API simulada). Se verifica con `npm test` en rojo.
   - Con un token válido, llama a la API una sola vez, aunque StrictMode monte el componente dos veces, y muestra la confirmación con "Ingresar" hacia `/ingresar`.
   - Ante un 400, muestra el `detail` de la API.
   - Sin token, no llama a la API y muestra que el enlace está incompleto.
   - El resultado se anuncia en una región `aria-live`.
-- [ ] 4.2 Rojo: en `IngresarPage.test.tsx`, ante un 403 muestra el mensaje de la API, lo anuncia, conserva el email y no navega. Se verifica con su ejecución en rojo.
-- [ ] 4.3 Verde: `VerificarEmailPage`, la ruta pública `/verificar-email` en `rutas.tsx`, `verificarEmail` en `auth/api.ts`, `emailVerificado` en `UsuarioSesion` y el manejo del 403 en `IngresarPage`. Se verifica con 4.1 y 4.2 en verde y `npm run lint` sin advertencias.
+- [x] 4.2 Rojo: en `IngresarPage.test.tsx`, ante un 403 muestra el mensaje de la API, lo anuncia, conserva el email y no navega. Se verifica con su ejecución en rojo.
+- [x] 4.3 Verde: `VerificarEmailPage`, la ruta pública `/verificar-email` en `rutas.tsx`, `verificarEmail` en `auth/api.ts`, `emailVerificado` en `UsuarioSesion` y el manejo del 403 en `IngresarPage`. Se verifica con 4.1 y 4.2 en verde y `npm run lint` sin advertencias.
 
 ## 5. Frontend — gestión de usuarios
 
