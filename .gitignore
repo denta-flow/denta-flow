@@ -1,8 +1,25 @@
-# Compilados y dependencias
+# Java / Maven
 target/
+build/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+# backend/mvnw usa distributionType=only-script: no hay maven-wrapper.jar que versionar.
+
+# Node / Vite / Playwright
 node_modules/
 dist/
-build/
+dist-ssr/
+*.local
+.vite/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 
 # Bases de datos locales (H2)
 *.mv.db
@@ -12,21 +29,36 @@ build/
 .env
 .env.*
 !.env.example
+!frontend/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
 
-# IDEs y sistema operativo
+# IDEs
 .idea/
 *.iml
+*.iws
+*.ipr
 .vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# Sistema operativo
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Archivos temporales y logs
-*.bak
-*.tmp
 *.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
 # Plan B de la demo (scripts/demo-local.ps1): PID de los procesos levantados
 scripts/.demo-local.pids
-
-# Reportes de Playwright (C-19)
-frontend/playwright-report/
-frontend/test-results/
