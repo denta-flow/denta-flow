@@ -4,14 +4,14 @@ TDD estricto: primero el test que falla (su salida va a `evidencia/tdd-red-*.txt
 
 ## 1. Backend — esquema y dominio
 
-- [ ] 1.1 Rojo: tests de dominio en Java puro (`UsuarioVerificacionDeEmailTest`). Se verifica con `./mvnw test -Dtest=UsuarioVerificacionDeEmailTest`, que falla.
+- [x] 1.1 Rojo: tests de dominio en Java puro (`UsuarioVerificacionDeEmailTest`). Se verifica con `./mvnw test -Dtest=UsuarioVerificacionDeEmailTest`, que falla.
   - `nuevo` nace pendiente y `nuevoVerificado` nace verificado.
   - `pedirVerificacion` vence a las 24 h y reemplaza el token anterior.
   - `verificarEmail` dentro del plazo verifica y borra el token; a las 24 h y 1 minuto, o sin token, falla con el mensaje de enlace inválido.
   - `marcarEmailVerificado` borra el token pendiente.
   - `cambiarEmail`: con el mismo email normalizado no cambia nada; con otro, queda pendiente y actualiza `credencialCambiadaEn`.
   - `puedeIngresar` exige estar activo y verificado.
-- [ ] 1.2 Verde: dominio en `Usuario`, helper `HuellaDeToken` (extraído de `TokenDeRecuperacion.hashDe` sin cambiar su comportamiento), migración `V032_1__verificacion_email_usuarios.sql` (marca verificados a los existentes) y mapeo en `usuarios.xml`. Se verifica con el test de 1.1 en verde, con un `@SpringBootTest` que arranca el contexto en H2 (Flyway aplica `V032_1` y Hibernate `validate` acepta el mapeo) y con una prueba de la migración que comprueba que un usuario cargado antes de `V032_1` queda verificado.
+- [x] 1.2 Verde: dominio en `Usuario`, helper `HuellaDeToken` (extraído de `TokenDeRecuperacion.hashDe` sin cambiar su comportamiento), migración `V032_1__verificacion_email_usuarios.sql` (marca verificados a los existentes) y mapeo en `usuarios.xml`. Se verifica con el test de 1.1 en verde, con un `@SpringBootTest` que arranca el contexto en H2 (Flyway aplica `V032_1` y Hibernate `validate` acepta el mapeo) y con una prueba de la migración que comprueba que un usuario cargado antes de `V032_1` queda verificado.
 
 ## 2. Backend — emisión, verificación y reenvío
 

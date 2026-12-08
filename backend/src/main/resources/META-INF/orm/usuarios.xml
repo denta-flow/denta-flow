@@ -34,6 +34,16 @@
             <basic name="credencialCambiadaEn">
                 <column name="credencial_cambiada_en" nullable="true"/>
             </basic>
+            <!-- C-32 (design D1 y D2): estado de verificación y hash del token pendiente. -->
+            <basic name="emailVerificado">
+                <column name="email_verificado" nullable="false"/>
+            </basic>
+            <basic name="tokenVerificacionHash">
+                <column name="token_verificacion_email" nullable="true" length="64" unique="true"/>
+            </basic>
+            <basic name="tokenVerificacionExpiraEn">
+                <column name="token_verificacion_expira_en" nullable="true"/>
+            </basic>
         </attributes>
     </entity>
 
