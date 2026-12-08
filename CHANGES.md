@@ -106,7 +106,7 @@ C-25 v2-identidad-ui-profesional ← C-11 + C-16 + C-24
 | C-29 | v2-ingreso-completo-y-pacientes-ui [v2] | C-04, C-25, C-27 | 13 | Florencia | Bruno | CRÍTICO | L | no | `[x]` |
 | C-30 | v2-email-real-y-whatsapp [v2] | C-14, C-21, C-25 | 14 | Florencia | Bruno | ALTO | M | no | `[x]` |
 | C-31 | v2-org-y-despliegue-nube [v2] | C-19, C-25 | 15 | Florencia | Bruno | MEDIO | M | no | `[x]` |
-| C-32 | v2-verificacion-email-usuarios [v2] | C-04, C-29, C-30 | 16 | Florencia | Bruno | CRÍTICO | M | no | `[ ]` |
+| C-32 | v2-verificacion-email-usuarios [v2] | C-04, C-29, C-30 | 16 | Florencia | Bruno | CRÍTICO | M | no | `[x]` |
 
 ### Paralelismo por oleada (1 change activo por persona)
 
@@ -832,7 +832,7 @@ Criterios del reparto:
   - `openspec/specs/configuracion-entorno/spec.md`
 
 ### [C-32] `v2-verificacion-email-usuarios`
-- **Estado**: `[ ]` en curso (2026-12-08, rama `feat/C-32-verificacion-email-usuarios`; change en `openspec/changes/c-32-v2-verificacion-email-usuarios/`). Planificación lista; falta aplicar.
+- **Estado**: `[x]` completo (2026-12-08, rama `feat/C-32-verificacion-email-usuarios`; archivado en `openspec/changes/archive/2026-12-08-c-32-v2-verificacion-email-usuarios/`, con la evidencia TDD y la verificación final). Specs sincronizadas: nueva `verificacion-email-personal` y cambios en `autenticacion-personal`, `gestion-usuarios`, `recuperacion-contrasena`, `solicitud-acceso-personal` y `seed-demo`. Pendiente: PR a `main` revisado por Bruno.
 - **Scope**:
   - Verificación del email del personal (administrador, recepción, profesional) al crear un usuario, aprobar una solicitud de acceso o cambiar su email: migración `V032_1` (`email_verificado`, hash del token y vencimiento a 24 h en `usuario`; los existentes quedan verificados), correo HTML y de texto con `<APP_BASE_URL>/verificar-email?token=…`.
   - `POST /api/auth/verificar-email` público; `PUT /api/usuarios/{id}/email` y `POST /api/usuarios/{id}/reenviar-verificacion` solo para el administrador; ingreso con 403 mientras el email está pendiente. La recuperación de contraseña también verifica. Los seeds nacen verificados.
@@ -853,7 +853,7 @@ Criterios del reparto:
 
 ## Fuera de este roadmap (post-MVP, sin ID)
 
-Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes anteriores: odontograma gráfico, imágenes, presupuestos, cobros y Mercado Pago, obras sociales, ARCA, WhatsApp Business API, Google Calendar, multisede, campañas y app nativa. Al decidirse su incorporación, agregar changes con IDs nuevos (C-32 en adelante, porque C-25 a C-31 ya son la fase 6), sin renumerar los existentes. Las renumeraciones fueron tres, todas el 2026-12-02 y sobre changes todavía no empezados: al sumar C-27, los pendientes C-27 y C-28 pasaron a C-28 y C-29; al sumar C-28 (historia clínica, que sale de esta lista por decisión del equipo), pasaron a C-29 y C-30; al sumar C-29 (ingreso completo y pacientes), pasaron a C-30 y C-31.
+Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes anteriores: odontograma gráfico, imágenes, presupuestos, cobros y Mercado Pago, obras sociales, ARCA, WhatsApp Business API, Google Calendar, multisede, campañas y app nativa. Al decidirse su incorporación, agregar changes con IDs nuevos (C-33 en adelante, porque C-25 a C-32 ya son la fase 6), sin renumerar los existentes. Las renumeraciones fueron tres, todas el 2026-12-02 y sobre changes todavía no empezados: al sumar C-27, los pendientes C-27 y C-28 pasaron a C-28 y C-29; al sumar C-28 (historia clínica, que sale de esta lista por decisión del equipo), pasaron a C-29 y C-30; al sumar C-29 (ingreso completo y pacientes), pasaron a C-30 y C-31.
 
 ---
 
@@ -869,4 +869,4 @@ Por DD-01 y el alcance de la KB quedan fuera y no deben colarse en los changes a
 | 5 — Diferenciadores | C-20 a C-24 | MEDIO |
 | 6 — Evolución v2 | C-25 a C-32 | CRITICO |
 
-**Estado del roadmap (2026-12-03)**: C-01 a C-18, C-20 a C-24 y C-25 a C-31 completos y archivados en `openspec/changes/archive/`. La fase 6 (v2) está completa. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan publicar en Aiven, Render y Vercel con la guía de C-31, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.
+**Estado del roadmap (2026-12-08)**: C-01 a C-18, C-20 a C-24 y C-25 a C-32 completos y archivados en `openspec/changes/archive/` (C-32: verificación del email del personal). La fase 6 (v2) está completa. Del MVP sigue abierto solo `C-19` (`openspec/changes/c-19-cierre-mvp-e2e-y-despliegue/`): faltan publicar en Aiven, Render y Vercel con la guía de C-31, los E2E del bloque B y el cron de C-18; la presentación usa el plan B local.

@@ -106,11 +106,11 @@ La aplicación SHALL tomar la clave de firma de tokens de la variable de entorno
 - **THEN** el arranque falla con un mensaje que indica que falta una clave válida y cómo generarla
 
 ### Requirement: Administrador inicial
-Al arrancar, si no existe ningún administrador activo y están definidas las variables `APP_ADMIN_EMAIL` y `APP_ADMIN_PASSWORD`, el sistema SHALL crear un usuario administrador activo con esos datos. Si ya existe un administrador activo MUST no hacer nada; si faltan las variables MUST avisar en el log sin mostrar su valor.
+Al arrancar, si no existe ningún administrador activo y están definidas las variables `APP_ADMIN_EMAIL` y `APP_ADMIN_PASSWORD`, el sistema SHALL crear un usuario administrador activo y con el email verificado con esos datos. Si ya existe un administrador activo MUST no hacer nada; si faltan las variables MUST avisar en el log sin mostrar su valor.
 
 #### Scenario: Primer arranque con variables definidas
 - **WHEN** el backend arranca con la tabla de usuarios vacía y las dos variables definidas
-- **THEN** existe un usuario administrador activo con ese email, que puede ingresar con esa contraseña
+- **THEN** existe un usuario administrador activo y verificado con ese email, que puede ingresar con esa contraseña sin pasar por el correo de verificación
 
 #### Scenario: Ya hay un administrador
 - **WHEN** el backend arranca y ya existe un administrador activo
@@ -130,6 +130,10 @@ El frontend SHALL ofrecer una pantalla de ingreso con email y contraseña, usabl
 #### Scenario: Credenciales incorrectas en la pantalla
 - **WHEN** el usuario envía una contraseña incorrecta
 - **THEN** la pantalla muestra "Email o contraseña incorrectos", lo anuncia a lectores de pantalla y conserva el email cargado
+
+#### Scenario: Email sin verificar en la pantalla
+- **WHEN** la API responde 403 al ingreso porque el email está pendiente de verificación
+- **THEN** la pantalla muestra el mensaje de confirmar el email desde el correo recibido, lo anuncia a lectores de pantalla, conserva el email cargado y no entra al panel
 
 #### Scenario: Validación antes de enviar
 - **WHEN** el usuario envía el formulario con el email vacío o mal formado
