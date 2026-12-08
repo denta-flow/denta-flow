@@ -5,6 +5,7 @@ import {
   useActivar,
   useDesactivar,
   useProfesionalesDisponibles,
+  useReenviarVerificacion,
   useRoles,
   useUsuarios,
   type UsuarioGestionado,
@@ -17,6 +18,7 @@ import { Celda } from '../../components/tabla/Celda'
 import { CLASES_ACCION, CLASES_ACCION_DESACTIVAR, CLASES_ACCION_REACTIVAR, CLASES_BOTON_PRIMARIO, CLASES_BOTON_SECUNDARIO, CLASES_CELDA_DE_ENCABEZADO, CLASES_CONTENEDOR_DE_TABLA, CLASES_ENCABEZADO_DE_TABLA, CLASES_ENCABEZADO_FIJO, CLASES_FILA_DE_TABLA } from '../../components/formulario/estilos'
 import { Dialogo } from '../../components/formulario/Dialogo'
 import { FormularioBlanqueo } from './FormularioBlanqueo'
+import { FormularioCambioEmail } from './FormularioCambioEmail'
 import { FormularioCambioRol } from './FormularioCambioRol'
 import { FormularioUsuario } from './FormularioUsuario'
 import { SolicitudesDeAcceso } from './SolicitudesDeAcceso'
@@ -26,6 +28,7 @@ type DialogoAbierto =
   | { tipo: 'rol'; usuario: UsuarioGestionado }
   | { tipo: 'desactivar'; usuario: UsuarioGestionado }
   | { tipo: 'blanqueo'; usuario: UsuarioGestionado }
+  | { tipo: 'email'; usuario: UsuarioGestionado }
 
 /**
  * ABM simple de usuarios para el administrador (US-003, design D13). Una sola tabla semántica que en el
@@ -39,6 +42,7 @@ export function UsuariosPage() {
   const profesionales = useProfesionalesDisponibles()
   const activar = useActivar()
   const desactivar = useDesactivar()
+  const reenviarVerificacion = useReenviarVerificacion()
   const [dialogo, setDialogo] = useState<DialogoAbierto | null>(null)
   const [aviso, setAviso] = useState('')
   const [errorAccion, setErrorAccion] = useState<string | null>(null)
@@ -55,6 +59,16 @@ export function UsuariosPage() {
     try {
       await activar.mutateAsync(usuario.id)
       setAviso('Usuario reactivado')
+    } catch (error) {
+      setErrorAccion(leerErrorDeApi(error).general)
+    }
+  }
+
+  const reenviar = async (usuario: UsuarioGestionado) => {
+    setErrorAccion(null)
+    try {
+      await reenviarVerificacion.mutateAsync(usuario.id)
+      setAviso(`Enviamos un nuevo correo de verificación a ${usuario.email}`)
     } catch (error) {
       setErrorAccion(leerErrorDeApi(error).general)
     }
@@ -127,9 +141,15 @@ export function UsuariosPage() {
                     </Celda>
                     <Celda etiqueta="Profesional">{usuario.profesionalNombre ?? '—'}</Celda>
                     <Celda etiqueta="Estado">
-                      <EstadoBadge tono={usuario.activo ? 'esmeralda' : 'gris'} punto>
-                        {usuario.activo ? 'Activo' : 'Inactivo'}
-                      </EstadoBadge>
+                      <span className="inline-flex flex-wrap items-center gap-2">
+                        <EstadoBadge tono={usuario.activo ? 'esmeralda' : 'gris'} punto>
+                          {usuario.activo ? 'Activo' : 'Inactivo'}
+                        </EstadoBadge>
+                        {/* C-32: estado de verificación del email, en texto y no solo con color. */}
+                        <EstadoBadge tono={usuario.emailVerificado ? 'esmeralda' : 'ambar'}>
+                          {usuario.emailVerificado ? 'Verificado' : 'Pendiente de verificación'}
+                        </EstadoBadge>
+                      </span>
                     </Celda>
                     <Celda etiqueta="Acciones">
                       {!esPropio && (
@@ -159,6 +179,25 @@ export function UsuariosPage() {
                               className={CLASES_ACCION_REACTIVAR}
                             >
                               Reactivar
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            aria-label={`Cambiar email de ${usuario.email}`}
+                            onClick={() => setDialogo({ tipo: 'email', usuario })}
+                            className={CLASES_ACCION}
+                          >
+                            Cambiar email
+                          </button>
+                          {!usuario.emailVerificado && (
+                            <button
+                              type="button"
+                              aria-label={`Reenviar verificación a ${usuario.email}`}
+                              disabled={reenviarVerificacion.isPending}
+                              onClick={() => void reenviar(usuario)}
+                              className={CLASES_ACCION}
+                            >
+                              Reenviar verificación
                             </button>
                           )}
                           <button
@@ -200,6 +239,11 @@ export function UsuariosPage() {
             alTerminar={terminar}
             alCancelar={cerrar}
           />
+        </Dialogo>
+      )}
+      {dialogo?.tipo === 'email' && (
+        <Dialogo titulo={`Cambiar email de ${dialogo.usuario.email}`} alCerrar={cerrar}>
+          <FormularioCambioEmail usuario={dialogo.usuario} alTerminar={terminar} alCancelar={cerrar} />
         </Dialogo>
       )}
       {dialogo?.tipo === 'blanqueo' && (

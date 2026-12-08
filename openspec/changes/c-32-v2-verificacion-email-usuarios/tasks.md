@@ -51,12 +51,12 @@ TDD estricto: primero el test que falla (su salida va a `evidencia/tdd-red-*.txt
 
 ## 5. Frontend — gestión de usuarios
 
-- [ ] 5.1 Rojo: en `UsuariosPage.test.tsx` y `AccionesUsuario.test.tsx`. Se verifica con `npm test` en rojo.
+- [x] 5.1 Rojo: en `UsuariosPage.test.tsx` y `AccionesUsuario.test.tsx`. Se verifica con `npm test` en rojo.
   - El listado muestra "Verificado" o "Pendiente de verificación" como texto.
   - "Reenviar verificación" aparece solo en usuarios pendientes ajenos, llama al endpoint e informa el envío.
   - "Cambiar email" valida el formato con Zod, muestra el 409 junto al campo sin perder lo cargado y actualiza el listado.
   - En la propia fila no aparece ninguna de las dos acciones.
-- [ ] 5.2 Verde: etiqueta de estado, `FormularioCambioEmail`, `useCambiarEmail` y `useReenviarVerificacion` en `usuarios/api.ts`, con invalidación del listado. Se verifica con 5.1 en verde y con `npm run lint && npm test && npm run build` en verde.
+- [x] 5.2 Verde: etiqueta de estado, `FormularioCambioEmail`, `useCambiarEmail` y `useReenviarVerificacion` en `usuarios/api.ts`, con invalidación del listado. Se verifica con 5.1 en verde y con `npm run lint && npm test && npm run build` en verde.
 
 ## 6. Documentación y verificación integral
 

@@ -1,0 +1,8 @@
+     × muestra en texto si el email está verificado o pendiente de verificación (C-32) 62ms
+     × "Reenviar verificación" aparece solo en usuarios pendientes ajenos, llama a la API e informa el envío (C-32) 584ms
+     × "Cambiar email" valida el formato sin llamar a la API y ante un 409 muestra el error junto al campo (C-32) 1032ms
+     × "Cambiar email" guarda, avisa que queda pendiente y actualiza el listado (C-32) 1037ms
+     × en la propia fila no ofrece cambiar el email ni reenviar la verificación (C-32) 198ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed | 2 passed (4)
+      Tests  5 failed | 20 passed (25)

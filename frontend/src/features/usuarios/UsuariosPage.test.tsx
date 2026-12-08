@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { pedidos, renderizarEn, sesionDe, simularApi } from '../../test/apiSimulada'
-import { ADMIN, apiDeUsuarios } from '../../test/datosUsuarios'
+import { ADMIN, RECEPCION, apiDeUsuarios } from '../../test/datosUsuarios'
 
 const sesionAdmin = { ...sesionDe('administrador'), usuario: ADMIN }
 
@@ -52,6 +52,16 @@ describe('UsuariosPage (spec "Pantalla de gestión de usuarios")', () => {
     expect(within(otra).getByRole('button', { name: 'Cambiar rol de recepcion@example.com' })).toBeInTheDocument()
     expect(within(otra).getByRole('button', { name: 'Desactivar a recepcion@example.com' })).toBeInTheDocument()
     expect(within(otra).getByRole('button', { name: 'Blanquear contraseña de recepcion@example.com' })).toBeInTheDocument()
+  })
+
+  it('muestra en texto si el email está verificado o pendiente de verificación (C-32)', async () => {
+    simularApi(apiDeUsuarios([ADMIN, { ...RECEPCION, emailVerificado: false }]))
+    renderizarEn('/panel/usuarios', sesionAdmin)
+
+    const tabla = await screen.findByRole('table', { name: 'Usuarios del consultorio' })
+    const filas = within(tabla).getAllByRole('row').slice(1)
+    expect(within(filas[0]).getByText('Verificado')).toBeInTheDocument()
+    expect(within(filas[1]).getByText('Pendiente de verificación')).toBeInTheDocument()
   })
 
   it('un usuario inactivo ofrece reactivarlo', async () => {
