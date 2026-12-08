@@ -1,12 +1,8 @@
 package ar.dentaflow.dominio.usuarios;
 
 import ar.dentaflow.dominio.comun.ValidacionDeDominioException;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.HexFormat;
 import java.util.Objects;
 
 /**
@@ -44,12 +40,7 @@ public class TokenDeRecuperacion {
 
     /** SHA-256 en hexadecimal (64 caracteres) del token que viaja en el enlace. */
     public static String hashDe(String token) {
-        try {
-            byte[] digest = MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(digest);
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 no está disponible", e);
-        }
+        return HuellaDeToken.de(token);
     }
 
     public boolean vigente(Instant ahora) {

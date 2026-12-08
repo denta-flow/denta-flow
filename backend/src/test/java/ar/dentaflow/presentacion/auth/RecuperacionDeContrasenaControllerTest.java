@@ -100,8 +100,50 @@ class RecuperacionDeContrasenaControllerTest {
         return (EnviadorDeEmailSimulado) enviador;
     }
 
+    /** Usuario verificado (C-32), para que pueda ingresar; sin correos previos a la recuperación. */
     private long crearUsuario(String contrasena) {
-        return usuarios.crear(email, contrasena, Rol.RECEPCION, null).usuario().getId();
+        return usuarios.crearVerificado(email, contrasena, Rol.RECEPCION, null).usuario().getId();
+    }
+
+    /** Usuario pendiente de verificar su email (C-32); devuelve el token del correo de verificación. */
+    private String crearPendiente(String contrasena) {
+        usuarios.crear(email, contrasena, Rol.RECEPCION, null);
+        Matcher enlace = Pattern.compile("/verificar-email\\?token=([A-Za-z0-9_-]{43})")
+                .matcher(simulado().mensajesPara(email).get(0).textoPlano());
+        assertThat(enlace.find()).isTrue();
+        simulado().limpiar();
+        return enlace.group(1);
+    }
+
+    private boolean verificado() {
+        return Boolean.TRUE.equals(jdbc.queryForObject("SELECT email_verificado FROM usuario WHERE email = ?",
+                Boolean.class, email));
+    }
+
+    @Test
+    void elRestablecimientoDeUnPendienteVerificaElEmailEInvalidaSuEnlace() throws Exception {
+        String verificacion = crearPendiente("contrasena-vieja");
+        login("contrasena-vieja").andExpect(status().isForbidden());
+        pedir(email).andExpect(status().isOk());
+
+        restablecer(tokenDelEmail(), "contrasena-nueva-12").andExpect(status().isOk());
+
+        assertThat(verificado()).isTrue();
+        mockMvc.perform(post("/api/auth/verificar-email").with(pedido -> {
+            pedido.setRemoteAddr(ip);
+            return pedido;
+        }).contentType(MediaType.APPLICATION_JSON).content("{\"token\":\"" + verificacion + "\"}"))
+                .andExpect(status().isBadRequest());
+        login("contrasena-nueva-12").andExpect(status().isOk());
+    }
+
+    @Test
+    void unRestablecimientoRechazadoNoCambiaLaVerificacion() throws Exception {
+        crearPendiente("contrasena-vieja");
+
+        restablecer("no-existe-" + UUID.randomUUID(), "contrasena-nueva-12").andExpect(status().isBadRequest());
+
+        assertThat(verificado()).isFalse();
     }
 
     private ResultActions pedir(String emailPedido) throws Exception {

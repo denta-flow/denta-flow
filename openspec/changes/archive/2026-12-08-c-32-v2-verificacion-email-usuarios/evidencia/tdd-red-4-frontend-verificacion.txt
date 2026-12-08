@@ -1,0 +1,15 @@
+ ❯ src/features/auth/VerificarEmailPage.test.tsx (4 tests | 4 failed) 4153ms
+     × con un token válido llama a la API una sola vez aunque StrictMode monte dos veces y ofrece ingresar 1080ms
+     × ante un 400 muestra el mensaje de la API y no ofrece ingresar como confirmado 1028ms
+     × sin token no llama a la API y avisa que el enlace está incompleto 1023ms
+     × anuncia el estado en una región aria-live mientras verifica 1019ms
+ ❯ src/features/auth/IngresarPage.test.tsx (10 tests | 1 failed) 4570ms
+     × un 403 por email sin verificar muestra el mensaje de la API, lo anuncia y no entra (C-32) 720ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/features/auth/IngresarPage.test.tsx > IngresarPage (spec "Pantalla de ingreso") > un 403 por email sin verificar muestra el mensaje de la API, lo anuncia y no entra (C-32)
+ FAIL  src/features/auth/VerificarEmailPage.test.tsx > VerificarEmailPage (C-32) > con un token válido llama a la API una sola vez aunque StrictMode monte dos veces y ofrece ingresar
+ FAIL  src/features/auth/VerificarEmailPage.test.tsx > VerificarEmailPage (C-32) > ante un 400 muestra el mensaje de la API y no ofrece ingresar como confirmado
+ FAIL  src/features/auth/VerificarEmailPage.test.tsx > VerificarEmailPage (C-32) > sin token no llama a la API y avisa que el enlace está incompleto
+ FAIL  src/features/auth/VerificarEmailPage.test.tsx > VerificarEmailPage (C-32) > anuncia el estado en una región aria-live mientras verifica
+ Test Files  2 failed (2)
+      Tests  5 failed | 9 passed (14)

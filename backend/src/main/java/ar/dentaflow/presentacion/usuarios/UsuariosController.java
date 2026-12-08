@@ -1,6 +1,7 @@
 package ar.dentaflow.presentacion.usuarios;
 
 import ar.dentaflow.aplicacion.usuarios.ServicioDeUsuarios;
+import ar.dentaflow.aplicacion.usuarios.ServicioDeVerificacionDeEmail;
 import ar.dentaflow.dominio.usuarios.Rol;
 import ar.dentaflow.infraestructura.seguridad.UsuarioAutenticado;
 import ar.dentaflow.infraestructura.seguridad.guardas.SoloAdministrador;
@@ -32,9 +33,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class UsuariosController {
 
     private final ServicioDeUsuarios servicio;
+    private final ServicioDeVerificacionDeEmail verificacion;
 
-    public UsuariosController(ServicioDeUsuarios servicio) {
+    public UsuariosController(ServicioDeUsuarios servicio, ServicioDeVerificacionDeEmail verificacion) {
         this.servicio = servicio;
+        this.verificacion = verificacion;
     }
 
     @SoloAdministrador
@@ -47,7 +50,7 @@ public class UsuariosController {
     @SoloAdministrador
     @PostMapping
     @Operation(summary = "Crear un usuario")
-    @ApiResponse(responseCode = "201", description = "Usuario creado y activo")
+    @ApiResponse(responseCode = "201", description = "Usuario creado, activo y pendiente de verificar su email")
     @ApiResponse(responseCode = "400", description = "Datos inválidos, rol inexistente o vínculo con profesional incorrecto")
     @ApiResponse(responseCode = "409", description = "Email en uso o profesional que ya tiene usuario")
     public ResponseEntity<UsuarioRespuesta> crear(@Valid @RequestBody CrearUsuarioSolicitud solicitud) {
@@ -91,6 +94,30 @@ public class UsuariosController {
             @PathVariable Long id, @Valid @RequestBody BlanqueoSolicitud solicitud) {
         servicio.blanquearContrasena(actor.id(), id, solicitud.contrasena());
         return ResponseEntity.noContent().build();
+    }
+
+    @SoloAdministrador
+    @PutMapping("/{id}/email")
+    @Operation(summary = "Cambiar el email de otro usuario",
+            description = "C-32: el email nuevo queda pendiente de verificación, recibe el correo y las sesiones abiertas "
+                    + "del usuario dejan de valer; con el mismo email no cambia nada")
+    @ApiResponse(responseCode = "400", description = "Email vacío o con formato inválido")
+    @ApiResponse(responseCode = "409", description = "Email en uso o sobre uno mismo")
+    public UsuarioRespuesta cambiarEmail(@AuthenticationPrincipal UsuarioAutenticado actor, @PathVariable Long id,
+            @Valid @RequestBody CambiarEmailSolicitud solicitud) {
+        return UsuarioRespuesta.de(servicio.cambiarEmail(actor.id(), id, solicitud.email()));
+    }
+
+    @SoloAdministrador
+    @PostMapping("/{id}/reenviar-verificacion")
+    @Operation(summary = "Reenviar el correo de verificación del email",
+            description = "C-32: emite un enlace nuevo que vence a las 24 horas; el anterior deja de servir")
+    @ApiResponse(responseCode = "202", description = "Correo programado")
+    @ApiResponse(responseCode = "404", description = "No existe el usuario")
+    @ApiResponse(responseCode = "409", description = "El email ya está verificado")
+    public ResponseEntity<Void> reenviarVerificacion(@PathVariable Long id) {
+        verificacion.reenviar(id);
+        return ResponseEntity.accepted().build();
     }
 
     @SoloAdministrador

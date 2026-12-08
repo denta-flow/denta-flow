@@ -30,7 +30,9 @@ class GuardasEnControladoresTest {
     private static final Set<String> PUBLICOS = Set.of("AuthController#ingresar",
             // C-29: recuperación de contraseña y solicitud de acceso, con respuesta genérica y límite por origen.
             "CuentaPublicaController#recuperar", "CuentaPublicaController#restablecer",
-            "CuentaPublicaController#solicitarAcceso");
+            "CuentaPublicaController#solicitarAcceso",
+            // C-32: verificación del email con el token del enlace, con límite por origen.
+            "CuentaPublicaController#verificarEmail");
 
     @Test
     void todoEndpointDeclaraUnaGuardaDeRol() throws ClassNotFoundException {

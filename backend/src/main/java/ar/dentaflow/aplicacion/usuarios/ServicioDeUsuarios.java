@@ -46,14 +46,17 @@ public class ServicioDeUsuarios {
     private final CodificadorDeCredenciales codificador;
     private final CatalogoDeRoles catalogo;
     private final Clock reloj;
+    private final ServicioDeVerificacionDeEmail verificacion;
 
     public ServicioDeUsuarios(UsuarioRepositorio usuarios, ProfesionalRepositorio profesionales,
-            CodificadorDeCredenciales codificador, CatalogoDeRoles catalogo, Clock reloj) {
+            CodificadorDeCredenciales codificador, CatalogoDeRoles catalogo, Clock reloj,
+            ServicioDeVerificacionDeEmail verificacion) {
         this.usuarios = usuarios;
         this.profesionales = profesionales;
         this.codificador = codificador;
         this.catalogo = catalogo;
         this.reloj = reloj;
+        this.verificacion = verificacion;
     }
 
     public UsuarioDetalle crear(String email, String contrasena, Rol rol, Long profesionalId) {
@@ -63,16 +66,51 @@ public class ServicioDeUsuarios {
 
     /**
      * Alta con una credencial ya codificada (C-29: al aprobar una solicitud de acceso, con la contraseña que eligió
-     * quien la pidió). Mismas reglas que {@link #crear}: email único y vínculo con el profesional.
+     * quien la pidió). Mismas reglas que {@link #crear}: email único y vínculo con el profesional. El usuario queda
+     * pendiente de verificar su email y recibe el correo después del commit (C-32).
      */
     public UsuarioDetalle crearConCredencial(String email, String credencialHash, Rol rol, Long profesionalId) {
+        String normalizado = validarEmailLibre(email);
+        Profesional profesional = profesionalParaVincular(rol, profesionalId, null);
+        Usuario usuario = Usuario.nuevo(normalizado, credencialHash, rol, profesionalId);
+        verificacion.emitir(usuario);
+        return detalle(guardar(usuario), profesional);
+    }
+
+    private String validarEmailLibre(String email) {
         String normalizado = Usuario.normalizarEmail(email);
         if (usuarios.buscarPorEmail(normalizado).isPresent()) {
             throw new ConflictoException(EMAIL_EN_USO);
         }
+        return normalizado;
+    }
+
+    /**
+     * Alta con el email ya verificado, sin correo de verificación. Solo para los seeds (C-32, design D7): sin esto un
+     * despliegue con la base vacía no tendría ningún usuario que pueda ingresar.
+     */
+    public UsuarioDetalle crearVerificado(String email, String contrasena, Rol rol, Long profesionalId) {
+        validarContrasena(contrasena);
+        String normalizado = validarEmailLibre(email);
         Profesional profesional = profesionalParaVincular(rol, profesionalId, null);
-        Usuario usuario = Usuario.nuevo(normalizado, credencialHash, rol, profesionalId);
+        Usuario usuario = Usuario.nuevoVerificado(normalizado, codificador.codificar(contrasena), rol, profesionalId);
         return detalle(guardar(usuario), profesional);
+    }
+
+    /**
+     * Cambia el email de otro usuario (C-32): queda pendiente, recibe el correo en el email nuevo y sus sesiones abiertas
+     * dejan de valer. Con el mismo email no cambia nada; un email en uso o el propio usuario dan 409.
+     */
+    public UsuarioDetalle cambiarEmail(Long actorId, Long id, String email) {
+        Usuario usuario = buscar(id);
+        rechazarSobreSiMismo(actorId, id, "No podés cambiar tu propio email desde la gestión de usuarios");
+        String normalizado = Usuario.normalizarEmail(email);
+        if (normalizado.equals(usuario.getEmail())) {
+            return detalle(usuario);
+        }
+        validarEmailLibre(normalizado);
+        verificacion.cambiarEmail(usuario, normalizado);
+        return detalle(guardar(usuario));
     }
 
     @Transactional(readOnly = true)

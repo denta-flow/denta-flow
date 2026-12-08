@@ -1,0 +1,28 @@
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 82.90 s <<< FAILURE! -- in ar.dentaflow.presentacion.auth.CorreoDeVerificacionSmtpTest
+[ERROR] ar.dentaflow.presentacion.auth.CorreoDeVerificacionSmtpTest.elCorreoDeVerificacionLlegaPorSmtpConHtmlTextoYElEnlace -- Time elapsed: 12.52 s <<< FAILURE!
+[ERROR] Tests run: 10, Failures: 10, Errors: 0, Skipped: 0, Time elapsed: 33.93 s <<< FAILURE! -- in ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.conElTokenVencidoOInexistenteResponde400ConElMismoMensaje -- Time elapsed: 1.829 s <<< FAILURE!
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.elAltaQuedaPendienteYEnviaElCorreoGuardandoSoloElHash -- Time elapsed: 0.505 s <<< FAILURE!
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.recepcionYProfesionalNoReenvian -- Time elapsed: 0.450 s <<< FAILURE!
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.conElTokenVacioResponde400 -- Time elapsed: 1.181 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<401>
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.losLogsNoLlevanNiElEmailNiElToken(CapturedOutput) -- Time elapsed: 5.377 s <<< FAILURE!
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.elEndpointPublicoTieneLimitePorOrigen -- Time elapsed: 1.399 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<401>
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.siFallaElSmtpElAltaIgualSeCompletaYElReenvioLoCubre -- Time elapsed: 0.485 s <<< FAILURE!
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.reenviarAUnVerificadoDa409YAUnInexistente404 -- Time elapsed: 0.585 s <<< FAILURE!
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.elReenvioInvalidaElEnlaceAnteriorYSoloValeElNuevo -- Time elapsed: 0.408 s <<< FAILURE!
+[ERROR] ar.dentaflow.presentacion.auth.VerificacionDeEmailControllerTest.conElTokenVigenteVerificaYReutilizadoResponde400 -- Time elapsed: 0.347 s <<< FAILURE!
+[ERROR]   CorreoDeVerificacionSmtpTest.elCorreoDeVerificacionLlegaPorSmtpConHtmlTextoYElEnlace:58 
+[ERROR]   VerificacionDeEmailControllerTest.conElTokenVacioResponde400:178 Status expected:<400> but was:<401>
+[ERROR]   VerificacionDeEmailControllerTest.conElTokenVencidoOInexistenteResponde400ConElMismoMensaje:165->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR]   VerificacionDeEmailControllerTest.conElTokenVigenteVerificaYReutilizadoResponde400:149->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR]   VerificacionDeEmailControllerTest.elAltaQuedaPendienteYEnviaElCorreoGuardandoSoloElHash:132->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR]   VerificacionDeEmailControllerTest.elEndpointPublicoTieneLimitePorOrigen:235 Status expected:<400> but was:<401>
+[ERROR]   VerificacionDeEmailControllerTest.elReenvioInvalidaElEnlaceAnteriorYSoloValeElNuevo:199->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR]   VerificacionDeEmailControllerTest.losLogsNoLlevanNiElEmailNiElToken:242->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR]   VerificacionDeEmailControllerTest.recepcionYProfesionalNoReenvian:224->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR]   VerificacionDeEmailControllerTest.reenviarAUnVerificadoDa409YAUnInexistente404:213->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR]   VerificacionDeEmailControllerTest.siFallaElSmtpElAltaIgualSeCompletaYElReenvioLoCubre:189->altaPorApi:101 No value at JSON path "$.emailVerificado"
+[ERROR] Tests run: 11, Failures: 11, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

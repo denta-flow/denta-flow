@@ -1,0 +1,15 @@
+[ERROR] COMPILATION ERROR : 
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile) on project dentaflow-backend: Compilation failure: Compilation failure: 
+[ERROR]   symbol:   method isEmailVerificado()
+[ERROR]   location: class ar.dentaflow.dominio.usuarios.Usuario
+[ERROR]   symbol:   method nuevoVerificado(java.lang.String,java.lang.String,ar.dentaflow.dominio.usuarios.Rol,<nulltype>)
+[ERROR]   location: class ar.dentaflow.dominio.usuarios.Usuario
+[ERROR]   symbol:   method pedirVerificacion(java.lang.String,java.time.Instant)
+[ERROR]   location: variable usuario of type ar.dentaflow.dominio.usuarios.Usuario
+[ERROR]   symbol:   method pedirVerificacion(java.lang.String,java.time.Instant)
+[ERROR]   location: variable usuario of type ar.dentaflow.dominio.usuarios.Usuario
+[ERROR]   symbol:   variable VIGENCIA_VERIFICACION
+[ERROR]   location: class ar.dentaflow.dominio.usuarios.Usuario
+[ERROR]   symbol:   method getTokenVerificacionHash()
+[ERROR]   location: variable usuario of type ar.dentaflow.dominio.usuarios.Usuario
+[ERROR]   symbol:   method getTokenVerificacionExpiraEn()

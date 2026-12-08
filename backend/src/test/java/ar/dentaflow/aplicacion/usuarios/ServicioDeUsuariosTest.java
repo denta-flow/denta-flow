@@ -38,8 +38,9 @@ class ServicioDeUsuariosTest {
     private final ProfesionalRepositorio profesionales = mock(ProfesionalRepositorio.class);
     private final CodificadorDeCredenciales codificador = mock(CodificadorDeCredenciales.class);
     private final CatalogoDeRoles catalogo = mock(CatalogoDeRoles.class);
-    private final ServicioDeUsuarios servicio =
-            new ServicioDeUsuarios(usuarios, profesionales, codificador, catalogo, java.time.Clock.systemUTC());
+    private final ServicioDeVerificacionDeEmail verificacion = mock(ServicioDeVerificacionDeEmail.class);
+    private final ServicioDeUsuarios servicio = new ServicioDeUsuarios(usuarios, profesionales, codificador, catalogo,
+            java.time.Clock.systemUTC(), verificacion);
 
     private Profesional laura;
     private Usuario recepcion;
@@ -54,6 +55,29 @@ class ServicioDeUsuariosTest {
         recepcion = AyudanteDeIds.conId(Usuario.nuevo("recepcion@example.com", "hash", Rol.RECEPCION, null), 2L);
         when(usuarios.buscarPorId(2L)).thenReturn(Optional.of(recepcion));
         when(usuarios.buscarPorEmail(anyString())).thenReturn(Optional.empty());
+    }
+
+    @Test
+    void crearEmiteLaVerificacionDelEmail() {
+        UsuarioDetalle creado = servicio.crear("nuevo@example.com", "contrasena-valida", Rol.RECEPCION, null);
+
+        verify(verificacion).emitir(creado.usuario());
+    }
+
+    @Test
+    void laAprobacionDeUnaSolicitudTambienEmiteLaVerificacion() {
+        UsuarioDetalle creado = servicio.crearConCredencial("aprobada@example.com", "hash", Rol.RECEPCION, null);
+
+        verify(verificacion).emitir(creado.usuario());
+        assertThat(creado.usuario().isEmailVerificado()).isFalse();
+    }
+
+    @Test
+    void crearVerificadoNoEmiteNadaYNaceVerificado() {
+        UsuarioDetalle creado = servicio.crearVerificado("seed@example.com", "contrasena-valida", Rol.ADMINISTRADOR, null);
+
+        assertThat(creado.usuario().isEmailVerificado()).isTrue();
+        verify(verificacion, never()).emitir(any());
     }
 
     @Test

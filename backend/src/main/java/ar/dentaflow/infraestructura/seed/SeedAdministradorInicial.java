@@ -50,7 +50,7 @@ public class SeedAdministradorInicial implements ApplicationRunner {
             return;
         }
         try {
-            servicio.crear(email, contrasena, Rol.ADMINISTRADOR, null);
+            servicio.crearVerificado(email, contrasena, Rol.ADMINISTRADOR, null);
             LOG.info("Administrador inicial creado a partir de APP_ADMIN_EMAIL y APP_ADMIN_PASSWORD");
         } catch (ValidacionDeDominioException | ConflictoException e) {
             LOG.warn("No se pudo crear el administrador inicial con APP_ADMIN_EMAIL y APP_ADMIN_PASSWORD: {}",

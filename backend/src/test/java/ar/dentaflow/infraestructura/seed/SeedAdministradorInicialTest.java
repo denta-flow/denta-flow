@@ -34,7 +34,7 @@ class SeedAdministradorInicialTest {
 
         new SeedAdministradorInicial(usuarios, servicio, EMAIL, CONTRASENA).run(null);
 
-        verify(servicio).crear(EMAIL, CONTRASENA, Rol.ADMINISTRADOR, null);
+        verify(servicio).crearVerificado(EMAIL, CONTRASENA, Rol.ADMINISTRADOR, null);
     }
 
     @Test
@@ -43,7 +43,7 @@ class SeedAdministradorInicialTest {
 
         new SeedAdministradorInicial(usuarios, servicio, EMAIL, CONTRASENA).run(null);
 
-        verify(servicio, never()).crear(anyString(), anyString(), any(), any());
+        verify(servicio, never()).crearVerificado(anyString(), anyString(), any(), any());
     }
 
     @Test
@@ -53,7 +53,7 @@ class SeedAdministradorInicialTest {
         new SeedAdministradorInicial(usuarios, servicio, EMAIL, "").run(null);
         new SeedAdministradorInicial(usuarios, servicio, " ", CONTRASENA).run(null);
 
-        verify(servicio, never()).crear(anyString(), anyString(), any(), any());
+        verify(servicio, never()).crearVerificado(anyString(), anyString(), any(), any());
         assertThat(salida.getOut()).contains("WARN").contains("APP_ADMIN_EMAIL").contains("APP_ADMIN_PASSWORD")
                 .doesNotContain(EMAIL).doesNotContain(CONTRASENA);
     }
@@ -61,7 +61,7 @@ class SeedAdministradorInicialTest {
     @Test
     void conDatosInvalidosAvisaSinMostrarlosYArrancaIgual(CapturedOutput salida) throws Exception {
         when(usuarios.existeAdministradorActivo()).thenReturn(false);
-        when(servicio.crear(EMAIL, "corta", Rol.ADMINISTRADOR, null))
+        when(servicio.crearVerificado(EMAIL, "corta", Rol.ADMINISTRADOR, null))
                 .thenThrow(new ValidacionDeDominioException("La contraseña debe tener al menos 8 caracteres"));
 
         new SeedAdministradorInicial(usuarios, servicio, EMAIL, "corta").run(null);

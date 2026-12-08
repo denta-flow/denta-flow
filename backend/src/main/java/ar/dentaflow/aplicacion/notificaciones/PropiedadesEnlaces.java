@@ -24,6 +24,11 @@ public record PropiedadesEnlaces(String baseUrl) {
         return baseUrl + "/restablecer-contrasena?token=" + codificar(token);
     }
 
+    /** {@code <APP_BASE_URL>/verificar-email?token=<token>} (C-32). */
+    public String verificarEmail(String token) {
+        return baseUrl + "/verificar-email?token=" + codificar(token);
+    }
+
     /** {@code <APP_BASE_URL>/lista-espera/aceptar?token=<token>} (C-20). */
     public String aceptarOferta(String token) {
         return baseUrl + "/lista-espera/aceptar?token=" + codificar(token);

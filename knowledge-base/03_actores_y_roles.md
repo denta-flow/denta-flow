@@ -49,5 +49,8 @@ Accesibles sin autenticación (nombres conceptuales; las rutas reales dependen d
 - Manual público breve (diferenciador).
 - Recuperación de contraseña del personal: pedir el enlace y restablecer con el token (v2, C-29; respuesta genérica, enlace de un solo uso por 60 minutos).
 - Solicitud de acceso del personal como recepción o profesional, pendiente de aprobación del administrador (v2, C-29). El paciente no necesita cuenta.
+- Verificación del email del personal con el enlace del correo (`/verificar-email`; v2, C-32; un solo uso, vence a las 24 horas).
+
+Verificación del email (v2, C-32): todo usuario del personal tiene que confirmar su email antes de ingresar. El alta por el administrador, la aprobación de una solicitud y el cambio de email lo dejan pendiente y le envían el correo; con la contraseña correcta y el email pendiente, el ingreso responde 403 con el aviso de confirmar el email. Solo el administrador cambia el email de otro usuario (nunca el propio) y reenvía la verificación. Restablecer la contraseña también confirma el email. Los usuarios del seed y los anteriores a C-32 nacen verificados.
 
 Todo lo demás (agenda, configuración, usuarios, auditoría) requiere autenticación y rol.

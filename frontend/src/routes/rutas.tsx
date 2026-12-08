@@ -6,6 +6,7 @@ import { IngresarPage } from '../features/auth/IngresarPage'
 import { PanelPage } from '../features/auth/PanelPage'
 import { RecuperarContrasenaPage } from '../features/auth/RecuperarContrasenaPage'
 import { RestablecerContrasenaPage } from '../features/auth/RestablecerContrasenaPage'
+import { VerificarEmailPage } from '../features/auth/VerificarEmailPage'
 import { SolicitarAccesoPage } from '../features/auth/SolicitarAccesoPage'
 import { RutaProtegida } from '../features/auth/RutaProtegida'
 import { PrestacionesTab } from '../features/recursos/PrestacionesTab'
@@ -52,6 +53,8 @@ const pantallas: RouteObject[] = [
   { path: '/recuperar-contrasena', element: <RecuperarContrasenaPage /> },
   { path: '/restablecer-contrasena', element: <RestablecerContrasenaPage /> },
   { path: '/solicitar-acceso', element: <SolicitarAccesoPage /> },
+  // C-32: verificación del email del personal con el enlace del correo, pública y sin sesión.
+  { path: '/verificar-email', element: <VerificarEmailPage /> },
   {
     path: '/panel',
     element: (

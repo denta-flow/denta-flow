@@ -13,11 +13,14 @@ public record UsuarioRespuesta(
         String rol,
         Long profesionalId,
         @Schema(description = "Nombre y apellido del profesional vinculado, si tiene") String profesionalNombre,
-        boolean activo) {
+        boolean activo,
+        @Schema(description = "Si el usuario confirmó su email (C-32); sin verificar no puede ingresar")
+        boolean emailVerificado) {
 
     public static UsuarioRespuesta de(UsuarioDetalle detalle) {
         Usuario usuario = detalle.usuario();
         return new UsuarioRespuesta(usuario.getId(), usuario.getEmail(), usuario.getRol().codigo(),
-                usuario.getProfesionalId(), detalle.profesionalNombre(), usuario.isActivo());
+                usuario.getProfesionalId(), detalle.profesionalNombre(), usuario.isActivo(),
+                usuario.isEmailVerificado());
     }
 }

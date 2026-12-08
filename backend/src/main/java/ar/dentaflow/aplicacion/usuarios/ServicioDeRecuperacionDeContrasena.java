@@ -96,6 +96,8 @@ public class ServicioDeRecuperacionDeContrasena {
         recuperacion.usar(ahora);
         tokens.guardar(recuperacion);
         usuario.cambiarCredencial(codificador.codificar(contrasenaNueva), ahora);
+        // C-32 (design D8): usar el enlace de recuperación prueba que la casilla es suya.
+        usuario.marcarEmailVerificado(ahora);
         usuarios.guardar(usuario);
         LOG.info("usuario={}: contraseña restablecida con un enlace de recuperación", usuario.getId());
     }

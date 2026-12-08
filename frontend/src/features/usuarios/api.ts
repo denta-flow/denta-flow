@@ -64,7 +64,7 @@ export function useProfesionalesDisponibles() {
 }
 
 /** Toda mutación invalida el listado y los profesionales disponibles (design D13). */
-function useMutacionDeUsuarios<T>(accion: (datos: T) => Promise<unknown>) {
+function useMutacionDeUsuarios<T, R>(accion: (datos: T) => Promise<R>) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: accion,
@@ -99,6 +99,18 @@ export function useBlanquearContrasena() {
   return useMutacionDeUsuarios(({ id, contrasena }: { id: number; contrasena: string }) =>
     apiClient.put<void>(`/api/usuarios/${id}/contrasena`, { contrasena }),
   )
+}
+
+/** C-32: cambia el email de otro usuario; queda pendiente de verificación. */
+export function useCambiarEmail() {
+  return useMutacionDeUsuarios(({ id, email }: { id: number; email: string }) =>
+    apiClient.put<UsuarioGestionado>(`/api/usuarios/${id}/email`, { email }),
+  )
+}
+
+/** C-32: reenvía el correo de verificación de un usuario pendiente (202 sin cuerpo). */
+export function useReenviarVerificacion() {
+  return useMutacionDeUsuarios((id: number) => apiClient.post<void>(`/api/usuarios/${id}/reenviar-verificacion`, {}))
 }
 
 /** C-29: solicitudes de acceso pendientes, de la más antigua a la más nueva. */

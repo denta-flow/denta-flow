@@ -14,6 +14,9 @@ public interface UsuarioRepositorio {
     /** Busca por el email ya normalizado (ver {@link Usuario#normalizarEmail(String)}). */
     Optional<Usuario> buscarPorEmail(String emailNormalizado);
 
+    /** C-32: el usuario con ese hash de token de verificación pendiente, vigente o no. */
+    Optional<Usuario> buscarPorTokenDeVerificacion(String tokenHash);
+
     /** Todos, activos e inactivos, por id ascendente. */
     List<Usuario> listarTodos();
 

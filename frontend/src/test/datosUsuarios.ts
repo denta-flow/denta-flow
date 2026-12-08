@@ -8,6 +8,7 @@ export const ADMIN: UsuarioSesion = {
   profesionalId: null,
   profesionalNombre: null,
   activo: true,
+  emailVerificado: true,
 }
 
 export const RECEPCION: UsuarioSesion = {
@@ -17,6 +18,7 @@ export const RECEPCION: UsuarioSesion = {
   profesionalId: null,
   profesionalNombre: null,
   activo: true,
+  emailVerificado: true,
 }
 
 export const LAURA: UsuarioSesion = {
@@ -26,6 +28,7 @@ export const LAURA: UsuarioSesion = {
   profesionalId: 10,
   profesionalNombre: 'Laura Ejemplo',
   activo: false,
+  emailVerificado: true,
 }
 
 export const ROLES = [

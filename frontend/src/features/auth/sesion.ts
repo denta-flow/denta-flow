@@ -18,6 +18,8 @@ export interface UsuarioSesion {
   profesionalId: number | null
   profesionalNombre: string | null
   activo: boolean
+  /** C-32: si confirmó su email; sin verificar no puede ingresar. */
+  emailVerificado: boolean
 }
 
 export interface Sesion {

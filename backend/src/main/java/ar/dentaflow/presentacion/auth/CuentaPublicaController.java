@@ -2,6 +2,7 @@ package ar.dentaflow.presentacion.auth;
 
 import ar.dentaflow.aplicacion.usuarios.ServicioDeRecuperacionDeContrasena;
 import ar.dentaflow.aplicacion.usuarios.ServicioDeSolicitudesDeAcceso;
+import ar.dentaflow.aplicacion.usuarios.ServicioDeVerificacionDeEmail;
 import ar.dentaflow.dominio.usuarios.Rol;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -17,7 +18,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Pedidos públicos de cuenta (C-29): recuperar y restablecer la contraseña, y solicitar acceso al panel. Responden un
+ * Pedidos públicos de cuenta (C-29): recuperar y restablecer la contraseña, y solicitar acceso al panel; y
+ * verificar el email (C-32). Responden un
  * mensaje genérico que no revela si el email existe (design D2) y tienen límite por origen (design D5).
  */
 @RestController
@@ -31,13 +33,30 @@ public class CuentaPublicaController {
     static final String MENSAJE_SOLICITUD =
             "Recibimos tu solicitud. Queda pendiente de aprobación por el administrador del consultorio.";
 
+    static final String MENSAJE_VERIFICADO = "Listo: tu email quedó confirmado. Ya podés ingresar al panel.";
+
     private final ServicioDeRecuperacionDeContrasena recuperacion;
     private final ServicioDeSolicitudesDeAcceso solicitudes;
+    private final ServicioDeVerificacionDeEmail verificacion;
 
     public CuentaPublicaController(ServicioDeRecuperacionDeContrasena recuperacion,
-            ServicioDeSolicitudesDeAcceso solicitudes) {
+            ServicioDeSolicitudesDeAcceso solicitudes, ServicioDeVerificacionDeEmail verificacion) {
         this.recuperacion = recuperacion;
         this.solicitudes = solicitudes;
+        this.verificacion = verificacion;
+    }
+
+    @PostMapping("/verificar-email")
+    @Operation(summary = "Confirmar el email de un usuario del personal con el enlace recibido",
+            description = "C-32: el enlace vence a las 24 horas y sirve una sola vez; sin verificar no se puede ingresar")
+    @ApiResponse(responseCode = "200", description = "Email verificado")
+    @ApiResponse(responseCode = "400", description = "Enlace inválido, vencido o usado, o sin token")
+    @ApiResponse(responseCode = "429", description = "Demasiados pedidos desde el mismo origen; ver Retry-After")
+    public ResponseEntity<MensajeRespuesta> verificarEmail(@Valid @RequestBody VerificacionDeEmailSolicitud pedido,
+            HttpServletRequest request) {
+        verificacion.verificar(pedido.token(), request.getRemoteAddr());
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(new MensajeRespuesta(MENSAJE_VERIFICADO));
     }
 
     @PostMapping("/recuperar-contrasena")

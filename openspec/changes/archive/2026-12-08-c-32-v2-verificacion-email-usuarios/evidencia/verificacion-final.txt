@@ -1,0 +1,18 @@
+C-32 v2-verificacion-email-usuarios — verificación final (2026-12-08, rama feat/C-32-verificacion-email-usuarios)
+
+Backend
+  cd backend && ./mvnw verify
+    Tests run: 1557, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS (H2 MODE=MySQL, perfil test, GreenMail en memoria)
+  cd backend && ./mvnw verify -Pit-mysql
+    Tests run: 244, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS (MySQL 8 local; Flyway aplicó V032_1)
+
+Frontend
+  cd frontend && npm run lint   → oxlint --deny-warnings sin advertencias (exit 0)
+  cd frontend && npm test       → Test Files 79 passed (79) · Tests 717 passed (717)
+  cd frontend && npm run build  → build OK (aviso de tamaño de chunk ya existente, sin relación con C-32)
+
+Evidencia TDD (rojo antes del verde)
+  tdd-red-1.1-dominio.txt, tdd-red-2.1-2.2-verificacion.txt, tdd-red-3-ingreso-cambio-email.txt,
+  tdd-red-4-frontend-verificacion.txt, tdd-red-5-frontend-usuarios.txt
+
+Sin Docker ni Testcontainers. Sin datos personales reales ni secretos en tests, logs o evidencia.

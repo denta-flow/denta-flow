@@ -68,7 +68,7 @@ public class SeedProfesionalDemo implements ApplicationRunner {
             return;
         }
         try {
-            servicio.crear(EMAIL, contrasena, Rol.PROFESIONAL, laura.get().getId());
+            servicio.crearVerificado(EMAIL, contrasena, Rol.PROFESIONAL, laura.get().getId());
             LOG.info("Usuario profesional de demostración creado a partir de APP_SEED_PROFESIONAL_PASSWORD");
         } catch (ValidacionDeDominioException | ConflictoException e) {
             LOG.warn("No se pudo crear el usuario profesional de demostración: {}", e.getMessage());

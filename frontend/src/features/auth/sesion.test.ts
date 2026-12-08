@@ -11,6 +11,7 @@ const sesion: Sesion = {
     profesionalId: null,
     profesionalNombre: null,
     activo: true,
+    emailVerificado: true,
   },
 }
 

@@ -20,6 +20,8 @@ public interface UsuarioRepositorioJpa extends Repository<Usuario, Long>, Usuari
 
     Optional<Usuario> findByEmail(String email);
 
+    Optional<Usuario> findByTokenVerificacionHash(String tokenVerificacionHash);
+
     @Query("select u from Usuario u order by u.id")
     List<Usuario> findTodosPorId();
 
@@ -44,6 +46,11 @@ public interface UsuarioRepositorioJpa extends Repository<Usuario, Long>, Usuari
     @Override
     default Optional<Usuario> buscarPorEmail(String emailNormalizado) {
         return findByEmail(emailNormalizado);
+    }
+
+    @Override
+    default Optional<Usuario> buscarPorTokenDeVerificacion(String tokenHash) {
+        return findByTokenVerificacionHash(tokenHash);
     }
 
     @Override
