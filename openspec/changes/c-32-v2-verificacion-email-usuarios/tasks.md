@@ -61,7 +61,7 @@ TDD estricto: primero el test que falla (su salida va a `evidencia/tdd-red-*.txt
 ## 6. Documentación y verificación integral
 
 - [x] 6.1 Documentar en `README.md` y `docs/correo-y-whatsapp.md` el correo de verificación, el 403 del ingreso y cómo probarlo en local (`APP_MAIL_MODO=smtp`); actualizar `knowledge-base/03_actores_y_roles.md` y `04_modelo_de_datos.md` con el estado de verificación. Se verifica con los enlaces internos revisados y el texto coherente con las specs.
-- [ ] 6.2 Verificación final: `cd backend && ./mvnw verify` y `cd frontend && npm run lint && npm test && npm run build`, con la salida resumida en `evidencia/verificacion-final.txt`. Se verifica con los cuatro comandos en verde. Además, `./mvnw verify -Pit-mysql` si hay MySQL local, o se deja anotado que no se corrió.
+- [x] 6.2 Verificación final: `cd backend && ./mvnw verify` y `cd frontend && npm run lint && npm test && npm run build`, con la salida resumida en `evidencia/verificacion-final.txt`. Se verifica con los cuatro comandos en verde. Además, `./mvnw verify -Pit-mysql` si hay MySQL local, o se deja anotado que no se corrió.
 
 ## Workflow follow-up
 
